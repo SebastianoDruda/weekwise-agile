@@ -1,0 +1,67 @@
+name: User Story
+description: Propose a new user-oriented Product Backlog item (US-xx).
+title: "US-XX: "
+labels: ["type:story", "needs-refinement"]
+projects: ["SebastianoDruda/4"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before creating a story, check the [Product Backlog](https://github.com/users/SebastianoDruda/projects/4) so you do not duplicate an existing `US-xx`.
+        Priority, Story Points, Iteration and Area are set in the **GitHub Project** during refinement, not here.
+  - type: input
+    id: story-id
+    attributes:
+      label: Story ID
+      description: Next free ID (the official stories are US-01 … US-20). Also put it in the title.
+      placeholder: US-21
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      description: Who wants what, and why. Describe the user outcome, not the technical solution.
+      value: "As a student, I want … so that …"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Testable conditions, one per line. Include empty, error and edge cases where relevant.
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: input
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Stories that must be done first. Also add them as "blocked by" relationships on the issue.
+      placeholder: "Depends on US-04, US-06"
+  - type: dropdown
+    id: epic
+    attributes:
+      label: Epic (proposed grouping)
+      options:
+        - "EP-01 Application Foundation & Experience"
+        - "EP-02 Courses & Assignments"
+        - "EP-03 Task Management"
+        - "EP-04 Weekly Planning & Guidance"
+        - "EP-05 Study Collaboration"
+        - "EP-06 Academic Opportunities"
+        - "None / to be decided"
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation and evidence
+      description: Why is this needed now? Link real feedback, observations or Sprint Review notes. Do not invent evidence.
+  - type: textarea
+    id: hci
+    attributes:
+      label: Usability and accessibility notes
+      description: Keyboard use, narrow screens, empty states, error messages, wording.
