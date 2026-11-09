@@ -1,0 +1,66 @@
+# DRAFT — application CI. INACTIVE until the team agrees the technology stack and
+# the project has real package scripts and real tests.
+#
+# It assumes a Node.js toolchain (npm + lockfile) as a placeholder. Before activating:
+#   1. Adapt the commands to the agreed stack and the actual package scripts.
+#   2. Uncomment the pull_request / push triggers below.
+#   3. Add the job names to the team's required checks (docs/agile/backlog-management.md).
+#
+# The "guard" job fails on purpose while no application exists, so this workflow can
+# never report an app-quality pass for checks that do not exist.
+name: CI (draft)
+
+on:
+  workflow_dispatch:
+  # pull_request:
+  # push:
+  #   branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guard:
+    name: Require real application checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Refuse to pass without an application and its scripts
+        run: |
+          if [ ! -f package.json ] || [ ! -f package-lock.json ]; then
+            echo "::error::No application project with a lockfile exists yet. CI refuses to report a pass."
+            exit 1
+          fi
+          for script in check lint test:unit test:integration build; do
+            if ! node -e "process.exit(require('./package.json').scripts?.['$script'] ? 0 : 1)"; then
+              echo "::error::Missing npm script '$script'. Add it with real checks before activating CI."
+              exit 1
+            fi
+          done
+
+  quality:
+    name: Type check, lint, tests and build
+    needs: guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install from lockfile
+        run: npm ci
+      - name: Static and type checks
+        run: npm run check
+      - name: Lint
+        run: npm run lint
+      - name: Unit tests
+        run: npm run test:unit
+      - name: Data integration tests
+        run: npm run test:integration
+      - name: Build
+        run: npm run build
