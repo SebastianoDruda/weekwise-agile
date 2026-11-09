@@ -71,12 +71,21 @@ then saved.
 
 ## Built-in Project automations
 
-New Projects enable some built-in workflows by default (for example *Item closed → Done* and
-*Pull request merged → Done*). Because **a merged PR is not automatically Done**:
+These built-in workflows are enabled (GitHub defaults, checked on 2026-11-09). The API can read them
+but not change them; edit them under *Project → ⋯ → Workflows*.
 
-- Use `Closes #n` only when the PR completes the story's Definition of Done; otherwise `Refs #n`.
-- Review the workflows under *Project → ⋯ → Workflows* and test each enabled one against the status
-  flow above before Sprint 1. Disable any automation that moves items in a way the team does not want.
+| Workflow | Effect | Recommendation |
+|---|---|---|
+| Item added to project | Sets Status to *Backlog* | Keep. |
+| Auto-add sub-issues to project | Adds new sub-issues of tracked issues | Keep. |
+| Pull request linked to issue | Moves the linked issue to a status | Set the target status to **In Review**. |
+| Item closed | Sets Status to *Done* when an issue/PR is closed | Keep, but close issues only when the Definition of Done is met. |
+| Auto-close issue | Closes the issue when Status becomes *Done* | Keep. |
+| Pull request merged | Sets the PR item's Status to *Done* | Keep; it applies to PR items, not to the story. |
+
+Because **a merged PR is not automatically Done**, use `Closes #n` only when the PR completes the
+story's Definition of Done; otherwise use `Refs #n`. Test each workflow against the status flow above
+before Sprint 1 and disable any automation that moves items in a way the team does not want.
 
 ## Repository rules
 
