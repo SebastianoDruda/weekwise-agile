@@ -1,0 +1,46 @@
+name: Research / Spike
+description: A timeboxed investigation that answers a question and ends with a decision or recommendation.
+title: "Spike: "
+labels: ["type:spike"]
+projects: ["SebastianoDruda/4"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question to answer
+      description: One clear question. A spike delivers knowledge, not production features.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: Which stories or decisions depend on the answer?
+      placeholder: "Blocks estimation of US-09 and US-10."
+    validations:
+      required: true
+  - type: input
+    id: timebox
+    attributes:
+      label: Timebox
+      placeholder: "e.g. 1 day of effort, ends by the next Daily Scrum"
+    validations:
+      required: true
+  - type: dropdown
+    id: output
+    attributes:
+      label: Expected output
+      multiple: true
+      options:
+        - "Architecture Decision Record (ADR)"
+        - "Throwaway prototype"
+        - "Refined / split stories"
+        - "Research log entry (user feedback)"
+        - "Written recommendation in this issue"
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Approach
+      description: How you will investigate (reading, prototype, asking students, measuring, …).

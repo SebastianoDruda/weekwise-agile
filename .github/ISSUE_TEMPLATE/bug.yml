@@ -1,0 +1,59 @@
+name: Bug
+description: Report behavior that differs from a story's acceptance criteria or expected behavior.
+title: "Bug: "
+labels: ["type:bug"]
+projects: ["SebastianoDruda/4"]
+body:
+  - type: input
+    id: story
+    attributes:
+      label: Related story
+      description: The User Story whose behavior is affected, if any.
+      placeholder: "US-04 (#4)"
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include error messages, screenshots or recordings if possible.
+    validations:
+      required: true
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Impact
+      options:
+        - "Data loss or corruption"
+        - "Blocks a core user journey"
+        - "Degrades a feature but has a workaround"
+        - "Cosmetic / wording"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Commit or version, browser, OS, screen width.
+      placeholder: "main @ abc1234, Firefox 140, macOS, 390 px wide"
+  - type: checkboxes
+    id: data
+    attributes:
+      label: Privacy
+      options:
+        - label: I removed personal data from screenshots and logs.
+          required: true
