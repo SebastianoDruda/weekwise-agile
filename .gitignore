@@ -1,0 +1,42 @@
+# --- Operating systems & editors ---
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# --- Secrets & environment (never commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Dependencies & build output (stack not chosen yet; common defaults) ---
+node_modules/
+dist/
+build/
+.svelte-kit/
+.output/
+coverage/
+.cache/
+
+# --- Test artifacts ---
+test-results/
+playwright-report/
+blob-report/
+
+# --- Runtime data: local databases, backups and exports belong to the user ---
+/data/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+backups/
+
+# --- Logs ---
+*.log
+npm-debug.log*

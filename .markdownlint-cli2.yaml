@@ -1,0 +1,18 @@
+# Markdown style rules for the repository (used by the "Markdown lint" check).
+config:
+  default: true
+  # Long lines are fine in prose and tables.
+  MD013: false
+  # PR template and issue bodies do not start with a top-level heading.
+  MD041: false
+  # Repeated headings are allowed in different sections (e.g. per Sprint).
+  MD024:
+    siblings_only: true
+  # Release plans use bold lines as lightweight sub-headings.
+  MD036: false
+  # Release plans place two separate notes one after another.
+  MD028: false
+  # Compact tables (|---|) are used throughout, including the verbatim release plans.
+  MD060: false
+ignores:
+  - "node_modules/**"
