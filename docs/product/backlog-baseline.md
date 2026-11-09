@@ -1,0 +1,246 @@
+# Product Backlog baseline — Delivery 02
+
+This is a **versioned snapshot** of the initial Product Backlog exactly as delivered in Delivery 02 —
+*Product Vision and Initial Backlog* ([PDF](../deliveries/02-delivery-product-vision-and-initial-backlog.pdf)).
+It is not the live backlog: the live, ordered Product Backlog is the
+[GitHub Project](https://github.com/users/SebastianoDruda/projects/4), where each story is one Issue with
+the same `US-xx` ID. Refinements (split stories, new estimates, changed priorities) happen there and are
+logged in the [refinement log](#refinement-log) below; this snapshot itself is not rewritten.
+
+- Estimates use the 1, 2, 3, 5, 8 story-point scale and are **relative sizes, not hours**.
+- Priorities: **P0** essential, **P1** important, **P2** optional.
+- Sprint groupings are proposals/forecasts. Only the current Sprint is agreed, at its Sprint Planning.
+- Epics are a **proposed organizational grouping** added during repository setup; they are not User
+  Stories and carry no Story Points.
+
+## Overview
+
+| ID | User story | Priority | SP | Dependencies | Epic (proposed) | Indicative sprint |
+|---|---|---|---:|---|---|---|
+| US-01 | Find my way around | P0 | 2 | — | EP-01 | Sprint 1 |
+| US-02 | Keep my information | P0 | 3 | US-01 | EP-01 | Sprint 1 |
+| US-03 | Organize courses | P0 | 3 | US-02 | EP-02 | Sprint 1 |
+| US-04 | Track assignments | P0 | 5 | US-03 | EP-02 | Sprint 1 |
+| US-05 | See approaching deadlines | P0 | 3 | US-04 | EP-02 | Sprint 1 |
+| US-06 | Break down an assignment | P0 | 5 | US-04 | EP-03 | Sprint 2 |
+| US-07 | See task progress | P0 | 2 | US-06 | EP-03 | Sprint 2 |
+| US-08 | Set available study time | P0 | 3 | US-02 | EP-04 | Sprint 2 |
+| US-09 | Plan tasks for the week | P0 | 5 | US-06, US-08 | EP-04 | Sprint 2 |
+| US-10 | Spot overloaded days | P0 | 3 | US-08, US-09 | EP-04 | Sprint 2 |
+| US-11 | Understand basic priorities | P1 | 3 | US-05, US-06 | EP-04 | Sprint 2 |
+| US-12 | Protect my saved work | P1 | 3 | US-02 | EP-01 | Sprint 2 |
+| US-13 | Draft a study invitation | P1 | 3 | US-04 | EP-05 | Sprint 3 |
+| US-14 | Share an invitation | P1 | 2 | US-13 | EP-05 | Sprint 3 |
+| US-15 | Save useful opportunities | P1 | 3 | US-02 | EP-06 | Sprint 3 |
+| US-16 | Find relevant saved opportunities | P1 | 3 | US-15 | EP-06 | Sprint 3 |
+| US-17 | Get an explained suggestion | P1 | 5 | US-10, US-11 | EP-04 | Sprint 3 |
+| US-18 | Preview a different plan | P2 | 5 | US-09, US-10 | EP-04 | Sprint 3 (candidate) |
+| US-19 | Save an opportunity to my calendar | P2 | 2 | US-15 | EP-06 | — |
+| US-20 | See interest-based matches | P2 | 3 | US-16, US-17 | EP-06 | — |
+
+| Grouping | Story Points |
+|---|---:|
+| Sprint 1 (US-01 – US-05) | 16 |
+| Sprint 2 (US-06 – US-12) | 24 |
+| Sprint 3 focus (US-13 – US-17) | 16 |
+| **Core total** | **56** |
+| Optional (US-18 5, US-19 2, US-20 3) | 10 |
+
+## Sprint 1 — proposed 16 SP
+
+**Goal (Delivery 02):** Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface.
+
+### US-01 — Find my way around
+
+**P0 · 2 SP · Depends on:** none
+
+As a student, I want clear navigation so that I can easily find my study information.
+
+**Acceptance:** Overview, My Work and Planner are visible; layouts remain usable on narrow screens; keyboard navigation and empty states are understandable.
+
+### US-02 — Keep my information
+
+**P0 · 3 SP · Depends on:** US-01
+
+As a student, I want my data to be stored locally so that I can continue after closing the app.
+
+**Acceptance:** First launch prepares local storage; records survive restart; normal startup does not replace saved data; sample data is labeled as such.
+
+### US-03 — Organize courses
+
+**P0 · 3 SP · Depends on:** US-02
+
+As a student, I want to add and maintain my courses so that assignments stay organized.
+
+**Acceptance:** Courses can be added, renamed and archived; blank course names show an error; archiving does not delete related assignments.
+
+### US-04 — Track assignments
+
+**P0 · 5 SP · Depends on:** US-03
+
+As a student, I want to record assignments with deadlines so that I know what each course requires.
+
+**Acceptance:** Assignment has a title, course and valid due date; it can be edited; effort is optional and unknown effort is clearly shown.
+
+### US-05 — See approaching deadlines
+
+**P0 · 3 SP · Depends on:** US-04
+
+As a student, I want to see upcoming and overdue assignments so that I can plan ahead.
+
+**Acceptance:** Items appear in date order; overdue work is distinguishable; selecting an item opens its details; empty lists have a helpful message.
+
+## Sprint 2 — indicative 24 SP
+
+**Goal (Delivery 02):** Students can turn assignments into smaller tasks, place work in their week, and recognize when the plan is too full.
+
+### US-06 — Break down an assignment
+
+**P0 · 5 SP · Depends on:** US-04
+
+As a student, I want to split assignments into smaller tasks so that I know where to start.
+
+**Acceptance:** Tasks can be added, changed, reordered and removed; each task stays linked to its assignment; deletion asks for confirmation.
+
+### US-07 — See task progress
+
+**P0 · 2 SP · Depends on:** US-06
+
+As a student, I want to mark tasks as complete so that I can see how much work remains.
+
+**Acceptance:** Tasks can be completed and reopened; assignment progress updates correctly; the status persists after restart.
+
+### US-08 — Set available study time
+
+**P0 · 3 SP · Depends on:** US-02
+
+As a student, I want to record my available study hours so that my plan fits my week.
+
+**Acceptance:** Availability can be entered for each day; negative values are rejected; zero hours and unknown availability are treated differently.
+
+### US-09 — Plan tasks for the week
+
+**P0 · 5 SP · Depends on:** US-06, US-08
+
+As a student, I want to place tasks on specific days so that I have a realistic weekly plan.
+
+**Acceptance:** A task can be planned for a date and duration; changes update the week; planned hours are saved and validated.
+
+### US-10 — Spot overloaded days
+
+**P0 · 3 SP · Depends on:** US-08, US-09
+
+As a student, I want to see when planned work exceeds my availability so that I can adjust my plan.
+
+**Acceptance:** Daily totals are compared with capacity; 20 hours planned versus 12 available shows 8 hours over; changes recalculate the warning.
+
+### US-11 — Understand basic priorities
+
+**P1 · 3 SP · Depends on:** US-05, US-06
+
+As a student, I want a clear order of unfinished tasks so that I can decide what to do next.
+
+**Acceptance:** Upcoming and overdue tasks are ranked using visible rules; ties are consistent; no task is changed or completed automatically.
+
+### US-12 — Protect my saved work
+
+**P1 · 3 SP · Depends on:** US-02
+
+As a student, I want to back up and restore my information so that I do not lose my study plan.
+
+**Acceptance:** A backup can be exported; restore requires confirmation; invalid or incompatible data never overwrites current records.
+
+## Sprint 3 — indicative 16 + 5 SP
+
+**Goal (Delivery 02):** Students can invite classmates to study, keep a simple list of opportunities, and receive explained suggestions for their next task.
+
+### US-13 — Draft a study invitation
+
+**P1 · 3 SP · Depends on:** US-04
+
+As a student, I want to prepare an invitation so that I can ask classmates to study together.
+
+**Acceptance:** An invitation can start from an assignment or a topic; date, place and message are editable; drafts can be saved locally.
+
+### US-14 — Share an invitation
+
+**P1 · 2 SP · Depends on:** US-13
+
+As a student, I want to copy or share my invitation so that I can send it using a familiar channel.
+
+**Acceptance:** Text can be copied; system sharing is optional; the app never reports that a message was delivered automatically.
+
+### US-15 — Save useful opportunities
+
+**P1 · 3 SP · Depends on:** US-02
+
+As a student, I want to save workshops, internships or events so that I can revisit them later.
+
+**Acceptance:** Title and category are required; an optional deadline or link can be stored; records persist and sample entries are clearly fictional.
+
+### US-16 — Find relevant saved opportunities
+
+**P1 · 3 SP · Depends on:** US-15
+
+As a student, I want to filter saved opportunities so that I can focus on what interests me.
+
+**Acceptance:** Results can be filtered by category and date; tags can be viewed; empty results are clear; links open safely.
+
+### US-17 — Get an explained suggestion
+
+**P1 · 5 SP · Depends on:** US-10, US-11
+
+As a student, I want to understand which task to do next so that I can make a better decision.
+
+**Acceptance:** Suggestions consider deadlines and remaining effort; reasons are shown; missing estimates are not silently treated as zero.
+
+### US-18 — Preview a different plan
+
+**P2 · 5 SP · Depends on:** US-09, US-10
+
+As a student, I want to test a change to my available time so that I can see its effect before saving.
+
+**Acceptance:** Preview updates workload without changing saved data; Cancel keeps the original plan; Apply requires an explicit choice.
+
+## Optional backlog — not part of an initial Sprint Goal
+
+### US-19 — Save an opportunity to my calendar
+
+**P2 · 2 SP · Depends on:** US-15
+
+As a student, I want to export a saved opportunity date so that I can add it to my calendar.
+
+**Acceptance:** The calendar file includes the selected event date; it works without an online account; no notification delivery is promised.
+
+### US-20 — See interest-based matches
+
+**P2 · 3 SP · Depends on:** US-16, US-17
+
+As a student, I want opportunities to be compared with my interests so that I can notice relevant items.
+
+**Acceptance:** Match reasons identify overlapping tags; a missing match is stated honestly; no external recommendation service is required.
+
+## Proposed epics
+
+| Epic | Title | Stories |
+|---|---|---|
+| EP-01 | Application Foundation & Experience | US-01, US-02, US-12 |
+| EP-02 | Courses & Assignments | US-03, US-04, US-05 |
+| EP-03 | Task Management | US-06, US-07 |
+| EP-04 | Weekly Planning & Guidance | US-08, US-09, US-10, US-11, US-17, US-18 |
+| EP-05 | Study Collaboration | US-13, US-14 |
+| EP-06 | Academic Opportunities | US-15, US-16, US-19, US-20 |
+
+## Baseline Definition of Done (Delivery 02)
+
+A story is Done when its acceptance criteria are met, the change works in the running application,
+relevant tests pass, the code is integrated, and any necessary documentation is updated. The team's
+detailed, current version lives in [definition-of-done.md](../agile/definition-of-done.md).
+
+## Refinement log
+
+Record every change made to the live backlog relative to this baseline.
+
+| Date | Story | Change | Reason / evidence | Decided in |
+|---|---|---|---|---|
+| 2026-11-09 | US-01 – US-20 | Imported as GitHub Issues; no content changes. | Repository setup. | — |

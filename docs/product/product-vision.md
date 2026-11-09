@@ -1,0 +1,96 @@
+# Weekwise — Product Vision (living document)
+
+This is the **living** Product Vision. It starts from Delivery 02 — *Product Vision and Initial Backlog*
+([PDF](../deliveries/02-delivery-product-vision-and-initial-backlog.pdf)) and changes only through a
+reviewed pull request that records the reason in the [change log](#change-log). The delivered PDF stays
+unchanged as the historical baseline.
+
+## Vision statement
+
+> Weekwise helps university students turn academic commitments into manageable work, plan their time
+> realistically, and find simple ways to collaborate.
+
+## Problem and why it matters
+
+Students often manage several courses, assignments and deadlines at once. Larger assignments can be
+difficult to start, and students may underestimate the work left before a deadline. Planning also
+becomes harder when study time is limited by other commitments. Communication about study sessions and
+opportunities is often spread across separate channels.
+
+## Observations and validation
+
+The initial direction comes from the team's own experience of university assignments, overlapping
+deadlines and group coordination. These are starting observations, **not** formal evidence that every
+student has the same problem.
+
+Planned validation (Sprint 1): ask a small number of students how they currently track assignments and
+observe whether they can create and find an assignment in Weekwise without guidance. Results are
+recorded in [reviews and retrospectives](../agile/reviews-and-retrospectives.md#research-log) with
+date, method, anonymized feedback and the backlog change they motivated.
+
+**No interviews or user-testing results exist yet.**
+
+## Intended users and stakeholders
+
+- **Primary users:** university students following several courses, including students who work or take
+  part in group projects.
+- **Secondary participants:** classmates who receive study invitations.
+- **Stakeholders:** the development team (5Guys) and the course lecturer.
+- **Not targeted:** university administration tools or a shared social network.
+
+## Value for students
+
+Weekwise aims to make the next step clear. Students can see their commitments in one place, break an
+assignment into smaller tasks, compare planned work with their available hours, and understand why an
+activity deserves attention. They can also prepare study invitations and save interesting academic
+opportunities without changing the messaging tools they already use.
+
+## Product Goal
+
+Across three two-week Sprints, deliver a working, easy-to-use responsive web app that lets a student add
+an assignment, divide it into tasks, plan work for the week and understand upcoming deadlines. Then add a
+small set of practical connection and decision-support features if the core experience is stable.
+
+## Intended MVP
+
+| Area | Scope |
+|---|---|
+| Core planning | Courses and assignments; smaller tasks and progress; weekly study availability; planned work and overload warnings; a clear overview of what comes next. |
+| Connected features | Editable study invitations that can be copied or shared through existing tools; a personal collection of saved opportunities such as workshops or hackathons. |
+| Decision support | Simple and understandable task suggestions based on deadlines, remaining work and available time. No external AI service is required. |
+
+## Functional and quality expectations
+
+- Create, edit and review information without unnecessary steps; changes are saved reliably with clear
+  feedback.
+- Works on laptops and mobile screens, uses understandable labels, supports keyboard navigation and stays
+  usable when no records exist.
+- Straightforward behavior over complicated automation.
+- Starts locally with a small number of commands, keeps data between sessions, and provides clearly
+  labeled sample records for the classroom demo.
+- Code is organized, reviewed and tested as features are added; GitHub manages the backlog, changes and
+  integration.
+
+## Assumptions and constraints
+
+- Students are willing to enter assignments and approximate effort estimates themselves.
+- The first version is local and intended for one user at a time.
+- No student accounts, live messaging, automatic university data imports, or public directory of people
+  and opportunities.
+- Invitations are shared by the student through external tools; opportunities are saved or imported
+  manually.
+- Main constraint: six weeks of development. Additional features may be reduced after Sprint Reviews.
+
+## Hypotheses to validate
+
+| Hypothesis | How we intend to check it | Status |
+|---|---|---|
+| Students struggle to decide what to do first across several deadlines. | Short conversations about current planning habits (Sprint 1). | Not yet checked |
+| Students can create and find an assignment without guidance. | Observe a few students using the Sprint 1 increment. | Not yet checked |
+| Comparing planned work with available hours helps students notice overload. | Sprint 2 Review walkthrough and feedback. | Not yet checked |
+
+## Change log
+
+| Date | Change | Reason | Decided in |
+|---|---|---|---|
+| 2026-11-09 | Imported from Delivery 02 without content changes. | Repository setup. | — |
