@@ -1,0 +1,46 @@
+# Checks the repository's text and configuration only.
+# These jobs do NOT test the application (none exists yet); see ci.yml and e2e.yml.
+name: Repository checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repository-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  markdown:
+    name: Markdown lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: DavidAnson/markdownlint-cli2-action@v25
+        with:
+          globs: "**/*.md"
+
+  links:
+    name: Relative links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Offline mode checks links between repository files only. External URLs
+      # (including the private GitHub Project) are not fetched.
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress "./**/*.md"
+          fail: true
+
+  yaml:
+    name: YAML validity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Lint YAML files (workflows, issue forms, configuration)
+        run: pipx run yamllint==1.37.1 --strict .
