@@ -1,0 +1,22 @@
+# Architecture Decision Records
+
+Record only meaningful trade-offs (for example the technology stack, data storage, the weekly allocation
+model or the backup format), not routine choices.
+
+Name files `NNNN-short-title.md` (for example `0001-technology-stack.md`) and use this structure:
+
+```markdown
+# NNNN — Title
+
+- Status: proposed | accepted | superseded by NNNN
+- Date: YYYY-MM-DD
+- Deciders: names
+
+## Context
+
+## Decision
+
+## Consequences
+```
+
+No decisions have been recorded yet.
