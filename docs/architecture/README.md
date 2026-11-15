@@ -45,6 +45,7 @@ explicit file extension, for example `#lib/navigation.ts`.
   page never repeats a change. Multi-record changes run in a transaction.
 - The data model distinguishes unknown from zero and keeps records instead of deleting them where the
   stories ask for it (for example archived courses).
+- Pages work without client-side JavaScript; SvelteKit enhances them when it is available.
 
 ## Data model
 
@@ -57,4 +58,3 @@ Deadlines are stored as dates without time or time zone, so they never shift by 
 stored in whole minutes so later workload sums are exact; it is entered in hours and always displayed
 in one format (“2 h 30 min”). The application validates the same rules first and gives friendly
 messages; the database constraints are a second line of defense.
-- Pages work without client-side JavaScript; SvelteKit enhances them when it is available.
