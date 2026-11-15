@@ -20,11 +20,13 @@
 
 <div class="field" class:field--invalid={Boolean(error)}>
   <label class="field__label" for={id}>
-    {label}{#if optional}<span class="field__optional"> (optional)</span>{/if}
+    {label}{#if optional}<span class="field__optional">(optional)</span>{/if}
   </label>
   {#if hint}<p class="field__hint" id={`${id}-hint`}>{hint}</p>{/if}
   {#if error}
-    <p class="field__error" id={`${id}-error`}><span aria-hidden="true">⚠</span> {error}</p>
+    <p class="field__error" id={`${id}-error`}>
+      <span class="field__icon" aria-hidden="true">⚠</span>{error}
+    </p>
   {/if}
   <textarea
     class="field__control"
