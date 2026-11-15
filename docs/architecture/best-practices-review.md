@@ -163,7 +163,7 @@ across time zones (28).
 | 93 | Minimal client JavaScript | ✅ | Server-rendered pages that work without JavaScript; enhancement only. |
 | 94 | Single source of derived truth | ✅ | `formatEffort`, `deadlineStatus` and `compareByDueDate` are reused by every screen. |
 | 95 | Cohesive reusable components | ✅ | Components extracted only when reused (fields, notices, badges, breadcrumbs). |
-| 96 | Architecture Decision Records | ✅ | ADR 0001 (proposed). |
+| 96 | Architecture Decision Records | ✅ | ADR 0001 (accepted at Sprint 1 Planning). |
 | 97 | Small, traceable pull requests | ✅ | One stacked pull request per story, each linked to its Issue and criteria. |
 | 98 | Meaningful Conventional Commits | ✅ | Focused commits with explanations. |
 | 99 | Executable README | ✅ | The documented commands (`npm ci`, `npm run build`, `npm start`, tests) are the ones CI runs. |

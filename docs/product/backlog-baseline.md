@@ -244,3 +244,4 @@ Record every change made to the live backlog relative to this baseline.
 | Date | Story | Change | Reason / evidence | Decided in |
 |---|---|---|---|---|
 | 2026-11-09 | US-01 – US-20 | Imported as GitHub Issues; no content changes. | Repository setup. | — |
+| 2026-11-15 | US-01 – US-05 | Selected for Sprint 1 unchanged (16 SP); task breakdown added to each issue. | Sprint 1 Planning. | Sprint 1 Planning (2026-11-15) |
