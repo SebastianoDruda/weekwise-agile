@@ -13,7 +13,7 @@ invent dates, capacity or results.
 
 | Sprint | Release | Sprint Goal | Selection | Status |
 |---|---|---|---|---|
-| Sprint 1 | `v0.1.0` — Usable Foundation | Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface. | US-01 – US-05 (16 SP), agreed | Planned and accepted on 15 Nov (16 SP Done; teammate review still open); Sprint Review pending |
+| Sprint 1 | `v0.1.0` — Usable Foundation | Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface. | US-01 – US-05 (16 SP), agreed | Planned and accepted on 15 Nov (16 SP Done; teammate review still open); `v0.1.0` released 15 Nov; Sprint Review pending |
 | Sprint 2 | `v0.2.2` — Academic Planning | Students can turn assignments into smaller tasks, place work in their week, and recognize when the plan is too full. | US-06 – US-12 (24 SP forecast) | Forecast |
 | Sprint 3 | `v1.0.0` — Weekwise MVP | Students can invite classmates to study, keep a simple list of opportunities, and receive explained suggestions for their next task. | US-13 – US-17 (16 SP forecast); US-18 candidate (5 SP) | Forecast |
 
@@ -36,6 +36,8 @@ Meetings: [Sprint 1 meeting log](../sprints/sprint-1/meeting-log.md).
 - **Capacity / availability notes:** not recorded at Planning. Add availability per member if the team
   wants it for Sprint 2 planning (never convert story points into hours).
 - **Changes compared to the proposal and why:** none.
+- **Added during the Sprint:** design system applied to the existing screens (#38, no story points),
+  decided by the Scrum Master on 2026-11-15 after reviewing the running app; no new features.
 - **Story acceptance:** US-01 – US-05 accepted on 2026-11-15 by Sebastiano Druda (Scrum Master), on
   behalf of the team, after the Planning session; acceptance criteria verified by automated tests. The
   teammate review required by the Definition of Done had not been done (PRs merged without it); this is
