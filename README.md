@@ -110,7 +110,9 @@ The same checks run in CI on every pull request (see [release process](docs/agil
 - **Navigation (US-01):** Overview, My Work and Planner sections with a responsive header, skip link,
   visible keyboard focus and explanatory empty states.
 - **Local storage (US-02):** data survives restarts in a local SQLite file; My Work lists saved
-  courses; labeled sample data can be loaded and removed. Courses cannot be added by hand yet.
+  courses; labeled sample data can be loaded and removed.
+- **Courses (US-03):** add, rename, archive and restore courses in My Work. Names are required, at
+  most 80 characters and unique among active courses; archiving never deletes anything.
 
 ## Contributing
 
