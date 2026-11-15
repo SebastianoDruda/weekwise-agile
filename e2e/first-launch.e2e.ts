@@ -58,6 +58,7 @@ test.describe('First launch', () => {
       page.getByRole('heading', { level: 1, name: 'Remove sample data?' })
     ).toBeVisible();
     await expect(page.locator('main')).toContainText('3 sample courses');
+    await expect(page.locator('main')).toContainText('5 assignments');
     await expectNoAccessibilityViolations(page);
 
     await page.getByRole('link', { name: 'Cancel' }).click();

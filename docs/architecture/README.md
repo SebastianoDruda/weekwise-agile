@@ -25,7 +25,8 @@ This file describes the architecture that is **actually implemented**. The stack
 | `src/lib/notices.ts` | Allow-listed confirmation messages shown after Post/Redirect/Get actions. |
 | `src/lib/server/database.ts` | Opens the SQLite file (`node:sqlite`), enables foreign keys and WAL, runs migrations; one shared connection per server. |
 | `src/lib/server/migrations.ts` | Append-only, numbered schema migrations tracked with `PRAGMA user_version`; each runs in a transaction. |
-| `src/lib/server/courses.ts`, `sample-data.ts` | Data access for courses and the labeled sample records. |
+| `src/lib/server/courses.ts`, `assignments.ts`, `sample-data.ts` | Data access per module: courses, assignments and the labeled sample records. Each change validates with the domain rules inside a transaction and returns `saved`, `invalid` or `not-found`. |
+| `src/routes/work/assignments/` | New, details and edit pages for assignments. |
 | `src/hooks.server.ts` | Prepares storage before the first request. |
 | `scripts/start.js` | Serves the production build on `127.0.0.1:3000`: plain-HTTP origin for the CSRF check, rejects foreign `Host` headers (DNS rebinding). |
 | `scripts/e2e-server.js` | Test-only: starts the build with a fresh database inside `data/e2e/`. |
@@ -45,3 +46,15 @@ explicit file extension, for example `#lib/navigation.ts`.
 - The data model distinguishes unknown from zero and keeps records instead of deleting them where the
   stories ask for it (for example archived courses).
 - Pages work without client-side JavaScript; SvelteKit enhances them when it is available.
+
+## Data model
+
+| Table | Key columns | Rules enforced by the database |
+|---|---|---|
+| `courses` | `id`, `name`, `archived_at`, `is_sample` | Name not blank; unique among active courses (partial index). |
+| `assignments` | `id`, `course_id`, `title`, `due_date`, `effort_minutes`, `notes`, `is_sample` | Foreign key to `courses` (`ON DELETE RESTRICT`); title 1–120 characters; `due_date` a real `YYYY-MM-DD` date; `effort_minutes` `NULL` (not estimated) or a whole number 1–30000; notes ≤ 1000 characters. |
+
+Deadlines are stored as dates without time or time zone, so they never shift by a day. Effort is
+stored in whole minutes so later workload sums are exact; it is entered in hours and always displayed
+in one format (“2 h 30 min”). The application validates the same rules first and gives friendly
+messages; the database constraints are a second line of defense.

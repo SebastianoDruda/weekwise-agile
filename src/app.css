@@ -168,3 +168,64 @@ a:hover {
   gap: 0.75rem;
   align-items: center;
 }
+
+/* Form fields (TextField, SelectField, TextAreaField share these classes). */
+.field {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.field__label {
+  font-weight: 600;
+}
+
+.field__optional {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.field__hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+.field__error {
+  margin: 0;
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+.field__control {
+  width: 100%;
+  max-width: 32rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+textarea.field__control {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.field__control:hover {
+  border-color: var(--color-text-muted);
+}
+
+/* Invalid state: thicker red border plus the text message, never color alone. */
+.field--invalid .field__control {
+  border-color: var(--color-danger);
+  border-left-width: 6px;
+}
+
+/* A form that is being saved: buttons are disabled to prevent duplicate submissions. */
+form[aria-busy='true'] button[type='submit'] {
+  cursor: progress;
+  opacity: 0.7;
+}
