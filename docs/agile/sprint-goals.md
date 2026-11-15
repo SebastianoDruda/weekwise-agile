@@ -4,13 +4,10 @@ Each Sprint lasts two weeks. The Sprint Goals below are the **proposals from Del
 Goal becomes agreed only during that Sprint's Planning. Record the real outcome below; do not backfill or
 invent dates, capacity or results.
 
-> **Iteration dates in the GitHub Project are placeholders.** The Project needs dates to create the
-> *Sprint 1–3* iterations, so consecutive two-week ranges starting 2026-11-16 were entered as
-> placeholders. The course schedule (Deliverable 3) sets the Sprint 1 period to **11–25 November 2026**.
-> Change the dates in the web UI (Project → ⋯ → Settings → *Iteration*: edit the start date of
-> *Sprint 1* to 2026-11-11 and keep two-week durations). Editing dates there keeps the items assigned to
-> each iteration; until then the *03 Sprint Board* view (`iteration:@current`) shows no items before
-> 16 November.
+> **Iteration dates in the GitHub Project.** Sprint 1 follows the course schedule: **11–25 November
+> 2026** (set on 2026-11-15; the items assigned to each iteration were kept). Sprint 2 (from
+> 26 November) and Sprint 3 (from 10 December) are two-week placeholders until the course or the team
+> confirms their dates; change them in the web UI (Project → ⋯ → Settings → *Iteration*).
 
 ## Overview
 
