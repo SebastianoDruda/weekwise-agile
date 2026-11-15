@@ -12,8 +12,8 @@ baselines ([backlog-baseline.md](../product/backlog-baseline.md)) and decisions.
 | Epic | `EP-0n: <name>` | `type:epic` | none | Proposed grouping of stories (parent issue with sub-issues). Not a User Story. |
 | User Story | `US-nn: <user outcome>` | `type:story` | 1, 2, 3, 5, 8 | The 20 official stories keep their Delivery 02 IDs `US-01` … `US-20`. New stories continue from `US-21`. |
 | Bug | `Bug: <symptom>` | `type:bug` | optional | Link the affected story. |
-| Spike | `Spike: <question>` | `type:spike` | timeboxed, no SP by default | Research with a defined output (decision, ADR, prototype). |
-| Chore | `Chore: <task>` | `type:chore` | none | Engineering or tooling work. When it serves a story, make it a sub-issue of that story. |
+| Spike | `Spike: <question>` | `type:spike` | timeboxed; may be estimated (e.g. #42, 1 SP) | Research with a defined output (decision, ADR, prototype). |
+| Chore | `Chore: <task>` | `type:chore` | product-improvement chores are estimated; sprint-process chores have none | Engineering, quality or process work. Quality improvements in the Product Backlog (for example #39 – #41) get story points; Sprint process work (planning records, Review, Retrospective) does not, so velocity only counts product work. |
 
 Issues `#1`–`#20` are `US-01`–`US-20`, and `#21`–`#26` are the epics `EP-01`–`EP-06`.
 
@@ -47,27 +47,36 @@ Priority, Area and Iteration are Project fields and are **not** duplicated as la
 | Assignees | Native | Responsible team member; may stay empty until Sprint Planning |
 | Milestone | Native | `v0.1.0 — Usable Foundation` · `v0.2.2 — Academic Planning` · `v1.0.0 — Weekwise MVP` |
 
-### Initial values (from Delivery 02)
+### Current values
 
-- All items start in **Backlog**. Statuses change only once Sprint 1 actually starts.
-- US-01–05 → Sprint 1 / `v0.1.0`; US-06–12 → Sprint 2 / `v0.2.2`; US-13–17 → Sprint 3 / `v1.0.0`.
-- US-18 → Sprint 3 as an **optional candidate**, no milestone.
-- US-19 and US-20 → no iteration, no milestone (optional Product Backlog).
-- Sprint 1 is a proposal until its Planning; Sprint 2 and 3 are forecasts, not commitments.
+- US-01 – US-05 → Sprint 1 / `v0.1.0`: accepted and released on 2026-11-15.
+- US-06 – US-12 → Sprint 2 / `v0.2.2` (forecast); quality items #39 – #42 → Sprint 2 / `v0.2.2`
+  (forecast, P1/P2 candidates).
+- US-13 – US-17 → Sprint 3 / `v1.0.0` (forecast); US-18 – US-20 → Sprint 3 / `v1.0.0` as **P2
+  candidates**, not committed.
+- Epics have a priority (the highest of their stories) but no story points, iteration or milestone:
+  they span several Sprints. Their progress is shown in the *06 Epics* view.
+- Only the current Sprint is agreed at its Planning; later Sprints are forecasts.
 
 ## Views
 
-| View | Layout | Filter (set via API) | Manual configuration in the web UI |
-|---|---|---|---|
-| 01 Product Backlog | Table | none | Sort by Priority, then by manual order. |
-| 02 Sprint Planning | Table | `-work-type:Epic` | Group by **Iteration**; enable **Sum** of Story Points in the group footer. |
-| 03 Sprint Board | Board | `iteration:@current -work-type:Epic` | Columns by Status (default). Optionally set a WIP limit on *In Progress*. |
-| 04 Roadmap | Roadmap | `-work-type:Epic` | Date fields → **Iteration**; markers → Milestones and Iterations; zoom **Month**. |
-| 05 Quality & Release Readiness | Table | `is:open label:blocked,type:bug,quality` | Group by Status to see blocked work and items in review. |
+| View | Layout | Filter | Columns | Purpose |
+|---|---|---|---|---|
+| 01 Product Backlog | Table | `-work-type:Epic -no:story-points` | Title, Status, Milestone, Parent issue, Priority, Story Points, Iteration, Work Type, Area | Every estimated Product Backlog item in priority order. |
+| 02 Sprint Planning | Table | `-work-type:Epic -no:story-points` | Title, Status, Milestone, Parent issue, Priority, Story Points, Iteration, Area | Capacity per Sprint; group by Iteration with the Story Points sum. |
+| 03 Sprint Board | Board | `iteration:@current -work-type:Epic` | Assignees, Status, Labels, Priority, Story Points | Daily work of the current Sprint, including process chores. |
+| 04 Roadmap | Roadmap | `-work-type:Epic` | — | Sprints and releases on a timeline. |
+| 05 Quality & Release Readiness | Table | `is:open -work-type:Epic label:blocked,type:bug,quality,hci` | Title, Status, Labels, Milestone, Priority, Story Points, Iteration, Work Type | Open bugs, blocked work and quality or usability items. |
+| 06 Epics | Table | `work-type:Epic` | Title, Status, Sub-issues progress, Priority, Area | Progress of each epic across Sprints. |
 
-The GitHub API can create views, filters and visible columns, but not grouping, sorting or field sums.
-Those must be set once in the web UI (open the view → *View* menu ▾ → Group by / Sort by / Field sum),
-then saved.
+Sprint process chores without story points (for example #37) appear on the Sprint Board, not in the
+estimation views 01 and 02. Filters and columns are set through the GitHub API; grouping, sorting,
+field sums and the roadmap's date fields can only be set in the web UI (open the view → *View* menu ▾),
+then saved:
+
+- **01 Product Backlog:** *Sort by* → Priority.
+- **02 Sprint Planning:** *Group by* → Iteration; *Field sum* → Story Points.
+- **04 Roadmap:** *Date fields* → Iteration; *Zoom* → Month.
 
 ## Built-in Project automations
 
