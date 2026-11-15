@@ -245,3 +245,6 @@ Record every change made to the live backlog relative to this baseline.
 |---|---|---|---|---|
 | 2026-11-09 | US-01 – US-20 | Imported as GitHub Issues; no content changes. | Repository setup. | — |
 | 2026-11-15 | US-01 – US-05 | Selected for Sprint 1 unchanged (16 SP); task breakdown added to each issue. | Sprint 1 Planning. | Sprint 1 Planning (2026-11-15) |
+| 2026-11-15 | US-01 – US-05 | Accepted (16 SP Done); released in `v0.1.0`. | Acceptance criteria verified by automated tests. | Scrum Master, on behalf of the team |
+| 2026-11-15 | US-18, US-19, US-20 | Placed in Sprint 3 and milestone `v1.0.0` as **P2 candidates** (US-19 and US-20 previously had no iteration). Not committed; selected only if Sprint 3 capacity allows. | Every backlog item gets an indicative Sprint and release on the board. | Scrum Master (2026-11-15) |
+| 2026-11-15 | #39 – #42 (new) | Quality items from the best-practices review added: Undo after archiving (1 SP), friendly database error page (2 SP), concurrent edit detection (3 SP), review of practices 101–300 (spike, 1 SP); forecast for Sprint 2 / `v0.2.2`, epic EP-01. | [Best-practices review](../architecture/best-practices-review.md). | Scrum Master (2026-11-15) |

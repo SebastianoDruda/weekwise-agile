@@ -32,12 +32,12 @@ imports, and a public directory of people or opportunities. See the
 | Release | Sprint | Dates | Sprint Goal | Stories | Story Points | Status |
 |---|---|---|---|---|---:|---|
 | `v0.1.0` — Usable Foundation | Sprint 1 | 11–25 Nov 2026 | Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface. | US-01 – US-05 | 16 (agreed) | 16 SP Done; released 15 Nov |
-| `v0.2.2` — Academic Planning | Sprint 2 | to be confirmed | Students can turn assignments into smaller tasks, place work in their week, and recognize when the plan is too full. | US-06 – US-12 | 24 (forecast) | Forecast |
-| `v1.0.0` — Weekwise MVP | Sprint 3 | to be confirmed | Students can invite classmates to study, keep a simple list of opportunities, and receive explained suggestions for their next task. | US-13 – US-17 (+ US-18 candidate) | 16 (+5) | Forecast |
+| `v0.2.2` — Academic Planning | Sprint 2 | to be confirmed | Students can turn assignments into smaller tasks, place work in their week, and recognize when the plan is too full. | US-06 – US-12 (+ quality candidates #39 – #42) | 24 (+7) forecast | Forecast |
+| `v1.0.0` — Weekwise MVP | Sprint 3 | to be confirmed | Students can invite classmates to study, keep a simple list of opportunities, and receive explained suggestions for their next task. | US-13 – US-17 (+ US-18 – US-20 candidates) | 16 (+10) | Forecast |
 
 The Sprint 1 Goal and selection were agreed at Sprint Planning on 15 November 2026
 ([record](docs/agile/sprint-goals.md#sprint-1)). Sprint 2 and 3 are forecasts until their Planning.
-US-19 and US-20 stay in the Product Backlog as optional items. Each Sprint ends with one release,
+US-18 – US-20 are optional P2 candidates for Sprint 3. Each Sprint ends with one release,
 published once its increment is accepted ([release process](docs/agile/release-process.md),
 [changelog](CHANGELOG.md)).
 
