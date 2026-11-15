@@ -1,5 +1,5 @@
-import type { IsoDate } from './domain/dates.ts';
-import type { EffortMinutes } from './domain/effort.ts';
+import type { IsoDate } from './dates.ts';
+import type { EffortMinutes } from './effort.ts';
 
 /** A course the student follows. Archived courses are kept, never deleted. */
 export interface Course {

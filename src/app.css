@@ -1,9 +1,9 @@
 /*
- * Global styles built on the design tokens in src/lib/styles/tokens.css.
+ * Global styles built on the design tokens in src/lib/ui/styles/tokens.css.
  * Light theme, Inter Tight, compact and calm; component-specific styles live in the components.
  */
 @import '@fontsource-variable/inter-tight';
-@import './lib/styles/tokens.css';
+@import './lib/ui/styles/tokens.css';
 
 *,
 *::before,

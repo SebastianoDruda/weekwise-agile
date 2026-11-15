@@ -1,9 +1,9 @@
 /*
  * Weekwise design tokens — the single source of truth for colors, type, spacing and shape.
- * Values come from the Weekwise design system (docs/design/design-system.md). Use these
+ * Values come from the Weekwise design system (docs/design/README.md). Use these
  * variables instead of hard-coded values in components.
  *
- * Deviations from the proposed token file, recorded in docs/design/design-system.md:
+ * Deviations from the proposed token file, recorded in docs/design/README.md:
  * - Tint tokens (*-tint) were added for status backgrounds.
  * - The optional dark theme is not included: Weekwise offers no theme choice yet.
  */
