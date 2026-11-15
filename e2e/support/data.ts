@@ -9,7 +9,7 @@ export function uniqueName(prefix: string, testInfo: TestInfo): string {
 /** Adds a course through the UI and waits for the confirmation. */
 export async function addCourse(page: Page, name: string): Promise<void> {
   await page.goto('/work');
-  await page.getByLabel('Course name').fill(name);
+  await page.getByLabel('Course name', { exact: true }).fill(name);
   await page.getByRole('button', { name: 'Add course' }).click();
   await expect(page.getByRole('status')).toContainText('Course added.');
 }
