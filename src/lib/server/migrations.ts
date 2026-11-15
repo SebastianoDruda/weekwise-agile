@@ -1,0 +1,92 @@
+import type { DatabaseSync } from 'node:sqlite';
+
+/**
+ * One schema change. Migrations are append-only: never edit or reorder a migration that
+ * has been merged, because existing local databases have already applied it.
+ */
+export interface Migration {
+  version: number;
+  description: string;
+  sql: string;
+}
+
+const timestampNow = `strftime('%Y-%m-%dT%H:%M:%fZ', 'now')`;
+
+export const migrations: readonly Migration[] = [
+  {
+    version: 1,
+    description: 'Create courses',
+    sql: `
+      CREATE TABLE courses (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL CHECK (length(trim(name)) > 0),
+        archived_at TEXT,
+        is_sample INTEGER NOT NULL DEFAULT 0 CHECK (is_sample IN (0, 1)),
+        created_at TEXT NOT NULL DEFAULT (${timestampNow}),
+        updated_at TEXT NOT NULL DEFAULT (${timestampNow})
+      );
+    `
+  }
+];
+
+export class NewerDatabaseError extends Error {
+  constructor(found: number, supported: number) {
+    super(
+      `The local database has schema version ${found}, but this version of Weekwise only knows ` +
+        `version ${supported}. It was probably created by a newer Weekwise. Nothing was changed.`
+    );
+    this.name = 'NewerDatabaseError';
+  }
+}
+
+export interface MigrationResult {
+  from: number;
+  to: number;
+  applied: number[];
+}
+
+export function schemaVersion(db: DatabaseSync): number {
+  const row = db.prepare('PRAGMA user_version').get() as { user_version: number };
+  return row.user_version;
+}
+
+/**
+ * Brings the database schema up to date. Each pending migration runs in its own
+ * transaction together with the version bump, so a failure leaves the database exactly
+ * as it was before that migration. Existing data is never dropped or reset.
+ */
+export function migrate(
+  db: DatabaseSync,
+  list: readonly Migration[] = migrations
+): MigrationResult {
+  assertOrdered(list);
+  const from = schemaVersion(db);
+  const latest = list.at(-1)?.version ?? 0;
+  if (from > latest) throw new NewerDatabaseError(from, latest);
+
+  const applied: number[] = [];
+  for (const migration of list) {
+    if (migration.version <= from) continue;
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      db.exec(migration.sql);
+      db.exec(`PRAGMA user_version = ${migration.version}`);
+      db.exec('COMMIT');
+    } catch (error) {
+      db.exec('ROLLBACK');
+      throw new Error(`Migration ${migration.version} (${migration.description}) failed`, {
+        cause: error
+      });
+    }
+    applied.push(migration.version);
+  }
+  return { from, to: schemaVersion(db), applied };
+}
+
+function assertOrdered(list: readonly Migration[]): void {
+  list.forEach((migration, index) => {
+    if (migration.version !== index + 1) {
+      throw new Error(`Migrations must be numbered 1, 2, 3, …; found ${migration.version}`);
+    }
+  });
+}
