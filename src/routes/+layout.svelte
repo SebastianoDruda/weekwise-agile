@@ -10,8 +10,8 @@
   import ListChecks from '@lucide/svelte/icons/list-checks';
   import Menu from '@lucide/svelte/icons/menu';
   import X from '@lucide/svelte/icons/x';
-  import favicon from '#lib/assets/favicon.svg';
-  import { isCurrentSection, mainSections } from '#lib/navigation.ts';
+  import favicon from '#lib/ui/assets/favicon.svg';
+  import { isCurrentSection, mainSections } from '#lib/ui/navigation.ts';
   import type { LayoutProps } from './$types';
 
   let { children }: LayoutProps = $props();

@@ -2,9 +2,9 @@
 
 Thank you for contributing to Weekwise. This guide explains how the team — Sebastiano Druda, Jacob
 Wieser, Tom Springer, Prince Kennedy and Mikias Eyob Woldetsadik — turns a backlog item into working,
-reviewed and released software. It complements the [team agreements](docs/agile/team-agreements.md),
-the [Definition of Done](docs/agile/definition-of-done.md) and the
-[release process](docs/agile/release-process.md). When the team agrees on a better way of working, for
+reviewed and released software. It complements the [team agreements](../docs/agile/team-agreements.md),
+the [Definition of Done](../docs/agile/definition-of-done.md) and the
+[release process](../docs/agile/release-process.md). When the team agrees on a better way of working, for
 example in a Retrospective, this guide is changed through a pull request like any other file.
 
 ## Contents
@@ -37,7 +37,7 @@ example in a Retrospective, this guide is changed through a pull request like an
 
 ## 2. Setting up your environment
 
-You need **Node.js 24** (pinned in [`.nvmrc`](.nvmrc); with nvm, run `nvm use`), npm and Git. No
+You need **Node.js 24** (pinned in [`.nvmrc`](../.nvmrc); with nvm, run `nvm use`), npm and Git. No
 accounts, database server or external services are required.
 
 ```sh
@@ -136,11 +136,14 @@ request is not automatically *Done*: the item is Done when the whole Definition 
 
 ## 6. Code conventions
 
-**Structure.** The application has three layers. Pure domain rules live in `src/lib/domain/`, without
-framework or database imports, with unit tests next to them. Database access lives in
-`src/lib/server/`, which SvelteKit never sends to the browser. Pages live in `src/routes/` and reusable
-interface parts in `src/lib/components/`. The [architecture notes](docs/architecture/README.md) explain
-the reasons.
+**Structure.** The application has three layers ([ADR 0002](../docs/architecture/adr/0002-code-organisation.md)).
+Pure domain rules and types live in `src/lib/domain/`, without framework or database imports, with unit
+tests next to them. Database access lives in `src/lib/server/`, which SvelteKit never sends to the
+browser. Everything that renders — components, design tokens, assets, navigation and form helpers —
+lives in `src/lib/ui/`. Pages and form actions in `src/routes/` connect the layers. `domain/` imports
+nothing from the other layers, and `server/` and `ui/` do not import each other; ESLint fails the build
+if a change breaks this rule. Browser tests live in `tests/e2e/`. The
+[architecture notes](../docs/architecture/README.md#repository-map) contain the full map.
 
 **Imports.** Use the `#lib/...` alias with the file extension, for example `#lib/domain/dates.ts`.
 
@@ -156,8 +159,8 @@ migration that has been merged, because existing databases have already applied 
 Effort is stored in whole minutes. An unknown value is `null` and is shown as “Not estimated”, never as
 zero.
 
-**Interface.** Use the design tokens (`--ww-*` in `src/lib/styles/tokens.css`) instead of hard-coded
-colours or sizes, and follow the [design notes](docs/design/README.md): at most one primary action per
+**Interface.** Use the design tokens (`--ww-*` in `src/lib/ui/styles/tokens.css`) instead of hard-coded
+colours or sizes, and follow the [design notes](../docs/design/README.md): at most one primary action per
 page, the brand red only for primary actions and the current navigation item, status always expressed in
 words.
 
@@ -169,7 +172,7 @@ depends on colour alone; no page scrolls sideways at 320 px.
 
 Each story adds tests for its acceptance criteria at the right level: unit tests (`*.test.ts`) for
 domain rules, integration tests (`*.integration.test.ts`) for storage, and end-to-end tests
-(`e2e/*.e2e.ts`) for user journeys. Before opening a pull request, run the same checks as CI:
+(`tests/e2e/*.e2e.ts`) for user journeys. Before opening a pull request, run the same checks as CI:
 
 ```sh
 npm run check             # Svelte and TypeScript
@@ -186,19 +189,19 @@ to obtain a green result.
 
 Documentation describes what **actually works**, not what is planned. When a change affects how the
 app is installed, used, structured or tested, update the README, the
-[architecture notes](docs/architecture/README.md), the [design notes](docs/design/README.md) or the
+[architecture notes](../docs/architecture/README.md), the [design notes](../docs/design/README.md) or the
 demo script in the same pull request. Decisions with real trade-offs are recorded as an
-[Architecture Decision Record](docs/architecture/adr/README.md). Sprint records (planning, meetings,
+[Architecture Decision Record](../docs/architecture/adr/README.md). Sprint records (planning, meetings,
 review, retrospective, report) are written by the people who took part, on the day or the day after.
 
 ## 9. Releases
 
 Each Sprint ends with at most one release (`v0.1.0`, `v0.2.2`, `v1.0.0`). After the increment has been
-accepted, the release notes in `docs/releases/<version>.md` and the [changelog](CHANGELOG.md) are
+accepted, the release notes in `docs/releases/<version>.md` and the [changelog](../CHANGELOG.md) are
 finalised through a pull request, and an annotated tag is pushed on `main`. The
-[release workflow](.github/workflows/release.yml) then repeats every check on the tagged commit and
+[release workflow](../.github/workflows/release.yml) then repeats every check on the tagged commit and
 publishes the GitHub Release. Published tags are never moved or deleted; problems are fixed in a new
-version. The full procedure is in the [release process](docs/agile/release-process.md).
+version. The full procedure is in the [release process](../docs/agile/release-process.md).
 
 ## 10. Reporting bugs and proposing work
 

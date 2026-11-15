@@ -4,7 +4,7 @@ import {
   type AssignmentFormValues,
   type AssignmentInput
 } from '../domain/assignments.ts';
-import type { Assignment } from '../types.ts';
+import type { Assignment } from '../domain/types.ts';
 import { transaction, type Database } from './database.ts';
 
 interface AssignmentRow {

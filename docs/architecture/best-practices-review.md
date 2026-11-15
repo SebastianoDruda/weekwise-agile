@@ -30,7 +30,7 @@ applicable to the current product.
 
 | # | Practice | Status | Evidence / notes |
 |---:|---|:---:|---|
-| 1 | Task-focused navigation | ◐ | Overview, My Work and Planner exist (`src/lib/navigation.ts`). *Connect* arrives with US-13 – US-16 (Sprint 3); an empty Connect section now would be navigation to nothing. |
+| 1 | Task-focused navigation | ◐ | Overview, My Work and Planner exist (`src/lib/ui/navigation.ts`). *Connect* arrives with US-13 – US-16 (Sprint 3); an empty Connect section now would be navigation to nothing. |
 | 2 | Current location visibility | ✅ | `aria-current="page"` with weight and underline; breadcrumbs on assignment pages. |
 | 3 | Primary action hierarchy | ✅ | One primary button per screen (*Add assignment*, *Save changes*, *Edit assignment*); other actions are secondary. |
 | 4 | Progressive disclosure | ✅ | Rename in a disclosure; optional fields marked; Archived courses appear only when they exist. |
@@ -176,11 +176,11 @@ Applied during this review (Sprint 1):
 | Practice | Change | Components | Verification |
 |---|---|---|---|
 | 18, 70 | Effort stored as integer minutes and shown in one format. | `domain/effort.ts`, migration 3, assignment UI | Unit and integration tests; database CHECK rejects non-integer minutes. |
-| 19 | Disable submit buttons and mark the form busy while saving. | `src/lib/forms.ts` | E2E suite (forms still submit and reset). |
-| 46 | Scan WCAG 2.2 A/AA rules, not only 2.1. | `e2e/support/accessibility.ts` | All axe scans pass. |
-| 48 | Check 320 px reflow on pages with data and errors. | `e2e/reflow.e2e.ts` | New E2E test passes. |
+| 19 | Disable submit buttons and mark the form busy while saving. | `src/lib/ui/forms.ts` | E2E suite (forms still submit and reset). |
+| 46 | Scan WCAG 2.2 A/AA rules, not only 2.1. | `tests/e2e/support/accessibility.ts` | All axe scans pass. |
+| 48 | Check 320 px reflow on pages with data and errors. | `tests/e2e/reflow.e2e.ts` | New E2E test passes. |
 | 63, 84 | Unique active course names at database level; migration regression tests. | migration 2, `migrations.integration.test.ts` | Integration tests. |
-| 1 – 3, 6, 41 – 48 | Weekwise design system applied: sidebar and accessible menu drawer, tokens, Inter Tight, one primary action per page header ([design notes](../design/README.md), #38). | `+layout.svelte`, `tokens.css`, `PageHeader.svelte` | `e2e/sidebar.e2e.ts`, axe WCAG 2.2 scans, reflow tests. |
+| 1 – 3, 6, 41 – 48 | Weekwise design system applied: sidebar and accessible menu drawer, tokens, Inter Tight, one primary action per page header ([design notes](../design/README.md), #38). | `+layout.svelte`, `tokens.css`, `PageHeader.svelte` | `tests/e2e/sidebar.e2e.ts`, axe WCAG 2.2 scans, reflow tests. |
 
 Proposed for the team to consider (not implemented, no new features):
 
@@ -190,4 +190,4 @@ Proposed for the team to consider (not implemented, no new features):
 | I-2 | 79 | A `handleError` hook with a friendly message and a hint to check `data/weekwise.db`, without logging personal data. | Database failures (for example a database from a newer version) currently show a generic page. | `src/hooks.server.ts`, `+error.svelte` | Clear recovery steps. | Integration test that forces an open failure. |
 | I-3 | 78 | Detect concurrent edits with `updated_at` and ask before overwriting. | Two open tabs can overwrite each other silently. | `server/assignments.ts`, edit page | Prevents silent loss in a rare case. | Integration test with two updates. |
 | I-4 | 86, 50 | Manual check with VoiceOver/NVDA and the student observations from the demo script during the Sprint Review. | Automated checks find only part of all issues. | Process (research log) | Real evidence for the report. | Entries in the research log. |
-| I-5 | 1 | Add *Connect* to the navigation when the first Connect story (US-13) starts. | Keeps the navigation honest. | `src/lib/navigation.ts` | Completes the planned information architecture. | Navigation E2E test. |
+| I-5 | 1 | Add *Connect* to the navigation when the first Connect story (US-13) starts. | Keeps the navigation honest. | `src/lib/ui/navigation.ts` | Completes the planned information architecture. | Navigation E2E test. |

@@ -1,6 +1,10 @@
+import path from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
 
 const isCI = Boolean(process.env.CI);
+
+/** Repository root: servers start there and reports are written there, as in CI. */
+const root = path.resolve(import.meta.dirname, '../..');
 
 /**
  * Two instances of the production build, each starting from an empty database:
@@ -18,14 +22,17 @@ const servers = {
 const baseURL = (port: number) => `http://127.0.0.1:${port}`;
 
 export default defineConfig({
-  testDir: 'e2e',
+  testDir: '.',
+  outputDir: path.join(root, 'test-results'),
   testMatch: '**/*.e2e.ts',
   // Tests share running apps and databases; keep them in a predictable order.
   fullyParallel: false,
   workers: 1,
   forbidOnly: isCI,
   retries: isCI ? 1 : 0,
-  reporter: isCI ? [['list'], ['html', { open: 'never' }]] : 'list',
+  reporter: isCI
+    ? [['list'], ['html', { open: 'never', outputFolder: path.join(root, 'playwright-report') }]]
+    : 'list',
   use: { trace: 'retain-on-failure' },
   projects: [
     {
@@ -47,6 +54,7 @@ export default defineConfig({
   ],
   webServer: Object.values(servers).map(({ port, database }) => ({
     command: 'node scripts/e2e-server.js',
+    cwd: root,
     url: baseURL(port),
     // Always start fresh servers so every run begins with empty databases.
     reuseExistingServer: false,

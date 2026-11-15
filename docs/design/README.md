@@ -8,12 +8,12 @@ intentional deviation, as the design system asks. Issue: [#38](https://github.co
 
 | Area | Implementation | Where |
 |---|---|---|
-| Tokens | One source of truth for colors, type, spacing, radii and layout sizes (`--ww-*`). Components use tokens instead of hex values. | `src/lib/styles/tokens.css` |
+| Tokens | One source of truth for colors, type, spacing, radii and layout sizes (`--ww-*`). Components use tokens instead of hex values. | `src/lib/ui/styles/tokens.css` |
 | Palette | Light only; brand red `#B12B38` for the current navigation item, primary buttons and the logo; neutral surfaces elsewhere. | tokens, `src/app.css` |
 | Typography | Inter Tight (variable, OFL licence) bundled with the app through `@fontsource-variable/inter-tight`, no runtime CDN. 15 px body, 25 px (small screens) / 30 px page titles, 19/20 px section titles, sentence case. | `src/app.css` |
 | Application shell | 248 px sidebar from 900 px with logo, Overview, My Work, Planner (Lucide icon plus text label) and “Saved on this device”. Current item: brand tint, red edge, semibold label. | `src/routes/+layout.svelte` |
 | Small screens | Header with a **Menu** button and the current section; the navigation opens as a drawer with backdrop, focus moved inside, Escape and Close return focus, background `inert`, closes on navigation. Without JavaScript the navigation is shown inline. | `src/routes/+layout.svelte`, `src/app.html` |
-| Page header | Title, one-sentence description and at most one primary action per page. | `src/lib/components/PageHeader.svelte` |
+| Page header | Title, one-sentence description and at most one primary action per page. | `src/lib/ui/components/PageHeader.svelte` |
 | Status semantics | Overdue = scheduling state in **amber** (warning), due today = info blue, upcoming = neutral; always with words. Errors use the error red only for real problems. | `DeadlineStatus.svelte` |
 | Cards | Flat surfaces with a 1 px border; the only shadow is on the open drawer. | `.card` in `src/app.css` |
 | Copy | “Saved on this device”, “Not estimated”, “Add assignment”, as in the copy rules. | components and pages |
@@ -34,10 +34,10 @@ intentional deviation, as the design system asks. Issue: [#38](https://github.co
 ## Verification
 
 - End-to-end tests for the sidebar, the drawer (focus, Escape, Close, inert background, close on
-  navigation) and the no-JavaScript fallback (`e2e/sidebar.e2e.ts`).
+  navigation) and the no-JavaScript fallback (`tests/e2e/sidebar.e2e.ts`).
 - axe scans with WCAG 2.2 A/AA rules on every page and on the open drawer; one finding (error-summary
   link target size, WCAG 2.5.8) was fixed during the redesign.
-- No horizontal scrolling at 320 px on all pages, with data and in error states (`e2e/reflow.e2e.ts`).
+- No horizontal scrolling at 320 px on all pages, with data and in error states (`tests/e2e/reflow.e2e.ts`).
 - Manual screenshot review at 1440 px and on a 412 px phone viewport.
 - Not done: a test with a screen reader and a 200 % zoom check by a person — to be included in the
   Sprint Review checks.

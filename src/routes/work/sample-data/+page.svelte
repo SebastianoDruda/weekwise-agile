@@ -1,7 +1,7 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
   import { resolve } from '$app/paths';
-  import PageHeader from '#lib/components/PageHeader.svelte';
+  import PageHeader from '#lib/ui/components/PageHeader.svelte';
   import type { PageProps } from './$types';
 
   let { data }: PageProps = $props();

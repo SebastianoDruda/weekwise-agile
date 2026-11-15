@@ -1,4 +1,4 @@
-import type { Course } from '../types.ts';
+import type { Course } from '../domain/types.ts';
 import { listCourses } from './courses.ts';
 import type { Database } from './database.ts';
 

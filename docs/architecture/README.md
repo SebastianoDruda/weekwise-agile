@@ -1,53 +1,93 @@
 # Architecture notes
 
-This file describes the architecture that is **actually implemented**. The stack is recorded in
-[ADR 0001](adr/0001-technology-stack.md), accepted at Sprint 1 Planning. The
-[best-practices review](best-practices-review.md) checks the implementation against 100 HCI and
-architecture practices.
+This document describes the architecture that is **actually implemented**. The technology stack is
+recorded in [ADR 0001](adr/0001-technology-stack.md) and the code organisation in
+[ADR 0002](adr/0002-code-organisation.md). The [best-practices review](best-practices-review.md) checks
+the implementation against 100 HCI and architecture practices.
 
 ## Constraints from the Product Vision
 
-- Responsive web application, usable on laptop and mobile widths.
-- Local, single-user, no accounts and no external services required; data persists between sessions.
-- Starts locally with a small number of commands; provides clearly labeled sample data for demos.
-- Deterministic, explainable rules for planning, overload and suggestions (no external AI service).
+- Responsive web application, usable on laptops and phones.
+- Local and single-user: no accounts, no external services; data persists between sessions.
+- Starts with a small number of commands and offers clearly labelled sample data for demonstrations.
+- Deterministic, explainable rules for planning, overload and suggestions; no external AI service.
 
-## Current structure
+## Overview
 
-| Path | Responsibility |
-|---|---|
-| `src/routes/` | SvelteKit pages: Overview with deadlines (`/`), My Work (`/work`), assignments (`/work/assignments/…`), sample data removal, Planner placeholder (`/planner`), error page. |
-| `src/routes/+layout.svelte` | App shell: skip link, sidebar navigation (large screens), header with menu drawer (small screens), `<main>` landmark. |
-| `src/lib/navigation.ts` | Main sections and the rule that marks the current section (pure, unit tested). |
-| `src/lib/components/` | Reusable UI components (for example the empty state). |
-| `src/lib/styles/tokens.css`, `src/app.css` | Design tokens (single source of truth, see [design notes](../design/README.md)), typography, buttons, fields and the shared focus style. |
-| `src/lib/domain/` | Pure domain rules without framework or database imports, unit tested: course names, assignments, dates, effort, deadline status and ordering. Pages and server code reuse them, so every screen derives the same result. |
-| `src/lib/forms.ts`, `src/lib/components/TextField.svelte` | Form conventions: labeled fields with hints, server errors linked via `aria-describedby`, focus moved to the first invalid field, forms cleared after success. |
-| `src/lib/types.ts` | Domain types shared by server and UI (for example `Course`). |
-| `src/lib/notices.ts` | Allow-listed confirmation messages shown after Post/Redirect/Get actions. |
-| `src/lib/server/database.ts` | Opens the SQLite file (`node:sqlite`), enables foreign keys and WAL, runs migrations; one shared connection per server. |
-| `src/lib/server/migrations.ts` | Append-only, numbered schema migrations tracked with `PRAGMA user_version`; each runs in a transaction. |
-| `src/lib/server/courses.ts`, `assignments.ts`, `sample-data.ts` | Data access per module: courses, assignments and the labeled sample records. Each change validates with the domain rules inside a transaction and returns `saved`, `invalid` or `not-found`. |
-| `src/routes/work/assignments/` | New, details and edit pages for assignments. |
-| `src/hooks.server.ts` | Prepares storage before the first request. |
-| `scripts/start.js` | Serves the production build on `127.0.0.1:3000`: plain-HTTP origin for the CSRF check, rejects foreign `Host` headers (DNS rebinding). |
-| `scripts/e2e-server.js` | Test-only: starts the build with a fresh database inside `data/e2e/`. |
-| `e2e/` | Playwright end-to-end and accessibility tests. |
+Weekwise is a **modular monolith**: one SvelteKit 3 application in strict TypeScript, served by
+Node.js 24, with one SQLite database file accessed through Node's built-in `node:sqlite` module. There
+is no separate API server and no client-side state library; pages are rendered on the server and
+enhanced in the browser when JavaScript is available.
 
-Imports inside the application use the `#lib/...` alias (Node subpath imports, SvelteKit 3) with an
-explicit file extension, for example `#lib/navigation.ts`.
+## Layers
 
-## Principles
+The code in `src/lib` is split into three layers. Dependencies point in one direction only:
 
-- Pure domain rules live in `src/lib/` modules without framework or database imports and have unit
-  tests next to them (`*.test.ts`).
-- Server-only code (database access) lives in `src/lib/server/` so it can never be bundled for the
-  browser. Pages call it from `+page.server.ts` load functions and form actions.
-- Data changes go through form actions that redirect afterwards (Post/Redirect/Get), so refreshing a
-  page never repeats a change. Multi-record changes run in a transaction.
-- The data model distinguishes unknown from zero and keeps records instead of deleting them where the
-  stories ask for it (for example archived courses).
-- Pages work without client-side JavaScript; SvelteKit enhances them when it is available.
+```text
+src/routes  ──►  src/lib/ui  ──►  src/lib/domain
+     │                                 ▲
+     └──────►  src/lib/server  ────────┘
+```
+
+| Layer | Responsibility | May import |
+|---|---|---|
+| `src/lib/domain/` | Pure business rules and domain types: validation of courses and assignments, calendar dates, effort, deadline status and ordering. No framework, browser or database code. | nothing outside `domain/` |
+| `src/lib/server/` | Persistence and server-side use cases: the SQLite connection, migrations, data access for courses, assignments and sample data, request helpers. Never sent to the browser (enforced by SvelteKit). | `domain/` |
+| `src/lib/ui/` | Everything that renders or runs in the browser: components, design tokens and styles, assets, navigation model, confirmation messages, form enhancement. | `domain/` |
+| `src/routes/` | Pages and form actions that connect the layers: load data through `server/`, render it with `ui/`. | all of the above |
+
+Because the domain rules are shared, every screen derives the same result from the same data, and the
+rules are unit tested without a browser or a database.
+
+## Repository map
+
+```text
+.
+├── src/
+│   ├── routes/                 Pages and form actions
+│   │   ├── +layout.svelte      App shell: skip link, sidebar, menu drawer, <main>
+│   │   ├── +page.*             Overview (/) with deadlines
+│   │   ├── planner/            Planner placeholder (/planner)
+│   │   └── work/               My Work (/work), assignments, sample-data removal
+│   ├── lib/
+│   │   ├── domain/             Rules and types (+ *.test.ts unit tests)
+│   │   ├── server/             SQLite, migrations, data access (+ *.integration.test.ts)
+│   │   │   └── testing/        Helpers for integration tests
+│   │   └── ui/
+│   │       ├── components/     Reusable Svelte components
+│   │       ├── styles/         Design tokens (tokens.css)
+│   │       ├── assets/         Logo
+│   │       └── *.ts            Navigation model, messages, form enhancement
+│   ├── app.css · app.html      Global styles and HTML template
+│   └── hooks.server.ts         Prepares the database before the first request
+├── tests/e2e/                  Playwright journeys, accessibility scans and their configuration
+├── scripts/                    Production server start and the end-to-end test server
+├── docs/                       Product, process, Sprint records, architecture, design, plans, releases
+└── .github/                    Workflows, issue forms, pull request template, contributing guide
+```
+
+Configuration files that tools only discover in the repository root (`package.json`, `tsconfig.json`,
+`vite.config.ts`, `eslint.config.js`, `.editorconfig`, `.npmrc`, `.nvmrc`, `.prettierignore`,
+`.markdownlint-cli2.yaml`, `.yamllint.yaml`) stay there; the Prettier settings live in `package.json`.
+
+### Naming and placement rules
+
+- Unit tests sit next to the code they test (`dates.ts` → `dates.test.ts`); SQLite integration tests
+  use the suffix `.integration.test.ts`; browser tests live in `tests/e2e/` as `*.e2e.ts`.
+- Imports use the `#lib/...` alias with the file extension, for example `#lib/domain/dates.ts` or
+  `#lib/ui/components/PageHeader.svelte`; inside a layer, relative imports are fine.
+- A new feature adds its rules to `domain/`, its storage to `server/`, its components to
+  `ui/components/` and its pages to `src/routes/`, following the dependency direction above.
+
+## Request flow
+
+1. A page's `+page.server.ts` load function reads data through `src/lib/server/` and returns plain
+   objects.
+2. The page renders them with components from `src/lib/ui/`.
+3. A form posts to a form action, which validates the input with `src/lib/domain/`, writes inside a
+   transaction and redirects (Post/Redirect/Get), so a refresh never repeats a change.
+4. With JavaScript, `enhanceWithFocus` (`src/lib/ui/forms.ts`) submits without a page reload, prevents
+   double submissions and moves focus to the first error; without JavaScript the same form still works.
 
 ## Data model
 
@@ -57,6 +97,29 @@ explicit file extension, for example `#lib/navigation.ts`.
 | `assignments` | `id`, `course_id`, `title`, `due_date`, `effort_minutes`, `notes`, `is_sample` | Foreign key to `courses` (`ON DELETE RESTRICT`); title 1–120 characters; `due_date` a real `YYYY-MM-DD` date; `effort_minutes` `NULL` (not estimated) or a whole number 1–30000; notes ≤ 1000 characters. |
 
 Deadlines are stored as dates without time or time zone, so they never shift by a day. Effort is
-stored in whole minutes so later workload sums are exact; it is entered in hours and always displayed
-in one format (“2 h 30 min”). The application validates the same rules first and gives friendly
-messages; the database constraints are a second line of defense.
+stored in whole minutes so workload sums are exact; it is entered in hours and always displayed in one
+format (“2 h 30 min”). The application validates the same rules first and gives friendly messages; the
+database constraints are a second line of defence. Schema changes are append-only, numbered
+migrations tracked with `PRAGMA user_version`, each applied in a transaction
+(`src/lib/server/migrations.ts`).
+
+## Runtime and security
+
+- `scripts/start.js` serves the production build on `127.0.0.1:3000`, tells SvelteKit that requests
+  arrive over plain HTTP so its CSRF protection works, and rejects requests addressed to foreign host
+  names (DNS rebinding).
+- `src/hooks.server.ts` opens the database and applies migrations before the first request; startup
+  never resets or re-seeds data.
+- `scripts/e2e-server.js` is test-only: it starts the build with a fresh database inside `data/e2e/`
+  and refuses any other path.
+
+## Principles
+
+- Domain rules are pure and deterministic; nothing is presented as artificial intelligence.
+- Unknown values are `null`, never zero; records are archived rather than deleted where the stories
+  ask for it.
+- Multi-record changes run in a transaction; constraints protect the data even if the application has
+  a bug.
+- Pages work without client-side JavaScript; enhancement adds comfort, not functionality.
+- Complexity is added only when a story needs it: no ORM, no state library, no generic repository
+  layer.

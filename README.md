@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="src/lib/assets/favicon.svg" alt="" width="64" height="64">
+<img src="src/lib/ui/assets/favicon.svg" alt="" width="64" height="64">
 
 # Weekwise
 
@@ -13,7 +13,7 @@ manageable work.**
 [![Repository checks](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/repository-checks.yml/badge.svg)](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/repository-checks.yml)
 
 [Getting started](#getting-started) · [Features](#features) · [Roadmap](docs/plans/roadmap.md) ·
-[Task board](https://github.com/users/SebastianoDruda/projects/4) · [Contributing](CONTRIBUTING.md)
+[Task board](https://github.com/users/SebastianoDruda/projects/4) · [Contributing](.github/CONTRIBUTING.md)
 
 </div>
 
@@ -216,18 +216,23 @@ do not exist.
 
 ```text
 src/
-├── routes/                 Pages: Overview (/), My Work (/work), assignments, Planner
+├── routes/                 Pages and form actions: Overview, My Work, assignments, Planner
 ├── lib/
-│   ├── domain/             Pure rules: validation, dates, effort, deadlines (unit tested)
-│   ├── server/             SQLite access, migrations, sample data (server only)
-│   ├── components/         Reusable interface components
-│   └── styles/tokens.css   Design tokens: colours, type, spacing, sizes
-├── app.css                 Global styles built on the tokens
+│   ├── domain/             Pure rules and types: validation, dates, effort, deadlines
+│   ├── server/             SQLite access, migrations, sample data (never sent to the browser)
+│   └── ui/                 Components, design tokens, assets, navigation, form enhancement
+├── app.css                 Global styles built on the design tokens
 └── hooks.server.ts         Prepares the database before the first request
-e2e/                        Playwright end-to-end and accessibility tests
+tests/e2e/                  Browser journeys and accessibility scans (Playwright)
 scripts/                    Production and test server start scripts
-docs/                       Product, Scrum records, architecture, design, plans, releases
+docs/                       Product, process, Sprint records, architecture, design, plans, releases
+.github/                    CI workflows, issue forms, pull request template, contributing guide
 ```
+
+Unit tests sit next to the code they test (`*.test.ts`), SQLite integration tests next to the storage
+code (`*.integration.test.ts`). The [architecture notes](docs/architecture/README.md#repository-map)
+contain the complete map and the placement rules; the [documentation index](docs/README.md) explains the
+`docs/` folder.
 
 ## Architecture and design
 
@@ -235,10 +240,12 @@ Weekwise is a single SvelteKit 3 application written in strict TypeScript, runni
 storing its data with Node's built-in SQLite module. The choice and its alternatives are recorded in
 [ADR 0001](docs/architecture/adr/0001-technology-stack.md).
 
-The code is organised in three layers with one-way dependencies. Domain rules in `src/lib/domain` are
-plain functions without framework or database imports, so they are easy to test and reuse on every
-screen. Data access in `src/lib/server` validates input with those rules and writes inside
-transactions; SvelteKit guarantees that this code never reaches the browser. Pages in `src/routes` call
+The code is organised in three layers with one-way dependencies, recorded in
+[ADR 0002](docs/architecture/adr/0002-code-organisation.md) and enforced by ESLint. Domain rules in
+`src/lib/domain` are plain functions without framework or database imports, so they are easy to test and
+reuse on every screen. Data access in `src/lib/server` validates input with those rules and writes inside
+transactions; SvelteKit guarantees that this code never reaches the browser. Everything that renders
+lives in `src/lib/ui`. Pages in `src/routes` call
 the server through form actions that work without client-side JavaScript and redirect after every
 change, so refreshing a page never repeats it. The database itself enforces the most important rules a
 second time: required fields, real calendar dates, effort in whole minutes, unique active course names
@@ -290,6 +297,7 @@ students in [`docs/agile/reviews-and-retrospectives.md`](docs/agile/reviews-and-
   [release process](docs/agile/release-process.md)
 - **Sprints:** [Sprint records](docs/sprints/README.md) · [Sprint Goals](docs/agile/sprint-goals.md) ·
   [Reviews and Retrospectives](docs/agile/reviews-and-retrospectives.md)
+- **Index of all documentation:** [docs/README.md](docs/README.md)
 - **Engineering:** [architecture notes](docs/architecture/README.md) ·
   [decision records](docs/architecture/adr/README.md) ·
   [best-practices review](docs/architecture/best-practices-review.md) ·
@@ -317,7 +325,7 @@ history, pull requests and reviews on GitHub are the primary evidence.
 
 ## Contributing
 
-Contributions follow the process in [CONTRIBUTING.md](CONTRIBUTING.md): work starts from an Issue on
+Contributions follow the process in [CONTRIBUTING.md](.github/CONTRIBUTING.md): work starts from an Issue on
 the board, happens on a short-lived branch, and reaches `main` through a reviewed pull request with
 green checks. Bugs, stories and research questions are proposed through the
 [issue forms](https://github.com/SebastianoDruda/weekwise-agile/issues/new/choose).

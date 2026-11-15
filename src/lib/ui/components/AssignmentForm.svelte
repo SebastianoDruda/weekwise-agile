@@ -5,8 +5,8 @@
   import SelectField from './SelectField.svelte';
   import TextAreaField from './TextAreaField.svelte';
   import TextField from './TextField.svelte';
-  import { NOTES_MAX_LENGTH, TITLE_MAX_LENGTH } from '../domain/assignments.ts';
-  import type { AssignmentFormField, AssignmentFormValues } from '../domain/assignments.ts';
+  import { NOTES_MAX_LENGTH, TITLE_MAX_LENGTH } from '../../domain/assignments.ts';
+  import type { AssignmentFormField, AssignmentFormValues } from '../../domain/assignments.ts';
   import { enhanceWithFocus } from '../forms.ts';
 
   interface Props {
