@@ -3,9 +3,11 @@
 University project for planning academic work and lightweight student collaboration, developed
 iteratively across three Scrum Sprints.
 
-> **Status: Sprint 1 in progress (11–25 November 2026).** No application code has been merged yet.
-> Everything below describes the *proposed* product and the team's working setup, not implemented
-> features. This README will describe what actually works as soon as something does.
+> **Status: Sprint 1 in progress (11–25 November 2026).** The Sprint 1 increment (US-01 – US-05) is
+> implemented and in review; [What works today](#what-works-today) lists exactly what runs. A story
+> counts as Done only after teammate review, merge and the full
+> [Definition of Done](docs/agile/definition-of-done.md). The *Proposed product* section describes
+> the whole MVP, most of which is planned for later Sprints. No release has been published yet.
 
 ## Proposed product
 
@@ -46,7 +48,8 @@ forecasts. US-19 and US-20 stay in the Product Backlog as optional items. No rel
 | Release plans | [docs/plans/](docs/plans/) |
 | Team agreements, Definition of Done, Sprint Goals | [docs/agile/](docs/agile/) |
 | Sprint records (Sprint Backlog, meeting log, report) | [docs/sprints/](docs/sprints/README.md) |
-| Architecture notes and decisions | [docs/architecture/](docs/architecture/README.md) |
+| Architecture notes, decisions and best-practices review | [docs/architecture/](docs/architecture/README.md) |
+| Release notes and changelog | [docs/releases/](docs/releases/), [CHANGELOG.md](CHANGELOG.md) |
 | Original course deliveries (PDF) | [docs/deliveries/](docs/deliveries/README.md) |
 
 ## Course and team
@@ -54,7 +57,7 @@ forecasts. US-19 and US-20 stay in the Product Backlog as optional items. No rel
 | | |
 |---|---|
 | Course | Agile Practices and Processes — MSc in Software Engineering, Free University of Bozen-Bolzano, 2026/2027 |
-| Team | **5Guys** — Sebastiano Druda, Jacob Wieser, Tom Springer, Prince Kennedy, Mikias Eyob Woldetsadik |
+| Team | Sebastiano Druda, Jacob Wieser, Tom Springer, Prince Kennedy, Mikias Eyob Woldetsadik (team name: 5Guys) — see [Contributors](#contributors) |
 | Administrator | Sebastiano Druda (project role; Scrum accountabilities are agreed by the team, see [team agreements](docs/agile/team-agreements.md)) |
 | Communication | Discord channel for team coordination; GitHub for backlog, Sprints, pull requests and version control |
 
@@ -123,6 +126,20 @@ The same checks run in CI on every pull request (see [release process](docs/agil
 **Known limitations:** assignments cannot be marked as finished or deleted yet; the Planner is a
 placeholder; there is no backup and restore yet. A guided walkthrough is in the
 [Sprint 1 demo script](docs/sprints/sprint-1/demo-script.md).
+
+## Contributors
+
+| Name | GitHub | Strengths (Delivery 01) |
+|---|---|---|
+| Sebastiano Druda | [@SebastianoDruda](https://github.com/SebastianoDruda) | Design, project management and communication; repository administrator |
+| Jacob Wieser | [@wieserjac](https://github.com/wieserjac) | Database and application logic |
+| Tom Springer | [@tom-spri](https://github.com/tom-spri) | Hardware programming and planning |
+| Prince Kennedy | to be added | Frontend and responsive interfaces |
+| Mikias Eyob Woldetsadik | to be added | Database and backend |
+
+What each member contributed in a Sprint is recorded in that Sprint's report (for Sprint 1:
+[report](docs/sprints/sprint-1/report.md#8-individual-contributions)) and is visible in the commit
+history, pull requests and reviews.
 
 ## Contributing
 

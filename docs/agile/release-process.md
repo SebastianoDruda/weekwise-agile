@@ -1,7 +1,7 @@
 # Release process
 
 No release, tag or GitHub Release exists yet. Releases are created only after the increment has been
-accepted in a Sprint Review.
+accepted in a Sprint Review. Draft notes for the next release live in [docs/releases/](../releases/).
 
 ## Releases and milestones
 
@@ -30,21 +30,31 @@ first tag.
 7. Only then: create the tag and the GitHub Release with real changes, closed Issues, verification notes
    and known limitations.
 
-## Future tag-triggered release workflow (documented, not created)
+## Publishing a release (one per Sprint)
 
-When the application exists and the first release is near, add `.github/workflows/release.yml`:
+Each Sprint ends with at most one release: Sprint 1 → `v0.1.0`, Sprint 2 → `v0.2.2`, Sprint 3 →
+`v1.0.0`. The GitHub Release is titled after the Sprint (for example *Sprint 1 — v0.1.0 Usable
+Foundation*) and its notes say what was done.
 
-- **Trigger:** `push` of tags matching `v*.*.*`, created only by a team member after Sprint Review
-  acceptance.
-- **Jobs:** run the full CI (install from lockfile, type checks, lint, unit and integration tests, build)
-  and the end-to-end suite against the tagged commit; fail the release if any check fails.
-- **Publish:** create the GitHub Release from the tag with notes generated from merged PRs, edited by the
-  team to list known limitations and verification evidence. Attach build artifacts only if the team has
-  actually prepared them.
-- **Permissions:** `contents: write` only for the release job; no secrets in the repository.
+1. After the Sprint Review accepted the increment and every story PR is merged, finalize
+   `docs/releases/<version>.md`: confirm the accepted stories, add verification links and known
+   limitations, and **remove the draft note**. Move the `CHANGELOG.md` entry from *Unreleased* to the
+   version with the release date. Merge this through a pull request.
+2. Create an annotated tag on the merged `main` commit, with a short summary of what was done:
 
-This workflow is intentionally not committed yet, so that no tag or release can be produced before real
-acceptance.
+   ```sh
+   git switch main && git pull
+   git tag -a v0.1.0 -m "Sprint 1 — v0.1.0 Usable Foundation" \
+     -m "Navigation, local storage with sample data, courses, assignments and deadline overview (US-01 – US-05)."
+   git push origin v0.1.0
+   ```
+
+3. The [`release.yml`](../../.github/workflows/release.yml) workflow re-runs every check on the tagged
+   commit and publishes the GitHub Release from the notes file. It refuses to publish if a check fails
+   or the notes are missing or still marked as a draft.
+4. Close the milestone and record the release in the Sprint report.
+
+Never move or delete a published tag; fix problems with a new patch version.
 
 ## CI workflows status
 
@@ -53,6 +63,7 @@ acceptance.
 | `repository-checks.yml` | Markdown lint, relative links and YAML validity of the repository text and configuration. | Active on pushes and PRs |
 | `ci.yml` | Application type checks, lint and formatting, unit tests, SQLite data integration tests and production build. | Active on pushes to `main` and PRs; a guard job fails if a required npm script is missing |
 | `e2e.yml` | Critical user journeys and automated accessibility checks (axe, WCAG 2.1 A/AA) in Chromium, on desktop and narrow mobile viewports. | Active on pushes to `main` and PRs |
+| `release.yml` | Re-verifies a pushed version tag and publishes the GitHub Release from `docs/releases/<tag>.md`. | Active on `v*.*.*` tags only |
 
 A check is added to the workflows only together with real tests (for example, the data integration
 step arrived together with the local database).
