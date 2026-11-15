@@ -6,7 +6,7 @@ meetings, invented attendees or reconstructed decisions. Discord or in-person di
 meetings when the team makes decisions or inspects progress.
 
 - Sprint period (course schedule): 11–25 November 2026
-- Sprint Goal: see [Sprint Backlog](sprint-backlog.md#sprint-goal-proposed-delivery-02)
+- Sprint Goal: see [Sprint Backlog](sprint-backlog.md#sprint-goal-agreed-unchanged-from-delivery-02)
 - Board: [GitHub Project — 03 Sprint Board](https://github.com/users/SebastianoDruda/projects/4)
 
 ## How to log a meeting
