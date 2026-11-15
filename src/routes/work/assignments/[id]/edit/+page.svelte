@@ -2,6 +2,7 @@
   import { resolve } from '$app/paths';
   import AssignmentForm from '#lib/components/AssignmentForm.svelte';
   import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
+  import PageHeader from '#lib/components/PageHeader.svelte';
   import type { PageProps } from './$types';
 
   let { data, form }: PageProps = $props();
@@ -16,8 +17,10 @@
 
 <Breadcrumbs parent={{ label: data.assignment.title, href: detailsHref }} current="Edit" />
 
-<h1>Edit assignment</h1>
-<p class="lead">Changes are saved when you select “Save changes”.</p>
+<PageHeader
+  title="Edit assignment"
+  description="Changes are saved on this device when you select “Save changes”."
+/>
 
 <AssignmentForm
   courseOptions={data.courseOptions}

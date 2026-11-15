@@ -1,14 +1,14 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
   import EmptyState from '#lib/components/EmptyState.svelte';
+  import PageHeader from '#lib/components/PageHeader.svelte';
 </script>
 
 <svelte:head>
   <title>Planner · Weekwise</title>
 </svelte:head>
 
-<h1>Planner</h1>
-<p class="lead">Plan your study time for the week.</p>
+<PageHeader title="Planner" description="Plan your study time for the week." />
 
 <EmptyState title="Weekly planning is not available yet">
   <p>

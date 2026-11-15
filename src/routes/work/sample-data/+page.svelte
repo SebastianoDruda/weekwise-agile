@@ -1,6 +1,7 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
   import { resolve } from '$app/paths';
+  import PageHeader from '#lib/components/PageHeader.svelte';
   import type { PageProps } from './$types';
 
   let { data }: PageProps = $props();
@@ -13,7 +14,7 @@
   <title>Remove sample data · Weekwise</title>
 </svelte:head>
 
-<h1>Remove sample data?</h1>
+<PageHeader title="Remove sample data?" />
 
 {#if summary.sampleCourses === 0 && summary.removableAssignments === 0}
   <p class="lead">There is no sample data to remove.</p>
@@ -49,8 +50,8 @@
   .warning {
     max-width: 60ch;
     padding: 0.75rem 1rem;
-    border-left: 4px solid #8a6d00;
-    border-radius: var(--radius);
-    background: var(--color-warning-surface);
+    border-left: 4px solid var(--ww-warning);
+    border-radius: var(--ww-radius-lg);
+    background: var(--ww-warning-tint);
   }
 </style>

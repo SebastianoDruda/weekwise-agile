@@ -3,6 +3,7 @@
   import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
   import DeadlineStatus from '#lib/components/DeadlineStatus.svelte';
   import Notice from '#lib/components/Notice.svelte';
+  import PageHeader from '#lib/components/PageHeader.svelte';
   import SampleBadge from '#lib/components/SampleBadge.svelte';
   import { formatDate } from '#lib/domain/dates.ts';
   import { formatEffort } from '#lib/domain/effort.ts';
@@ -20,10 +21,19 @@
 
 <Notice message={data.notice} />
 
-<h1>
-  {assignment.title}
-  {#if assignment.isSample}<SampleBadge />{/if}
-</h1>
+<PageHeader title={assignment.title}>
+  {#snippet badge()}
+    {#if assignment.isSample}<SampleBadge />{/if}
+  {/snippet}
+  {#snippet actions()}
+    <a
+      class="button-primary"
+      href={resolve('/work/assignments/[id]/edit', { id: String(assignment.id) })}
+    >
+      Edit assignment
+    </a>
+  {/snippet}
+</PageHeader>
 
 <dl class="details">
   <div>
@@ -52,29 +62,17 @@
   </div>
 </dl>
 
-<div class="button-row">
-  <a
-    class="button-primary"
-    href={resolve('/work/assignments/[id]/edit', { id: String(assignment.id) })}
-  >
-    Edit assignment
-  </a>
-  <a href={resolve('/work')}>Back to My Work</a>
-</div>
+<p><a href={resolve('/work')}>Back to My Work</a></p>
 
 <style>
-  h1 {
-    overflow-wrap: anywhere;
-  }
-
   .details {
     display: grid;
     gap: 0;
     margin: 1rem 0 1.5rem;
     max-width: 40rem;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    background: var(--color-surface);
+    border: 1px solid var(--ww-border);
+    border-radius: var(--ww-radius-lg);
+    background: var(--ww-surface);
   }
 
   .details div {
@@ -85,7 +83,7 @@
   }
 
   .details div + div {
-    border-top: 1px solid var(--color-border);
+    border-top: 1px solid var(--ww-border);
   }
 
   dt {
@@ -103,7 +101,7 @@
   }
 
   .muted {
-    color: var(--color-text-muted);
+    color: var(--ww-text-muted);
   }
 
   @media (max-width: 30rem) {

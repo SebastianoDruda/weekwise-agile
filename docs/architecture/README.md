@@ -17,10 +17,10 @@ architecture practices.
 | Path | Responsibility |
 |---|---|
 | `src/routes/` | SvelteKit pages: Overview with deadlines (`/`), My Work (`/work`), assignments (`/work/assignments/…`), sample data removal, Planner placeholder (`/planner`), error page. |
-| `src/routes/+layout.svelte` | App shell: skip link, header, main navigation, `<main>` landmark. |
+| `src/routes/+layout.svelte` | App shell: skip link, sidebar navigation (large screens), header with menu drawer (small screens), `<main>` landmark. |
 | `src/lib/navigation.ts` | Main sections and the rule that marks the current section (pure, unit tested). |
 | `src/lib/components/` | Reusable UI components (for example the empty state). |
-| `src/app.css` | Global design tokens, typography and the shared focus style. |
+| `src/lib/styles/tokens.css`, `src/app.css` | Design tokens (single source of truth, see [design notes](../design/README.md)), typography, buttons, fields and the shared focus style. |
 | `src/lib/domain/` | Pure domain rules without framework or database imports, unit tested: course names, assignments, dates, effort, deadline status and ordering. Pages and server code reuse them, so every screen derives the same result. |
 | `src/lib/forms.ts`, `src/lib/components/TextField.svelte` | Form conventions: labeled fields with hints, server errors linked via `aria-describedby`, focus moved to the first invalid field, forms cleared after success. |
 | `src/lib/types.ts` | Domain types shared by server and UI (for example `Course`). |

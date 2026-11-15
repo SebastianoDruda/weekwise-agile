@@ -1,0 +1,66 @@
+/*
+ * Weekwise design tokens — the single source of truth for colors, type, spacing and shape.
+ * Values come from the Weekwise design system (docs/design/design-system.md). Use these
+ * variables instead of hard-coded values in components.
+ *
+ * Deviations from the proposed token file, recorded in docs/design/design-system.md:
+ * - Tint tokens (*-tint) were added for status backgrounds.
+ * - The optional dark theme is not included: Weekwise offers no theme choice yet.
+ */
+:root {
+  color-scheme: light;
+
+  /* Typography */
+  --ww-font-ui:
+    'Inter Tight Variable', 'Inter Tight', Inter, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  --ww-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Brand: navigation selection, primary actions and selected states only */
+  --ww-brand: #b12b38;
+  --ww-brand-hover: #8d1f2b;
+  --ww-brand-tint: #fff1f2;
+  --ww-brand-border: #e9b7bd;
+
+  /* Neutrals */
+  --ww-bg: #f8f9fb;
+  --ww-surface: #ffffff;
+  --ww-surface-muted: #f3f5f8;
+  --ww-text: #181b24;
+  --ww-text-muted: #555d6b;
+  --ww-border: #e4e7ed;
+  --ww-border-strong: #c8cfd9;
+
+  /* Semantic states (always paired with words, never color alone) */
+  --ww-success: #187349;
+  --ww-success-tint: #e9f6ef;
+  --ww-warning: #8a5400;
+  --ww-warning-tint: #fff6e5;
+  --ww-error: #a11e1e;
+  --ww-error-tint: #fdeeee;
+  --ww-info: #175cd3;
+  --ww-info-tint: #eef4ff;
+  --ww-focus: #175cd3;
+
+  /* Spacing (4 px base) */
+  --ww-space-1: 4px;
+  --ww-space-2: 8px;
+  --ww-space-3: 12px;
+  --ww-space-4: 16px;
+  --ww-space-5: 20px;
+  --ww-space-6: 24px;
+  --ww-space-8: 32px;
+  --ww-space-10: 40px;
+  --ww-space-12: 48px;
+
+  /* Shape and layout */
+  --ww-radius-sm: 8px;
+  --ww-radius-md: 10px;
+  --ww-radius-lg: 12px;
+  --ww-radius-xl: 16px;
+  --ww-control-height: 44px;
+  --ww-sidebar-width: 248px;
+  --ww-header-height: 64px;
+  --ww-content-max: 1280px;
+  --ww-shadow-overlay: 0 10px 34px rgba(24, 27, 36, 0.11);
+}
