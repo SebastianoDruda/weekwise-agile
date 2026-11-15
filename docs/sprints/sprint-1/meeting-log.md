@@ -1,0 +1,48 @@
+# Sprint 1 — Meeting log
+
+Log **every** team meeting of Sprint 1 here, on the day it happens (or the day after at the latest), so
+that the course can see how the team coordinated. Record only what actually happened: no backfilled
+meetings, invented attendees or reconstructed decisions. Discord or in-person discussions count as
+meetings when the team makes decisions or inspects progress.
+
+- Sprint period (course schedule): 11–25 November 2026
+- Sprint Goal: see [Sprint Backlog](sprint-backlog.md#sprint-goal-proposed-delivery-02)
+- Board: [GitHub Project — 03 Sprint Board](https://github.com/users/SebastianoDruda/projects/4)
+
+## How to log a meeting
+
+1. Copy the template below to the end of the [log](#log), newest last.
+2. Fill in date, type, channel, duration and attendees (and who was absent).
+3. Summarize progress toward the Sprint Goal, impediments and decisions in a few bullet points.
+4. Link the Issues or pull requests that were discussed and the board changes made.
+5. Put action items in the table with an owner; review open actions at the next meeting.
+
+```markdown
+### YYYY-MM-DD — <Sprint Planning | Daily Scrum | Refinement | Sprint Review | Retrospective | Other>
+
+- **Channel / duration:** Discord voice · 15 min
+- **Attendees:** … · **Absent:** …
+- **Facilitator / note taker:** … / …
+- **Progress toward the Sprint Goal:**
+  - …
+- **Impediments:**
+  - … (add the `blocked` label to the Issue and explain the blocker there)
+- **Decisions:**
+  - …
+- **Board changes:** e.g. US-03 (#3) Ready → In Progress
+
+| Action | Owner | Due |
+|---|---|---|
+| … | … | … |
+```
+
+## Meeting overview
+
+Keep this table in sync with the log, one row per meeting.
+
+| Date | Type | Attendees (of 5) | Main outcome |
+|---|---|---:|---|
+
+## Log
+
+No meeting has been logged yet.
