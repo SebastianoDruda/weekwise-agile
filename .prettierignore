@@ -1,0 +1,16 @@
+# Lockfiles
+package-lock.json
+
+# Generated output and local runtime data
+build/
+.svelte-kit/
+coverage/
+test-results/
+playwright-report/
+data/
+
+# Documentation, workflows and configuration are checked by the "Repository checks"
+# workflow (markdownlint and yamllint), not by Prettier.
+*.md
+*.yml
+*.yaml
