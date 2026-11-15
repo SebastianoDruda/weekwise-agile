@@ -1,23 +1,89 @@
-import { redirect } from '@sveltejs/kit';
+import { fail, redirect } from '@sveltejs/kit';
 import { getDatabase } from '#lib/server/database.ts';
-import { listCourses } from '#lib/server/courses.ts';
+import {
+  addCourse,
+  archiveCourse,
+  listCourses,
+  renameCourse,
+  restoreCourse,
+  type CourseChange
+} from '#lib/server/courses.ts';
 import { dataSummary, loadSampleData } from '#lib/server/sample-data.ts';
-import { noticeFrom } from '#lib/notices.ts';
+import { noticeFrom, type NoticeKey } from '#lib/notices.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ url }) => {
   const db = getDatabase();
+  const courses = listCourses(db);
   return {
-    courses: listCourses(db),
+    activeCourses: courses.filter((course) => course.archivedAt === null),
+    archivedCourses: courses.filter((course) => course.archivedAt !== null),
     summary: dataSummary(db),
     notice: noticeFrom(url)
   };
 };
 
+const notFoundMessage = 'This course no longer exists. The list below is up to date.';
+
+function done(notice: NoticeKey): never {
+  redirect(303, `/work?notice=${notice}`);
+}
+
+/** Reads the hidden course id of a row form; returns null if it is not a positive integer. */
+function courseIdFrom(form: FormData): number | null {
+  const id = Number(form.get('courseId'));
+  return Number.isInteger(id) && id > 0 ? id : null;
+}
+
+function respond(
+  change: CourseChange,
+  action: 'add' | 'rename' | 'restore',
+  courseId: number | null,
+  notice: NoticeKey
+) {
+  if (change.status === 'saved') done(notice);
+  if (change.status === 'not-found') {
+    return fail(404, { action, courseId, name: '', message: notFoundMessage });
+  }
+  return fail(400, { action, courseId, name: change.name, message: change.message });
+}
+
 export const actions: Actions = {
   loadSample: () => {
     const result = loadSampleData(getDatabase());
-    const notice = result.status === 'loaded' ? 'sample-loaded' : 'sample-refused';
-    redirect(303, `/work?notice=${notice}`);
+    done(result.status === 'loaded' ? 'sample-loaded' : 'sample-refused');
+  },
+
+  addCourse: async ({ request }) => {
+    const form = await request.formData();
+    return respond(addCourse(getDatabase(), form.get('name')), 'add', null, 'course-added');
+  },
+
+  renameCourse: async ({ request }) => {
+    const form = await request.formData();
+    const id = courseIdFrom(form);
+    if (id === null)
+      return fail(404, { action: 'rename', courseId: null, name: '', message: notFoundMessage });
+    return respond(
+      renameCourse(getDatabase(), id, form.get('name')),
+      'rename',
+      id,
+      'course-renamed'
+    );
+  },
+
+  archiveCourse: async ({ request }) => {
+    const id = courseIdFrom(await request.formData());
+    const change =
+      id === null ? ({ status: 'not-found' } as const) : archiveCourse(getDatabase(), id);
+    if (change.status === 'saved') done('course-archived');
+    return fail(404, { action: 'archive', courseId: id, name: '', message: notFoundMessage });
+  },
+
+  restoreCourse: async ({ request }) => {
+    const id = courseIdFrom(await request.formData());
+    if (id === null)
+      return fail(404, { action: 'restore', courseId: null, name: '', message: notFoundMessage });
+    return respond(restoreCourse(getDatabase(), id), 'restore', id, 'course-restored');
   }
 };
