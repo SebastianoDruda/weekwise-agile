@@ -16,3 +16,5 @@ config:
   MD060: false
 ignores:
   - "node_modules/**"
+  # Verbatim external reference documents are kept unchanged (their numbering is meaningful).
+  - "docs/architecture/references/**"
