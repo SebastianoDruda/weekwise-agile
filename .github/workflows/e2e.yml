@@ -1,23 +1,20 @@
-# DRAFT — end-to-end and accessibility checks for critical user journeys.
-# INACTIVE until a runnable UI and real browser tests exist.
-#
-# Placeholder assumptions: Node.js + Playwright, with automated accessibility checks
-# (for example axe) inside the test suite. First journey to cover (v0.1.0):
-#   create course -> create assignment -> see it in upcoming deadlines -> restart -> still there.
-#
-# Before activating: adapt commands to the agreed stack, uncomment the triggers, and add
-# the job to the team's required checks. Automated accessibility checks are evidence,
-# not a claim of full WCAG conformance.
-name: E2E (draft)
+# End-to-end and accessibility checks of the critical user journeys, run in a real
+# browser against the production build (desktop and narrow mobile viewports).
+# Automated accessibility checks are evidence, not a claim of full WCAG conformance.
+name: E2E
 
 on:
+  pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
-  # pull_request:
-  # push:
-  #   branches: [main]
 
 permissions:
   contents: read
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   guard:
@@ -28,11 +25,11 @@ jobs:
       - name: Refuse to pass without real browser tests
         run: |
           if [ ! -f package.json ] || [ ! -f package-lock.json ]; then
-            echo "::error::No runnable application exists yet. E2E refuses to report a pass."
+            echo "::error::No runnable application exists. E2E refuses to report a pass."
             exit 1
           fi
           if ! node -e "process.exit(require('./package.json').scripts?.['test:e2e'] ? 0 : 1)"; then
-            echo "::error::Missing npm script 'test:e2e'. Add real browser tests before activating."
+            echo "::error::Missing npm script 'test:e2e'. Add real browser tests."
             exit 1
           fi
 
