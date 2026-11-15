@@ -12,7 +12,9 @@ export const notices = {
   'course-renamed': 'Course renamed.',
   'course-archived':
     'Course archived. Nothing was deleted: you can find it under “Archived courses” and restore it.',
-  'course-restored': 'Course restored.'
+  'course-restored': 'Course restored.',
+  'assignment-added': 'Assignment added.',
+  'assignment-saved': 'Changes saved.'
 } as const;
 
 export type NoticeKey = keyof typeof notices;
