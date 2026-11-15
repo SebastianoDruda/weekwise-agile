@@ -26,6 +26,41 @@ export const migrations: readonly Migration[] = [
         updated_at TEXT NOT NULL DEFAULT (${timestampNow})
       );
     `
+  },
+  {
+    version: 2,
+    description: 'Enforce unique names among active courses',
+    // Defense in depth: the application already rejects duplicates (ignoring case with full
+    // Unicode rules); the index also blocks them at the database level (ASCII case folding).
+    sql: `
+      CREATE UNIQUE INDEX courses_active_name_unique
+        ON courses (lower(trim(name)))
+        WHERE archived_at IS NULL;
+    `
+  },
+  {
+    version: 3,
+    description: 'Create assignments',
+    sql: `
+      CREATE TABLE assignments (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        course_id INTEGER NOT NULL REFERENCES courses (id) ON DELETE RESTRICT,
+        title TEXT NOT NULL CHECK (length(trim(title)) BETWEEN 1 AND 120),
+        -- Date only (YYYY-MM-DD); date() normalizes impossible dates, so they fail this check.
+        due_date TEXT NOT NULL CHECK (date(due_date) IS due_date),
+        -- Whole minutes; NULL means "not estimated", which is different from zero.
+        effort_minutes INTEGER CHECK (
+          effort_minutes IS NULL
+          OR (typeof(effort_minutes) = 'integer' AND effort_minutes BETWEEN 1 AND 30000)
+        ),
+        notes TEXT NOT NULL DEFAULT '' CHECK (length(notes) <= 1000),
+        is_sample INTEGER NOT NULL DEFAULT 0 CHECK (is_sample IN (0, 1)),
+        created_at TEXT NOT NULL DEFAULT (${timestampNow}),
+        updated_at TEXT NOT NULL DEFAULT (${timestampNow})
+      );
+      CREATE INDEX assignments_due_date ON assignments (due_date);
+      CREATE INDEX assignments_course_id ON assignments (course_id);
+    `
   }
 ];
 
