@@ -1,0 +1,71 @@
+# Publishes a GitHub Release when a version tag (for example v0.1.0) is pushed.
+#
+# Tags are created by a team member only after the Sprint Review has accepted the
+# increment (docs/agile/release-process.md). The workflow re-runs every quality check on
+# the tagged commit and publishes the release notes from docs/releases/<tag>.md; it
+# refuses to publish if a check fails, the notes are missing or still marked as a draft.
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify the tagged commit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Require final release notes for this tag
+        run: |
+          notes="docs/releases/${GITHUB_REF_NAME}.md"
+          if [ ! -f "$notes" ]; then
+            echo "::error::Missing release notes $notes."
+            exit 1
+          fi
+          if grep -qi "draft release notes" "$notes"; then
+            echo "::error::$notes is still marked as a draft. Finalize it after the Sprint Review."
+            exit 1
+          fi
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install from lockfile
+        run: npm ci
+      - name: Static and type checks
+        run: npm run check
+      - name: Lint and formatting
+        run: npm run lint
+      - name: Unit tests
+        run: npm run test:unit
+      - name: Data integration tests
+        run: npm run test:integration
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
+      - name: Build, end-to-end and accessibility tests
+        run: npm run test:e2e
+
+  publish:
+    name: Publish the GitHub Release
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Create the release from the notes file
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="docs/releases/${GITHUB_REF_NAME}.md"
+          title="$(head -n 1 "$notes" | sed 's/^# *//')"
+          tail -n +2 "$notes" > "${RUNNER_TEMP}/notes.md"
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$title" --notes-file "${RUNNER_TEMP}/notes.md"
