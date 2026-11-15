@@ -67,7 +67,8 @@ Priority, Area and Iteration are Project fields and are **not** duplicated as la
 | 03 Sprint Board | Board | `iteration:@current -work-type:Epic` | Assignees, Status, Labels, Priority, Story Points | Daily work of the current Sprint, including process chores. |
 | 04 Roadmap | Roadmap | `-work-type:Epic` | — | Sprints and releases on a timeline. |
 | 05 Quality & Release Readiness | Table | `is:open -work-type:Epic label:blocked,type:bug,quality,hci` | Title, Status, Labels, Milestone, Priority, Story Points, Iteration, Work Type | Open bugs, blocked work and quality or usability items. |
-| 06 Epics | Table | `work-type:Epic` | Title, Status, Sub-issues progress, Priority, Area | Progress of each epic across Sprints. |
+| 06 Epics | Table | `work-type:Epic` | Title, Status, Sub-issues progress, Priority, Area | Progress of each epic across Sprints (an epic reaches 100 % only when the stories of every Sprint are done). |
+| 07 Sprint 1 Results | Table | `iteration:"Sprint 1"` | Title, Status, Work Type, Priority, Story Points, Assignees, Parent issue, Milestone | Fixed record of Sprint 1; unlike the Sprint Board it does not move to the next Sprint. |
 
 Sprint process chores without story points (for example #37) appear on the Sprint Board, not in the
 estimation views 01 and 02. Filters and columns are set through the GitHub API; grouping, sorting,
