@@ -19,6 +19,8 @@ This file describes the architecture that is **actually implemented**. The stack
 | `src/lib/navigation.ts` | Main sections and the rule that marks the current section (pure, unit tested). |
 | `src/lib/components/` | Reusable UI components (for example the empty state). |
 | `src/app.css` | Global design tokens, typography and the shared focus style. |
+| `src/lib/domain/` | Pure domain rules without framework or database imports (for example course name validation), unit tested. |
+| `src/lib/forms.ts`, `src/lib/components/TextField.svelte` | Form conventions: labeled fields with hints, server errors linked via `aria-describedby`, focus moved to the first invalid field, forms cleared after success. |
 | `src/lib/types.ts` | Domain types shared by server and UI (for example `Course`). |
 | `src/lib/notices.ts` | Allow-listed confirmation messages shown after Post/Redirect/Get actions. |
 | `src/lib/server/database.ts` | Opens the SQLite file (`node:sqlite`), enables foreign keys and WAL, runs migrations; one shared connection per server. |
