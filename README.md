@@ -116,6 +116,13 @@ The same checks run in CI on every pull request (see [release process](docs/agil
 - **Assignments (US-04):** add an assignment with title, course and due date; effort (in hours, stored
   as whole minutes) and notes are optional, and unknown effort is shown as “Not estimated”, never as
   zero. Assignments can be opened and edited; archiving a course keeps its assignments.
+- **Deadlines (US-05):** the Overview lists overdue assignments first, then those due today or later,
+  each in date order, with the status in words (“Due tomorrow”, “2 days overdue”); selecting an item
+  opens its details. Assignments of archived courses are kept but not listed as deadlines.
+
+**Known limitations:** assignments cannot be marked as finished or deleted yet; the Planner is a
+placeholder; there is no backup and restore yet. A guided walkthrough is in the
+[Sprint 1 demo script](docs/sprints/sprint-1/demo-script.md).
 
 ## Contributing
 

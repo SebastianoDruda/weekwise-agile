@@ -52,29 +52,85 @@
   </aside>
 {/if}
 
-<section aria-labelledby="add-course-heading">
-  <h2 id="add-course-heading">Add a course</h2>
-  <form method="POST" action="?/addCourse" use:enhance={enhanceWithFocus} novalidate>
-    <TextField
-      id="new-course-name"
-      name="name"
-      label="Course name"
-      hint={`For example “Agile Practices and Processes”. Up to ${COURSE_NAME_MAX_LENGTH} characters.`}
-      value={form?.action === 'add' ? form.name : ''}
-      error={addError}
-      autocomplete="off"
-    />
-    <button type="submit" class="button-primary">Add course</button>
-  </form>
+<section aria-labelledby="assignments-heading">
+  <div class="section-header section-header--first">
+    <h2 id="assignments-heading">Assignments</h2>
+    {#if data.activeCourses.length > 0}
+      <a class="button-primary" href={resolve('/work/assignments/new')}>Add assignment</a>
+    {/if}
+  </div>
+
+  {#if data.assignments.length === 0}
+    <EmptyState title="No assignments yet" level={3}>
+      {#if data.activeCourses.length > 0}
+        <p>Add an assignment with its due date to see it here and on the Overview.</p>
+      {:else}
+        <p>Add a course first (below); every assignment belongs to a course.</p>
+      {/if}
+    </EmptyState>
+  {:else}
+    <ul class="assignment-list" aria-labelledby="assignments-heading">
+      {#each data.assignments as assignment (assignment.id)}
+        <li>
+          <a
+            class="assignment-title"
+            href={resolve('/work/assignments/[id]', { id: String(assignment.id) })}
+          >
+            {assignment.title}
+          </a>
+          {#if assignment.isSample}<SampleBadge />{/if}
+          <dl class="assignment-meta">
+            <div>
+              <dt>Course</dt>
+              <dd>
+                {assignment.courseName}{#if assignment.courseArchived}
+                  (archived){/if}
+              </dd>
+            </div>
+            <div>
+              <dt>Due</dt>
+              <dd><time datetime={assignment.dueDate}>{formatDate(assignment.dueDate)}</time></dd>
+            </div>
+            <div>
+              <dt>Effort</dt>
+              <dd>{formatEffort(assignment.effortMinutes)}</dd>
+            </div>
+          </dl>
+        </li>
+      {/each}
+    </ul>
+  {/if}
 </section>
 
 <section aria-labelledby="courses-heading">
   <h2 id="courses-heading">Courses</h2>
 
+  <div class="add-course">
+    <h3 id="add-course-heading">Add a course</h3>
+    <form
+      method="POST"
+      action="?/addCourse"
+      aria-labelledby="add-course-heading"
+      use:enhance={enhanceWithFocus}
+      novalidate
+    >
+      <TextField
+        id="new-course-name"
+        name="name"
+        label="Course name"
+        hint={`For example “Agile Practices and Processes”. Up to ${COURSE_NAME_MAX_LENGTH} characters.`}
+        value={form?.action === 'add' ? form.name : ''}
+        error={addError}
+        autocomplete="off"
+      />
+      <button type="submit" class="button-secondary">Add course</button>
+    </form>
+  </div>
+
   {#if data.activeCourses.length === 0}
     {#if data.summary.courses === 0}
       <EmptyState title="No courses yet" level={3}>
-        <p>Add your first course above. Courses are saved on this computer.</p>
+        <p>Add your first course with the form above. Courses are saved on this computer.</p>
         <p>Want to look around first? Load a few clearly labeled, fictional sample courses.</p>
         <form method="POST" action="?/loadSample" use:enhance>
           <button type="submit" class="button-secondary">Load sample data</button>
@@ -129,56 +185,6 @@
               </button>
             </form>
           </div>
-        </li>
-      {/each}
-    </ul>
-  {/if}
-</section>
-
-<section aria-labelledby="assignments-heading">
-  <div class="section-header">
-    <h2 id="assignments-heading">Assignments</h2>
-    {#if data.activeCourses.length > 0}
-      <a class="button-primary" href={resolve('/work/assignments/new')}>Add assignment</a>
-    {/if}
-  </div>
-
-  {#if data.assignments.length === 0}
-    <EmptyState title="No assignments yet" level={3}>
-      {#if data.activeCourses.length > 0}
-        <p>Add an assignment with its due date to see it here and on the Overview.</p>
-      {:else}
-        <p>Add a course first; every assignment belongs to a course.</p>
-      {/if}
-    </EmptyState>
-  {:else}
-    <ul class="assignment-list" aria-labelledby="assignments-heading">
-      {#each data.assignments as assignment (assignment.id)}
-        <li>
-          <a
-            class="assignment-title"
-            href={resolve('/work/assignments/[id]', { id: String(assignment.id) })}
-          >
-            {assignment.title}
-          </a>
-          {#if assignment.isSample}<SampleBadge />{/if}
-          <dl class="assignment-meta">
-            <div>
-              <dt>Course</dt>
-              <dd>
-                {assignment.courseName}{#if assignment.courseArchived}
-                  (archived){/if}
-              </dd>
-            </div>
-            <div>
-              <dt>Due</dt>
-              <dd><time datetime={assignment.dueDate}>{formatDate(assignment.dueDate)}</time></dd>
-            </div>
-            <div>
-              <dt>Effort</dt>
-              <dd>{formatEffort(assignment.effortMinutes)}</dd>
-            </div>
-          </dl>
         </li>
       {/each}
     </ul>
@@ -309,6 +315,22 @@
 
   .section-header h2 {
     margin: 0;
+  }
+
+  .section-header--first {
+    margin-top: 0;
+  }
+
+  .add-course {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    border-radius: var(--radius);
+    background: var(--color-surface-muted);
+  }
+
+  .add-course h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
   }
 
   .assignment-list {

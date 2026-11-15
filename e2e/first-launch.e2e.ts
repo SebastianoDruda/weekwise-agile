@@ -38,6 +38,21 @@ test.describe('First launch', () => {
     await expectNoAccessibilityViolations(page);
   });
 
+  test('US-05: the Overview lists the sample deadlines with overdue work first', async ({
+    page
+  }) => {
+    await page.goto('/');
+    const overdue = page.getByRole('list', { name: /^Overdue \(\d+\)$/ }).getByRole('listitem');
+    const upcoming = page.getByRole('list', { name: /^Upcoming \(\d+\)$/ }).getByRole('listitem');
+    await expect(overdue).toHaveCount(1);
+    await expect(overdue.first()).toContainText('2 days overdue');
+    await expect(upcoming).toHaveCount(4);
+    await expect(upcoming.nth(0)).toContainText('Due today');
+    await expect(upcoming.nth(1)).toContainText('Due tomorrow');
+    await expect(page.locator('main')).toContainText('Sample');
+    await expectNoAccessibilityViolations(page);
+  });
+
   test('US-02: saved records are still there after reopening the app', async ({ browser }) => {
     // A brand-new browser context has no cookies, cache or client state: like reopening.
     const context = await browser.newContext();
@@ -76,6 +91,9 @@ test.describe('First launch', () => {
     await expect(page.getByRole('status')).toContainText('Sample data removed');
     await expect(page.getByRole('heading', { name: 'No courses yet' })).toBeVisible();
     await expect(page.getByRole('complementary', { name: 'Sample data' })).toHaveCount(0);
+
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'Nothing to show yet' })).toBeVisible();
   });
 
   test('US-02: the confirmation page explains when there is nothing to remove', async ({

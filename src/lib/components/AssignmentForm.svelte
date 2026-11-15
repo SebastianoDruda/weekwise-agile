@@ -61,7 +61,7 @@
     name="dueDate"
     type="date"
     label="Due date"
-    hint="The day the assignment must be handed in (format YYYY-MM-DD)."
+    hint="The day the assignment must be handed in. Pick it in the calendar or type it."
     value={values.dueDate}
     error={errors.dueDate}
     min="2000-01-01"
