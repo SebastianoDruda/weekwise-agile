@@ -19,4 +19,8 @@ Name files `NNNN-short-title.md` (for example `0001-technology-stack.md`) and us
 ## Consequences
 ```
 
-No decisions have been recorded yet.
+## Records
+
+| ADR | Title | Status |
+|---|---|---|
+| [0001](0001-technology-stack.md) | Technology stack | Proposed |
