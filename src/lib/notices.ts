@@ -4,7 +4,8 @@
  * Only known keys are displayed; anything else in the URL is ignored.
  */
 export const notices = {
-  'sample-loaded': 'Sample data loaded. These courses are fictional examples marked "Sample".',
+  'sample-loaded':
+    'Sample data loaded. These courses and assignments are fictional examples marked "Sample".',
   'sample-refused':
     'Sample data was not loaded because you already have saved information. Nothing was changed.',
   'sample-removed': 'Sample data removed. Your own information was not changed.',
