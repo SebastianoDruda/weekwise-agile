@@ -136,11 +136,14 @@ request is not automatically *Done*: the item is Done when the whole Definition 
 
 ## 6. Code conventions
 
-**Structure.** The application has three layers. Pure domain rules live in `src/lib/domain/`, without
-framework or database imports, with unit tests next to them. Database access lives in
-`src/lib/server/`, which SvelteKit never sends to the browser. Pages live in `src/routes/` and reusable
-interface parts in `src/lib/components/`. The [architecture notes](../docs/architecture/README.md) explain
-the reasons.
+**Structure.** The application has three layers ([ADR 0002](../docs/architecture/adr/0002-code-organisation.md)).
+Pure domain rules and types live in `src/lib/domain/`, without framework or database imports, with unit
+tests next to them. Database access lives in `src/lib/server/`, which SvelteKit never sends to the
+browser. Everything that renders — components, design tokens, assets, navigation and form helpers —
+lives in `src/lib/ui/`. Pages and form actions in `src/routes/` connect the layers. `domain/` imports
+nothing from the other layers, and `server/` and `ui/` do not import each other; ESLint fails the build
+if a change breaks this rule. Browser tests live in `tests/e2e/`. The
+[architecture notes](../docs/architecture/README.md#repository-map) contain the full map.
 
 **Imports.** Use the `#lib/...` alias with the file extension, for example `#lib/domain/dates.ts`.
 
@@ -156,7 +159,7 @@ migration that has been merged, because existing databases have already applied 
 Effort is stored in whole minutes. An unknown value is `null` and is shown as “Not estimated”, never as
 zero.
 
-**Interface.** Use the design tokens (`--ww-*` in `src/lib/styles/tokens.css`) instead of hard-coded
+**Interface.** Use the design tokens (`--ww-*` in `src/lib/ui/styles/tokens.css`) instead of hard-coded
 colours or sizes, and follow the [design notes](../docs/design/README.md): at most one primary action per
 page, the brand red only for primary actions and the current navigation item, status always expressed in
 words.
@@ -169,7 +172,7 @@ depends on colour alone; no page scrolls sideways at 320 px.
 
 Each story adds tests for its acceptance criteria at the right level: unit tests (`*.test.ts`) for
 domain rules, integration tests (`*.integration.test.ts`) for storage, and end-to-end tests
-(`e2e/*.e2e.ts`) for user journeys. Before opening a pull request, run the same checks as CI:
+(`tests/e2e/*.e2e.ts`) for user journeys. Before opening a pull request, run the same checks as CI:
 
 ```sh
 npm run check             # Svelte and TypeScript
