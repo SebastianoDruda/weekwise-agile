@@ -1,6 +1,7 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
   import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
+  import DeadlineStatus from '#lib/components/DeadlineStatus.svelte';
   import Notice from '#lib/components/Notice.svelte';
   import SampleBadge from '#lib/components/SampleBadge.svelte';
   import { formatDate } from '#lib/domain/dates.ts';
@@ -34,7 +35,10 @@
   </div>
   <div>
     <dt>Due date</dt>
-    <dd><time datetime={assignment.dueDate}>{formatDate(assignment.dueDate)}</time></dd>
+    <dd>
+      <time datetime={assignment.dueDate}>{formatDate(assignment.dueDate)}</time>
+      <DeadlineStatus dueDate={assignment.dueDate} today={data.today} />
+    </dd>
   </div>
   <div>
     <dt>Estimated effort</dt>
