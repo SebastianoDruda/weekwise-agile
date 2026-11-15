@@ -51,6 +51,7 @@ published after its Sprint Review ([release process](docs/agile/release-process.
 | Team agreements, Definition of Done, Sprint Goals | [docs/agile/](docs/agile/) |
 | Sprint records (Sprint Backlog, meeting log, report) | [docs/sprints/](docs/sprints/README.md) |
 | Architecture notes, decisions and best-practices review | [docs/architecture/](docs/architecture/README.md) |
+| Design system and design notes | [docs/design/](docs/design/README.md) |
 | Release notes and changelog | [docs/releases/](docs/releases/), [CHANGELOG.md](CHANGELOG.md) |
 | Original course deliveries (PDF) | [docs/deliveries/](docs/deliveries/README.md) |
 
@@ -77,9 +78,10 @@ npm run dev         # development server with live reload: http://localhost:5173
 Run the production build locally, as used for demos:
 
 ```sh
-npm run build
-npm start           # http://127.0.0.1:3000 (only reachable from this computer)
+npm run demo        # builds and starts: http://localhost:3000 (only reachable from this computer)
 ```
+
+`npm run demo` is the same as `npm run build` followed by `npm start`.
 
 `HOST` and `PORT` environment variables change the address, for example `PORT=4000 npm start`.
 While it listens on this computer only, the app accepts requests to `localhost`, `127.0.0.1` or
@@ -113,8 +115,10 @@ The same checks run in CI on every pull request (see [release process](docs/agil
 
 ### What works today
 
-- **Navigation (US-01):** Overview, My Work and Planner sections with a responsive header, skip link,
-  visible keyboard focus and explanatory empty states.
+- **Navigation (US-01):** Overview, My Work and Planner in a sidebar on large screens and in an
+  accessible menu drawer on small screens, with a skip link, visible keyboard focus and explanatory
+  empty states. The interface follows the [Weekwise design system](docs/design/README.md) (light
+  palette with brand red, Inter Tight).
 - **Local storage (US-02):** data survives restarts in a local SQLite file; My Work lists saved
   courses; labeled sample data can be loaded and removed.
 - **Courses (US-03):** add, rename, archive and restore courses in My Work. Names are required, at
