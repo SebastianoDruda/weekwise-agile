@@ -1,7 +1,9 @@
 # Release process
 
-No release, tag or GitHub Release exists yet. Releases are created only after the increment has been
-accepted in a Sprint Review. Draft notes for the next release live in [docs/releases/](../releases/).
+Releases are created only after the increment has been accepted. Published so far:
+[`v0.1.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0) (Sprint 1,
+15 November 2026, released after acceptance and before the Sprint Review by the Administrator's
+decision). Notes live in [docs/releases/](../releases/).
 
 ## Releases and milestones
 
