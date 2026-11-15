@@ -51,11 +51,11 @@ A story counts as completed only if it meets the whole Definition of Done by the
 
 | Story | SP planned | Status on 2026-11-15 | SP completed | Evidence |
 |---|---:|---|---:|---|
-| US-01 Find my way around | 2 | Accepted 15 Nov (merged, CI green; teammate review open) | 2 | [#29](https://github.com/SebastianoDruda/weekwise-agile/pull/29), `e2e/navigation.e2e.ts` |
-| US-02 Keep my information | 3 | Accepted 15 Nov (merged, CI green; teammate review open) | 3 | [#30](https://github.com/SebastianoDruda/weekwise-agile/pull/30), `database.integration.test.ts`, `e2e/first-launch.e2e.ts` |
-| US-03 Organize courses | 3 | Accepted 15 Nov (merged, CI green; teammate review open) | 3 | [#31](https://github.com/SebastianoDruda/weekwise-agile/pull/31), `courses.integration.test.ts`, `e2e/courses.e2e.ts` |
-| US-04 Track assignments | 5 | Accepted 15 Nov (merged, CI green; teammate review open) | 5 | [#32](https://github.com/SebastianoDruda/weekwise-agile/pull/32), `assignments.integration.test.ts`, `e2e/assignments.e2e.ts` |
-| US-05 See approaching deadlines | 3 | Accepted 15 Nov (merged, CI green; teammate review open) | 3 | [#33](https://github.com/SebastianoDruda/weekwise-agile/pull/33), `deadlines.test.ts`, `e2e/deadlines.e2e.ts` |
+| US-01 Find my way around | 2 | Accepted 15 Nov (merged, CI green; teammate review open) | 2 | [#29](https://github.com/SebastianoDruda/weekwise-agile/pull/29), `tests/e2e/navigation.e2e.ts` |
+| US-02 Keep my information | 3 | Accepted 15 Nov (merged, CI green; teammate review open) | 3 | [#30](https://github.com/SebastianoDruda/weekwise-agile/pull/30), `database.integration.test.ts`, `tests/e2e/first-launch.e2e.ts` |
+| US-03 Organize courses | 3 | Accepted 15 Nov (merged, CI green; teammate review open) | 3 | [#31](https://github.com/SebastianoDruda/weekwise-agile/pull/31), `courses.integration.test.ts`, `tests/e2e/courses.e2e.ts` |
+| US-04 Track assignments | 5 | Accepted 15 Nov (merged, CI green; teammate review open) | 5 | [#32](https://github.com/SebastianoDruda/weekwise-agile/pull/32), `assignments.integration.test.ts`, `tests/e2e/assignments.e2e.ts` |
+| US-05 See approaching deadlines | 3 | Accepted 15 Nov (merged, CI green; teammate review open) | 3 | [#33](https://github.com/SebastianoDruda/weekwise-agile/pull/33), `deadlines.test.ts`, `tests/e2e/deadlines.e2e.ts` |
 | **Total** | **16** | All five accepted | **16** | |
 
 Forecast and actual match: **16 of 16 SP** were completed, all on 15 November, four days into the
