@@ -29,6 +29,8 @@ imports, and a public directory of people or opportunities. See the
 
 ## Release roadmap
 
+Timeline view: [docs/plans/roadmap.md](docs/plans/roadmap.md).
+
 | Release | Sprint | Dates | Sprint Goal | Stories | Story Points | Status |
 |---|---|---|---|---|---:|---|
 | `v0.1.0` — Usable Foundation | Sprint 1 | 11–25 Nov 2026 | Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface. | US-01 – US-05 | 16 (agreed) | 16 SP Done; released 15 Nov |
@@ -48,7 +50,7 @@ published once its increment is accepted ([release process](docs/agile/release-p
 | Live Product Backlog (single source of truth) | [GitHub Project — Weekwise \| Agile Development](https://github.com/users/SebastianoDruda/projects/4) and [Issues](https://github.com/SebastianoDruda/weekwise-agile/issues) |
 | Product Vision (living document) | [docs/product/product-vision.md](docs/product/product-vision.md) |
 | Backlog baseline as delivered (snapshot) | [docs/product/backlog-baseline.md](docs/product/backlog-baseline.md) |
-| Release plans | [docs/plans/](docs/plans/) |
+| Roadmap (timeline) and release plans | [docs/plans/roadmap.md](docs/plans/roadmap.md), [docs/plans/](docs/plans/) |
 | Team agreements, Definition of Done, Sprint Goals | [docs/agile/](docs/agile/) |
 | Sprint records (Sprint Backlog, meeting log, report) | [docs/sprints/](docs/sprints/README.md) |
 | Architecture notes, decisions and best-practices review | [docs/architecture/](docs/architecture/README.md) |
