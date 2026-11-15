@@ -4,10 +4,10 @@ University project for planning academic work and lightweight student collaborat
 iteratively across three Scrum Sprints.
 
 > **Status: Sprint 1 (11–25 November 2026).** Planned on 15 November; the whole Sprint 1 increment
-> (US-01 – US-05, 16 SP) is implemented and merged into `main`, and CI is green.
-> [What works today](#what-works-today) lists exactly what runs. The stories are not counted as Done
-> yet: the [Definition of Done](docs/agile/definition-of-done.md) also requires a teammate review and
-> acceptance in the Sprint Review. No release has been published yet; `v0.1.0` follows the Review.
+> (US-01 – US-05, 16 SP) is merged into `main`, CI is green and the stories were accepted on
+> 15 November. [What works today](#what-works-today) lists exactly what runs. Still to come in
+> Sprint 1: teammate reviews, student feedback, the Sprint Review and the Retrospective. Release
+> `v0.1.0` is published after the Sprint Review.
 
 ## Proposed product
 
@@ -31,7 +31,7 @@ imports, and a public directory of people or opportunities. See the
 
 | Release | Sprint | Dates | Sprint Goal | Stories | Story Points | Status |
 |---|---|---|---|---|---:|---|
-| `v0.1.0` — Usable Foundation | Sprint 1 | 11–25 Nov 2026 | Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface. | US-01 – US-05 | 16 (agreed) | Implemented and merged; review and Sprint Review pending |
+| `v0.1.0` — Usable Foundation | Sprint 1 | 11–25 Nov 2026 | Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface. | US-01 – US-05 | 16 (agreed) | 16 SP Done (accepted 15 Nov); Sprint Review pending |
 | `v0.2.2` — Academic Planning | Sprint 2 | to be confirmed | Students can turn assignments into smaller tasks, place work in their week, and recognize when the plan is too full. | US-06 – US-12 | 24 (forecast) | Forecast |
 | `v1.0.0` — Weekwise MVP | Sprint 3 | to be confirmed | Students can invite classmates to study, keep a simple list of opportunities, and receive explained suggestions for their next task. | US-13 – US-17 (+ US-18 candidate) | 16 (+5) | Forecast |
 
