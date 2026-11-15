@@ -38,5 +38,59 @@ export default defineConfig(
       // Every button states its type, so a button never submits a form by accident.
       'svelte/button-has-type': 'error'
     }
+  },
+  // Layer rules (docs/architecture/adr/0002-code-organisation.md): domain → nothing,
+  // server → domain, ui → domain. Routes may use every layer.
+  {
+    files: ['src/lib/domain/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '^(#lib/(server|ui)/|\\.\\./(server|ui)/)',
+              message: 'src/lib/domain must not depend on the server or ui layers.'
+            },
+            {
+              regex: '^(\\$app/|@sveltejs/|svelte(/|$)|node:)',
+              message: 'src/lib/domain holds pure rules: no framework, browser or Node.js APIs.'
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    files: ['src/lib/server/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '^(#lib/ui/|\\.\\./ui/)',
+              message: 'src/lib/server must not depend on the ui layer.'
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    files: ['src/lib/ui/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '^(#lib/server/|(\\.\\./)+server/)',
+              message: 'src/lib/ui must not depend on the server layer; load data in routes.'
+            }
+          ]
+        }
+      ]
+    }
   }
 );
