@@ -1,5 +1,5 @@
 import { validateCourseName } from '../domain/courses.ts';
-import type { Course } from '../types.ts';
+import type { Course } from '../domain/types.ts';
 import { transaction, type Database } from './database.ts';
 
 interface CourseRow {

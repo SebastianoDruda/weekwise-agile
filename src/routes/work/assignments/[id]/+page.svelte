@@ -1,10 +1,10 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
-  import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
-  import DeadlineStatus from '#lib/components/DeadlineStatus.svelte';
-  import Notice from '#lib/components/Notice.svelte';
-  import PageHeader from '#lib/components/PageHeader.svelte';
-  import SampleBadge from '#lib/components/SampleBadge.svelte';
+  import Breadcrumbs from '#lib/ui/components/Breadcrumbs.svelte';
+  import DeadlineStatus from '#lib/ui/components/DeadlineStatus.svelte';
+  import Notice from '#lib/ui/components/Notice.svelte';
+  import PageHeader from '#lib/ui/components/PageHeader.svelte';
+  import SampleBadge from '#lib/ui/components/SampleBadge.svelte';
   import { formatDate } from '#lib/domain/dates.ts';
   import { formatEffort } from '#lib/domain/effort.ts';
   import type { PageProps } from './$types';

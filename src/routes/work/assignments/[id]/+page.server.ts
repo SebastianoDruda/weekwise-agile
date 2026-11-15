@@ -3,7 +3,7 @@ import { todayIso } from '#lib/domain/dates.ts';
 import { getAssignment } from '#lib/server/assignments.ts';
 import { getDatabase } from '#lib/server/database.ts';
 import { idParam } from '#lib/server/params.ts';
-import { noticeFrom } from '#lib/notices.ts';
+import { noticeFrom } from '#lib/ui/notices.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ params, url }) => {

@@ -1,15 +1,15 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
   import { resolve } from '$app/paths';
-  import EmptyState from '#lib/components/EmptyState.svelte';
-  import Notice from '#lib/components/Notice.svelte';
-  import PageHeader from '#lib/components/PageHeader.svelte';
-  import SampleBadge from '#lib/components/SampleBadge.svelte';
-  import TextField from '#lib/components/TextField.svelte';
+  import EmptyState from '#lib/ui/components/EmptyState.svelte';
+  import Notice from '#lib/ui/components/Notice.svelte';
+  import PageHeader from '#lib/ui/components/PageHeader.svelte';
+  import SampleBadge from '#lib/ui/components/SampleBadge.svelte';
+  import TextField from '#lib/ui/components/TextField.svelte';
   import { COURSE_NAME_MAX_LENGTH } from '#lib/domain/courses.ts';
   import { formatDate } from '#lib/domain/dates.ts';
   import { formatEffort } from '#lib/domain/effort.ts';
-  import { enhanceWithFocus } from '#lib/forms.ts';
+  import { enhanceWithFocus } from '#lib/ui/forms.ts';
   import type { PageProps } from './$types';
 
   let { data, form }: PageProps = $props();
