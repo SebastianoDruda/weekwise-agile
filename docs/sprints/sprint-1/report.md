@@ -94,7 +94,7 @@ menu drawer on small ones, a light palette with the brand red, Inter Tight and o
 page ([design notes](../../design/README.md)). Released as
 [`v0.1.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0) on 15 November 2026.
 
-How to run it: [README — Local setup](../../../README.md#local-setup). Walkthrough:
+How to run it: [README — Getting started](../../../README.md#getting-started). Walkthrough:
 [demo script](demo-script.md).
 
 Evidence:
