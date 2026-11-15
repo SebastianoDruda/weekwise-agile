@@ -21,12 +21,14 @@
 
 <style>
   .deadline-status {
-    display: inline-block;
-    padding: 0 0.5rem;
-    border: 1px solid var(--color-border);
+    display: inline-flex;
+    align-items: center;
+    padding: 2px var(--ww-space-2);
+    border: 1px solid var(--ww-border);
     border-radius: 999px;
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     font-weight: 600;
+    line-height: 1.4;
     white-space: nowrap;
   }
 
@@ -34,20 +36,21 @@
     margin-right: 0.3em;
   }
 
+  /* Overdue is a scheduling state, not an application error: warning (amber), not red. */
   .deadline-status--overdue {
-    border-color: var(--color-danger);
-    background: var(--color-danger-surface);
-    color: #8f1c13;
+    border-color: #e8c27a;
+    background: var(--ww-warning-tint);
+    color: var(--ww-warning);
   }
 
   .deadline-status--due-today {
-    border-color: #8a6d00;
-    background: var(--color-warning-surface);
-    color: #5c4700;
+    border-color: #b6ccf5;
+    background: var(--ww-info-tint);
+    color: var(--ww-info);
   }
 
   .deadline-status--upcoming {
-    background: var(--color-surface-muted);
-    color: var(--color-text);
+    background: var(--ww-surface-muted);
+    color: var(--ww-text-muted);
   }
 </style>

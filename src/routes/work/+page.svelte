@@ -3,6 +3,7 @@
   import { resolve } from '$app/paths';
   import EmptyState from '#lib/components/EmptyState.svelte';
   import Notice from '#lib/components/Notice.svelte';
+  import PageHeader from '#lib/components/PageHeader.svelte';
   import SampleBadge from '#lib/components/SampleBadge.svelte';
   import TextField from '#lib/components/TextField.svelte';
   import { COURSE_NAME_MAX_LENGTH } from '#lib/domain/courses.ts';
@@ -33,8 +34,13 @@
   <title>My Work · Weekwise</title>
 </svelte:head>
 
-<h1>My Work</h1>
-<p class="lead">Your courses and the assignments that belong to them.</p>
+<PageHeader title="My Work" description="Your courses and the assignments that belong to them.">
+  {#snippet actions()}
+    {#if data.activeCourses.length > 0}
+      <a class="button-primary" href={resolve('/work/assignments/new')}>Add assignment</a>
+    {/if}
+  {/snippet}
+</PageHeader>
 
 <Notice message={data.notice} />
 
@@ -53,12 +59,7 @@
 {/if}
 
 <section aria-labelledby="assignments-heading">
-  <div class="section-header section-header--first">
-    <h2 id="assignments-heading">Assignments</h2>
-    {#if data.activeCourses.length > 0}
-      <a class="button-primary" href={resolve('/work/assignments/new')}>Add assignment</a>
-    {/if}
-  </div>
+  <h2 id="assignments-heading" class="first-heading">Assignments</h2>
 
   {#if data.assignments.length === 0}
     <EmptyState title="No assignments yet" level={3}>
@@ -69,7 +70,7 @@
       {/if}
     </EmptyState>
   {:else}
-    <ul class="assignment-list" aria-labelledby="assignments-heading">
+    <ul class="assignment-list card" aria-labelledby="assignments-heading">
       {#each data.assignments as assignment (assignment.id)}
         <li>
           <a
@@ -142,7 +143,7 @@
       </EmptyState>
     {/if}
   {:else}
-    <ul class="course-list" aria-labelledby="courses-heading">
+    <ul class="course-list card" aria-labelledby="courses-heading">
       {#each data.activeCourses as course (course.id)}
         {@const renameFailed = failedFor('rename', course.id)}
         <li class="course-row">
@@ -198,7 +199,7 @@
       Archived courses are kept together with everything that belongs to them. Restore a course to
       use it again.
     </p>
-    <ul class="course-list" aria-labelledby="archived-heading">
+    <ul class="course-list card" aria-labelledby="archived-heading">
       {#each data.archivedCourses as course (course.id)}
         {@const restoreFailed = failedFor('restore', course.id)}
         <li class="course-row">
@@ -234,12 +235,12 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem 1rem;
-    margin-bottom: 1.5rem;
-    padding: 0.75rem 1rem;
-    border: 1px solid #8a6d00;
-    border-radius: var(--radius);
-    background: var(--color-warning-surface);
+    gap: var(--ww-space-2) var(--ww-space-4);
+    margin-bottom: var(--ww-space-6);
+    padding: var(--ww-space-3) var(--ww-space-4);
+    border: 1px solid #b6ccf5;
+    border-radius: var(--ww-radius-md);
+    background: var(--ww-info-tint);
   }
 
   .sample-info p {
@@ -250,9 +251,9 @@
   .row-error {
     margin: 0 0 1rem;
     padding: 0.75rem 1rem;
-    border-left: 4px solid var(--color-danger);
-    border-radius: var(--radius);
-    background: var(--color-danger-surface);
+    border-left: 4px solid var(--ww-error);
+    border-radius: var(--ww-radius-lg);
+    background: var(--ww-error-tint);
     font-weight: 600;
   }
 
@@ -263,7 +264,7 @@
 
   .section-hint {
     margin: 0 0 1rem;
-    color: var(--color-text-muted);
+    color: var(--ww-text-muted);
     max-width: 60ch;
   }
 
@@ -271,9 +272,6 @@
     list-style: none;
     margin: 0;
     padding: 0;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    background: var(--color-surface);
   }
 
   .course-row {
@@ -286,7 +284,7 @@
   }
 
   .course-row + .course-row {
-    border-top: 1px solid var(--color-border);
+    border-top: 1px solid var(--ww-border);
   }
 
   .course-row__name {
@@ -300,32 +298,20 @@
 
   .course-count {
     display: block;
-    color: var(--color-text-muted);
+    color: var(--ww-text-muted);
     font-size: 0.9375rem;
   }
 
-  .section-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
-    margin: 2rem 0 0.75rem;
-  }
-
-  .section-header h2 {
-    margin: 0;
-  }
-
-  .section-header--first {
+  .first-heading {
     margin-top: 0;
   }
 
   .add-course {
-    margin-bottom: 1.5rem;
-    padding: 1rem;
-    border-radius: var(--radius);
-    background: var(--color-surface-muted);
+    margin-bottom: var(--ww-space-6);
+    padding: var(--ww-space-4);
+    border: 1px solid var(--ww-border);
+    border-radius: var(--ww-radius-lg);
+    background: var(--ww-surface);
   }
 
   .add-course h3 {
@@ -337,9 +323,6 @@
     list-style: none;
     margin: 0;
     padding: 0;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    background: var(--color-surface);
   }
 
   .assignment-list li {
@@ -347,12 +330,19 @@
   }
 
   .assignment-list li + li {
-    border-top: 1px solid var(--color-border);
+    border-top: 1px solid var(--ww-border);
   }
 
   .assignment-title {
+    color: var(--ww-text);
     font-weight: 600;
+    text-decoration: none;
     overflow-wrap: anywhere;
+  }
+
+  .assignment-title:hover {
+    color: var(--ww-brand-hover);
+    text-decoration: underline;
   }
 
   .assignment-meta {
@@ -360,7 +350,7 @@
     flex-wrap: wrap;
     gap: 0.25rem 1.25rem;
     margin: 0.25rem 0 0;
-    color: var(--color-text-muted);
+    color: var(--ww-text-muted);
     font-size: 0.9375rem;
   }
 
@@ -408,7 +398,7 @@
   .rename-form {
     margin-top: 0.75rem;
     padding: 1rem;
-    border-radius: var(--radius);
-    background: var(--color-surface-muted);
+    border-radius: var(--ww-radius-lg);
+    background: var(--ww-surface-muted);
   }
 </style>

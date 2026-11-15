@@ -24,25 +24,31 @@
 
 <style>
   .error-summary {
-    margin: 0 0 1.5rem;
-    padding: 1rem 1.25rem;
-    border: 3px solid var(--color-danger);
-    border-radius: var(--radius);
-    background: var(--color-surface);
+    margin: 0 0 var(--ww-space-6);
+    padding: var(--ww-space-4) var(--ww-space-5);
+    border: 2px solid var(--ww-error);
+    border-radius: var(--ww-radius-lg);
+    background: var(--ww-surface);
   }
 
   h2 {
-    margin: 0 0 0.5rem;
-    font-size: 1.125rem;
+    margin: 0 0 var(--ww-space-2);
+    font-size: 1.0625rem;
   }
 
   ul {
     margin: 0;
-    padding-left: 1.25rem;
+    padding-left: var(--ww-space-5);
+    display: grid;
+    gap: var(--ww-space-1);
   }
 
+  /* Each link is at least 24 px high (WCAG 2.2 target size). */
   a {
-    color: var(--color-danger);
+    display: inline-block;
+    min-height: 24px;
+    padding: 2px 0;
+    color: var(--ww-error);
     font-weight: 600;
   }
 </style>
