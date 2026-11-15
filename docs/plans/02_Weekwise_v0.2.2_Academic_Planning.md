@@ -59,6 +59,8 @@ Building on the course and assignment foundation, a student can break an assignm
 
 **US-10 — Spot overloaded days (3 SP).** As a student, I want to see when planned work exceeds my availability so that I can adjust my plan. **Acceptance:** Daily totals are compared with capacity; 20 hours planned versus 12 available shows 8 hours over; changes recalculate the warning.
 
+> **Refinement question (raised 2026-11-15, not a change):** the acceptance criterion compares *daily* totals, but 20 planned hours in a single day is an unusual example. Before Sprint 2 Planning, confirm whether the example describes one day or a whole week, and record any clarification in the issue and in the backlog refinement log. The Delivery 02 wording stays unchanged until the team decides.
+
 **US-11 — Understand basic priorities (3 SP).** As a student, I want a clear order of unfinished tasks so that I can decide what to do next. **Acceptance:** Upcoming and overdue tasks are ranked using visible rules; ties are consistent; no task is changed or completed automatically.
 
 **US-12 — Protect my saved work (3 SP).** As a student, I want to back up and restore my information so that I do not lose my study plan. **Acceptance:** A backup can be exported; restore requires confirmation; invalid or incompatible data never overwrites current records.
