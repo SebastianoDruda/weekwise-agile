@@ -28,7 +28,9 @@
   <label class="field__label" for={id}>{label}</label>
   {#if hint}<p class="field__hint" id={`${id}-hint`}>{hint}</p>{/if}
   {#if error}
-    <p class="field__error" id={`${id}-error`}><span aria-hidden="true">⚠</span> {error}</p>
+    <p class="field__error" id={`${id}-error`}>
+      <span class="field__icon" aria-hidden="true">⚠</span>{error}
+    </p>
   {/if}
   <select
     class="field__control"

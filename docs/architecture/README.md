@@ -14,12 +14,12 @@ This file describes the architecture that is **actually implemented**. The stack
 
 | Path | Responsibility |
 |---|---|
-| `src/routes/` | SvelteKit pages: Overview (`/`), My Work (`/work`), Planner (`/planner`), error page. |
+| `src/routes/` | SvelteKit pages: Overview with deadlines (`/`), My Work (`/work`), assignments (`/work/assignments/…`), sample data removal, Planner placeholder (`/planner`), error page. |
 | `src/routes/+layout.svelte` | App shell: skip link, header, main navigation, `<main>` landmark. |
 | `src/lib/navigation.ts` | Main sections and the rule that marks the current section (pure, unit tested). |
 | `src/lib/components/` | Reusable UI components (for example the empty state). |
 | `src/app.css` | Global design tokens, typography and the shared focus style. |
-| `src/lib/domain/` | Pure domain rules without framework or database imports (for example course name validation), unit tested. |
+| `src/lib/domain/` | Pure domain rules without framework or database imports, unit tested: course names, assignments, dates, effort, deadline status and ordering. Pages and server code reuse them, so every screen derives the same result. |
 | `src/lib/forms.ts`, `src/lib/components/TextField.svelte` | Form conventions: labeled fields with hints, server errors linked via `aria-describedby`, focus moved to the first invalid field, forms cleared after success. |
 | `src/lib/types.ts` | Domain types shared by server and UI (for example `Course`). |
 | `src/lib/notices.ts` | Allow-listed confirmation messages shown after Post/Redirect/Get actions. |

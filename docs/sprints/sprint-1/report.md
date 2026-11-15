@@ -21,7 +21,7 @@
 | Meeting log | [meeting-log.md](meeting-log.md) |
 | Pull requests of the Sprint | <https://github.com/SebastianoDruda/weekwise-agile/pulls?q=is%3Apr+milestone%3A%22v0.1.0+%E2%80%94+Usable+Foundation%22> |
 | Definition of Done | [definition-of-done.md](../../agile/definition-of-done.md) |
-| Demonstration (recording or demo script) | *To be completed by the team* |
+| Demonstration | [demo-script.md](demo-script.md); recording: *to be added by the team* |
 
 ## 1. Sprint Goal and Sprint Backlog
 
