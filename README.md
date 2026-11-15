@@ -13,7 +13,7 @@ manageable work.**
 [![Repository checks](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/repository-checks.yml/badge.svg)](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/repository-checks.yml)
 
 [Getting started](#getting-started) · [Features](#features) · [Roadmap](docs/plans/roadmap.md) ·
-[Task board](https://github.com/users/SebastianoDruda/projects/4) · [Contributing](CONTRIBUTING.md)
+[Task board](https://github.com/users/SebastianoDruda/projects/4) · [Contributing](.github/CONTRIBUTING.md)
 
 </div>
 
@@ -317,7 +317,7 @@ history, pull requests and reviews on GitHub are the primary evidence.
 
 ## Contributing
 
-Contributions follow the process in [CONTRIBUTING.md](CONTRIBUTING.md): work starts from an Issue on
+Contributions follow the process in [CONTRIBUTING.md](.github/CONTRIBUTING.md): work starts from an Issue on
 the board, happens on a short-lived branch, and reaches `main` through a reviewed pull request with
 green checks. Bugs, stories and research questions are proposed through the
 [issue forms](https://github.com/SebastianoDruda/weekwise-agile/issues/new/choose).
