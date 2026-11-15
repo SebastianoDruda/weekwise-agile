@@ -39,7 +39,7 @@ The version-1.0.0 goal is a **complete local MVP**, not a public social platform
 | US-14 | Share an invitation | P1 | 2 | US-13 | Connect |
 | US-15 | Save useful opportunities | P1 | 3 | US-02 | Connect |
 | US-16 | Find relevant saved opportunities | P1 | 3 | US-15 | Connect |
-| US-17 | Get an explained suggestion | P1 | 5 | US-10, US-11 | Planning / Guidance |
+| US-17 | Get an explained suggestion | P1 | 5 | US-10, US-11 | Planning |
 | | **Proposed focus total** | | **16** | | |
 
 **US-13 — Draft a study invitation (3 SP).** As a student, I want to prepare an invitation so that I can ask classmates to study together. **Acceptance:** An invitation can start from an assignment or a topic; date, place and message are editable; drafts can be saved locally.
@@ -111,7 +111,7 @@ Tasks may be split further once developers inspect the code, but the official st
 
 - [ ] PR checks perform reproducible install, static/type checks, lint, unit/integration tests, build and relevant E2E.
 - [ ] Test invitation save/copy/share fallback, opportunity validation/filtering, deterministic recommendation rules and missed-data cases.
-- [ ] Test migration from existing local data and full regression across R1/R2 planning flows.
+- [ ] Test migration from existing local data and full regression across the `v0.1.0` and `v0.2.2` planning flows.
 - [ ] Run automated accessibility checks and practical keyboard/mobile checks; automated WCAG checks are evidence, not a claim of full certification.
 - [ ] Release workflow runs only after a reviewed version tag and required checks pass; publish documentation/artifacts as the team has actually prepared them.
 - [ ] Keep `main` stable with small PRs, authentic review and no secrets. Don't publish a passing status for missing tests.

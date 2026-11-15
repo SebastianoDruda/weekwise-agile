@@ -36,14 +36,16 @@ Building on the course and assignment foundation, a student can break an assignm
 
 | ID | User story | Priority | SP | Dependencies | Area |
 |---|---|---|---:|---|---|
-| US-06 | Break down an assignment | P0 | 5 | US-04 | Task Management |
-| US-07 | See task progress | P0 | 2 | US-06 | Task Management |
+| US-06 | Break down an assignment | P0 | 5 | US-04 | Academic Work |
+| US-07 | See task progress | P0 | 2 | US-06 | Academic Work |
 | US-08 | Set available study time | P0 | 3 | US-02 | Planning |
 | US-09 | Plan tasks for the week | P0 | 5 | US-06, US-08 | Planning |
 | US-10 | Spot overloaded days | P0 | 3 | US-08, US-09 | Planning |
 | US-11 | Understand basic priorities | P1 | 3 | US-05, US-06 | Planning |
-| US-12 | Protect my saved work | P1 | 3 | US-02 | Foundation / Reliability |
+| US-12 | Protect my saved work | P1 | 3 | US-02 | Foundation |
 | | **Initial total** | | **24** | | |
+
+*Area* uses the values of the GitHub Project's *Area* field. US-06 and US-07 belong to epic EP-03 *Task Management*; US-12 belongs to EP-01 *Application Foundation & Experience*.
 
 ### User story descriptions and acceptance criteria
 
@@ -56,6 +58,8 @@ Building on the course and assignment foundation, a student can break an assignm
 **US-09 — Plan tasks for the week (5 SP).** As a student, I want to place tasks on specific days so that I have a realistic weekly plan. **Acceptance:** A task can be planned for a date and duration; changes update the week; planned hours are saved and validated.
 
 **US-10 — Spot overloaded days (3 SP).** As a student, I want to see when planned work exceeds my availability so that I can adjust my plan. **Acceptance:** Daily totals are compared with capacity; 20 hours planned versus 12 available shows 8 hours over; changes recalculate the warning.
+
+> **Refinement question (raised 2026-11-15, not a change):** the acceptance criterion compares *daily* totals, but 20 planned hours in a single day is an unusual example. Before Sprint 2 Planning, confirm whether the example describes one day or a whole week, and record any clarification in the issue and in the backlog refinement log. The Delivery 02 wording stays unchanged until the team decides.
 
 **US-11 — Understand basic priorities (3 SP).** As a student, I want a clear order of unfinished tasks so that I can decide what to do next. **Acceptance:** Upcoming and overdue tasks are ranked using visible rules; ties are consistent; no task is changed or completed automatically.
 
@@ -78,7 +82,7 @@ These tracks may run in parallel where dependencies allow. Integrate frequently 
 - [ ] Keep date-only planning data unambiguous and handle timezone boundaries consistently.
 - [ ] Distinguish missing/unknown estimates and capacity from numeric zero in data, calculations and UI.
 - [ ] Use deterministic calculations for progress, planned effort, available effort, overload and basic priority ordering.
-- [ ] Use safe migrations and transaction boundaries for multi-record changes; retain R1 data.
+- [ ] Use safe migrations and transaction boundaries for multi-record changes; retain the data created with `v0.1.0`.
 - [ ] Record an Architecture Decision Record only for meaningful tradeoffs (e.g., allocation model or backup format), not every routine decision.
 
 **Human-Computer Interaction**
@@ -111,7 +115,7 @@ Follow the shared `docs/agile/definition-of-done.md` from v0.1.0. For this incre
 - [ ] Selected stories satisfy their testable acceptance criteria, with actual test evidence.
 - [ ] Task and weekly planning workflows operate against persisted records.
 - [ ] Overload calculations and warnings behave correctly for the specified scenario and edge cases.
-- [ ] No data loss or regressions in R1 course, assignment or deadline functionality.
+- [ ] No data loss or regressions in the `v0.1.0` course, assignment or deadline functionality.
 - [ ] Main PRs have traceable Issues, focused real commits, teammate review and passing required CI where supported.
 - [ ] Basic keyboard, narrow-screen, form error and warning behavior have been checked.
 - [ ] README, user/demo guide and architecture notes are accurate and updated.

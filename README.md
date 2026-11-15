@@ -3,7 +3,7 @@
 University project for planning academic work and lightweight student collaboration, developed
 iteratively across three Scrum Sprints.
 
-> **Status: planning baseline.** No application code exists yet and Sprint 1 has not started.
+> **Status: Sprint 1 in progress (11–25 November 2026).** No application code has been merged yet.
 > Everything below describes the *proposed* product and the team's working setup, not implemented
 > features. This README will describe what actually works as soon as something does.
 
@@ -45,6 +45,7 @@ forecasts. US-19 and US-20 stay in the Product Backlog as optional items. No rel
 | Backlog baseline as delivered (snapshot) | [docs/product/backlog-baseline.md](docs/product/backlog-baseline.md) |
 | Release plans | [docs/plans/](docs/plans/) |
 | Team agreements, Definition of Done, Sprint Goals | [docs/agile/](docs/agile/) |
+| Sprint records (Sprint Backlog, meeting log, report) | [docs/sprints/](docs/sprints/README.md) |
 | Architecture notes and decisions | [docs/architecture/](docs/architecture/README.md) |
 | Original course deliveries (PDF) | [docs/deliveries/](docs/deliveries/README.md) |
 
