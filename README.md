@@ -345,6 +345,6 @@ No license has been chosen yet; until the team decides, all rights are reserved 
 
 Weekwise uses the [Inter Tight](https://github.com/rsms/inter) typeface (SIL Open Font License 1.1) and
 icons from [Lucide](https://lucide.dev) (ISC License). It was created for the course *Agile Practices and
-Processes* at the Free University of Bozen-Bolzano. The earlier prototype repository
-`SebastianoDruda/weekwise` is kept as a historical reference only; its issues and code are not part of
-this project.
+Processes* at the Free University of Bozen-Bolzano. An earlier, separate prototype repository
+(`SebastianoDruda/weekwise`) was retired and deleted on 16 November 2026; none of its code or issues
+are part of this project.
