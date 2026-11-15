@@ -23,4 +23,4 @@ Name files `NNNN-short-title.md` (for example `0001-technology-stack.md`) and us
 
 | ADR | Title | Status |
 |---|---|---|
-| [0001](0001-technology-stack.md) | Technology stack | Proposed |
+| [0001](0001-technology-stack.md) | Technology stack | Accepted |

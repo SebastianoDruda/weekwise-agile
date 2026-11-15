@@ -1,8 +1,9 @@
 # 0001 — Technology stack
 
-- Status: proposed (to be accepted or changed by the whole team at Sprint 1 Planning)
+- Status: accepted (Sprint 1 Planning, 2026-11-15)
 - Date: 2026-11-15
-- Deciders: proposed by Sebastiano Druda; acceptance pending from the team
+- Deciders: Sebastiano Druda, Jacob Wieser, Tom Springer (Prince Kennedy and Mikias Eyob Woldetsadik
+  to confirm)
 
 ## Context
 
@@ -25,7 +26,7 @@ Options considered:
 
 ## Decision
 
-Proposed: option 1.
+Option 1.
 
 | Concern | Choice |
 |---|---|
@@ -47,5 +48,4 @@ Database access stays in server-only modules.
   enhancement), which helps keyboard and assistive-technology users.
 - The local database file lives in the git-ignored `data/` folder; tests use temporary files.
 - The draft CI and E2E workflows can be activated with the real npm scripts.
-- If the team rejects this proposal, the ADR is marked *superseded* and the scaffold is replaced before
-  more stories are built on it.
+- Changing the stack later requires a new ADR that supersedes this one.
