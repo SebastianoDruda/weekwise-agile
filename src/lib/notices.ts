@@ -7,7 +7,12 @@ export const notices = {
   'sample-loaded': 'Sample data loaded. These courses are fictional examples marked "Sample".',
   'sample-refused':
     'Sample data was not loaded because you already have saved information. Nothing was changed.',
-  'sample-removed': 'Sample data removed. Your own information was not changed.'
+  'sample-removed': 'Sample data removed. Your own information was not changed.',
+  'course-added': 'Course added.',
+  'course-renamed': 'Course renamed.',
+  'course-archived':
+    'Course archived. Nothing was deleted: you can find it under “Archived courses” and restore it.',
+  'course-restored': 'Course restored.'
 } as const;
 
 export type NoticeKey = keyof typeof notices;
