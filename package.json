@@ -24,7 +24,8 @@
     "test:unit": "vitest run --project unit",
     "test:e2e": "npm run build && playwright test",
     "test": "npm run test:unit && npm run test:integration && npm run test:e2e",
-    "test:integration": "vitest run --project integration"
+    "test:integration": "vitest run --project integration",
+    "demo": "npm run build && npm start"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
