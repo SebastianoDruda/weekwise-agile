@@ -1,0 +1,175 @@
+import { expect, test, type Page } from '@playwright/test';
+import { expectNoAccessibilityViolations } from './support/accessibility.ts';
+import { addCourse, uniqueName } from './support/data.ts';
+
+async function fillAssignment(
+  page: Page,
+  values: { title: string; course?: string; dueDate: string; effort?: string; notes?: string }
+) {
+  await page.getByLabel('Title').fill(values.title);
+  if (values.course)
+    await page.getByLabel('Course', { exact: true }).selectOption({ label: values.course });
+  await page.getByLabel('Due date').fill(values.dueDate);
+  await page.getByLabel(/Estimated effort/).fill(values.effort ?? '');
+  await page.getByLabel(/Notes/).fill(values.notes ?? '');
+}
+
+function detail(page: Page, term: string) {
+  return page.locator('dl.details div').filter({ has: page.getByText(term, { exact: true }) });
+}
+
+test.describe('US-04 Track assignments', () => {
+  test('an assignment with title, course and due date can be added and opened', async ({
+    page
+  }, testInfo) => {
+    const course = uniqueName('Agile', testInfo);
+    const title = uniqueName('Sprint report', testInfo);
+    await addCourse(page, course);
+
+    await page.getByRole('link', { name: 'Add assignment', exact: true }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Add an assignment' })).toBeVisible();
+    await fillAssignment(page, { title, course, dueDate: '2026-11-30', effort: '2,5' });
+    await page.getByRole('button', { name: 'Add assignment' }).click();
+
+    await expect(page.getByRole('status')).toContainText('Assignment added.');
+    await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
+    await expect(detail(page, 'Course')).toContainText(course);
+    await expect(detail(page, 'Due date')).toContainText('Monday, 30 November 2026');
+    await expect(detail(page, 'Estimated effort')).toContainText('2 h 30 min');
+    await expectNoAccessibilityViolations(page);
+
+    await page.reload();
+    await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
+  });
+
+  test('an empty effort is shown as "Not estimated", never as zero', async ({ page }, testInfo) => {
+    const course = uniqueName('Statistics', testInfo);
+    const title = uniqueName('Exercise sheet', testInfo);
+    await addCourse(page, course);
+    await page.goto('/work/assignments/new');
+    await fillAssignment(page, { title, course, dueDate: '2026-12-02' });
+    await page.getByRole('button', { name: 'Add assignment' }).click();
+
+    await expect(detail(page, 'Estimated effort')).toHaveText(/Not estimated/);
+  });
+
+  test('missing fields are listed in an error summary and the input is kept', async ({
+    page
+  }, testInfo) => {
+    const course = uniqueName('Databases', testInfo);
+    await addCourse(page, course);
+    await page.goto('/work/assignments/new');
+    await page.getByLabel(/Notes/).fill('Remember the ER diagram.');
+    await page.getByRole('button', { name: 'Add assignment' }).click();
+
+    const summary = page.locator('[data-error-summary]');
+    await expect(summary).toBeFocused();
+    await expect(summary.getByRole('heading')).toHaveText('There are 3 problems');
+    await expect(summary.getByRole('link')).toHaveText([
+      'Enter a title.',
+      'Choose a course.',
+      'Enter a due date.'
+    ]);
+    await expect(page.getByLabel('Title')).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.getByLabel(/Notes/)).toHaveValue('Remember the ER diagram.');
+    await expect(page).toHaveTitle(/^Error: /);
+    await expectNoAccessibilityViolations(page);
+
+    await summary.getByRole('link', { name: 'Enter a title.' }).click();
+    await expect(page.getByLabel('Title')).toBeFocused();
+  });
+
+  test('a zero effort is rejected with a hint to leave it empty', async ({ page }, testInfo) => {
+    const course = uniqueName('Algorithms', testInfo);
+    await addCourse(page, course);
+    await page.goto('/work/assignments/new');
+    await fillAssignment(page, {
+      title: uniqueName('Proof', testInfo),
+      course,
+      dueDate: '2026-12-10',
+      effort: '0'
+    });
+    await page.getByRole('button', { name: 'Add assignment' }).click();
+    await expect(page.getByLabel(/Estimated effort/)).toHaveAccessibleDescription(
+      /Leave it empty if you do not know yet/
+    );
+  });
+
+  test('an assignment can be edited, including clearing its effort', async ({ page }, testInfo) => {
+    const course = uniqueName('HCI', testInfo);
+    const title = uniqueName('Prototype', testInfo);
+    await addCourse(page, course);
+    await page.goto('/work/assignments/new');
+    await fillAssignment(page, { title, course, dueDate: '2026-12-01', effort: '4' });
+    await page.getByRole('button', { name: 'Add assignment' }).click();
+
+    await page.getByRole('link', { name: 'Edit assignment' }).click();
+    await expect(page.getByLabel(/Estimated effort/)).toHaveValue('4');
+    await page.getByLabel('Title').fill(`${title} v2`);
+    await page.getByLabel('Due date').fill('2026-12-08');
+    await page.getByLabel(/Estimated effort/).fill('');
+    await page.getByRole('button', { name: 'Save changes' }).click();
+
+    await expect(page.getByRole('status')).toContainText('Changes saved.');
+    await expect(page.getByRole('heading', { level: 1, name: `${title} v2` })).toBeVisible();
+    await expect(detail(page, 'Due date')).toContainText('Tuesday, 8 December 2026');
+    await expect(detail(page, 'Estimated effort')).toContainText('Not estimated');
+  });
+
+  test('Cancel on the edit page leaves the assignment unchanged', async ({ page }, testInfo) => {
+    const course = uniqueName('Ethics', testInfo);
+    const title = uniqueName('Essay', testInfo);
+    await addCourse(page, course);
+    await page.goto('/work/assignments/new');
+    await fillAssignment(page, { title, course, dueDate: '2026-12-03' });
+    await page.getByRole('button', { name: 'Add assignment' }).click();
+
+    await page.getByRole('link', { name: 'Edit assignment' }).click();
+    await page.getByLabel('Title').fill('Something else');
+    await page.getByRole('link', { name: 'Cancel' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
+  });
+
+  test('the course row link preselects its course', async ({ page }, testInfo) => {
+    const course = uniqueName('Networks', testInfo);
+    await addCourse(page, course);
+    await page.getByRole('link', { name: `Add assignment to ${course}` }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Add an assignment' })).toBeVisible();
+    await expect(page.getByLabel('Course', { exact: true })).toHaveValue(/\d+/);
+    await expect(page.getByLabel('Course', { exact: true }).locator('option:checked')).toHaveText(
+      course
+    );
+  });
+
+  test('archiving a course keeps its assignments (US-03)', async ({ page }, testInfo) => {
+    const course = uniqueName('Old course', testInfo);
+    const title = uniqueName('Kept assignment', testInfo);
+    await addCourse(page, course);
+    await page.goto('/work/assignments/new');
+    await fillAssignment(page, { title, course, dueDate: '2026-12-15' });
+    await page.getByRole('button', { name: 'Add assignment' }).click();
+
+    await page.goto('/work');
+    await page.getByRole('button', { name: `Archive ${course}` }).click();
+
+    const archivedRow = page
+      .getByRole('list', { name: 'Archived courses', exact: true })
+      .getByRole('listitem')
+      .filter({ hasText: course });
+    await expect(archivedRow).toContainText('1 assignment kept');
+    const item = page
+      .getByRole('list', { name: 'Assignments', exact: true })
+      .getByRole('listitem')
+      .filter({ hasText: title });
+    await expect(item).toContainText('(archived)');
+    await item.getByRole('link', { name: title }).click();
+    await expect(detail(page, 'Course')).toContainText('(archived course)');
+  });
+
+  test('an unknown assignment shows the not-found page', async ({ page }) => {
+    const response = await page.goto('/work/assignments/999999');
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
+    expect((await page.goto('/work/assignments/abc'))?.status()).toBe(404);
+  });
+});
