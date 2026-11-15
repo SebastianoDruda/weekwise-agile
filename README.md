@@ -3,11 +3,11 @@
 University project for planning academic work and lightweight student collaboration, developed
 iteratively across three Scrum Sprints.
 
-> **Status: Sprint 1 in progress (11–25 November 2026).** The Sprint 1 increment (US-01 – US-05) is
-> implemented and in review; [What works today](#what-works-today) lists exactly what runs. A story
-> counts as Done only after teammate review, merge and the full
-> [Definition of Done](docs/agile/definition-of-done.md). The *Proposed product* section describes
-> the whole MVP, most of which is planned for later Sprints. No release has been published yet.
+> **Status: Sprint 1 (11–25 November 2026).** Planned on 15 November; the whole Sprint 1 increment
+> (US-01 – US-05, 16 SP) is implemented and merged into `main`, and CI is green.
+> [What works today](#what-works-today) lists exactly what runs. The stories are not counted as Done
+> yet: the [Definition of Done](docs/agile/definition-of-done.md) also requires a teammate review and
+> acceptance in the Sprint Review. No release has been published yet; `v0.1.0` follows the Review.
 
 ## Proposed product
 
@@ -27,16 +27,18 @@ Out of scope for the first version: student accounts, live messaging, automatic 
 imports, and a public directory of people or opportunities. See the
 [living Product Vision](docs/product/product-vision.md).
 
-## Release roadmap (forecast)
+## Release roadmap
 
-| Release | Sprint | Proposed Sprint Goal | Stories | Story Points |
-|---|---|---|---|---:|
-| `v0.1.0` — Usable Foundation | Sprint 1 | Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface. | US-01 – US-05 | 16 (proposal) |
-| `v0.2.2` — Academic Planning | Sprint 2 | Students can turn assignments into smaller tasks, place work in their week, and recognize when the plan is too full. | US-06 – US-12 | 24 (forecast) |
-| `v1.0.0` — Weekwise MVP | Sprint 3 | Students can invite classmates to study, keep a simple list of opportunities, and receive explained suggestions for their next task. | US-13 – US-17 (+ US-18 candidate) | 16 (+5) |
+| Release | Sprint | Dates | Sprint Goal | Stories | Story Points | Status |
+|---|---|---|---|---|---:|---|
+| `v0.1.0` — Usable Foundation | Sprint 1 | 11–25 Nov 2026 | Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface. | US-01 – US-05 | 16 (agreed) | Implemented and merged; review and Sprint Review pending |
+| `v0.2.2` — Academic Planning | Sprint 2 | to be confirmed | Students can turn assignments into smaller tasks, place work in their week, and recognize when the plan is too full. | US-06 – US-12 | 24 (forecast) | Forecast |
+| `v1.0.0` — Weekwise MVP | Sprint 3 | to be confirmed | Students can invite classmates to study, keep a simple list of opportunities, and receive explained suggestions for their next task. | US-13 – US-17 (+ US-18 candidate) | 16 (+5) | Forecast |
 
-Only the current Sprint's Goal and selection are agreed, during its Sprint Planning. Sprint 2 and 3 are
-forecasts. US-19 and US-20 stay in the Product Backlog as optional items. No release has been published.
+The Sprint 1 Goal and selection were agreed at Sprint Planning on 15 November 2026
+([record](docs/agile/sprint-goals.md#sprint-1)). Sprint 2 and 3 are forecasts until their Planning.
+US-19 and US-20 stay in the Product Backlog as optional items. Each Sprint ends with one release,
+published after its Sprint Review ([release process](docs/agile/release-process.md)).
 
 ## Where things live
 
@@ -58,7 +60,8 @@ forecasts. US-19 and US-20 stay in the Product Backlog as optional items. No rel
 |---|---|
 | Course | Agile Practices and Processes — MSc in Software Engineering, Free University of Bozen-Bolzano, 2026/2027 |
 | Team | Sebastiano Druda, Jacob Wieser, Tom Springer, Prince Kennedy, Mikias Eyob Woldetsadik (team name: 5Guys) — see [Contributors](#contributors) |
-| Administrator | Sebastiano Druda (project role; Scrum accountabilities are agreed by the team, see [team agreements](docs/agile/team-agreements.md)) |
+| Scrum roles | Scrum Master: Sebastiano Druda (agreed 2026-11-15) · Product Owner: to be agreed · Developers: all members ([team agreements](docs/agile/team-agreements.md)) |
+| Administrator | Sebastiano Druda (repository and tool administration) |
 | Communication | Discord channel for team coordination; GitHub for backlog, Sprints, pull requests and version control |
 
 ## Local setup
@@ -129,17 +132,27 @@ placeholder; there is no backup and restore yet. A guided walkthrough is in the
 
 ## Contributors
 
-| Name | GitHub | Strengths (Delivery 01) |
-|---|---|---|
-| Sebastiano Druda | [@SebastianoDruda](https://github.com/SebastianoDruda) | Design, project management and communication; repository administrator |
-| Jacob Wieser | [@wieserjac](https://github.com/wieserjac) | Database and application logic |
-| Tom Springer | [@tom-spri](https://github.com/tom-spri) | Hardware programming and planning |
-| Prince Kennedy | to be added | Frontend and responsive interfaces |
-| Mikias Eyob Woldetsadik | to be added | Database and backend |
+| Name | GitHub | Role | Strengths (Delivery 01) |
+|---|---|---|---|
+| Sebastiano Druda | [@SebastianoDruda](https://github.com/SebastianoDruda) | Scrum Master, repository administrator, developer | Design, project management and communication |
+| Jacob Wieser | [@wieserjac](https://github.com/wieserjac) | Developer | Database and application logic |
+| Tom Springer | [@tom-spri](https://github.com/tom-spri) | Developer | Hardware programming and planning |
+| Prince Kennedy | to be added | Developer | Frontend and responsive interfaces |
+| Mikias Eyob Woldetsadik | to be added | Developer | Database and backend |
 
-What each member contributed in a Sprint is recorded in that Sprint's report (for Sprint 1:
-[report](docs/sprints/sprint-1/report.md#8-individual-contributions)) and is visible in the commit
-history, pull requests and reviews.
+### Sprint 1 contributions
+
+From the Git history, pull requests, the board and the Planning record (15 November 2026). Each member
+completes their own entry in the [Sprint 1 report](docs/sprints/sprint-1/report.md#8-individual-contributions).
+
+- **Sebastiano Druda** — prepared the Sprint 1 records and facilitated the Sprint Planning; implemented
+  US-01 – US-05 with tests, CI and the release preparation, with AI assistance (see below); maintains
+  the repository and the GitHub Project.
+- **Jacob Wieser** — took part in the Sprint 1 Planning and in accepting the technology stack
+  (ADR 0001); further contributions to be added.
+- **Tom Springer** — took part in the Sprint 1 Planning and in accepting the technology stack
+  (ADR 0001); further contributions to be added.
+- **Prince Kennedy**, **Mikias Eyob Woldetsadik** — to be added.
 
 ## Contributing
 
@@ -159,7 +172,9 @@ authors.
 
 ## AI assistance
 
-The initial repository scaffolding (folder structure, templates, workflow drafts and the import of the
-Delivery 02 backlog into Issues) was prepared with an AI assistant (Claude Code) at the Administrator's
-request. Commits made with AI assistance carry a `Co-Authored-By` trailer. Team members follow the
-course rules on disclosing AI assistance; AI output never replaces a required human review.
+An AI assistant (Claude Code) was used at the request of Sebastiano Druda to prepare the repository
+scaffolding and the Delivery 02 backlog import, and in Sprint 1 to draft the Sprint records and to
+implement the Sprint 1 increment (code, tests, CI and documentation) under his direction. Every commit
+made with AI assistance carries a `Co-Authored-By` trailer. Team members follow the course rules on
+disclosing AI assistance; AI output never replaces the teammate review required by the Definition of
+Done.
