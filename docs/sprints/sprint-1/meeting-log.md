@@ -6,7 +6,7 @@ meetings, invented attendees or reconstructed decisions. Discord or in-person di
 meetings when the team makes decisions or inspects progress.
 
 - Sprint period (course schedule): 11–25 November 2026
-- Sprint Goal: see [Sprint Backlog](sprint-backlog.md#sprint-goal-proposed-delivery-02)
+- Sprint Goal: see [Sprint Backlog](sprint-backlog.md#sprint-goal-agreed-unchanged-from-delivery-02)
 - Board: [GitHub Project — 03 Sprint Board](https://github.com/users/SebastianoDruda/projects/4)
 
 ## How to log a meeting
@@ -45,4 +45,20 @@ Keep this table in sync with the log, one row per meeting.
 
 ## Log
 
-No meeting has been logged yet.
+### 2026-11-15 — Sprint Planning
+
+- **Attendees:** Sebastiano Druda, Jacob Wieser, Tom Springer · **Absent:** Prince Kennedy, Mikias Eyob Woldetsadik
+- **Facilitator:** Sebastiano Druda (Scrum Master)
+- **Decisions:**
+  - Sprint Goal agreed unchanged from Delivery 02.
+  - Selection: US-01 – US-05, 16 SP, with the task breakdown in the [Sprint Backlog](sprint-backlog.md).
+  - The detailed [Definition of Done](../../agile/definition-of-done.md) is the initial Definition of Done.
+  - Technology stack accepted: [ADR 0001](../../architecture/adr/0001-technology-stack.md).
+  - Sebastiano Druda takes the Scrum Master accountability; the Product Owner is still to be agreed.
+- **Board changes:** Sprint 1 iteration set to 11–25 November 2026; US-01 – US-05 and #27 in Sprint 1.
+
+| Action | Owner | Due |
+|---|---|---|
+| Confirm the Planning outcome | Prince Kennedy, Mikias Eyob Woldetsadik | Next team meeting |
+| Review the merged pull requests #28 – #34 on GitHub | Jacob Wieser, Tom Springer | Before the Sprint Review |
+| Agree the Product Owner | Whole team | Next team meeting |

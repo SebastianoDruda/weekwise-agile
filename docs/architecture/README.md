@@ -1,7 +1,7 @@
 # Architecture notes
 
-This file describes the architecture that is **actually implemented**. The stack is proposed in
-[ADR 0001](adr/0001-technology-stack.md) and awaits the team's acceptance at Sprint 1 Planning. The
+This file describes the architecture that is **actually implemented**. The stack is recorded in
+[ADR 0001](adr/0001-technology-stack.md), accepted at Sprint 1 Planning. The
 [best-practices review](best-practices-review.md) checks the implementation against 100 HCI and
 architecture practices.
 

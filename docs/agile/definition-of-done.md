@@ -5,7 +5,7 @@
 > A story is Done when its acceptance criteria are met, the change works in the running application,
 > relevant tests pass, the code is integrated, and any necessary documentation is updated.
 
-## Detailed checklist (proposed — confirm at Sprint 1 Planning)
+## Detailed checklist (agreed at Sprint 1 Planning, 2026-11-15)
 
 A User Story is **Done** only when **all** of the following are true:
 
@@ -38,3 +38,4 @@ end-to-end demo journey). A release is tagged only after the Sprint Review accep
 | Date | Change | Decided in |
 |---|---|---|
 | 2026-11-09 | Detailed checklist proposed from the v0.1.0 release plan; awaiting team confirmation. | — |
+| 2026-11-15 | Detailed checklist agreed unchanged as the initial Definition of Done. | Sprint 1 Planning |
