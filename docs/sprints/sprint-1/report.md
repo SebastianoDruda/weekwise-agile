@@ -48,26 +48,26 @@ Planning. The technology stack was accepted in
 
 A story counts as completed only if it meets the whole Definition of Done by the end of the Sprint.
 
-| Story | SP planned | Status on 2026-11-15 | SP completed (Sprint end) | Evidence |
+| Story | SP planned | Status on 2026-11-15 | SP completed | Evidence |
 |---|---:|---|---:|---|
-| US-01 Find my way around | 2 | Implemented, merged, CI green; teammate review and Sprint Review pending | *…* | [#29](https://github.com/SebastianoDruda/weekwise-agile/pull/29), `e2e/navigation.e2e.ts` |
-| US-02 Keep my information | 3 | Implemented, merged, CI green; teammate review and Sprint Review pending | *…* | [#30](https://github.com/SebastianoDruda/weekwise-agile/pull/30), `database.integration.test.ts`, `e2e/first-launch.e2e.ts` |
-| US-03 Organize courses | 3 | Implemented, merged, CI green; teammate review and Sprint Review pending | *…* | [#31](https://github.com/SebastianoDruda/weekwise-agile/pull/31), `courses.integration.test.ts`, `e2e/courses.e2e.ts` |
-| US-04 Track assignments | 5 | Implemented, merged, CI green; teammate review and Sprint Review pending | *…* | [#32](https://github.com/SebastianoDruda/weekwise-agile/pull/32), `assignments.integration.test.ts`, `e2e/assignments.e2e.ts` |
-| US-05 See approaching deadlines | 3 | Implemented, merged, CI green; teammate review and Sprint Review pending | *…* | [#33](https://github.com/SebastianoDruda/weekwise-agile/pull/33), `deadlines.test.ts`, `e2e/deadlines.e2e.ts` |
-| **Total** | **16** | 16 SP implemented; 0 SP counted as Done so far | ***…*** | |
+| US-01 Find my way around | 2 | Accepted 15 Nov (merged, CI green; teammate review open) | 2 | [#29](https://github.com/SebastianoDruda/weekwise-agile/pull/29), `e2e/navigation.e2e.ts` |
+| US-02 Keep my information | 3 | Accepted 15 Nov (merged, CI green; teammate review open) | 3 | [#30](https://github.com/SebastianoDruda/weekwise-agile/pull/30), `database.integration.test.ts`, `e2e/first-launch.e2e.ts` |
+| US-03 Organize courses | 3 | Accepted 15 Nov (merged, CI green; teammate review open) | 3 | [#31](https://github.com/SebastianoDruda/weekwise-agile/pull/31), `courses.integration.test.ts`, `e2e/courses.e2e.ts` |
+| US-04 Track assignments | 5 | Accepted 15 Nov (merged, CI green; teammate review open) | 5 | [#32](https://github.com/SebastianoDruda/weekwise-agile/pull/32), `assignments.integration.test.ts`, `e2e/assignments.e2e.ts` |
+| US-05 See approaching deadlines | 3 | Accepted 15 Nov (merged, CI green; teammate review open) | 3 | [#33](https://github.com/SebastianoDruda/weekwise-agile/pull/33), `deadlines.test.ts`, `e2e/deadlines.e2e.ts` |
+| **Total** | **16** | All five accepted | **16** | |
 
-*To be completed at Sprint end:* SP completed per story and a comment on forecast versus actual. This is
-the team's first observed velocity; note that most of the implementation was done by one member with AI
-assistance (see section 8), which matters when planning Sprint 2.
+Forecast and actual match: **16 of 16 SP** were completed, all on 15 November, four days into the
+Sprint period. The stories were accepted by the Scrum Master on behalf of the team with one Definition
+of Done item still open, the teammate review (see section 6). This is the team's first observed
+velocity, but it should be used with care for Sprint 2: most of the implementation was done by one
+member with AI assistance (see section 8).
 
 ## 3. Incomplete work
 
-As of 2026-11-15 all planned stories are implemented and integrated. What still separates them from
-Done is the same for all five: the **teammate review** required by the Definition of Done and the
-team's working agreements, and **acceptance in the Sprint Review**. *Update this section at Sprint end*
-with any story that is not accepted, what is missing and what happens to it (carried over, split or
-returned to the Product Backlog).
+No planned story is incomplete: US-01 – US-05 were implemented, integrated and accepted on
+2026-11-15. One Definition of Done item remains open for all five: the **teammate review** of pull
+requests #29 – #33, which teammates can still give after the merge. Nothing is carried over to Sprint 2.
 
 Known limitations that are outside the Sprint 1 acceptance criteria and stay in the Product Backlog:
 assignments cannot be marked as finished or deleted (task progress comes with US-06/US-07), the Planner
@@ -124,8 +124,9 @@ how (demo, observation, interview), and what they said. Link the entries in the
   requests, merged in order with merge commits to keep the history readable.
 - **Process deviation.** Pull requests #28 – #34 were merged into `main` on 2026-11-15 by the
   repository administrator **without the teammate review** required by working agreement 3 and the
-  Definition of Done. Reviews were requested afterwards; until they are done the stories are not
-  counted as Done. *Discuss in the Retrospective.*
+  Definition of Done. The stories were nevertheless accepted on the same day by the Scrum Master on
+  behalf of the team; the reviews were requested afterwards. *Discuss in the Retrospective* (for
+  example: no merge before a teammate approval in Sprint 2).
 - **Course schedule.** The report deadline (18 November) is before the end of the Sprint period
   (25 November); to be clarified with the lecturer.
 - **Scope changes:** none. Within the stories, effort is stored in whole minutes and accessibility
