@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { expectNoHorizontalScroll } from './support/accessibility.ts';
+import { mainNavigation, openNavigation } from './support/navigation.ts';
 
 const sections = [
   { label: 'Overview', path: '/', heading: 'Overview' },
@@ -10,7 +11,8 @@ const sections = [
 test.describe('US-01 Find my way around', () => {
   test('Overview, My Work and Planner are visible in the main navigation', async ({ page }) => {
     await page.goto('/');
-    const nav = page.getByRole('navigation', { name: 'Main' });
+    await openNavigation(page);
+    const nav = mainNavigation(page);
     for (const section of sections) {
       await expect(nav.getByRole('link', { name: section.label, exact: true })).toBeVisible();
     }
@@ -21,7 +23,8 @@ test.describe('US-01 Find my way around', () => {
       page
     }) => {
       await page.goto('/planner');
-      const nav = page.getByRole('navigation', { name: 'Main' });
+      await openNavigation(page);
+      const nav = mainNavigation(page);
       await nav.getByRole('link', { name: section.label, exact: true }).click();
 
       await expect(page).toHaveURL(section.path);
@@ -40,10 +43,12 @@ test.describe('US-01 Find my way around', () => {
     for (const section of sections) {
       await page.goto(section.path);
       await expectNoHorizontalScroll(page);
-      const nav = page.getByRole('navigation', { name: 'Main' });
+      await openNavigation(page);
+      const nav = mainNavigation(page);
       for (const other of sections) {
         await expect(nav.getByRole('link', { name: other.label, exact: true })).toBeInViewport();
       }
+      await page.keyboard.press('Escape');
     }
   });
 
@@ -74,9 +79,7 @@ test.describe('US-01 keyboard navigation', () => {
   test('all sections can be reached with Tab and Enter', async ({ page }) => {
     await page.goto('/');
     for (const section of sections.slice(1)) {
-      const link = page
-        .getByRole('navigation', { name: 'Main' })
-        .getByRole('link', { name: section.label, exact: true });
+      const link = mainNavigation(page).getByRole('link', { name: section.label, exact: true });
 
       // Tab forward until the link has focus (bounded, so a focus trap fails the test).
       for (
