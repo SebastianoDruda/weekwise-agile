@@ -1,7 +1,7 @@
 # Sprint Goals and Sprint Planning records
 
-Each Sprint lasts two weeks. The Sprint Goals below are the **proposals from Delivery 02**. A Sprint
-Goal becomes agreed only during that Sprint's Planning. Record the real outcome below; do not backfill or
+Each Sprint lasts two weeks. The Sprint Goals start as the **proposals from Delivery 02**; a Sprint
+Goal becomes agreed only during that Sprint's Planning (Sprint 1: agreed on 2026-11-15). Record the real outcome below; do not backfill or
 invent dates, capacity or results.
 
 > **Iteration dates in the GitHub Project.** Sprint 1 follows the course schedule: **11–25 November
@@ -11,33 +11,31 @@ invent dates, capacity or results.
 
 ## Overview
 
-| Sprint | Release | Proposed Sprint Goal | Proposed selection | Status |
+| Sprint | Release | Sprint Goal | Selection | Status |
 |---|---|---|---|---|
-| Sprint 1 | `v0.1.0` — Usable Foundation | Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface. | US-01 – US-05 (16 SP) | Sprint period started (11 Nov); Planning outcome to be recorded |
+| Sprint 1 | `v0.1.0` — Usable Foundation | Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface. | US-01 – US-05 (16 SP), agreed | Planned on 15 Nov; increment merged into `main` on 15 Nov; teammate review and Sprint Review pending |
 | Sprint 2 | `v0.2.2` — Academic Planning | Students can turn assignments into smaller tasks, place work in their week, and recognize when the plan is too full. | US-06 – US-12 (24 SP forecast) | Forecast |
 | Sprint 3 | `v1.0.0` — Weekwise MVP | Students can invite classmates to study, keep a simple list of opportunities, and receive explained suggestions for their next task. | US-13 – US-17 (16 SP forecast); US-18 candidate (5 SP) | Forecast |
 
 ## Sprint 1
 
-Prepared proposal for Planning: [Sprint 1 Sprint Backlog and task breakdown](../sprints/sprint-1/sprint-backlog.md).
+Sprint Backlog and task breakdown: [Sprint 1 Sprint Backlog](../sprints/sprint-1/sprint-backlog.md).
 Meetings: [Sprint 1 meeting log](../sprints/sprint-1/meeting-log.md).
 
 - **Sprint period:** 11–25 November 2026 (course schedule, Deliverable 3); report deadline 18 November 2026, 23:55
-- **Planning date and attendees:** to be recorded
-- **Agreed Sprint Goal:** to be recorded (proposal above)
-- **Capacity / availability notes:** to be recorded per member (do not convert story points into hours)
-
-  | Member | Availability during the Sprint | Notes |
-  |---|---|---|
-  | Sebastiano Druda | — | — |
-  | Jacob Wieser | — | — |
-  | Tom Springer | — | — |
-  | Prince Kennedy | — | — |
-  | Mikias Eyob Woldetsadik | — | — |
-
-- **Selected stories and total SP:** to be recorded (proposal: US-01 – US-05, 16 SP)
-- **Definition of Done:** confirmed unchanged / changed — to be recorded in its [change log](definition-of-done.md#change-log)
-- **Changes compared to the proposal and why:** —
+- **Planning date and attendees:** 2026-11-15 — Sebastiano Druda (Scrum Master), Jacob Wieser, Tom
+  Springer. Prince Kennedy and Mikias Eyob Woldetsadik were absent and are asked to confirm the outcome.
+- **Agreed Sprint Goal:** Students can open Weekwise, create courses and assignments, and reliably find
+  their upcoming deadlines in a clear responsive interface. (Unchanged from Delivery 02.)
+- **Selected stories and total SP:** US-01 – US-05, **16 SP**, broken into tasks T1.1 – T5.6 plus
+  sprint-level work S1 – S7.
+- **Definition of Done:** the [detailed checklist](definition-of-done.md) was agreed unchanged as the
+  initial Definition of Done.
+- **Technology stack:** [ADR 0001](../architecture/adr/0001-technology-stack.md) (SvelteKit + SQLite)
+  accepted.
+- **Capacity / availability notes:** not recorded at Planning. Add availability per member if the team
+  wants it for Sprint 2 planning (never convert story points into hours).
+- **Changes compared to the proposal and why:** none.
 
 ## Sprint 2
 
