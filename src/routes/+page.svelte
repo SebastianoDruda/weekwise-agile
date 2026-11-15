@@ -1,9 +1,9 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
-  import DeadlineStatus from '#lib/components/DeadlineStatus.svelte';
-  import EmptyState from '#lib/components/EmptyState.svelte';
-  import PageHeader from '#lib/components/PageHeader.svelte';
-  import SampleBadge from '#lib/components/SampleBadge.svelte';
+  import DeadlineStatus from '#lib/ui/components/DeadlineStatus.svelte';
+  import EmptyState from '#lib/ui/components/EmptyState.svelte';
+  import PageHeader from '#lib/ui/components/PageHeader.svelte';
+  import SampleBadge from '#lib/ui/components/SampleBadge.svelte';
   import { formatDate } from '#lib/domain/dates.ts';
   import { formatEffort } from '#lib/domain/effort.ts';
   import type { PageProps } from './$types';

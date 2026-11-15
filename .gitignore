@@ -6,6 +6,10 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 
+# --- Duplicates created by iCloud Drive / Finder sync conflicts (e.g. "index 2.ts") ---
+* [2-9]
+* [2-9].*
+
 # --- Secrets & environment (never commit) ---
 .env
 .env.*

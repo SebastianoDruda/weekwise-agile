@@ -10,7 +10,7 @@ import {
   type CourseChange
 } from '#lib/server/courses.ts';
 import { dataSummary, loadSampleData } from '#lib/server/sample-data.ts';
-import { noticeFrom, type NoticeKey } from '#lib/notices.ts';
+import { noticeFrom, type NoticeKey } from '#lib/ui/notices.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ url }) => {

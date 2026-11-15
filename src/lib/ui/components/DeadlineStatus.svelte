@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { deadlineStatus, relativeDueText } from '../domain/deadlines.ts';
-  import type { IsoDate } from '../domain/dates.ts';
+  import { deadlineStatus, relativeDueText } from '../../domain/deadlines.ts';
+  import type { IsoDate } from '../../domain/dates.ts';
 
   interface Props {
     dueDate: IsoDate;

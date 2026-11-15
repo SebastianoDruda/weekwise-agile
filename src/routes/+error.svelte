@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
   import { resolve } from '$app/paths';
-  import PageHeader from '#lib/components/PageHeader.svelte';
+  import PageHeader from '#lib/ui/components/PageHeader.svelte';
 </script>
 
 <svelte:head>
