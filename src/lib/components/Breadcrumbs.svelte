@@ -41,7 +41,7 @@
   .breadcrumbs li + li::before {
     content: '›';
     margin-right: 0.25rem;
-    color: var(--color-text-muted);
+    color: var(--ww-text-muted);
   }
 
   a {
@@ -52,6 +52,6 @@
   span {
     display: inline-block;
     padding: 0.5rem 0;
-    color: var(--color-text-muted);
+    color: var(--ww-text-muted);
   }
 </style>

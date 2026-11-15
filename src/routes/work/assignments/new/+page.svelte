@@ -3,6 +3,7 @@
   import AssignmentForm from '#lib/components/AssignmentForm.svelte';
   import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
+  import PageHeader from '#lib/components/PageHeader.svelte';
   import type { PageProps } from './$types';
 
   let { data, form }: PageProps = $props();
@@ -24,7 +25,12 @@
 
 <Breadcrumbs current="Add an assignment" />
 
-<h1>Add an assignment</h1>
+<PageHeader
+  title="Add an assignment"
+  description={data.courseOptions.length > 0
+    ? 'Only the title, course and due date are required.'
+    : undefined}
+/>
 
 {#if data.courseOptions.length === 0}
   <EmptyState title="Add a course first">
@@ -32,7 +38,6 @@
     <p><a href={resolve('/work')}>Go to My Work to add a course</a></p>
   </EmptyState>
 {:else}
-  <p class="lead">Only the title, course and due date are required.</p>
   <AssignmentForm
     courseOptions={data.courseOptions}
     {values}

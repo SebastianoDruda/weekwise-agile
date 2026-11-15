@@ -15,10 +15,12 @@
 
 <style>
   .notice {
-    margin: 0 0 1.5rem;
-    padding: 0.75rem 1rem;
-    border-left: 4px solid #1e7b34;
-    border-radius: var(--radius);
-    background: var(--color-success-surface);
+    margin: 0 0 var(--ww-space-6);
+    padding: var(--ww-space-3) var(--ww-space-4);
+    border: 1px solid #b7dcc7;
+    border-left: 4px solid var(--ww-success);
+    border-radius: var(--ww-radius-md);
+    background: var(--ww-success-tint);
+    color: var(--ww-text);
   }
 </style>

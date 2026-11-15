@@ -22,19 +22,24 @@
 
 <style>
   .empty-state {
-    border: 2px dashed var(--color-border);
-    border-radius: var(--radius);
-    padding: 1.5rem;
-    background: var(--color-surface-muted);
+    border: 1px dashed var(--ww-border-strong);
+    border-radius: var(--ww-radius-lg);
+    padding: var(--ww-space-6);
+    background: var(--ww-surface);
   }
 
   .empty-state__title {
-    margin: 0 0 0.5rem;
-    font-size: 1.125rem;
+    margin: 0 0 var(--ww-space-2);
+    font-size: 1rem;
+    font-weight: 650;
+  }
+
+  .empty-state__body {
+    color: var(--ww-text-muted);
   }
 
   .empty-state__body :global(p) {
-    margin: 0 0 0.75rem;
+    margin: 0 0 var(--ww-space-3);
     max-width: 60ch;
   }
 
