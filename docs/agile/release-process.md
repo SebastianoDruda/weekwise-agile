@@ -51,8 +51,8 @@ acceptance.
 | Workflow | Purpose | Status |
 |---|---|---|
 | `repository-checks.yml` | Markdown lint, relative links and YAML validity of the repository text and configuration. | Active on pushes and PRs |
-| `ci.yml` | Application type checks, lint, unit/integration tests and build. | **Draft:** manual trigger only; refuses to pass while no application exists |
-| `e2e.yml` | Critical user journeys and automated accessibility checks in a browser. | **Draft:** manual trigger only; refuses to pass while no runnable UI exists |
+| `ci.yml` | Application type checks, lint and formatting, unit tests and production build. | Active on pushes to `main` and PRs; a guard job fails if a required npm script is missing |
+| `e2e.yml` | Critical user journeys and automated accessibility checks (axe, WCAG 2.1 A/AA) in Chromium, on desktop and narrow mobile viewports. | Active on pushes to `main` and PRs |
 
-To activate `ci.yml` or `e2e.yml`: adapt the commands to the agreed stack and real package scripts,
-uncomment the `pull_request` / `push` triggers, and add the job names to the team's required checks.
+A check is added to the workflows only together with real tests; for example, the data integration
+test step is added when the application has a database.

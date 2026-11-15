@@ -1,0 +1,114 @@
+/*
+ * Global styles: light theme, system fonts, readable line length, visible keyboard focus.
+ * Component-specific styles live in the components themselves.
+ */
+:root {
+  --color-text: #1b1f29;
+  --color-text-muted: #4a5163;
+  --color-background: #f6f7fb;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eef1f8;
+  --color-border: #c9cfdd;
+  --color-primary: #2f5bd3;
+  --color-primary-strong: #1d3f9e;
+  --color-on-primary: #ffffff;
+  --color-focus: #f2a900;
+  --color-danger: #b42318;
+  --color-danger-surface: #fdecea;
+  --color-warning-surface: #fff4d6;
+  --color-success-surface: #e6f4ea;
+  --radius: 0.5rem;
+  --space: 1rem;
+  --content-width: 64rem;
+
+  color: var(--color-text);
+  background: var(--color-background);
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  font-size: 100%;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-background);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 1.75rem;
+  margin: 0 0 0.5rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin: 2rem 0 0.75rem;
+}
+
+a {
+  color: var(--color-primary-strong);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* One consistent, high-contrast focus indicator for every interactive element. */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Programmatic focus targets (e.g. <main tabindex="-1">) do not need an outline. */
+[tabindex='-1']:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.lead {
+  color: var(--color-text-muted);
+  margin: 0 0 1.5rem;
+  max-width: 60ch;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

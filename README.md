@@ -60,9 +60,40 @@ forecasts. US-19 and US-20 stay in the Product Backlog as optional items. No rel
 
 ## Local setup
 
-*Not implemented yet.* The technology stack has not been agreed (see
-[architecture notes](docs/architecture/README.md)). Prerequisites, install and run commands, and test
-commands will be documented here once a runnable application exists.
+**Prerequisites:** [Node.js 24](https://nodejs.org/) (see `.nvmrc`; with nvm run `nvm use`) and npm.
+No accounts, external services or native build tools are needed.
+
+```sh
+npm ci              # install the exact dependency versions from package-lock.json
+npm run dev         # development server with live reload: http://localhost:5173
+```
+
+Run the production build locally, as used for demos:
+
+```sh
+npm run build
+npm start           # http://127.0.0.1:3000 (only reachable from this computer)
+```
+
+`HOST` and `PORT` environment variables change the address, for example `PORT=4000 npm start`.
+
+### Checks and tests
+
+| Command | What it does |
+|---|---|
+| `npm run check` | Svelte and TypeScript type checks |
+| `npm run lint` | Prettier formatting check and ESLint |
+| `npm run format` | Formats the code with Prettier |
+| `npm run test:unit` | Unit tests (Vitest) |
+| `npm run test:e2e` | End-to-end and accessibility tests (Playwright) on desktop and mobile viewports; run `npx playwright install chromium` once beforehand |
+| `npm test` | Unit and end-to-end tests |
+
+The same checks run in CI on every pull request (see [release process](docs/agile/release-process.md#ci-workflows-status)).
+
+### What works today
+
+- **Navigation (US-01):** Overview, My Work and Planner sections with a responsive header, skip link,
+  visible keyboard focus and explanatory empty states. Nothing can be saved yet.
 
 ## Contributing
 
