@@ -8,7 +8,7 @@ test.describe('US-03 Organize courses', () => {
     await addCourse(page, name);
 
     await expect(courseRow(page, 'Courses', name)).toBeVisible();
-    await expect(page.getByLabel('Course name')).toHaveValue('');
+    await expect(page.getByLabel('Course name', { exact: true })).toHaveValue('');
 
     await page.reload();
     await expect(courseRow(page, 'Courses', name)).toBeVisible();
@@ -16,7 +16,7 @@ test.describe('US-03 Organize courses', () => {
 
   test('a blank course name shows an error next to the field', async ({ page }) => {
     await page.goto('/work');
-    const field = page.getByLabel('Course name');
+    const field = page.getByLabel('Course name', { exact: true });
     await field.fill('   ');
     await page.getByRole('button', { name: 'Add course' }).click();
 
@@ -32,7 +32,7 @@ test.describe('US-03 Organize courses', () => {
     const name = uniqueName('Databases', testInfo);
     await addCourse(page, name);
 
-    const field = page.getByLabel('Course name');
+    const field = page.getByLabel('Course name', { exact: true });
     await field.fill(name.toUpperCase());
     await page.getByRole('button', { name: 'Add course' }).click();
 
@@ -91,7 +91,7 @@ test.describe('US-03 Organize courses', () => {
     test.skip(isMobile, 'Keyboard use is checked on the desktop project.');
     const name = uniqueName('Keyboard course', testInfo);
     await page.goto('/work');
-    await page.getByLabel('Course name').focus();
+    await page.getByLabel('Course name', { exact: true }).focus();
     await page.keyboard.type(name);
     await page.keyboard.press('Enter');
     await expect(courseRow(page, 'Courses', name)).toBeVisible();

@@ -8,7 +8,7 @@ const pages = [
   { name: 'Not found', path: '/does-not-exist' }
 ];
 
-test.describe('Automated accessibility scan (WCAG 2.1 A/AA)', () => {
+test.describe('Automated accessibility scan (WCAG 2.2 A/AA)', () => {
   for (const { name, path } of pages) {
     test(`${name} has no detectable violations`, async ({ page }) => {
       await page.goto(path);

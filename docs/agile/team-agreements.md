@@ -9,8 +9,8 @@ request after the team decides, and note the date.
 | Member | Strengths (Delivery 01) | Learning goal (Delivery 01) | GitHub username |
 |---|---|---|---|
 | Sebastiano Druda | Design, project management and communication | Advanced planning skills | `SebastianoDruda` |
-| Jacob Wieser | Database and application logic | Communication | To be added |
-| Tom Springer | Hardware programming and planning | Communication and database | To be added |
+| Jacob Wieser | Database and application logic | Communication | `wieserjac` |
+| Tom Springer | Hardware programming and planning | Communication and database | `tom-spri` |
 | Prince Kennedy | Frontend and responsive interfaces | Communication and planning | To be added |
 | Mikias Eyob Woldetsadik | Database and backend | Communication and frontend | To be added |
 
