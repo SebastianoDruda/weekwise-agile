@@ -1,187 +1,342 @@
-# Weekwise — Agile Practices and Processes
+<div align="center">
 
-University project for planning academic work and lightweight student collaboration, developed
-iteratively across three Scrum Sprints.
+<img src="src/lib/assets/favicon.svg" alt="" width="64" height="64">
 
-> **Status: Sprint 1 (11–25 November 2026).** Planned on 15 November; the whole Sprint 1 increment
-> (US-01 – US-05, 16 SP) is merged into `main`, CI is green and the stories were accepted on
-> 15 November, and released as [`v0.1.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0).
-> [What works today](#what-works-today) lists exactly what runs. Still to come in Sprint 1: teammate
-> reviews, student feedback, the Sprint Review and the Retrospective.
+# Weekwise
 
-## Proposed product
+**A calm, local study planner that helps university students turn academic commitments into
+manageable work.**
 
-> *Weekwise helps university students turn academic commitments into manageable work, plan their
-> time realistically, and find simple ways to collaborate.* — Product Vision, Delivery 02
+[![Release](https://img.shields.io/badge/release-v0.1.0-b12b38)](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0)
+[![CI](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/ci.yml/badge.svg)](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/ci.yml)
+[![E2E](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/e2e.yml/badge.svg)](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/e2e.yml)
+[![Repository checks](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/repository-checks.yml/badge.svg)](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/repository-checks.yml)
 
-Weekwise is planned as a responsive, local, single-user web application. The intended MVP covers:
+[Getting started](#getting-started) · [Features](#features) · [Roadmap](docs/plans/roadmap.md) ·
+[Task board](https://github.com/users/SebastianoDruda/projects/4) · [Contributing](CONTRIBUTING.md)
 
-- **Core planning:** courses and assignments, smaller tasks and progress, weekly study availability,
-  planned work and overload warnings, and a clear overview of what comes next.
-- **Connected features:** editable study invitations that are copied or shared through tools students
-  already use, and a personal collection of saved academic opportunities.
-- **Decision support:** simple, explained task suggestions based on deadlines, remaining work and
-  available time, with no external AI service.
+</div>
 
-Out of scope for the first version: student accounts, live messaging, automatic university data
-imports, and a public directory of people or opportunities. See the
-[living Product Vision](docs/product/product-vision.md).
+![The Weekwise Overview on a laptop: a sidebar with Overview, My Work and Planner, and the student's overdue and upcoming deadlines in date order, each labeled in words such as “2 days overdue” or “Due tomorrow”.](docs/images/overview-desktop.png)
 
-## Release roadmap
+Weekwise is a responsive web application that runs entirely on the student's own computer. It keeps
+courses, assignments and deadlines in one place and shows, at a glance, what is overdue and what comes
+next. It is developed by a five-person team in three Scrum Sprints for the course *Agile Practices and
+Processes* (MSc in Software Engineering, Free University of Bozen-Bolzano, 2026/2027).
 
-Timeline view: [docs/plans/roadmap.md](docs/plans/roadmap.md).
+> [!NOTE]
+> **Current state — Sprint 1 of 3.** Release [`v0.1.0` *Usable Foundation*](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0)
+> (15 November 2026) contains navigation, local storage, courses, assignments and the deadline
+> overview. Task breakdown and weekly planning follow in Sprint 2, collaboration features and
+> explained suggestions in Sprint 3. This README describes only what works today; planned features are
+> marked as such.
 
-| Release | Sprint | Dates | Sprint Goal | Stories | Story Points | Status |
-|---|---|---|---|---|---:|---|
-| `v0.1.0` — Usable Foundation | Sprint 1 | 11–25 Nov 2026 | Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface. | US-01 – US-05 | 16 (agreed) | 16 SP Done; released 15 Nov |
-| `v0.2.2` — Academic Planning | Sprint 2 | to be confirmed | Students can turn assignments into smaller tasks, place work in their week, and recognize when the plan is too full. | US-06 – US-12 (+ quality candidates #39 – #42) | 24 (+7) forecast | Forecast |
-| `v1.0.0` — Weekwise MVP | Sprint 3 | to be confirmed | Students can invite classmates to study, keep a simple list of opportunities, and receive explained suggestions for their next task. | US-13 – US-17 (+ US-18 – US-20 candidates) | 16 (+10) | Forecast |
+## Contents
 
-The Sprint 1 Goal and selection were agreed at Sprint Planning on 15 November 2026
-([record](docs/agile/sprint-goals.md#sprint-1)). Sprint 2 and 3 are forecasts until their Planning.
-US-18 – US-20 are optional P2 candidates for Sprint 3. Each Sprint ends with one release,
-published once its increment is accepted ([release process](docs/agile/release-process.md),
-[changelog](CHANGELOG.md)).
+- [About the project](#about-the-project)
+- [Features](#features)
+- [Getting started](#getting-started)
+- [Configuration and data](#configuration-and-data)
+- [Development](#development)
+- [Architecture and design](#architecture-and-design)
+- [Roadmap](#roadmap)
+- [How the team works](#how-the-team-works)
+- [Documentation](#documentation)
+- [Team](#team)
+- [Contributing](#contributing)
+- [AI assistance](#ai-assistance)
+- [License and acknowledgements](#license-and-acknowledgements)
 
-## Where things live
+## About the project
 
-| What | Where |
-|---|---|
-| Live Product Backlog (single source of truth) | [GitHub Project — Weekwise \| Agile Development](https://github.com/users/SebastianoDruda/projects/4) and [Issues](https://github.com/SebastianoDruda/weekwise-agile/issues) |
-| Product Vision (living document) | [docs/product/product-vision.md](docs/product/product-vision.md) |
-| Backlog baseline as delivered (snapshot) | [docs/product/backlog-baseline.md](docs/product/backlog-baseline.md) |
-| Roadmap (timeline) and release plans | [docs/plans/roadmap.md](docs/plans/roadmap.md), [docs/plans/](docs/plans/) |
-| Team agreements, Definition of Done, Sprint Goals | [docs/agile/](docs/agile/) |
-| Sprint records (Sprint Backlog, meeting log, report) | [docs/sprints/](docs/sprints/README.md) |
-| Architecture notes, decisions and best-practices review | [docs/architecture/](docs/architecture/README.md) |
-| Design system and design notes | [docs/design/](docs/design/README.md) |
-| Release notes and changelog | [docs/releases/](docs/releases/), [CHANGELOG.md](CHANGELOG.md) |
-| Original course deliveries (PDF) | [docs/deliveries/](docs/deliveries/README.md) |
+Students often follow several courses at once, each with its own assignments and deadlines. Large
+assignments are hard to start, remaining work is easy to underestimate, and study time is limited by
+other commitments. Weekwise aims to make the next step obvious: what is due, what is late, and — in
+later releases — how the work fits into the week.
 
-## Course and team
+The product follows a few deliberate principles, taken from the
+[Product Vision](docs/product/product-vision.md):
 
-| | |
-|---|---|
-| Course | Agile Practices and Processes — MSc in Software Engineering, Free University of Bozen-Bolzano, 2026/2027 |
-| Team | Sebastiano Druda, Jacob Wieser, Tom Springer, Prince Kennedy, Mikias Eyob Woldetsadik (team name: 5Guys) — see [Contributors](#contributors) |
-| Scrum roles | Scrum Master: Sebastiano Druda (agreed 2026-11-15) · Product Owner: to be agreed · Developers: all members ([team agreements](docs/agile/team-agreements.md)) |
-| Administrator | Sebastiano Druda (repository and tool administration) |
-| Communication | Discord channel for team coordination; GitHub for backlog, Sprints, pull requests and version control |
+- **Local and private.** Data is stored in a single file on the student's computer. There are no
+  accounts, no cloud services and no tracking; the app works offline.
+- **Honest about what it knows.** An unknown estimate is shown as “Not estimated”, never as zero.
+  Rules are explained in plain words, and nothing is presented as artificial intelligence.
+- **Calm and accessible.** A restrained interface with one primary action per page, full keyboard
+  support, visible focus, readable status labels that never rely on colour alone, and layouts that work
+  from 320 px phones to large screens.
+- **Safe with data.** Startup never resets saved information, schema changes are versioned migrations,
+  and destructive actions ask for confirmation and say exactly what will change.
 
-## Local setup
+Out of scope for the first version: student accounts, live messaging, automatic imports from university
+systems, and a public directory of people or opportunities.
 
-**Prerequisites:** [Node.js 24](https://nodejs.org/) (see `.nvmrc`; with nvm run `nvm use`) and npm.
-No accounts, external services or native build tools are needed.
+## Features
+
+### Available in `v0.1.0`
+
+**Navigation.** The Overview, My Work and Planner sections are always one click away: in a sidebar on
+large screens, and behind a Menu button that opens an accessible drawer on small screens. A skip link,
+visible keyboard focus and explanatory empty states make the app usable without a mouse and without
+prior knowledge. *(US-01)*
+
+**Local storage and sample data.** Everything is saved immediately in a local SQLite database and
+survives restarts. Students who want to look around first can load a small set of fictional sample
+courses and assignments, clearly labelled “Sample”, and remove them again after a confirmation that
+lists exactly what will be deleted. *(US-02)*
+
+**Courses.** Courses can be added, renamed, archived and restored. Names are required, limited to 80
+characters and unique among active courses; problems are explained next to the field. Archiving never
+deletes anything: archived courses keep their assignments and can be restored at any time. *(US-03)*
+
+**Assignments.** Each assignment has a title, a course and a due date; an effort estimate in hours and
+notes are optional. Assignments can be opened and edited, and every error is listed in a summary at the
+top of the form and next to the field concerned, without losing what was typed. *(US-04)*
+
+**Deadlines.** The Overview lists overdue assignments first and then everything due today or later, in
+date order. Each item states its status in words — “Due today”, “Due tomorrow”, “2 days overdue” — and
+opens its details. *(US-05)*
+
+<p align="center">
+  <img src="docs/images/overview-mobile.png" alt="The Overview on a phone, with the deadlines stacked in a single column." width="260">
+  &nbsp;&nbsp;
+  <img src="docs/images/navigation-mobile.png" alt="The navigation drawer open on a phone, showing Overview, My Work and Planner." width="260">
+</p>
+
+### Known limitations
+
+- Assignments cannot be marked as finished or deleted yet, so overdue items stay listed until their due
+  date is changed. Task breakdown and progress arrive with US-06 and US-07 in Sprint 2.
+- The Planner section is a placeholder; weekly availability, planning and overload warnings are
+  Sprint 2 work (US-08 – US-10).
+- There is no backup and restore yet (US-12, Sprint 2).
+
+## Getting started
+
+### Prerequisites
+
+- **Node.js 24** and npm. The version is pinned in [`.nvmrc`](.nvmrc); with
+  [nvm](https://github.com/nvm-sh/nvm), run `nvm use` in the project folder.
+- Git, and a terminal on macOS, Linux or Windows.
+
+No database server, account or internet connection is needed to run the app.
+
+### Install and run
 
 ```sh
-npm ci              # install the exact dependency versions from package-lock.json
-npm run dev         # development server with live reload: http://localhost:5173
+git clone https://github.com/SebastianoDruda/weekwise-agile.git
+cd weekwise-agile
+npm ci          # installs the exact dependency versions from package-lock.json
+npm run demo    # builds the app and starts it
 ```
 
-Run the production build locally, as used for demos:
+Open **<http://localhost:3000>**. Stop the server with <kbd>Ctrl</kbd>+<kbd>C</kbd>; your data stays in
+`data/weekwise.db` and is there again at the next start.
 
-```sh
-npm run demo        # builds and starts: http://localhost:3000 (only reachable from this computer)
-```
+For development with live reload, use `npm run dev` instead and open <http://localhost:5173>.
 
-`npm run demo` is the same as `npm run build` followed by `npm start`.
+> [!TIP]
+> Keep the repository in a normal local folder such as `~/Developer/weekwise-agile`. Folders synced by
+> iCloud Drive, OneDrive or Dropbox create duplicate files (for example `index 2.ts`) that confuse the
+> tools and can damage the Git repository.
 
-`HOST` and `PORT` environment variables change the address, for example `PORT=4000 npm start`.
-While it listens on this computer only, the app accepts requests to `localhost`, `127.0.0.1` or
-`[::1]` and rejects other host names.
+### First steps
 
-### Your data
+1. Open **My Work** and choose **Load sample data** to explore with fictional records, or add your first
+   course with **Add course**.
+2. Choose **Add assignment**, enter a title, pick the course and set the due date.
+3. Go back to the **Overview** to see the assignment among your upcoming or overdue deadlines.
 
-- Weekwise stores everything in one SQLite file, `data/weekwise.db`, created on first launch in the
-  folder you start it from. Set `WEEKWISE_DB_PATH` to use another file. The `data/` folder is
-  git-ignored: personal data is never committed.
-- Starting the app never resets or replaces saved data. Schema changes are applied as versioned
-  migrations in a transaction; a database created by a newer Weekwise is refused, not modified.
-- **Sample data** is only added when you choose *Load sample data* in My Work on an empty database.
-  Sample courses and assignments are fictional, marked “Sample”, and their due dates are relative to
-  the day you load them. *Remove sample data…* lists what will be deleted and asks for confirmation.
-- To start over, stop the app and delete `data/weekwise.db` (and the `-wal`/`-shm` files next to it).
-
-### Checks and tests
-
-| Command | What it does |
-|---|---|
-| `npm run check` | Svelte and TypeScript type checks |
-| `npm run lint` | Prettier formatting check and ESLint |
-| `npm run format` | Formats the code with Prettier |
-| `npm run test:unit` | Unit tests (Vitest) |
-| `npm run test:integration` | Data integration tests against real SQLite files (Vitest) |
-| `npm run test:e2e` | Builds the app, then runs end-to-end and accessibility tests (Playwright) on desktop and mobile viewports against fresh databases in `data/e2e/`; run `npx playwright install chromium` once beforehand |
-| `npm test` | Unit, integration and end-to-end tests |
-
-The same checks run in CI on every pull request (see [release process](docs/agile/release-process.md#ci-workflows-status)).
-
-### What works today
-
-- **Navigation (US-01):** Overview, My Work and Planner in a sidebar on large screens and in an
-  accessible menu drawer on small screens, with a skip link, visible keyboard focus and explanatory
-  empty states. The interface follows the [Weekwise design system](docs/design/README.md) (light
-  palette with brand red, Inter Tight).
-- **Local storage (US-02):** data survives restarts in a local SQLite file; My Work lists saved
-  courses; labeled sample data can be loaded and removed.
-- **Courses (US-03):** add, rename, archive and restore courses in My Work. Names are required, at
-  most 80 characters and unique among active courses; archiving never deletes anything.
-- **Assignments (US-04):** add an assignment with title, course and due date; effort (in hours, stored
-  as whole minutes) and notes are optional, and unknown effort is shown as “Not estimated”, never as
-  zero. Assignments can be opened and edited; archiving a course keeps its assignments.
-- **Deadlines (US-05):** the Overview lists overdue assignments first, then those due today or later,
-  each in date order, with the status in words (“Due tomorrow”, “2 days overdue”); selecting an item
-  opens its details. Assignments of archived courses are kept but not listed as deadlines.
-
-**Known limitations:** assignments cannot be marked as finished or deleted yet; the Planner is a
-placeholder; there is no backup and restore yet. A guided walkthrough is in the
+A guided ten-minute walkthrough, used for the Sprint Review, is available in the
 [Sprint 1 demo script](docs/sprints/sprint-1/demo-script.md).
 
-## Contributors
+## Configuration and data
 
-| Name | GitHub | Role | Strengths (Delivery 01) |
+Weekwise works without any configuration. The following environment variables change its defaults:
+
+| Variable | Default | Effect |
+|---|---|---|
+| `PORT` | `3000` | Port of the production server (`npm start`, `npm run demo`). |
+| `HOST` | `127.0.0.1` | Network interface. The default keeps the app reachable from this computer only. |
+| `WEEKWISE_DB_PATH` | `data/weekwise.db` | Location of the SQLite database file. |
+| `ORIGIN` | derived from the request | Public address, only needed behind a proxy. |
+
+Example: `PORT=4000 npm start`.
+
+**Where the data lives.** All records are stored in one SQLite file, `data/weekwise.db`, created on
+first launch in the folder from which the app is started. The `data/` folder is excluded from Git, so
+personal information is never committed. Schema changes are applied automatically as versioned,
+transactional migrations; a database created by a newer version of Weekwise is refused rather than
+modified.
+
+**Starting over.** Stop the app and delete `data/weekwise.db` together with the `-wal` and `-shm` files
+next to it. Sample data alone can be removed from within the app (My Work → *Remove sample data…*).
+
+**Security.** While it listens on `127.0.0.1`, the server only accepts requests addressed to
+`localhost`, `127.0.0.1` or `[::1]`, which protects against DNS-rebinding attacks from malicious web
+pages; the framework's cross-site request forgery protection stays enabled.
+
+## Development
+
+### Scripts
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Development server with live reload on port 5173. |
+| `npm run demo` | Production build and start, as used for demonstrations. |
+| `npm run build` / `npm start` | The two steps of `demo`, separately. |
+| `npm run check` | Svelte and TypeScript type checks. |
+| `npm run lint` | Prettier formatting check and ESLint (`npm run format` fixes formatting). |
+| `npm run test:unit` | Unit tests of the domain rules (Vitest). |
+| `npm run test:integration` | Integration tests against real SQLite files (Vitest). |
+| `npm run test:e2e` | Builds the app and runs browser tests and accessibility scans (Playwright). Run `npx playwright install chromium` once beforehand. |
+| `npm test` | Unit, integration and end-to-end tests in sequence. |
+
+### Testing strategy
+
+The tests follow the layers of the application. **Unit tests** cover the pure domain rules — validation,
+calendar dates, effort, deadline status and ordering — including leap years, year ends and daylight-
+saving changes. **Integration tests** run every storage operation against real SQLite files and check
+constraints, transactions, restarts and the upgrade of older databases. **End-to-end tests** drive the
+production build in Chromium on a desktop and a phone viewport, starting from empty databases, and
+cover each story's acceptance criteria, keyboard use, the navigation drawer, the behaviour without
+JavaScript and the absence of horizontal scrolling at 320 px. Every page is also scanned with
+[axe](https://github.com/dequelabs/axe-core) against the WCAG 2.2 A/AA rules. Automated checks find only
+part of all accessibility problems; manual keyboard and screen-reader checks complement them.
+
+### Continuous integration
+
+Three GitHub Actions workflows run on every pull request and on `main`: **Repository checks**
+(Markdown, links, YAML), **CI** (type checks, lint, unit and integration tests, build) and **E2E**
+(browser journeys and accessibility). A fourth workflow, **Release**, runs when a version tag is pushed:
+it repeats every check on the tagged commit and publishes the GitHub Release from
+`docs/releases/<version>.md`. Guard jobs make sure that no workflow can report success for checks that
+do not exist.
+
+### Project structure
+
+```text
+src/
+├── routes/                 Pages: Overview (/), My Work (/work), assignments, Planner
+├── lib/
+│   ├── domain/             Pure rules: validation, dates, effort, deadlines (unit tested)
+│   ├── server/             SQLite access, migrations, sample data (server only)
+│   ├── components/         Reusable interface components
+│   └── styles/tokens.css   Design tokens: colours, type, spacing, sizes
+├── app.css                 Global styles built on the tokens
+└── hooks.server.ts         Prepares the database before the first request
+e2e/                        Playwright end-to-end and accessibility tests
+scripts/                    Production and test server start scripts
+docs/                       Product, Scrum records, architecture, design, plans, releases
+```
+
+## Architecture and design
+
+Weekwise is a single SvelteKit 3 application written in strict TypeScript, running on Node.js 24 and
+storing its data with Node's built-in SQLite module. The choice and its alternatives are recorded in
+[ADR 0001](docs/architecture/adr/0001-technology-stack.md).
+
+The code is organised in three layers with one-way dependencies. Domain rules in `src/lib/domain` are
+plain functions without framework or database imports, so they are easy to test and reuse on every
+screen. Data access in `src/lib/server` validates input with those rules and writes inside
+transactions; SvelteKit guarantees that this code never reaches the browser. Pages in `src/routes` call
+the server through form actions that work without client-side JavaScript and redirect after every
+change, so refreshing a page never repeats it. The database itself enforces the most important rules a
+second time: required fields, real calendar dates, effort in whole minutes, unique active course names
+and the link between assignments and courses. Details are in the
+[architecture notes](docs/architecture/README.md), and the
+[best-practices review](docs/architecture/best-practices-review.md) checks the implementation against
+100 HCI and architecture practices.
+
+The interface follows the [Weekwise design system](docs/design/README.md): a light palette in which the
+brand red `#B12B38` is reserved for primary actions and the current navigation item, the Inter Tight
+typeface (bundled with the app, without external requests), a 4 px spacing scale and 44 px controls.
+Deviations from the design system are recorded there.
+
+## Roadmap
+
+| Release | Sprint | Focus | Status |
+|---|---|---|---|
+| [`v0.1.0` Usable Foundation](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0) | Sprint 1, 11–25 Nov 2026 | Navigation, storage, courses, assignments, deadlines (US-01 – US-05, 16 SP) | Released 15 Nov 2026 |
+| `v0.2.2` Academic Planning | Sprint 2 | Task breakdown and progress, weekly availability and planning, overload warnings, priorities, backup (US-06 – US-12, 24 SP forecast) | Forecast |
+| `v1.0.0` Weekwise MVP | Sprint 3 | Study invitations, saved opportunities, explained suggestions (US-13 – US-17, 16 SP forecast; US-18 – US-20 optional) | Forecast |
+
+Only the current Sprint is agreed at its Planning; later Sprints are forecasts and change with what the
+team learns. The [roadmap timeline](docs/plans/roadmap.md) shows the dates, and the detailed scope of
+each release is in its [release plan](docs/plans/).
+
+## How the team works
+
+Weekwise is developed with Scrum in three two-week Sprints. The live Product Backlog and the Sprint
+Board are the [GitHub Project](https://github.com/users/SebastianoDruda/projects/4); every story is an
+Issue with acceptance criteria, an estimate in story points and a link to its epic. Each Sprint starts
+with a Planning that fixes the Sprint Goal and selection, and ends with a Sprint Review, a Retrospective
+and one release. A story counts as Done only when it meets the
+[Definition of Done](docs/agile/definition-of-done.md): acceptance criteria verified in the running
+app, automated tests, green checks, a teammate review, accessibility and responsiveness checked, data
+safety and up-to-date documentation.
+
+The records of each Sprint — Sprint Backlog, meeting log, demo script and report — are kept in
+[`docs/sprints/`](docs/sprints/README.md); Sprint Goals and Planning outcomes in
+[`docs/agile/sprint-goals.md`](docs/agile/sprint-goals.md); Reviews, Retrospectives and research with
+students in [`docs/agile/reviews-and-retrospectives.md`](docs/agile/reviews-and-retrospectives.md).
+
+## Documentation
+
+- **Product:** [Product Vision](docs/product/product-vision.md) ·
+  [Product Backlog baseline and refinement log](docs/product/backlog-baseline.md)
+- **Process:** [team agreements](docs/agile/team-agreements.md) ·
+  [Definition of Done](docs/agile/definition-of-done.md) ·
+  [backlog and board guide](docs/agile/backlog-management.md) ·
+  [release process](docs/agile/release-process.md)
+- **Sprints:** [Sprint records](docs/sprints/README.md) · [Sprint Goals](docs/agile/sprint-goals.md) ·
+  [Reviews and Retrospectives](docs/agile/reviews-and-retrospectives.md)
+- **Engineering:** [architecture notes](docs/architecture/README.md) ·
+  [decision records](docs/architecture/adr/README.md) ·
+  [best-practices review](docs/architecture/best-practices-review.md) ·
+  [design notes](docs/design/README.md)
+- **Plans and releases:** [roadmap](docs/plans/roadmap.md) · [release plans](docs/plans/) ·
+  [release notes](docs/releases/) · [changelog](CHANGELOG.md)
+- **Course deliveries:** [original PDFs](docs/deliveries/README.md)
+
+## Team
+
+Weekwise is built by team *5Guys*:
+
+| Member | GitHub | Role | Background |
 |---|---|---|---|
 | Sebastiano Druda | [@SebastianoDruda](https://github.com/SebastianoDruda) | Scrum Master, repository administrator, developer | Design, project management and communication |
 | Jacob Wieser | [@wieserjac](https://github.com/wieserjac) | Developer | Database and application logic |
 | Tom Springer | [@tom-spri](https://github.com/tom-spri) | Developer | Hardware programming and planning |
-| Prince Kennedy | to be added | Developer | Frontend and responsive interfaces |
-| Mikias Eyob Woldetsadik | to be added | Developer | Database and backend |
+| Prince Kennedy | — | Developer | Frontend and responsive interfaces |
+| Mikias Eyob Woldetsadik | — | Developer | Database and backend |
 
-### Sprint 1 contributions
-
-From the Git history, pull requests, the board and the Planning record (15 November 2026). Each member
-completes their own entry in the [Sprint 1 report](docs/sprints/sprint-1/report.md#8-individual-contributions).
-
-- **Sebastiano Druda** — prepared the Sprint 1 records and facilitated the Sprint Planning; implemented
-  US-01 – US-05 with tests, CI and the release preparation, with AI assistance (see below); maintains
-  the repository and the GitHub Project.
-- **Jacob Wieser** — took part in the Sprint 1 Planning and in accepting the technology stack
-  (ADR 0001); further contributions to be added.
-- **Tom Springer** — took part in the Sprint 1 Planning and in accepting the technology stack
-  (ADR 0001); further contributions to be added.
-- **Prince Kennedy**, **Mikias Eyob Woldetsadik** — to be added.
+The Product Owner accountability is still to be agreed by the team. What each member contributed in a
+Sprint is recorded in that Sprint's report; for Sprint 1, see
+[individual contributions](docs/sprints/sprint-1/report.md#8-individual-contributions). The commit
+history, pull requests and reviews on GitHub are the primary evidence.
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a branch or pull request. Work starts from an
-Issue on the Sprint Board, never from a parallel to-do list.
-
-## Previous prototype
-
-The separate repository `SebastianoDruda/weekwise` is an earlier prototype. It is kept unchanged as a
-historical reference only. Its `WKW-###` issues and code are **not** part of this backlog or of the
-increments delivered here.
-
-## License
-
-No license has been chosen yet. Until the team decides explicitly, all rights are reserved by the
-authors.
+Contributions follow the process in [CONTRIBUTING.md](CONTRIBUTING.md): work starts from an Issue on
+the board, happens on a short-lived branch, and reaches `main` through a reviewed pull request with
+green checks. Bugs, stories and research questions are proposed through the
+[issue forms](https://github.com/SebastianoDruda/weekwise-agile/issues/new/choose).
 
 ## AI assistance
 
-An AI assistant (Claude Code) was used at the request of Sebastiano Druda to prepare the repository
-scaffolding and the Delivery 02 backlog import, and in Sprint 1 to draft the Sprint records and to
-implement the Sprint 1 increment (code, tests, CI and documentation) under his direction. Every commit
-made with AI assistance carries a `Co-Authored-By` trailer. Team members follow the course rules on
-disclosing AI assistance; AI output never replaces the teammate review required by the Definition of
-Done.
+At the request of Sebastiano Druda, an AI assistant (Claude Code) prepared the repository scaffolding
+and, in Sprint 1, drafted the Sprint records and implemented the Sprint 1 increment — code, tests,
+continuous integration and documentation — under his direction. Every commit made with AI assistance
+carries a `Co-Authored-By` trailer, so its share of the work is visible in the history. Team members
+follow the course rules on disclosing AI assistance, and AI output never replaces the teammate review
+required by the Definition of Done.
+
+## License and acknowledgements
+
+No license has been chosen yet; until the team decides, all rights are reserved by the authors.
+
+Weekwise uses the [Inter Tight](https://github.com/rsms/inter) typeface (SIL Open Font License 1.1) and
+icons from [Lucide](https://lucide.dev) (ISC License). It was created for the course *Agile Practices and
+Processes* at the Free University of Bozen-Bolzano. The earlier prototype repository
+`SebastianoDruda/weekwise` is kept as a historical reference only; its issues and code are not part of
+this project.

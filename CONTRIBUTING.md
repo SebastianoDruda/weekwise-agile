@@ -1,86 +1,95 @@
 # Contributing to Weekwise
 
-How the Weekwise team (Sebastiano Druda, Jacob Wieser, Tom Springer, Prince Kennedy, Mikias Eyob
-Woldetsadik) works in this repository. It complements the [team agreements](docs/agile/team-agreements.md),
+Thank you for contributing to Weekwise. This guide explains how the team — Sebastiano Druda, Jacob
+Wieser, Tom Springer, Prince Kennedy and Mikias Eyob Woldetsadik — turns a backlog item into working,
+reviewed and released software. It complements the [team agreements](docs/agile/team-agreements.md),
 the [Definition of Done](docs/agile/definition-of-done.md) and the
-[release process](docs/agile/release-process.md). Change it through a pull request when the team agrees
-on a better way of working, for example after a Retrospective.
+[release process](docs/agile/release-process.md). When the team agrees on a better way of working, for
+example in a Retrospective, this guide is changed through a pull request like any other file.
 
-## 1. Where work comes from
+## Contents
 
-- The [GitHub Project](https://github.com/users/SebastianoDruda/projects/4) is the **single source of
-  truth** for the Product Backlog. Markdown files only keep baselines, records and decisions.
-- During a Sprint, pick work from the **03 Sprint Board** view. Do not start Product Backlog items that
-  were not selected at Sprint Planning without telling the team.
-- Every change is traceable to an Issue: a User Story (`US-xx`), Bug, Spike or Chore.
-- Engineering tasks of a story are a checklist in the story issue (or sub-issues of it) and have **no
-  story points** of their own.
-- Assign yourself when you start, and move the item on the board yourself: the board must reflect
-  reality during the Sprint, not be reconstructed at the end.
+1. [Principles](#1-principles)
+2. [Setting up your environment](#2-setting-up-your-environment)
+3. [From backlog item to Done](#3-from-backlog-item-to-done)
+4. [Branches and commits](#4-branches-and-commits)
+5. [Pull requests and reviews](#5-pull-requests-and-reviews)
+6. [Code conventions](#6-code-conventions)
+7. [Tests and quality checks](#7-tests-and-quality-checks)
+8. [Documentation](#8-documentation)
+9. [Releases](#9-releases)
+10. [Reporting bugs and proposing work](#10-reporting-bugs-and-proposing-work)
+11. [Checklist before asking for review](#11-checklist-before-asking-for-review)
 
-## 2. Workflow statuses
+## 1. Principles
 
-| Status | Meaning |
-|---|---|
-| Backlog | In the Product Backlog; not yet ready or not selected. |
-| Ready | Refined and selected: clear acceptance criteria, estimate, no open blocking dependency. |
-| In Progress | Someone is actively working on it (assignee set). |
-| In Review | Pull request open and waiting for review or fixes. |
-| Done | Meets the [Definition of Done](docs/agile/definition-of-done.md) and is accepted. |
+- **One source of truth.** The [GitHub Project](https://github.com/users/SebastianoDruda/projects/4) is
+  the Product Backlog and the Sprint Board. Markdown files keep baselines, records and decisions, never
+  a parallel to-do list.
+- **Everything is traceable.** Every change starts from an Issue — a User Story (`US-xx`), Bug, Spike
+  or Chore — and reaches `main` through a reviewed pull request.
+- **Honest records.** Commits, reviews, meetings, feedback and contributions describe what actually
+  happened, by whom and when. Nobody commits in someone else's name, and nothing is backdated or
+  invented.
+- **Small and finished.** Prefer small pull requests that complete something over large ones that start
+  many things. Unfinished work stays visibly unfinished.
+- **Quality is not negotiable.** Checks are fixed, never disabled, skipped or weakened to make CI green.
 
-Blocked work keeps its status and gets the `blocked` label plus a comment explaining the blocker. Keep
-work in progress low: at most one or two items *In Progress* per person.
+## 2. Setting up your environment
 
-## 3. Development setup
-
-Requirements: [Node.js 24](https://nodejs.org/) (`.nvmrc`; with nvm run `nvm use`) and npm. No accounts
-or external services are needed.
+You need **Node.js 24** (pinned in [`.nvmrc`](.nvmrc); with nvm, run `nvm use`), npm and Git. No
+accounts, database server or external services are required.
 
 ```sh
-npm ci                           # exact dependencies from package-lock.json
+git clone https://github.com/SebastianoDruda/weekwise-agile.git
+cd weekwise-agile
+npm ci                           # exact dependency versions from package-lock.json
 npx playwright install chromium  # once, for the end-to-end tests
-npm run dev                      # http://localhost:5173 with live reload
-npm run demo                     # production build on http://localhost:3000
+npm run dev                      # development server on http://localhost:5173
 ```
 
-Your local data lives in `data/weekwise.db` (git-ignored). Tests never touch it: they use temporary
-files and `data/e2e/`.
+`npm run demo` builds the app and serves the production version on <http://localhost:3000>. Your own
+data lives in `data/weekwise.db`, which Git ignores; the tests never touch it, because they use
+temporary files and the `data/e2e/` folder.
 
-> **Do not keep the repository in a folder synced by iCloud Drive, OneDrive or Dropbox** (for example
-> the macOS Desktop with “Desktop & Documents” sync). Sync tools create duplicate files such as
-> `index 2.ts`, also inside `.git`, which confuse tests and can damage the repository. Use a local folder
-> such as `~/Developer/weekwise-agile`.
+> [!WARNING]
+> Keep the repository in a local folder that is **not** synced by iCloud Drive, OneDrive or Dropbox
+> (on macOS this includes the Desktop and Documents folders when “Desktop & Documents” sync is on).
+> Sync tools create duplicate files such as `index 2.ts`, including inside `.git`, which break tests
+> and can damage the repository. `~/Developer/weekwise-agile` is a good location.
 
-## 4. Before opening a pull request
+## 3. From backlog item to Done
 
-Run the same checks as CI. All must pass:
+Every piece of work follows the same path on the board. The statuses mean:
 
-```sh
-npm run check             # Svelte and TypeScript
-npm run lint              # Prettier and ESLint (npm run format fixes formatting)
-npm run test:unit         # domain rules
-npm run test:integration  # SQLite storage
-npm run test:e2e          # builds the app, browser journeys and axe accessibility scans
-```
+- **Backlog** — in the Product Backlog, not yet refined or not selected for the current Sprint.
+- **Ready** — refined and selected: clear acceptance criteria, an estimate, no blocking dependency.
+- **In Progress** — someone is working on it and is set as assignee.
+- **In Review** — a pull request is open and waiting for review or fixes.
+- **Done** — the whole Definition of Done is met and the item has been accepted.
 
-Never disable, skip or weaken a test or check to make CI green; fix the cause instead.
+In practice:
 
-## 5. Code conventions
+1. **Pick** an item from the *03 Sprint Board* view during the Sprint. Items that were not selected at
+   Sprint Planning are only started after telling the team.
+2. **Assign yourself** and move the item to *In Progress*. Keep at most one or two items in progress at
+   a time.
+3. **Break the story down** into tasks if that has not happened at Planning. Tasks are a checklist in
+   the story issue (or sub-issues of it) and have no story points of their own, so the story's points
+   are never counted twice.
+4. **Build and test** on a branch (sections 4, 6 and 7).
+5. **Open a pull request**, move the item to *In Review* and ask a teammate for a review (section 5).
+6. **Merge** once the review is approved and every check is green; the item becomes *Done* when the
+   Definition of Done is met.
 
-| Topic | Rule |
-|---|---|
-| Structure | Pure domain rules in `src/lib/domain/` (no framework or database imports, unit tests next to them); database access only in `src/lib/server/`; pages in `src/routes/`; reusable UI in `src/lib/components/`. See the [architecture notes](docs/architecture/README.md). |
-| Imports | Use the `#lib/...` alias with the file extension, e.g. `#lib/domain/dates.ts`. |
-| Data changes | Through SvelteKit form actions that validate input, run in a transaction and redirect (Post/Redirect/Get). Forms must work without client JavaScript. |
-| Database | Schema changes only as a **new** numbered migration in `src/lib/server/migrations.ts`; never edit a merged migration. Add a migration regression test. |
-| Dates and effort | Deadlines are `YYYY-MM-DD` dates; effort is stored in whole minutes; unknown is `null`, never `0`. |
-| Styling | Use the design tokens (`--ww-*` in `src/lib/styles/tokens.css`), not hard-coded colors or sizes. Follow the [design notes](docs/design/README.md): one primary action per page, red only for primary actions and the current navigation item, status always in words. |
-| Accessibility | Visible labels and hints for every field, errors linked to their field, keyboard-only use, visible focus, 44 px targets, no information by color alone, no horizontal scrolling at 320 px. |
-| Tests | `*.test.ts` (unit), `*.integration.test.ts` (SQLite), `e2e/*.e2e.ts` (browser). Every story adds tests for its acceptance criteria. |
+If you are blocked, keep the status, add the `blocked` label and explain the blocker in a comment, and
+tell the team on Discord the same day. The board must always show the real state of the Sprint; it is
+never reconstructed at the end.
 
-## 6. Branches and commits
+## 4. Branches and commits
 
-Branch from an up-to-date `main` and keep branches short-lived:
+Branch from an up-to-date `main` and keep the branch short-lived. Name it after the type of change and
+the item it serves:
 
 ```text
 feat/us-06-task-breakdown
@@ -90,55 +99,121 @@ docs/sprint-2-planning
 chore/ci-node-version
 ```
 
-Use focused [Conventional Commits](https://www.conventionalcommits.org/) that explain *why*, written by
-the person who did the work with their real Git identity:
+Write focused commits in the [Conventional Commits](https://www.conventionalcommits.org/) format. The
+subject says *what* changed; the body explains *why*, and references the Issue (`Refs #12`):
 
 ```text
 feat(courses): allow course archiving
-fix(assignments): reject invalid due dates
-test(assignments): cover unknown effort display
-docs(readme): document local start commands
+
+Archiving only sets archived_at, so assignments linked to the course are
+kept and the course can be restored.
+
+Refs #3
 ```
 
-Common types: `feat`, `fix`, `test`, `docs`, `refactor`, `chore`, `ci`, `build`. Never fabricate
-activity, dates or authorship, and never commit in someone else's name. Disclose AI assistance according
-to the course rules (for example with a `Co-Authored-By` trailer). Pair work may carry a
-`Co-authored-by` trailer for each person who actually took part.
+Common types are `feat`, `fix`, `test`, `docs`, `refactor`, `chore`, `ci` and `build`. Commit with your
+own Git identity. When a teammate actively worked on a commit with you, add a
+`Co-authored-by: Name <email>` trailer for them; AI assistance is disclosed the same way, with a
+`Co-Authored-By` trailer, according to the course rules.
 
-## 7. Pull requests, reviews and merging
+## 5. Pull requests and reviews
 
-1. Open a pull request with the template and link the Issue:
-   - `Closes #<n>` only when the PR completes the item and its Definition of Done (closing moves it to
-     *Done* on the board);
-   - otherwise `Refs #<n>`.
-2. Move the item to **In Review**, describe scope and evidence (screenshots for UI changes), list the
-   tests and complete the HCI and accessibility checklist.
-3. Request a review from at least one teammate. An AI review never replaces it.
-4. Merge only when all required checks are green and review comments are resolved.
-5. Merge with **Create a merge commit** so the focused commits stay in the history. When pull requests
-   are stacked (each based on the previous one), merge them in order and change the next one's base to
-   `main` before merging it.
-6. Delete the branch after merging.
+Open the pull request with the repository template and link the Issue. Use `Closes #<n>` only when the
+pull request completes the item and its Definition of Done, because closing an Issue moves it to *Done*
+on the board; otherwise use `Refs #<n>`. Describe the scope and what is intentionally left out, show
+evidence for user-facing changes (screenshots or a short recording), list the tests, and complete the
+HCI and accessibility checklist.
 
-A merged pull request is not automatically *Done*: the story is Done when the whole Definition of Done is
-met and the story is accepted.
+At least one teammate reviews every pull request before it is merged. Reviewers check the behaviour
+against the acceptance criteria, read the tests, and run the app for user-facing changes. An AI review
+can help, but it never replaces the human review. Comments are resolved, and every required check is
+green, before merging.
 
-## 8. Releases
+Merge with **Create a merge commit**, so that the focused commits stay readable in the history; do not
+squash. When pull requests are stacked (each based on the previous one), merge them in order and change
+the next pull request's base to `main` before merging it. Delete the branch afterwards. A merged pull
+request is not automatically *Done*: the item is Done when the whole Definition of Done is met.
 
-One release per Sprint (`v0.1.0`, `v0.2.2`, `v1.0.0`), published from an annotated tag after the
-increment is accepted. The notes live in `docs/releases/<version>.md` and the changelog in
-`CHANGELOG.md`; the [`release.yml`](.github/workflows/release.yml) workflow re-runs all checks and
-publishes the GitHub Release. Details: [release process](docs/agile/release-process.md).
+## 6. Code conventions
 
-## 9. Quality and safety rules
+**Structure.** The application has three layers. Pure domain rules live in `src/lib/domain/`, without
+framework or database imports, with unit tests next to them. Database access lives in
+`src/lib/server/`, which SvelteKit never sends to the browser. Pages live in `src/routes/` and reusable
+interface parts in `src/lib/components/`. The [architecture notes](docs/architecture/README.md) explain
+the reasons.
 
-- No secrets, tokens or personal data in Git. Runtime data (local databases, backups, exports) is never
-  committed; see `.gitignore`.
-- The app must not require external accounts or services and must not present rules as AI.
-- Validate input and keep data updates safe: no silent overwrites or data loss.
-- READMEs and architecture notes describe **what actually works**, not what is planned.
+**Imports.** Use the `#lib/...` alias with the file extension, for example `#lib/domain/dates.ts`.
+
+**Changing data.** Every change goes through a SvelteKit form action that validates the input with the
+domain rules, writes inside a transaction and redirects afterwards (Post/Redirect/Get). Forms must keep
+working without client-side JavaScript.
+
+**Database schema.** Add a new numbered migration in `src/lib/server/migrations.ts` for every schema
+change, and an integration test showing that existing data survives the upgrade. Never edit a
+migration that has been merged, because existing databases have already applied it.
+
+**Dates and effort.** Deadlines are calendar dates in `YYYY-MM-DD` form, without time or time zone.
+Effort is stored in whole minutes. An unknown value is `null` and is shown as “Not estimated”, never as
+zero.
+
+**Interface.** Use the design tokens (`--ww-*` in `src/lib/styles/tokens.css`) instead of hard-coded
+colours or sizes, and follow the [design notes](docs/design/README.md): at most one primary action per
+page, the brand red only for primary actions and the current navigation item, status always expressed in
+words.
+
+**Accessibility.** Every field has a visible label, a hint where useful and errors linked to it; every
+action works with the keyboard and shows a visible focus; controls are at least 44 px; information never
+depends on colour alone; no page scrolls sideways at 320 px.
+
+## 7. Tests and quality checks
+
+Each story adds tests for its acceptance criteria at the right level: unit tests (`*.test.ts`) for
+domain rules, integration tests (`*.integration.test.ts`) for storage, and end-to-end tests
+(`e2e/*.e2e.ts`) for user journeys. Before opening a pull request, run the same checks as CI:
+
+```sh
+npm run check             # Svelte and TypeScript
+npm run lint              # Prettier and ESLint; npm run format fixes formatting
+npm run test:unit         # domain rules
+npm run test:integration  # SQLite storage
+npm run test:e2e          # builds the app, then browser journeys and accessibility scans
+```
+
+All of them must pass. If a check fails, fix the cause; never disable, skip or weaken a test or a rule
+to obtain a green result.
+
+## 8. Documentation
+
+Documentation describes what **actually works**, not what is planned. When a change affects how the
+app is installed, used, structured or tested, update the README, the
+[architecture notes](docs/architecture/README.md), the [design notes](docs/design/README.md) or the
+demo script in the same pull request. Decisions with real trade-offs are recorded as an
+[Architecture Decision Record](docs/architecture/adr/README.md). Sprint records (planning, meetings,
+review, retrospective, report) are written by the people who took part, on the day or the day after.
+
+## 9. Releases
+
+Each Sprint ends with at most one release (`v0.1.0`, `v0.2.2`, `v1.0.0`). After the increment has been
+accepted, the release notes in `docs/releases/<version>.md` and the [changelog](CHANGELOG.md) are
+finalised through a pull request, and an annotated tag is pushed on `main`. The
+[release workflow](.github/workflows/release.yml) then repeats every check on the tagged commit and
+publishes the GitHub Release. Published tags are never moved or deleted; problems are fixed in a new
+version. The full procedure is in the [release process](docs/agile/release-process.md).
 
 ## 10. Reporting bugs and proposing work
 
-Use the issue forms: **User Story**, **Bug** or **Research / Spike**. New stories start with the
-`needs-refinement` label and are ordered in the Product Backlog during refinement.
+Use the [issue forms](https://github.com/SebastianoDruda/weekwise-agile/issues/new/choose): **User
+Story** for a new user outcome, **Bug** for behaviour that differs from a story's acceptance criteria,
+and **Research / Spike** for a question that needs a timeboxed investigation. New stories start with the
+`needs-refinement` label and are estimated and ordered during backlog refinement. Check the backlog
+first so that no item is duplicated.
+
+## 11. Checklist before asking for review
+
+- [ ] The pull request is linked to its Issue (`Closes` or `Refs`) and the item is *In Review*.
+- [ ] The acceptance criteria are covered by tests at the right level, and all checks pass locally.
+- [ ] The change works in the running app, with the keyboard and on a narrow screen.
+- [ ] Errors, empty states and confirmations are clear and do not rely on colour alone.
+- [ ] No secrets, personal data or local databases are committed.
+- [ ] Documentation describes the new behaviour.
+- [ ] Commits are focused, in Conventional Commits format, and made with your own identity.
