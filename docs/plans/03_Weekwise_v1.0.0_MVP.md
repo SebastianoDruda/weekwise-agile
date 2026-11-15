@@ -64,6 +64,8 @@ The version-1.0.0 goal is a **complete local MVP**, not a public social platform
 **US-19 acceptance:** A calendar file includes the selected event date, works without an online account, and does not promise notifications.  
 **US-20 acceptance:** Match reasons identify overlapping interest tags; missing matches are stated honestly; no external recommendation service is required.
 
+> **Refinement note (2026-11-15):** US-19 and US-20 were placed in Sprint 3 and milestone `v1.0.0` as P2 candidates, like US-18, so that every backlog item has an indicative Sprint. They remain optional and are selected only if capacity allows (see the backlog refinement log).
+
 The optional items total **10 SP** (US-18 5, US-19 2, US-20 3). Core scope across three proposed sprints totals **56 SP** (16 + 24 + 16), subject to the team's actual planning decisions and unfinished work. Do not use story points to compare individual productivity.
 
 ## 4. Implementation sequence — after Sprint 3 begins
