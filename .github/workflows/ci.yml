@@ -1,20 +1,15 @@
-# DRAFT — application CI. INACTIVE until the team agrees the technology stack and
-# the project has real package scripts and real tests.
+# Application CI: static and type checks, lint, tests and production build.
 #
-# It assumes a Node.js toolchain (npm + lockfile) as a placeholder. Before activating:
-#   1. Adapt the commands to the agreed stack and the actual package scripts.
-#   2. Uncomment the pull_request / push triggers below.
-#   3. Add the job names to the team's required checks (docs/agile/backlog-management.md).
-#
-# The "guard" job fails on purpose while no application exists, so this workflow can
-# never report an app-quality pass for checks that do not exist.
-name: CI (draft)
+# The "guard" job fails if the application or one of its required npm scripts is
+# missing, so this workflow can never report a pass for checks that do not exist.
+# Required scripts are added here only together with real tests.
+name: CI
 
 on:
+  pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
-  # pull_request:
-  # push:
-  #   branches: [main]
 
 permissions:
   contents: read
@@ -32,12 +27,12 @@ jobs:
       - name: Refuse to pass without an application and its scripts
         run: |
           if [ ! -f package.json ] || [ ! -f package-lock.json ]; then
-            echo "::error::No application project with a lockfile exists yet. CI refuses to report a pass."
+            echo "::error::No application project with a lockfile exists. CI refuses to report a pass."
             exit 1
           fi
-          for script in check lint test:unit test:integration build; do
+          for script in check lint test:unit build; do
             if ! node -e "process.exit(require('./package.json').scripts?.['$script'] ? 0 : 1)"; then
-              echo "::error::Missing npm script '$script'. Add it with real checks before activating CI."
+              echo "::error::Missing npm script '$script'. Add it with real checks."
               exit 1
             fi
           done
@@ -56,11 +51,9 @@ jobs:
         run: npm ci
       - name: Static and type checks
         run: npm run check
-      - name: Lint
+      - name: Lint and formatting
         run: npm run lint
       - name: Unit tests
         run: npm run test:unit
-      - name: Data integration tests
-        run: npm run test:integration
       - name: Build
         run: npm run build

@@ -95,8 +95,9 @@ following rules are enforced **by team agreement**:
 
 - No direct pushes to `main` once Sprint 1 starts; every change goes through a pull request.
 - At least one teammate approval before merge.
-- Required checks (`Markdown lint`, `Relative links`, `YAML validity`, and later the application CI
-  jobs) must be green before merge.
+- Required checks must be green before merge: `Markdown lint`, `Relative links`, `YAML validity`
+  (Repository checks), `Type check, lint, tests and build` (CI) and `Critical journeys and
+  accessibility` (E2E).
 - No force-push to or deletion of `main`.
 
 If the repository owner gets GitHub Pro (for example through the GitHub Student Developer Pack), create a
