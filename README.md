@@ -3,9 +3,11 @@
 University project for planning academic work and lightweight student collaboration, developed
 iteratively across three Scrum Sprints.
 
-> **Status: Sprint 1 in progress (11–25 November 2026).** No application code has been merged yet.
-> Everything below describes the *proposed* product and the team's working setup, not implemented
-> features. This README will describe what actually works as soon as something does.
+> **Status: Sprint 1 in progress (11–25 November 2026).** The Sprint 1 increment (US-01 – US-05) is
+> implemented and in review; [What works today](#what-works-today) lists exactly what runs. A story
+> counts as Done only after teammate review, merge and the full
+> [Definition of Done](docs/agile/definition-of-done.md). The *Proposed product* section describes
+> the whole MVP, most of which is planned for later Sprints. No release has been published yet.
 
 ## Proposed product
 
@@ -46,7 +48,8 @@ forecasts. US-19 and US-20 stay in the Product Backlog as optional items. No rel
 | Release plans | [docs/plans/](docs/plans/) |
 | Team agreements, Definition of Done, Sprint Goals | [docs/agile/](docs/agile/) |
 | Sprint records (Sprint Backlog, meeting log, report) | [docs/sprints/](docs/sprints/README.md) |
-| Architecture notes and decisions | [docs/architecture/](docs/architecture/README.md) |
+| Architecture notes, decisions and best-practices review | [docs/architecture/](docs/architecture/README.md) |
+| Release notes and changelog | [docs/releases/](docs/releases/), [CHANGELOG.md](CHANGELOG.md) |
 | Original course deliveries (PDF) | [docs/deliveries/](docs/deliveries/README.md) |
 
 ## Course and team
