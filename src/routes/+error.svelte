@@ -1,6 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
   import { resolve } from '$app/paths';
+  import PageHeader from '#lib/components/PageHeader.svelte';
 </script>
 
 <svelte:head>
@@ -8,14 +9,15 @@
 </svelte:head>
 
 {#if page.status === 404}
-  <h1>Page not found</h1>
-  <p class="lead">This page does not exist. It may have been moved or removed.</p>
+  <PageHeader
+    title="Page not found"
+    description="This page does not exist. It may have been moved or removed."
+  />
 {:else}
-  <h1>Something went wrong</h1>
-  <p class="lead">
-    Weekwise could not complete this request ({page.status}). Your saved information has not been
-    changed.
-  </p>
+  <PageHeader
+    title="Something went wrong"
+    description={`Weekwise could not complete this request (${page.status}). Your saved information has not been changed.`}
+  />
   {#if page.error?.message}
     <p>Details: {page.error.message}</p>
   {/if}

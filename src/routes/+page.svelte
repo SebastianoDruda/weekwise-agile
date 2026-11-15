@@ -2,6 +2,7 @@
   import { resolve } from '$app/paths';
   import DeadlineStatus from '#lib/components/DeadlineStatus.svelte';
   import EmptyState from '#lib/components/EmptyState.svelte';
+  import PageHeader from '#lib/components/PageHeader.svelte';
   import SampleBadge from '#lib/components/SampleBadge.svelte';
   import { formatDate } from '#lib/domain/dates.ts';
   import { formatEffort } from '#lib/domain/effort.ts';
@@ -30,11 +31,16 @@
   <title>Overview · Weekwise</title>
 </svelte:head>
 
-<h1>Overview</h1>
-<p class="lead">
-  See what is coming next: your upcoming and overdue deadlines. Today is
-  <time datetime={data.today}>{formatDate(data.today)}</time>.
-</p>
+<PageHeader
+  title="Overview"
+  description={`See what is coming next: your upcoming and overdue deadlines. Today is ${formatDate(data.today)}.`}
+>
+  {#snippet actions()}
+    {#if data.hasCourses}
+      <a class="button-primary" href={resolve('/work/assignments/new')}>Add assignment</a>
+    {/if}
+  {/snippet}
+</PageHeader>
 
 {#if !data.hasCourses}
   <EmptyState title="Nothing to show yet">
@@ -46,8 +52,7 @@
   </EmptyState>
 {:else if total === 0}
   <EmptyState title="No deadlines yet">
-    <p>Add an assignment with its due date and it will appear here.</p>
-    <p><a class="button-primary" href={resolve('/work/assignments/new')}>Add assignment</a></p>
+    <p>Use <strong>Add assignment</strong> above; assignments with a due date appear here.</p>
     {#if data.hiddenArchived > 0}
       <p>
         {data.hiddenArchived}
@@ -72,7 +77,7 @@
           {group.heading} <span class="count">({group.items.length})</span>
         </h2>
         <p class="section-hint">{group.hint}</p>
-        <ol class="deadline-list" aria-labelledby={`${group.id}-heading`}>
+        <ol class="deadline-list card" aria-labelledby={`${group.id}-heading`}>
           {#each group.items as assignment (assignment.id)}
             <li class={`deadline deadline--${group.id}`}>
               <div class="deadline__main">
@@ -116,28 +121,26 @@
 
 <style>
   .count {
-    color: var(--color-text-muted);
+    color: var(--ww-text-muted);
     font-weight: 400;
   }
 
   .section-hint {
     margin: 0 0 0.75rem;
-    color: var(--color-text-muted);
+    color: var(--ww-text-muted);
     max-width: 60ch;
   }
 
   .sample-note {
     margin: 0 0 1rem;
-    color: var(--color-text-muted);
+    color: var(--ww-text-muted);
   }
 
   .deadline-list {
     list-style: none;
     margin: 0;
     padding: 0;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    background: var(--color-surface);
+    overflow: hidden;
   }
 
   .deadline {
@@ -149,12 +152,12 @@
   }
 
   .deadline + .deadline {
-    border-top: 1px solid var(--color-border);
+    border-top: 1px solid var(--ww-border);
   }
 
-  /* Overdue rows get a thick left edge in addition to their "… overdue" wording. */
+  /* Overdue rows get an amber left edge in addition to their "… overdue" wording. */
   .deadline--overdue {
-    border-left: 6px solid var(--color-danger);
+    box-shadow: inset 4px 0 0 var(--ww-warning);
   }
 
   .deadline__main {
@@ -163,13 +166,20 @@
   }
 
   .deadline__title {
+    color: var(--ww-text);
     font-weight: 600;
+    text-decoration: none;
     overflow-wrap: anywhere;
+  }
+
+  .deadline__title:hover {
+    color: var(--ww-brand-hover);
+    text-decoration: underline;
   }
 
   .deadline__meta {
     margin: 0.25rem 0 0;
-    color: var(--color-text-muted);
+    color: var(--ww-text-muted);
     font-size: 0.9375rem;
     overflow-wrap: anywhere;
   }

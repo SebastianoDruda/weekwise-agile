@@ -1,40 +1,9 @@
 /*
- * Global styles: light theme, system fonts, readable line length, visible keyboard focus.
- * Component-specific styles live in the components themselves.
+ * Global styles built on the design tokens in src/lib/styles/tokens.css.
+ * Light theme, Inter Tight, compact and calm; component-specific styles live in the components.
  */
-:root {
-  --color-text: #1b1f29;
-  --color-text-muted: #4a5163;
-  --color-background: #f6f7fb;
-  --color-surface: #ffffff;
-  --color-surface-muted: #eef1f8;
-  --color-border: #c9cfdd;
-  --color-primary: #2f5bd3;
-  --color-primary-strong: #1d3f9e;
-  --color-on-primary: #ffffff;
-  --color-focus: #f2a900;
-  --color-danger: #b42318;
-  --color-danger-surface: #fdecea;
-  --color-warning-surface: #fff4d6;
-  --color-success-surface: #e6f4ea;
-  --radius: 0.5rem;
-  --space: 1rem;
-  --content-width: 64rem;
-
-  color: var(--color-text);
-  background: var(--color-background);
-  font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    'Helvetica Neue',
-    Arial,
-    sans-serif;
-  font-size: 100%;
-  line-height: 1.5;
-  -webkit-text-size-adjust: 100%;
-}
+@import '@fontsource-variable/inter-tight';
+@import './lib/styles/tokens.css';
 
 *,
 *::before,
@@ -42,31 +11,70 @@
   box-sizing: border-box;
 }
 
+html {
+  color: var(--ww-text);
+  background: var(--ww-bg);
+  font-family: var(--ww-font-ui);
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--color-background);
+  background: var(--ww-bg);
+  font-size: 0.9375rem; /* 15 px */
+  line-height: 1.55;
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
 h3 {
-  line-height: 1.25;
+  margin: 0;
+  color: var(--ww-text);
+  letter-spacing: -0.01em;
 }
 
 h1 {
-  font-size: 1.75rem;
-  margin: 0 0 0.5rem;
+  font-size: 1.5625rem; /* 25 px on small screens */
+  line-height: 1.2;
+  font-weight: 680;
 }
 
 h2 {
-  font-size: 1.25rem;
-  margin: 2rem 0 0.75rem;
+  font-size: 1.1875rem; /* 19 px */
+  line-height: 1.3;
+  font-weight: 650;
+  margin: var(--ww-space-8) 0 var(--ww-space-3);
+}
+
+h3 {
+  font-size: 1rem;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+@media (min-width: 56.25rem) {
+  h1 {
+    font-size: 1.875rem; /* 30 px */
+  }
+
+  h2 {
+    font-size: 1.25rem; /* 20 px */
+  }
+}
+
+p {
+  margin: 0 0 var(--ww-space-3);
 }
 
 a {
-  color: var(--color-primary-strong);
-  text-underline-offset: 0.15em;
+  color: var(--ww-brand-hover);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
 
 a:hover {
@@ -75,9 +83,9 @@ a:hover {
 
 /* One consistent, high-contrast focus indicator for every interactive element. */
 :focus-visible {
-  outline: 3px solid var(--color-focus);
+  outline: 3px solid var(--ww-focus);
   outline-offset: 2px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 /* Programmatic focus targets (e.g. <main tabindex="-1">) do not need an outline. */
@@ -86,9 +94,9 @@ a:hover {
 }
 
 .lead {
-  color: var(--color-text-muted);
-  margin: 0 0 1.5rem;
-  max-width: 60ch;
+  color: var(--ww-text-muted);
+  margin: var(--ww-space-2) 0 0;
+  max-width: 62ch;
 }
 
 .visually-hidden {
@@ -103,77 +111,81 @@ a:hover {
   border: 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* Buttons: at least 44 px high, text labels, focus handled by the global focus style. */
+/* Buttons: 44 px high, sentence-case text labels; focus handled by the global focus style. */
 .button-primary,
 .button-secondary,
 .button-danger {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.75rem;
-  padding: 0 1.125rem;
-  border-radius: var(--radius);
-  border: 2px solid transparent;
+  gap: var(--ww-space-2);
+  min-height: var(--ww-control-height);
+  padding: 0 var(--ww-space-4);
+  border-radius: var(--ww-radius-md);
+  border: 1px solid transparent;
   font: inherit;
+  font-size: 0.9375rem;
   font-weight: 600;
+  line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
 }
 
 .button-primary {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--ww-brand);
+  border-color: var(--ww-brand);
+  color: #ffffff;
 }
 
 .button-primary:hover {
-  background: var(--color-primary-strong);
-  border-color: var(--color-primary-strong);
+  background: var(--ww-brand-hover);
+  border-color: var(--ww-brand-hover);
 }
 
 .button-secondary {
-  background: var(--color-surface);
-  border-color: var(--color-primary);
-  color: var(--color-primary-strong);
+  background: var(--ww-surface);
+  border-color: var(--ww-border-strong);
+  color: var(--ww-text);
 }
 
 .button-secondary:hover {
-  background: var(--color-surface-muted);
+  background: var(--ww-surface-muted);
+  border-color: var(--ww-text-muted);
 }
 
 .button-danger {
-  background: var(--color-danger);
-  border-color: var(--color-danger);
+  background: var(--ww-error);
+  border-color: var(--ww-error);
   color: #ffffff;
 }
 
 .button-danger:hover {
-  background: #8f1c13;
-  border-color: #8f1c13;
+  background: #7f1717;
+  border-color: #7f1717;
 }
 
 .button-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: var(--ww-space-3);
   align-items: center;
+}
+
+/* Cards and lists: flat surfaces with a 1 px border; shadows only for overlays. */
+.card {
+  border: 1px solid var(--ww-border);
+  border-radius: var(--ww-radius-lg);
+  background: var(--ww-surface);
 }
 
 /* Form fields (TextField, SelectField, TextAreaField share these classes). */
 .field {
   display: grid;
-  gap: 0.25rem;
-  margin-bottom: 1rem;
+  gap: var(--ww-space-1);
+  margin-bottom: var(--ww-space-4);
 }
 
 .field__label {
@@ -183,13 +195,13 @@ a:hover {
 .field__optional {
   margin-left: 0.35em;
   font-weight: 400;
-  color: var(--color-text-muted);
+  color: var(--ww-text-muted);
 }
 
 .field__hint {
   margin: 0;
-  color: var(--color-text-muted);
-  font-size: 0.9375rem;
+  color: var(--ww-text-muted);
+  font-size: 0.875rem;
 }
 
 .field__icon {
@@ -198,19 +210,19 @@ a:hover {
 
 .field__error {
   margin: 0;
-  color: var(--color-danger);
+  color: var(--ww-error);
   font-weight: 600;
 }
 
 .field__control {
   width: 100%;
   max-width: 32rem;
-  min-height: 2.75rem;
-  padding: 0.5rem 0.75rem;
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius);
-  background: var(--color-surface);
-  color: var(--color-text);
+  min-height: var(--ww-control-height);
+  padding: var(--ww-space-2) var(--ww-space-3);
+  border: 1px solid var(--ww-border-strong);
+  border-radius: var(--ww-radius-md);
+  background: var(--ww-surface);
+  color: var(--ww-text);
   font: inherit;
 }
 
@@ -220,12 +232,13 @@ textarea.field__control {
 }
 
 .field__control:hover {
-  border-color: var(--color-text-muted);
+  border-color: var(--ww-text-muted);
 }
 
-/* Invalid state: thicker red border plus the text message, never color alone. */
+/* Invalid state: thicker error border plus the text message, never color alone. */
 .field--invalid .field__control {
-  border-color: var(--color-danger);
+  border-color: var(--ww-error);
+  border-width: 2px;
   border-left-width: 6px;
 }
 
@@ -233,4 +246,14 @@ textarea.field__control {
 form[aria-busy='true'] button[type='submit'] {
   cursor: progress;
   opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

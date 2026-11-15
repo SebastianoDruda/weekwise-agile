@@ -1,16 +1,17 @@
-<!-- Marks a fictional demo record. The word "Sample" is the label; color only supports it. -->
+<!-- Marks a fictional demo record. The word "Sample" is the label; the style only supports it. -->
 <span class="sample-badge">Sample</span>
 
 <style>
   .sample-badge {
-    display: inline-block;
-    margin-left: 0.5rem;
-    padding: 0 0.5rem;
-    border: 1px solid #8a6d00;
+    display: inline-flex;
+    align-items: center;
+    margin-left: var(--ww-space-2);
+    padding: 1px var(--ww-space-2);
+    border: 1px dashed var(--ww-border-strong);
     border-radius: 999px;
-    background: var(--color-warning-surface);
-    color: #5c4700;
-    font-size: 0.8125rem;
+    background: var(--ww-surface-muted);
+    color: var(--ww-text-muted);
+    font-size: 0.75rem;
     font-weight: 600;
     line-height: 1.5;
     vertical-align: middle;
