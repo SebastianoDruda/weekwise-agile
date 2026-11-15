@@ -1,0 +1,43 @@
+<script lang="ts">
+  import { resolve } from '$app/paths';
+  import AssignmentForm from '#lib/components/AssignmentForm.svelte';
+  import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
+  import EmptyState from '#lib/components/EmptyState.svelte';
+  import type { PageProps } from './$types';
+
+  let { data, form }: PageProps = $props();
+
+  const values = $derived(
+    form?.values ?? {
+      title: '',
+      courseId: data.preselectedCourseId,
+      dueDate: '',
+      effortHours: '',
+      notes: ''
+    }
+  );
+</script>
+
+<svelte:head>
+  <title>{form?.errors ? 'Error: ' : ''}Add an assignment · Weekwise</title>
+</svelte:head>
+
+<Breadcrumbs current="Add an assignment" />
+
+<h1>Add an assignment</h1>
+
+{#if data.courseOptions.length === 0}
+  <EmptyState title="Add a course first">
+    <p>Every assignment belongs to a course, and you have no active courses yet.</p>
+    <p><a href={resolve('/work')}>Go to My Work to add a course</a></p>
+  </EmptyState>
+{:else}
+  <p class="lead">Only the title, course and due date are required.</p>
+  <AssignmentForm
+    courseOptions={data.courseOptions}
+    {values}
+    errors={form?.errors}
+    submitLabel="Add assignment"
+    cancelHref={resolve('/work')}
+  />
+{/if}

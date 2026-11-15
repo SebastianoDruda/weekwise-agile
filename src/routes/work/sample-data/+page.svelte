@@ -4,6 +4,9 @@
   import type { PageProps } from './$types';
 
   let { data }: PageProps = $props();
+  const summary = $derived(data.summary);
+  const plural = (count: number, one: string, many: string) =>
+    `${count} ${count === 1 ? one : many}`;
 </script>
 
 <svelte:head>
@@ -12,17 +15,42 @@
 
 <h1>Remove sample data?</h1>
 
-{#if data.summary.sampleCourses === 0}
+{#if summary.sampleCourses === 0 && summary.removableAssignments === 0}
   <p class="lead">There is no sample data to remove.</p>
   <p><a href={resolve('/work')}>Back to My Work</a></p>
 {:else}
-  <p class="lead">
-    This permanently removes {data.summary.sampleCourses}
-    {data.summary.sampleCourses === 1 ? 'sample course' : 'sample courses'} and everything that belongs
-    to them. Records you added yourself are not affected.
-  </p>
+  <p class="lead">This permanently removes:</p>
+  <ul class="consequences">
+    <li>{plural(summary.sampleCourses, 'sample course', 'sample courses')}</li>
+    <li>{plural(summary.removableAssignments, 'assignment', 'assignments')}</li>
+  </ul>
+  {#if summary.ownAssignmentsInSampleCourses > 0}
+    <p class="warning">
+      <strong
+        >Including {plural(summary.ownAssignmentsInSampleCourses, 'assignment', 'assignments')}
+        you added yourself to a sample course.</strong
+      >
+      Move {summary.ownAssignmentsInSampleCourses === 1 ? 'it' : 'them'} to one of your own courses first
+      if you want to keep {summary.ownAssignmentsInSampleCourses === 1 ? 'it' : 'them'}.
+    </p>
+  {/if}
+  <p>Courses and assignments you added to your own courses are not affected.</p>
   <form method="POST" action="?/remove" use:enhance class="button-row">
     <button type="submit" class="button-danger">Remove sample data</button>
     <a class="button-secondary" href={resolve('/work')}>Cancel</a>
   </form>
 {/if}
+
+<style>
+  .consequences {
+    margin: 0 0 1rem;
+  }
+
+  .warning {
+    max-width: 60ch;
+    padding: 0.75rem 1rem;
+    border-left: 4px solid #8a6d00;
+    border-radius: var(--radius);
+    background: var(--color-warning-surface);
+  }
+</style>

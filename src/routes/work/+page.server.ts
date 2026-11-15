@@ -1,4 +1,5 @@
 import { fail, redirect } from '@sveltejs/kit';
+import { countAssignmentsByCourse, listAssignments } from '#lib/server/assignments.ts';
 import { getDatabase } from '#lib/server/database.ts';
 import {
   addCourse,
@@ -18,6 +19,8 @@ export const load: PageServerLoad = ({ url }) => {
   return {
     activeCourses: courses.filter((course) => course.archivedAt === null),
     archivedCourses: courses.filter((course) => course.archivedAt !== null),
+    assignments: listAssignments(db),
+    assignmentCounts: Object.fromEntries(countAssignmentsByCourse(db)) as Record<number, number>,
     summary: dataSummary(db),
     notice: noticeFrom(url)
   };

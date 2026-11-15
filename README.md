@@ -87,8 +87,8 @@ While it listens on this computer only, the app accepts requests to `localhost`,
 - Starting the app never resets or replaces saved data. Schema changes are applied as versioned
   migrations in a transaction; a database created by a newer Weekwise is refused, not modified.
 - **Sample data** is only added when you choose *Load sample data* in My Work on an empty database.
-  Sample records are fictional and marked “Sample”; *Remove sample data…* deletes only them, after
-  confirmation.
+  Sample courses and assignments are fictional, marked “Sample”, and their due dates are relative to
+  the day you load them. *Remove sample data…* lists what will be deleted and asks for confirmation.
 - To start over, stop the app and delete `data/weekwise.db` (and the `-wal`/`-shm` files next to it).
 
 ### Checks and tests
@@ -113,6 +113,9 @@ The same checks run in CI on every pull request (see [release process](docs/agil
   courses; labeled sample data can be loaded and removed.
 - **Courses (US-03):** add, rename, archive and restore courses in My Work. Names are required, at
   most 80 characters and unique among active courses; archiving never deletes anything.
+- **Assignments (US-04):** add an assignment with title, course and due date; effort (in hours, stored
+  as whole minutes) and notes are optional, and unknown effort is shown as “Not estimated”, never as
+  zero. Assignments can be opened and edited; archiving a course keeps its assignments.
 
 ## Contributing
 
