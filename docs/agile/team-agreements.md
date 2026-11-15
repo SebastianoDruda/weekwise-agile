@@ -22,7 +22,7 @@ administration and the contact for the course. It is **not** an official Scrum a
 | Accountability | Who | Status |
 |---|---|---|
 | Product Owner (orders the Product Backlog, owns the Product Goal) | — | To be agreed |
-| Scrum Master (facilitates events, removes impediments, coaches the process) | — | To be agreed |
+| Scrum Master (facilitates events, removes impediments, coaches the process) | Sebastiano Druda | Agreed at Sprint 1 Planning (2026-11-15) |
 | Developers (build the increment, own the Sprint Backlog) | All team members | Default |
 | Repository administrator | Sebastiano Druda | Agreed in Delivery 01 |
 
@@ -37,7 +37,7 @@ administration and the contact for the course. It is **not** an official Scrum a
 
 | Event | Proposed format | Agreed time / channel |
 |---|---|---|
-| Sprint Planning | Start of each two-week Sprint; agree Sprint Goal, dates, capacity and selection. | To be agreed |
+| Sprint Planning | Start of each two-week Sprint; agree Sprint Goal, dates, capacity and selection. | Sprint 1: 2026-11-15; later Sprints to be agreed |
 | Daily Scrum | Short check on progress toward the Sprint Goal, blockers, adaptations. | To be agreed |
 | Backlog refinement | Clarify acceptance criteria, split large stories, re-estimate, re-order. | To be agreed |
 | Sprint Review | Demonstrate the real increment, collect feedback, update the backlog. | To be agreed |
@@ -61,9 +61,9 @@ These are proposals from repository setup, to be confirmed or changed at the fir
 
 ## Open decisions
 
-- [ ] Product Owner and Scrum Master accountabilities.
-- [ ] Actual Sprint dates (GitHub Iteration dates are placeholders until then).
-- [ ] Technology stack (see [architecture notes](../architecture/README.md)).
+- [ ] Product Owner accountability (Scrum Master: Sebastiano Druda, agreed 2026-11-15).
+- [x] Sprint 1 dates: 11–25 November 2026 (course schedule). Sprint 2 and 3 dates still to be confirmed.
+- [x] Technology stack: [ADR 0001](../architecture/adr/0001-technology-stack.md), accepted 2026-11-15.
 - [ ] License for the repository.
 - [ ] Whether a `CODE_OF_CONDUCT.md` adds value beyond these agreements.
 - [ ] Event times and review response expectations.
