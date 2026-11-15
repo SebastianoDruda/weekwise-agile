@@ -88,13 +88,19 @@ can:
 - see overdue work first, then upcoming deadlines in date order, with the status in words, and open
   each item (US-05).
 
+The interface follows the Weekwise design system (#38): a sidebar on large screens and an accessible
+menu drawer on small ones, a light palette with the brand red, Inter Tight and one primary action per
+page ([design notes](../../design/README.md)). Released as
+[`v0.1.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0) on 15 November 2026.
+
 How to run it: [README — Local setup](../../../README.md#local-setup). Walkthrough:
 [demo script](demo-script.md).
 
 Evidence:
 
-- Automated tests: 85 unit, 48 SQLite integration and 69 end-to-end tests (desktop and mobile
-  viewports), including axe accessibility scans with WCAG 2.2 A/AA rules and a 320 px reflow check.
+- Automated tests: 85 unit, 48 SQLite integration and 79 end-to-end tests (desktop and mobile
+  viewports), including axe accessibility scans with WCAG 2.2 A/AA rules, a 320 px reflow check, the
+  menu drawer and a no-JavaScript fallback.
 - CI on `main` after the merge: *Repository checks*, *CI* and *E2E* all green
   ([Actions](https://github.com/SebastianoDruda/weekwise-agile/actions?query=branch%3Amain)).
 - Demo recording or screenshots: *to be added by the team.*
@@ -129,7 +135,15 @@ how (demo, observation, interview), and what they said. Link the entries in the
   example: no merge before a teammate approval in Sprint 2).
 - **Course schedule.** The report deadline (18 November) is before the end of the Sprint period
   (25 November); to be clarified with the lecturer.
-- **Scope changes:** none. Within the stories, effort is stored in whole minutes and accessibility
+- **Duplicate files from iCloud.** The repository lives in an iCloud-synced Desktop folder; iCloud
+  created 216 identical copies such as `index 2.ts` (also inside `.git`). They were never committed,
+  were moved out of the project on 15 November, and `git fsck` reported no damage. CONTRIBUTING now
+  advises keeping the repository outside synced folders.
+- **Release before the Sprint Review.** `v0.1.0` was published on 15 November, right after acceptance,
+  instead of after the Sprint Review as the release process foresees (Administrator's decision);
+  feedback from the Review goes into the Sprint 2 backlog.
+- **Scope changes:** one addition without story points — the design system was applied to the
+  existing screens (#38) after the Scrum Master reviewed the running app; no new features. Within the stories, effort is stored in whole minutes and accessibility
   checks were extended to WCAG 2.2, following the
   [best-practices review](../../architecture/best-practices-review.md).
 

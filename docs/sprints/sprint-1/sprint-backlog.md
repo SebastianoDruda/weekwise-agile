@@ -46,6 +46,13 @@ Availability per member was not recorded at Planning (see
 [sprint-goals.md](../../agile/sprint-goals.md#sprint-1)). Story points are not converted into hours and
 are not used to compare individuals.
 
+### Added during the Sprint
+
+| Issue | Item | Why | Status (2026-11-15) |
+|---|---|---|---|
+| [#38](https://github.com/SebastianoDruda/weekwise-agile/issues/38) | Chore: apply the Weekwise design system (sidebar, drawer, palette, typography); no story points | Review of the running app by the Scrum Master on 15 November: the interface looked plain and the top navigation did not scale. Supports the Sprint Goal (*clear responsive interface*). No new features. | Done ([#43](https://github.com/SebastianoDruda/weekwise-agile/pull/43)) |
+| [#37](https://github.com/SebastianoDruda/weekwise-agile/issues/37) | Chore: Sprint 1 Review, Retrospective and report (split from #27, which covers the planning records) | Keeps the board honest: planning is done, the remaining events have not started. | Ready |
+
 ## Task breakdown
 
 Tasks are engineering steps of a story. They have **no story points of their own**; the story's points
