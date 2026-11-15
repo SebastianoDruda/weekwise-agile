@@ -36,14 +36,16 @@ Building on the course and assignment foundation, a student can break an assignm
 
 | ID | User story | Priority | SP | Dependencies | Area |
 |---|---|---|---:|---|---|
-| US-06 | Break down an assignment | P0 | 5 | US-04 | Task Management |
-| US-07 | See task progress | P0 | 2 | US-06 | Task Management |
+| US-06 | Break down an assignment | P0 | 5 | US-04 | Academic Work |
+| US-07 | See task progress | P0 | 2 | US-06 | Academic Work |
 | US-08 | Set available study time | P0 | 3 | US-02 | Planning |
 | US-09 | Plan tasks for the week | P0 | 5 | US-06, US-08 | Planning |
 | US-10 | Spot overloaded days | P0 | 3 | US-08, US-09 | Planning |
 | US-11 | Understand basic priorities | P1 | 3 | US-05, US-06 | Planning |
-| US-12 | Protect my saved work | P1 | 3 | US-02 | Foundation / Reliability |
+| US-12 | Protect my saved work | P1 | 3 | US-02 | Foundation |
 | | **Initial total** | | **24** | | |
+
+*Area* uses the values of the GitHub Project's *Area* field. US-06 and US-07 belong to epic EP-03 *Task Management*; US-12 belongs to EP-01 *Application Foundation & Experience*.
 
 ### User story descriptions and acceptance criteria
 
@@ -78,7 +80,7 @@ These tracks may run in parallel where dependencies allow. Integrate frequently 
 - [ ] Keep date-only planning data unambiguous and handle timezone boundaries consistently.
 - [ ] Distinguish missing/unknown estimates and capacity from numeric zero in data, calculations and UI.
 - [ ] Use deterministic calculations for progress, planned effort, available effort, overload and basic priority ordering.
-- [ ] Use safe migrations and transaction boundaries for multi-record changes; retain R1 data.
+- [ ] Use safe migrations and transaction boundaries for multi-record changes; retain the data created with `v0.1.0`.
 - [ ] Record an Architecture Decision Record only for meaningful tradeoffs (e.g., allocation model or backup format), not every routine decision.
 
 **Human-Computer Interaction**
@@ -111,7 +113,7 @@ Follow the shared `docs/agile/definition-of-done.md` from v0.1.0. For this incre
 - [ ] Selected stories satisfy their testable acceptance criteria, with actual test evidence.
 - [ ] Task and weekly planning workflows operate against persisted records.
 - [ ] Overload calculations and warnings behave correctly for the specified scenario and edge cases.
-- [ ] No data loss or regressions in R1 course, assignment or deadline functionality.
+- [ ] No data loss or regressions in the `v0.1.0` course, assignment or deadline functionality.
 - [ ] Main PRs have traceable Issues, focused real commits, teammate review and passing required CI where supported.
 - [ ] Basic keyboard, narrow-screen, form error and warning behavior have been checked.
 - [ ] README, user/demo guide and architecture notes are accurate and updated.
