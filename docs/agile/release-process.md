@@ -51,8 +51,8 @@ acceptance.
 | Workflow | Purpose | Status |
 |---|---|---|
 | `repository-checks.yml` | Markdown lint, relative links and YAML validity of the repository text and configuration. | Active on pushes and PRs |
-| `ci.yml` | Application type checks, lint and formatting, unit tests and production build. | Active on pushes to `main` and PRs; a guard job fails if a required npm script is missing |
+| `ci.yml` | Application type checks, lint and formatting, unit tests, SQLite data integration tests and production build. | Active on pushes to `main` and PRs; a guard job fails if a required npm script is missing |
 | `e2e.yml` | Critical user journeys and automated accessibility checks (axe, WCAG 2.1 A/AA) in Chromium, on desktop and narrow mobile viewports. | Active on pushes to `main` and PRs |
 
-A check is added to the workflows only together with real tests; for example, the data integration
-test step is added when the application has a database.
+A check is added to the workflows only together with real tests (for example, the data integration
+step arrived together with the local database).
