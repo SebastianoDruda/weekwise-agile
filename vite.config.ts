@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 import adapter from '@sveltejs/adapter-node';
 import { sveltekit } from '@sveltejs/kit/vite';
 
@@ -12,5 +12,20 @@ export default defineConfig({
       },
       adapter: adapter()
     })
-  ]
+  ],
+  test: {
+    // A test without any assertion fails instead of passing silently.
+    expect: { requireAssertions: true },
+    projects: [
+      {
+        extends: './vite.config.ts',
+        test: {
+          name: 'unit',
+          environment: 'node',
+          include: ['src/**/*.test.ts'],
+          exclude: ['src/**/*.integration.test.ts']
+        }
+      }
+    ]
+  }
 });
