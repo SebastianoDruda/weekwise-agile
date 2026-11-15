@@ -180,6 +180,7 @@ Applied during this review (Sprint 1):
 | 46 | Scan WCAG 2.2 A/AA rules, not only 2.1. | `e2e/support/accessibility.ts` | All axe scans pass. |
 | 48 | Check 320 px reflow on pages with data and errors. | `e2e/reflow.e2e.ts` | New E2E test passes. |
 | 63, 84 | Unique active course names at database level; migration regression tests. | migration 2, `migrations.integration.test.ts` | Integration tests. |
+| 1 – 3, 6, 41 – 48 | Weekwise design system applied: sidebar and accessible menu drawer, tokens, Inter Tight, one primary action per page header ([design notes](../design/README.md), #38). | `+layout.svelte`, `tokens.css`, `PageHeader.svelte` | `e2e/sidebar.e2e.ts`, axe WCAG 2.2 scans, reflow tests. |
 
 Proposed for the team to consider (not implemented, no new features):
 
