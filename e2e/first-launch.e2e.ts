@@ -1,0 +1,87 @@
+import { expect, test } from '@playwright/test';
+import { expectNoAccessibilityViolations } from './support/accessibility.ts';
+
+// Runs against its own server whose database is empty at the start of every test run.
+// The steps build on each other, so they run in order.
+test.describe.configure({ mode: 'serial' });
+
+const sampleCourses = ['Databases', 'Human-Computer Interaction', 'Software Engineering'];
+
+test.describe('First launch', () => {
+  test('US-01: every section explains its empty state', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'Nothing to show yet' })).toBeVisible();
+    await expect(page.locator('main').getByRole('link', { name: 'My Work' })).toBeVisible();
+
+    await page.goto('/work');
+    await expect(page.getByRole('heading', { name: 'No courses yet' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Load sample data' })).toBeVisible();
+
+    await page.goto('/planner');
+    await expect(
+      page.getByRole('heading', { name: 'Weekly planning is not available yet' })
+    ).toBeVisible();
+  });
+
+  test('US-02: sample data is only loaded on request and is labeled as such', async ({ page }) => {
+    await page.goto('/work');
+    await page.getByRole('button', { name: 'Load sample data' }).click();
+
+    await expect(page.getByRole('status')).toContainText('Sample data loaded');
+    await expect(page.getByRole('complementary', { name: 'Sample data' })).toBeVisible();
+    const items = page.getByRole('list', { name: 'Courses' }).getByRole('listitem');
+    await expect(items).toHaveCount(sampleCourses.length);
+    for (const [index, name] of sampleCourses.entries()) {
+      await expect(items.nth(index)).toContainText(name);
+      await expect(items.nth(index)).toContainText('Sample');
+    }
+    await expectNoAccessibilityViolations(page);
+  });
+
+  test('US-02: saved records are still there after reopening the app', async ({ browser }) => {
+    // A brand-new browser context has no cookies, cache or client state: like reopening.
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await page.goto('/work');
+    await expect(page.getByRole('list', { name: 'Courses' }).getByRole('listitem')).toHaveCount(
+      sampleCourses.length
+    );
+    await expect(page.getByRole('status')).toBeEmpty();
+    await context.close();
+  });
+
+  test('US-02: removing sample data asks for confirmation; Cancel keeps it', async ({ page }) => {
+    await page.goto('/work');
+    await page.getByRole('link', { name: 'Remove sample data…' }).click();
+
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Remove sample data?' })
+    ).toBeVisible();
+    await expect(page.locator('main')).toContainText('3 sample courses');
+    await expectNoAccessibilityViolations(page);
+
+    await page.getByRole('link', { name: 'Cancel' }).click();
+    await expect(page).toHaveURL('/work');
+    await expect(page.getByRole('list', { name: 'Courses' }).getByRole('listitem')).toHaveCount(
+      sampleCourses.length
+    );
+  });
+
+  test('US-02: confirming removes the sample data', async ({ page }) => {
+    await page.goto('/work/sample-data');
+    await page.getByRole('button', { name: 'Remove sample data' }).click();
+
+    await expect(page).toHaveURL('/work?notice=sample-removed');
+    await expect(page.getByRole('status')).toContainText('Sample data removed');
+    await expect(page.getByRole('heading', { name: 'No courses yet' })).toBeVisible();
+    await expect(page.getByRole('complementary', { name: 'Sample data' })).toHaveCount(0);
+  });
+
+  test('US-02: the confirmation page explains when there is nothing to remove', async ({
+    page
+  }) => {
+    await page.goto('/work/sample-data');
+    await expect(page.getByText('There is no sample data to remove.')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Remove sample data' })).toHaveCount(0);
+  });
+});

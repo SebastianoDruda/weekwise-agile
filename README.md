@@ -76,6 +76,20 @@ npm start           # http://127.0.0.1:3000 (only reachable from this computer)
 ```
 
 `HOST` and `PORT` environment variables change the address, for example `PORT=4000 npm start`.
+While it listens on this computer only, the app accepts requests to `localhost`, `127.0.0.1` or
+`[::1]` and rejects other host names.
+
+### Your data
+
+- Weekwise stores everything in one SQLite file, `data/weekwise.db`, created on first launch in the
+  folder you start it from. Set `WEEKWISE_DB_PATH` to use another file. The `data/` folder is
+  git-ignored: personal data is never committed.
+- Starting the app never resets or replaces saved data. Schema changes are applied as versioned
+  migrations in a transaction; a database created by a newer Weekwise is refused, not modified.
+- **Sample data** is only added when you choose *Load sample data* in My Work on an empty database.
+  Sample records are fictional and marked “Sample”; *Remove sample data…* deletes only them, after
+  confirmation.
+- To start over, stop the app and delete `data/weekwise.db` (and the `-wal`/`-shm` files next to it).
 
 ### Checks and tests
 
@@ -85,15 +99,18 @@ npm start           # http://127.0.0.1:3000 (only reachable from this computer)
 | `npm run lint` | Prettier formatting check and ESLint |
 | `npm run format` | Formats the code with Prettier |
 | `npm run test:unit` | Unit tests (Vitest) |
-| `npm run test:e2e` | End-to-end and accessibility tests (Playwright) on desktop and mobile viewports; run `npx playwright install chromium` once beforehand |
-| `npm test` | Unit and end-to-end tests |
+| `npm run test:integration` | Data integration tests against real SQLite files (Vitest) |
+| `npm run test:e2e` | Builds the app, then runs end-to-end and accessibility tests (Playwright) on desktop and mobile viewports against fresh databases in `data/e2e/`; run `npx playwright install chromium` once beforehand |
+| `npm test` | Unit, integration and end-to-end tests |
 
 The same checks run in CI on every pull request (see [release process](docs/agile/release-process.md#ci-workflows-status)).
 
 ### What works today
 
 - **Navigation (US-01):** Overview, My Work and Planner sections with a responsive header, skip link,
-  visible keyboard focus and explanatory empty states. Nothing can be saved yet.
+  visible keyboard focus and explanatory empty states.
+- **Local storage (US-02):** data survives restarts in a local SQLite file; My Work lists saved
+  courses; labeled sample data can be loaded and removed. Courses cannot be added by hand yet.
 
 ## Contributing
 

@@ -1,0 +1,18 @@
+/**
+ * Confirmation messages shown after an action redirects back to a page
+ * (Post/Redirect/Get, so refreshing the page never repeats the action).
+ * Only known keys are displayed; anything else in the URL is ignored.
+ */
+export const notices = {
+  'sample-loaded': 'Sample data loaded. These courses are fictional examples marked "Sample".',
+  'sample-refused':
+    'Sample data was not loaded because you already have saved information. Nothing was changed.',
+  'sample-removed': 'Sample data removed. Your own information was not changed.'
+} as const;
+
+export type NoticeKey = keyof typeof notices;
+
+export function noticeFrom(url: URL): string | null {
+  const key = url.searchParams.get('notice');
+  return key !== null && Object.hasOwn(notices, key) ? notices[key as NoticeKey] : null;
+}

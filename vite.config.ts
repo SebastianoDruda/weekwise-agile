@@ -25,6 +25,14 @@ export default defineConfig({
           include: ['src/**/*.test.ts'],
           exclude: ['src/**/*.integration.test.ts']
         }
+      },
+      {
+        extends: './vite.config.ts',
+        test: {
+          name: 'integration',
+          environment: 'node',
+          include: ['src/**/*.integration.test.ts']
+        }
       }
     ]
   }

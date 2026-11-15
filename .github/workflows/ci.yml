@@ -30,7 +30,7 @@ jobs:
             echo "::error::No application project with a lockfile exists. CI refuses to report a pass."
             exit 1
           fi
-          for script in check lint test:unit build; do
+          for script in check lint test:unit test:integration build; do
             if ! node -e "process.exit(require('./package.json').scripts?.['$script'] ? 0 : 1)"; then
               echo "::error::Missing npm script '$script'. Add it with real checks."
               exit 1
@@ -55,5 +55,7 @@ jobs:
         run: npm run lint
       - name: Unit tests
         run: npm run test:unit
+      - name: Data integration tests
+        run: npm run test:integration
       - name: Build
         run: npm run build

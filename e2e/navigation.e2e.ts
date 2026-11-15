@@ -35,19 +35,6 @@ test.describe('US-01 Find my way around', () => {
     });
   }
 
-  test('every section explains its empty state', async ({ page }) => {
-    await page.goto('/planner');
-    await expect(
-      page.getByRole('heading', { name: 'Weekly planning is not available yet' })
-    ).toBeVisible();
-
-    await page.goto('/work');
-    await expect(page.locator('main')).toContainText(/courses?/i);
-
-    await page.goto('/');
-    await expect(page.locator('main').getByRole('link', { name: 'My Work' })).toBeVisible();
-  });
-
   test('layouts stay usable without sideways scrolling on narrow screens', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     for (const section of sections) {
