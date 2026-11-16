@@ -42,6 +42,7 @@ Keep this table in sync with the log, one row per meeting.
 
 | Date | Type | Attendees (of 5) | Main outcome |
 |---|---|---:|---|
+| 2026-11-15 | Sprint Planning | 3 | Sprint Goal and US-01 – US-05 (16 SP) agreed; Definition of Done and ADR 0001 accepted |
 
 ## Log
 
