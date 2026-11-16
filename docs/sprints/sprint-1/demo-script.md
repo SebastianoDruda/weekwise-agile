@@ -30,7 +30,7 @@ Have a phone or the browser's responsive mode ready (about 390 px wide).
 | 8 | US-04 | Edit the assignment: set effort to `2,5`. | Shown as “2 h 30 min”; decimal comma accepted. |
 | 9 | US-03 | **Archive** the course. | Nothing is deleted: the course appears under *Archived courses* with “1 assignment kept”; **Restore** brings it back. |
 | 10 | US-02 | Stop the server (Ctrl+C), run `npm start` again, reload. | Everything is still there; startup never resets data. |
-| 11 | US-01 | Switch to the narrow screen. | Navigation becomes a full-width row; no sideways scrolling. |
+| 11 | US-01 | Switch to the narrow screen. Open **Menu**, choose a section; open it again and press **Escape**. | The sidebar becomes a drawer behind the Menu button; focus moves into it and back; no sideways scrolling. |
 | 12 | US-02 | **Remove sample data…** → read the confirmation → **Cancel**, then confirm. | The page says exactly what will be removed; own records stay. |
 
 ## Questions for stakeholders
