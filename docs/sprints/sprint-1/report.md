@@ -136,10 +136,11 @@ how (demo, observation, interview), and what they said. Link the entries in the
   example: no merge before a teammate approval in Sprint 2).
 - **Course schedule.** The report deadline (18 November) is before the end of the Sprint period
   (25 November); to be clarified with the lecturer.
-- **Duplicate files from iCloud.** The repository lives in an iCloud-synced Desktop folder; iCloud
+- **Duplicate files from iCloud.** The repository lived in an iCloud-synced Desktop folder; iCloud
   created 216 identical copies such as `index 2.ts` (also inside `.git`). They were never committed,
-  were moved out of the project on 15 November, and `git fsck` reported no damage. CONTRIBUTING now
-  advises keeping the repository outside synced folders.
+  were moved out of the project on 15 November, and `git fsck` reported no damage. The same day the
+  working copy was moved to a local folder outside iCloud, and CONTRIBUTING now advises keeping the
+  repository outside synced folders.
 - **Release before the Sprint Review.** `v0.1.0` was published on 15 November, right after acceptance,
   instead of after the Sprint Review as the release process foresees (Administrator's decision);
   feedback from the Review goes into the Sprint 2 backlog.
