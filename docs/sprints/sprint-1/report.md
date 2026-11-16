@@ -6,7 +6,7 @@
 **Deliverable:** 3 — Sprint 1 · **Sprint period:** 11–25 November 2026 · **Deadline:** 18 November 2026, 23:55
 **Release:** `v0.1.0 — Usable Foundation`
 
-> **Status of this report: 15 November 2026.** Sections 1, 4, 6 and the factual parts of 2, 3, 8 and 9
+> **Status of this report: 16 November 2026.** Sections 1, 4, 6 and the factual parts of 2, 3, 8 and 9
 > reflect the repository and the Planning record. Sections 5 and 7, the final Done status in section 2
 > and each member's own contribution in section 8 are completed by the team after the Sprint Review.
 > Do not invent meetings, feedback, numbers or contributions. Delete this note before submitting.
@@ -49,26 +49,27 @@ Planning. The technology stack was accepted in
 
 A story counts as completed only if it meets the whole Definition of Done by the end of the Sprint.
 
-| Story | SP planned | Status on 2026-11-15 | SP completed | Evidence |
+| Story | SP planned | Status on 2026-11-16 | SP completed | Evidence |
 |---|---:|---|---:|---|
-| US-01 Find my way around | 2 | Accepted 15 Nov (merged, CI green; teammate review open) | 2 | [#29](https://github.com/SebastianoDruda/weekwise-agile/pull/29), `tests/e2e/navigation.e2e.ts` |
-| US-02 Keep my information | 3 | Accepted 15 Nov (merged, CI green; teammate review open) | 3 | [#30](https://github.com/SebastianoDruda/weekwise-agile/pull/30), `database.integration.test.ts`, `tests/e2e/first-launch.e2e.ts` |
-| US-03 Organize courses | 3 | Accepted 15 Nov (merged, CI green; teammate review open) | 3 | [#31](https://github.com/SebastianoDruda/weekwise-agile/pull/31), `courses.integration.test.ts`, `tests/e2e/courses.e2e.ts` |
-| US-04 Track assignments | 5 | Accepted 15 Nov (merged, CI green; teammate review open) | 5 | [#32](https://github.com/SebastianoDruda/weekwise-agile/pull/32), `assignments.integration.test.ts`, `tests/e2e/assignments.e2e.ts` |
-| US-05 See approaching deadlines | 3 | Accepted 15 Nov (merged, CI green; teammate review open) | 3 | [#33](https://github.com/SebastianoDruda/weekwise-agile/pull/33), `deadlines.test.ts`, `tests/e2e/deadlines.e2e.ts` |
-| **Total** | **16** | All five accepted | **16** | |
+| US-01 Find my way around | 2 | Done: accepted 15 Nov (merged, CI green); teammate approval 16 Nov | 2 | [#29](https://github.com/SebastianoDruda/weekwise-agile/pull/29), `tests/e2e/navigation.e2e.ts` |
+| US-02 Keep my information | 3 | Done: accepted 15 Nov (merged, CI green); teammate approval 16 Nov | 3 | [#30](https://github.com/SebastianoDruda/weekwise-agile/pull/30), `database.integration.test.ts`, `tests/e2e/first-launch.e2e.ts` |
+| US-03 Organize courses | 3 | Done: accepted 15 Nov (merged, CI green); teammate approval 16 Nov | 3 | [#31](https://github.com/SebastianoDruda/weekwise-agile/pull/31), `courses.integration.test.ts`, `tests/e2e/courses.e2e.ts` |
+| US-04 Track assignments | 5 | Done: accepted 15 Nov (merged, CI green); teammate approval 16 Nov | 5 | [#32](https://github.com/SebastianoDruda/weekwise-agile/pull/32), `assignments.integration.test.ts`, `tests/e2e/assignments.e2e.ts` |
+| US-05 See approaching deadlines | 3 | Done: accepted 15 Nov (merged, CI green); teammate approval 16 Nov | 3 | [#33](https://github.com/SebastianoDruda/weekwise-agile/pull/33), `deadlines.test.ts`, `tests/e2e/deadlines.e2e.ts` |
+| **Total** | **16** | All five Done | **16** | |
 
-Forecast and actual match: **16 of 16 SP** were completed, all on 15 November, four days into the
-Sprint period. The stories were accepted by the Scrum Master on behalf of the team with one Definition
-of Done item still open, the teammate review (see section 6). This is the team's first observed
+Forecast and actual match: **16 of 16 SP** were completed. The stories were implemented, merged and
+accepted by the Scrum Master on behalf of the team on 15 November, four days into the Sprint period;
+the last Definition of Done item, the teammate review, was given on 16 November (see section 6). Only
+from that day do the stories count as Done. This is the team's first observed
 velocity, but it should be used with care for Sprint 2: most of the implementation was done by one
 member with AI assistance (see section 8).
 
 ## 3. Incomplete work
 
 No planned story is incomplete: US-01 – US-05 were implemented, integrated and accepted on
-2026-11-15. One Definition of Done item remains open for all five: the **teammate review** of pull
-requests #29 – #33, which teammates can still give after the merge. Nothing is carried over to Sprint 2.
+2026-11-15, and the **teammate review** of pull requests #29 – #33, the last open Definition of Done
+item, was given on 2026-11-16. Nothing is carried over to Sprint 2.
 
 Known limitations that are outside the Sprint 1 acceptance criteria and stay in the Product Backlog:
 assignments cannot be marked as finished or deleted (task progress comes with US-06/US-07), the Planner
@@ -132,7 +133,9 @@ how (demo, observation, interview), and what they said. Link the entries in the
 - **Process deviation.** Pull requests #28 – #34 were merged into `main` on 2026-11-15 by the
   repository administrator **without the teammate review** required by working agreement 3 and the
   Definition of Done. The stories were nevertheless accepted on the same day by the Scrum Master on
-  behalf of the team; the reviews were requested afterwards. *Discuss in the Retrospective* (for
+  behalf of the team. The reviews were given afterwards: on 16 November Jacob Wieser approved the five
+  story pull requests #29 – #33 on GitHub, which completed the Definition of Done. A review after the
+  merge can no longer prevent a defect from reaching `main`. *Discuss in the Retrospective* (for
   example: no merge before a teammate approval in Sprint 2).
 - **Course schedule.** The report deadline (18 November) is before the end of the Sprint period
   (25 November); to be clarified with the lecturer.
@@ -168,7 +171,7 @@ member completes or corrects their own row; disclose AI assistance according to 
 | Member | Contribution |
 |---|---|
 | Sebastiano Druda | Scrum Master and repository administrator. Prepared the Sprint 1 records (Sprint Backlog, meeting log, report, demo script) and facilitated the Sprint Planning on 15 November. Implemented US-01 – US-05 with tests, CI and the release preparation with AI assistance (Claude Code; disclosed with a `Co-Authored-By` trailer on every commit). Maintained the GitHub Project. |
-| Jacob Wieser | Took part in the Sprint Planning on 15 November and in the decision to accept ADR 0001. *Further contributions to be completed by Jacob.* |
+| Jacob Wieser | Took part in the Sprint Planning on 15 November and in the decision to accept ADR 0001. Reviewed and approved the story pull requests #29 – #33 on 16 November. *Further contributions to be completed by Jacob.* |
 | Tom Springer | Took part in the Sprint Planning on 15 November and in the decision to accept ADR 0001. *Further contributions to be completed by Tom.* |
 | Prince Kennedy | *To be completed by Prince.* |
 | Mikias Eyob Woldetsadik | *To be completed by Mikias.* |
