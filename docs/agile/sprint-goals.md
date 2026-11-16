@@ -13,7 +13,7 @@ invent dates, capacity or results.
 
 | Sprint | Release | Sprint Goal | Selection | Status |
 |---|---|---|---|---|
-| Sprint 1 | `v0.1.0` — Usable Foundation | Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface. | US-01 – US-05 (16 SP), agreed | Planned and accepted on 15 Nov (16 SP Done; teammate review still open); `v0.1.0` released 15 Nov; Sprint Review pending |
+| Sprint 1 | `v0.1.0` — Usable Foundation | Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface. | US-01 – US-05 (16 SP), agreed | Planned and accepted on 15 Nov; teammate review on 16 Nov (16 SP Done); `v0.1.0` released 15 Nov; Sprint Review pending |
 | Sprint 2 | `v0.2.2` — Academic Planning | Students can turn assignments into smaller tasks, place work in their week, and recognize when the plan is too full. | US-06 – US-12 (24 SP forecast) | Forecast |
 | Sprint 3 | `v1.0.0` — Weekwise MVP | Students can invite classmates to study, keep a simple list of opportunities, and receive explained suggestions for their next task. | US-13 – US-17 (16 SP forecast); US-18 candidate (5 SP) | Forecast |
 
@@ -42,6 +42,8 @@ Meetings: [Sprint 1 meeting log](../sprints/sprint-1/meeting-log.md).
   behalf of the team, after the Planning session; acceptance criteria verified by automated tests. The
   teammate review required by the Definition of Done had not been done (PRs merged without it); this is
   recorded as a deviation in the [Sprint 1 report](../sprints/sprint-1/report.md#6-impediments-and-changes).
+  The review followed on 2026-11-16: the story pull requests #29 – #33 were approved on GitHub by Jacob
+  Wieser, which completed the Definition of Done for US-01 – US-05.
 
 ## Sprint 2
 
