@@ -5,10 +5,11 @@
 
 > **Status: agreed at Sprint Planning on 2026-11-15** (Sebastiano Druda, Jacob Wieser, Tom Springer;
 > see [sprint-goals.md](../../agile/sprint-goals.md#sprint-1) and the [meeting log](meeting-log.md)),
-> unchanged from the prepared proposal. Progress as of 2026-11-15: all five stories are implemented,
-> merged into `main` and **accepted** by the Scrum Master on behalf of the team (16 SP). The teammate
-> review required by the Definition of Done is still open (see the
-> [report](report.md#6-impediments-and-changes)). The live status of every item is on the
+> unchanged from the prepared proposal. Progress as of 2026-11-16: all five stories are implemented,
+> merged into `main` and **accepted** by the Scrum Master on behalf of the team (15 November). The
+> teammate review required by the Definition of Done was given on GitHub on 16 November, after the
+> merge (see the [report](report.md#6-impediments-and-changes)), so all five stories (16 SP) now meet
+> the Definition of Done. The live status of every item is on the
 > [Sprint Board](https://github.com/users/SebastianoDruda/projects/4).
 
 ## Sprint Goal (agreed, unchanged from Delivery 02)
@@ -21,13 +22,13 @@
 The five stories form one dependency chain, so they are ordered and integrated in sequence. Estimates
 are relative sizes, not hours.
 
-| Order | Issue | Story | Priority | SP | Depends on | Pull request | Status (2026-11-15) |
+| Order | Issue | Story | Priority | SP | Depends on | Pull request | Status (2026-11-16) |
 |---:|---|---|---|---:|---|---|---|
-| 1 | [#1](https://github.com/SebastianoDruda/weekwise-agile/issues/1) | US-01 Find my way around | P0 | 2 | — | [#29](https://github.com/SebastianoDruda/weekwise-agile/pull/29) | Done — accepted 15 Nov; teammate review open |
-| 2 | [#2](https://github.com/SebastianoDruda/weekwise-agile/issues/2) | US-02 Keep my information | P0 | 3 | US-01 | [#30](https://github.com/SebastianoDruda/weekwise-agile/pull/30) | Done — accepted 15 Nov; teammate review open |
-| 3 | [#3](https://github.com/SebastianoDruda/weekwise-agile/issues/3) | US-03 Organize courses | P0 | 3 | US-02 | [#31](https://github.com/SebastianoDruda/weekwise-agile/pull/31) | Done — accepted 15 Nov; teammate review open |
-| 4 | [#4](https://github.com/SebastianoDruda/weekwise-agile/issues/4) | US-04 Track assignments | P0 | 5 | US-03 | [#32](https://github.com/SebastianoDruda/weekwise-agile/pull/32) | Done — accepted 15 Nov; teammate review open |
-| 5 | [#5](https://github.com/SebastianoDruda/weekwise-agile/issues/5) | US-05 See approaching deadlines | P0 | 3 | US-04 | [#33](https://github.com/SebastianoDruda/weekwise-agile/pull/33) | Done — accepted 15 Nov; teammate review open |
+| 1 | [#1](https://github.com/SebastianoDruda/weekwise-agile/issues/1) | US-01 Find my way around | P0 | 2 | — | [#29](https://github.com/SebastianoDruda/weekwise-agile/pull/29) | Done — accepted 15 Nov; approved by a teammate 16 Nov |
+| 2 | [#2](https://github.com/SebastianoDruda/weekwise-agile/issues/2) | US-02 Keep my information | P0 | 3 | US-01 | [#30](https://github.com/SebastianoDruda/weekwise-agile/pull/30) | Done — accepted 15 Nov; approved by a teammate 16 Nov |
+| 3 | [#3](https://github.com/SebastianoDruda/weekwise-agile/issues/3) | US-03 Organize courses | P0 | 3 | US-02 | [#31](https://github.com/SebastianoDruda/weekwise-agile/pull/31) | Done — accepted 15 Nov; approved by a teammate 16 Nov |
+| 4 | [#4](https://github.com/SebastianoDruda/weekwise-agile/issues/4) | US-04 Track assignments | P0 | 5 | US-03 | [#32](https://github.com/SebastianoDruda/weekwise-agile/pull/32) | Done — accepted 15 Nov; approved by a teammate 16 Nov |
+| 5 | [#5](https://github.com/SebastianoDruda/weekwise-agile/issues/5) | US-05 See approaching deadlines | P0 | 3 | US-04 | [#33](https://github.com/SebastianoDruda/weekwise-agile/pull/33) | Done — accepted 15 Nov; approved by a teammate 16 Nov |
 | | | **Planned total** | | **16** | | | |
 
 ### Why this selection is considered realistic
