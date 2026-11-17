@@ -29,7 +29,8 @@
 | CI runs on `main` | <https://github.com/SebastianoDruda/weekwise-agile/actions?query=branch%3Amain> |
 | Open Sprint closure work (Review, research, Retrospective, report) | <https://github.com/SebastianoDruda/weekwise-agile/issues/37> |
 | Definition of Done | [definition-of-done.md](../../agile/definition-of-done.md) |
-| Demonstration | [demo-script.md](demo-script.md); recording: *to be added by the team* |
+| Demonstration | [demo-script.md](demo-script.md); pre-Review check of the increment in [closure.md](closure.md#1-pre-review-check-of-the-increment); recording: *to be added by the team if captured* |
+| Sprint closure materials (Review, student evaluation, Retrospective) | [closure.md](closure.md) |
 
 ## 1. Sprint Goal and Sprint Backlog
 
@@ -122,7 +123,12 @@ Evidence:
   menu drawer and a no-JavaScript fallback.
 - CI on `main` after the merge: *Repository checks*, *CI* and *E2E* all green
   ([Actions](https://github.com/SebastianoDruda/weekwise-agile/actions?query=branch%3Amain)).
-- Demo recording or screenshots: *to be added by the team.*
+- Pre-Review check on 17 November: the whole demonstration journey was walked through in the running
+  app on a temporary database, with the expected result at every step
+  ([closure.md](closure.md#1-pre-review-check-of-the-increment)). It is a technical check, not the
+  Sprint Review.
+- Screenshots of the increment: [`docs/images/`](../../images/). A recording of the Sprint Review is
+  added only if one is made.
 
 ## 5. Stakeholder feedback
 
@@ -147,7 +153,8 @@ Each observation will be recorded with a decision:
 
 - **Late start of the Sprint records.** The Sprint period began on 11 November, but Planning was held
   and recorded on 15 November; the Project iterations still had placeholder dates and were corrected
-  to 11–25 November the same day (item assignments kept). For Sprint 2, a
+  to 11–25 November the same day (item assignments kept). The reason for the late Planning is not
+  documented and remains an open question for the Retrospective. For Sprint 2, a
   [pre-Sprint planning checklist](../../agile/sprint-goals.md#before-sprint-2-planning) is proposed.
 - **Capacity not recorded.** Individual availability was not recorded at Planning, so the 16 SP
   selection was not checked against the team's capacity, and most of the implementation was done by one
@@ -216,15 +223,14 @@ recorded. The 16 SP were completed, but they are not a reliable velocity until t
 capacity and shares the work more widely. The Sprint shows strong technical progress and weaker
 evidence of ongoing team coordination.
 
-**Proposed improvement actions for Sprint 2 (not yet agreed).** The team should choose one or two at
-the Retrospective rather than adopting all of them.
+**Proposed improvement actions for Sprint 2 (not yet agreed).** The team chooses one or two at the
+Retrospective; owners and checks are detailed in [closure.md](closure.md#6-proposed-improvement-actions-for-discussion-not-agreed).
 
-| Proposal | Suggested owner | Observable success criterion |
+| Proposal | Proposed owner | Observable success criterion |
 |---|---|---|
-| Teammate approval and green checks **before** merging to `main` | Repository administrator and reviewing teammate | Every merged Sprint 2 pull request has an approval recorded before its merge time and green checks |
-| Record availability, dependency risks and one realistic Sprint Goal at Planning, before the Sprint starts | Scrum Master with the whole team | Capacity and selection are documented before Sprint 2 begins |
-| Short, logged coordination meetings; implementation spread across members | Whole team | Dated entries in the meeting log; more than one member with merged implementation work |
-| A small student usability observation turned into backlog refinement | Volunteer, to be agreed | At least one dated, anonymized observation with a linked accept / postpone / reject decision |
+| Mandatory review before merging: teammate approval and green checks first | Repository administrator and reviewing teammate | Every merged Sprint 2 pull request has an approval recorded before its merge time |
+| Capacity-aware Sprint Planning, held on or before the first day of the Sprint | Scrum Master with the whole team | Availability and selection are documented before Sprint 2 begins |
+| Spread implementation and reviews across members | Whole team | At least three members with merged implementation work or recorded reviews in Sprint 2 |
 
 ## 8. Individual contributions
 
@@ -250,3 +256,22 @@ refined. Open questions for Sprint 2 Planning: the US-10 overload example (one d
 proposals of the [best-practices review](../../architecture/best-practices-review.md), and spreading the
 implementation work across more team members. *Complete after the Review* with the observed velocity,
 any carryover and the feedback received.
+
+## 10. Final Sprint 1 closure (after 25 November) — pending
+
+This interim report is **not** the Sprint closure. Sprint 1 is formally closed, and this report
+finalized, only when all of the following are true:
+
+- [ ] The Sprint period has ended (25 November 2026).
+- [x] All planned stories have a verified final status (US-01 – US-05 Done, 16 SP).
+- [ ] The Sprint Review has taken place, with its record in
+      [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#sprint-reviews).
+- [ ] Stakeholder feedback and the resulting backlog decisions are recorded (sections 5 and the
+      research log).
+- [ ] The Retrospective has taken place and at least one improvement action has an owner (section 7).
+- [ ] Each member has confirmed their contribution (section 8).
+- [ ] The meeting log, the GitHub Project and the documentation are synchronized; remaining work is
+      carried forward explicitly.
+- [ ] The interim note at the top of this report is replaced by the final status.
+
+The checklist is tracked in [#37](https://github.com/SebastianoDruda/weekwise-agile/issues/37).
