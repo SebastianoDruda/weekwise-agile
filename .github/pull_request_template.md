@@ -17,6 +17,7 @@ Refs #
 
 <!-- List automated tests added or updated, and how you verified the change manually. -->
 
+- [ ] Acceptance criteria of the linked Issue checked in the running app
 - [ ] Relevant automated tests added or updated
 - [ ] All required checks pass
 
@@ -38,3 +39,11 @@ Refs #
 - [ ] No secrets, personal data or runtime data committed
 - [ ] Documentation describes what actually works
 - [ ] A teammate review is requested (an AI review does not replace it)
+
+## Before merging (person who merges)
+
+<!-- Branch protection is not available on this plan, so this gate is checked by hand.
+     See docs/agile/definition-of-done.md#how-the-review-is-checked -->
+
+- [ ] A teammate other than the author has **approved** this pull request
+- [ ] Every required check is green and no review comment is unresolved

@@ -129,6 +129,12 @@ against the acceptance criteria, read the tests, and run the app for user-facing
 can help, but it never replaces the human review. Comments are resolved, and every required check is
 green, before merging.
 
+Because branch protection is not available for this private repository, GitHub does not block a merge
+without approval. The person who merges therefore checks the *Before merging* section of the pull
+request template by hand: a teammate other than the author has approved, every required check is
+green, and no comment is unresolved ([how the review is checked](../docs/agile/definition-of-done.md#how-the-review-is-checked)).
+An approval given after the merge is recorded as an exception in the Definition of Done.
+
 Merge with **Create a merge commit**, so that the focused commits stay readable in the history; do not
 squash. When pull requests are stacked (each based on the previous one), merge them in order and change
 the next pull request's base to `main` before merging it. Delete the branch afterwards. A merged pull
