@@ -25,6 +25,8 @@ Meetings: [Sprint 1 meeting log](../sprints/sprint-1/meeting-log.md).
 - **Sprint period:** 11–25 November 2026 (course schedule, Deliverable 3); report deadline 18 November 2026, 23:55
 - **Planning date and attendees:** 2026-11-15 — Sebastiano Druda (Scrum Master), Jacob Wieser, Tom
   Springer. Prince Kennedy and Mikias Eyob Woldetsadik were absent and are asked to confirm the outcome.
+  The Planning took place four days after the Sprint period started (11 November). **Open
+  clarification:** the reason is not documented; the team records it at the Retrospective.
 - **Agreed Sprint Goal:** Students can open Weekwise, create courses and assignments, and reliably find
   their upcoming deadlines in a clear responsive interface. (Unchanged from Delivery 02.)
 - **Selected stories and total SP:** US-01 – US-05, **16 SP**, broken into tasks T1.1 – T5.6 plus
