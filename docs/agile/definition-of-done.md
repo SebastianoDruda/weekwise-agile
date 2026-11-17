@@ -27,6 +27,35 @@ A User Story is **Done** only when **all** of the following are true:
 A pull request merged without all agreed conditions is **not** automatically Done. Unfinished work stays
 open and visible; effort spent does not make a story partially Done.
 
+## How the review is checked
+
+Branch protection is not available for this private repository on the current GitHub plan (see
+[repository rules](backlog-management.md#repository-rules)), so GitHub does not block a merge without
+approval. The gate is checked by hand: before selecting **Merge pull request**, the person merging
+confirms on the pull request page that
+
+1. at least one teammate other than the author has **approved** the pull request,
+2. every required check is green, and
+3. no review comment is left unresolved.
+
+An approval given after the merge still counts as the review of the change, but it does not undo the
+deviation: such cases are recorded under [Exceptions](#exceptions).
+
+## Exceptions
+
+Deviations are recorded here as they happened. The criteria above are not weakened afterwards to make
+past work look compliant.
+
+| Date | Items | Deviation | Handling |
+|---|---|---|---|
+| 2026-11-15 / 16 | US-01 – US-05 (pull requests #29 – #33) | Merged on 15 November before any teammate approval; Jacob Wieser approved all five on 16 November. | The stories count as Done from 16 November. Topic for the Sprint 1 Retrospective. |
+
+## Proposed change for Sprint 2
+
+*Proposal, not yet agreed:* make the order explicit — **no merge into `main` without a teammate's
+approval and green required checks**. The team accepts, changes or rejects it at the Sprint 1
+Retrospective; the decision is then added to the change log below.
+
 ## Release-level additions
 
 Each release plan in [docs/plans/](../plans/) adds release-specific gates (for example a complete

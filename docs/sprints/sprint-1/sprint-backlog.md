@@ -126,7 +126,7 @@ below is merged (✓).
 | S4 | Early validation: ask a few students how they track assignments; observe whether they can create and find an assignment without guidance. | [research log](../../agile/reviews-and-retrospectives.md#research-log) | Not started |
 | S5 | Sprint Review with a demonstration and stakeholder feedback. | [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) | Not started |
 | S6 | Sprint Retrospective with at least one improvement action for Sprint 2. | [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) | Not started |
-| S7 | Sprint 1 report. | [report.md](report.md) | Skeleton ready |
+| S7 | Sprint 1 report. | [report.md](report.md) | Interim version (cut-off 17 Nov); closeout after Review and Retrospective |
 
 ## Definition of Done for Sprint 1
 

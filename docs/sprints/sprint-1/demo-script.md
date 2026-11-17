@@ -10,11 +10,15 @@ responsive interface.* Use it for the Sprint Review and for the short student ob
 git switch main && git pull
 npm ci
 npm run build
-rm -f data/weekwise.db data/weekwise.db-wal data/weekwise.db-shm   # only if you want a clean start
-npm start                                                          # http://localhost:3000
+WEEKWISE_DB_PATH=data/demo.db npm start   # http://localhost:3000, with a separate demo database
 ```
 
-Have a phone or the browser's responsive mode ready (about 390 px wide).
+The demo uses its own database file, `data/demo.db`, so your own `data/weekwise.db` is never touched.
+To start the next demo from an empty app, stop the server and delete only `data/demo.db` and the
+`demo.db-wal` and `demo.db-shm` files next to it.
+
+Have a phone or the browser's responsive mode ready (about 390 px wide). Screenshots or a recording, if
+you capture them, go in `docs/sprints/sprint-1/evidence/`.
 
 ## Walkthrough
 
@@ -29,7 +33,7 @@ Have a phone or the browser's responsive mode ready (about 390 px wide).
 | 7 | US-04 | **Add assignment** for the new course with an empty form, then fill title, due date and leave effort empty. | Error summary lists all problems; empty effort becomes “Not estimated”, never 0. |
 | 8 | US-04 | Edit the assignment: set effort to `2,5`. | Shown as “2 h 30 min”; decimal comma accepted. |
 | 9 | US-03 | **Archive** the course. | Nothing is deleted: the course appears under *Archived courses* with “1 assignment kept”; **Restore** brings it back. |
-| 10 | US-02 | Stop the server (Ctrl+C), run `npm start` again, reload. | Everything is still there; startup never resets data. |
+| 10 | US-02 | Stop the server (Ctrl+C), run the same start command again, reload. | Everything is still there; startup never resets data. |
 | 11 | US-01 | Switch to the narrow screen. Open **Menu**, choose a section; open it again and press **Escape**. | The sidebar becomes a drawer behind the Menu button; focus moves into it and back; no sideways scrolling. |
 | 12 | US-02 | **Remove sample data…** → read the confirmation → **Cancel**, then confirm. | The page says exactly what will be removed; own records stay. |
 
