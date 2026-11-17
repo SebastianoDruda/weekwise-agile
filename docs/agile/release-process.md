@@ -60,13 +60,26 @@ Foundation*) and its notes say what was done.
 
 Never move or delete a published tag; fix problems with a new patch version.
 
+Weekwise runs locally on the student's computer. A GitHub Release publishes the tagged source and the
+release notes; it is not a deployment to a server.
+
+## Exceptions
+
+| Release | Deviation | Handling |
+|---|---|---|
+| `v0.1.0` (15 Nov 2026) | Published right after acceptance and **before the Sprint Review** (readiness item 6 not met), by the Administrator's decision. The teammate review of the story pull requests followed on 16 November. | The tag stays as published. Review feedback goes into the Sprint 2 backlog. |
+
+From `v0.2.2` on, a release is tagged only when the readiness checklist is complete, including a dated
+Sprint Review record in [reviews-and-retrospectives.md](reviews-and-retrospectives.md). Any further
+exception needs a team decision recorded in the meeting log.
+
 ## CI workflows status
 
 | Workflow | Purpose | Status |
 |---|---|---|
 | `repository-checks.yml` | Markdown lint, relative links and YAML validity of the repository text and configuration. | Active on pushes and PRs |
 | `ci.yml` | Application type checks, lint and formatting, unit tests, SQLite data integration tests and production build. | Active on pushes to `main` and PRs; a guard job fails if a required npm script is missing |
-| `e2e.yml` | Critical user journeys and automated accessibility checks (axe, WCAG 2.1 A/AA) in Chromium, on desktop and narrow mobile viewports. | Active on pushes to `main` and PRs |
+| `e2e.yml` | Critical user journeys and automated accessibility checks (axe, WCAG 2.2 A/AA rules) in Chromium, on desktop and narrow mobile viewports. | Active on pushes to `main` and PRs |
 | `release.yml` | Re-verifies a pushed version tag and publishes the GitHub Release from `docs/releases/<tag>.md`. | Active on `v*.*.*` tags only |
 
 A check is added to the workflows only together with real tests (for example, the data integration
