@@ -6,10 +6,13 @@
 **Deliverable:** 3 — Sprint 1 · **Sprint period:** 11–25 November 2026 · **Deadline:** 18 November 2026, 23:55
 **Release:** `v0.1.0 — Usable Foundation`
 
-> **Status of this report: 16 November 2026.** Sections 1, 4, 6 and the factual parts of 2, 3, 8 and 9
-> reflect the repository and the Planning record. Sections 5 and 7, the final Done status in section 2
-> and each member's own contribution in section 8 are completed by the team after the Sprint Review.
-> Do not invent meetings, feedback, numbers or contributions. Delete this note before submitting.
+> **Interim report — cut-off 17 November 2026.** The course deadline (18 November) falls before the end
+> of the Sprint (25 November). This report therefore describes the state at the cut-off: the five
+> selected stories are Done, but the Sprint itself is still running. The Sprint Review, the student
+> research and the Retrospective have not taken place yet and are tracked in
+> [#37](https://github.com/SebastianoDruda/weekwise-agile/issues/37). Their results will be added after the
+> Sprint, in a form to be agreed with the lecturer. Sections 5 and 7 contain no invented feedback or
+> conclusions: section 7 is a draft prepared as input for the Retrospective.
 
 ## Links
 
@@ -21,6 +24,10 @@
 | Sprint Backlog and task breakdown | [sprint-backlog.md](sprint-backlog.md) |
 | Meeting log | [meeting-log.md](meeting-log.md) |
 | Pull requests of the Sprint | <https://github.com/SebastianoDruda/weekwise-agile/pulls?q=is%3Apr+milestone%3A%22v0.1.0+%E2%80%94+Usable+Foundation%22> |
+| Story pull requests | [#29](https://github.com/SebastianoDruda/weekwise-agile/pull/29) · [#30](https://github.com/SebastianoDruda/weekwise-agile/pull/30) · [#31](https://github.com/SebastianoDruda/weekwise-agile/pull/31) · [#32](https://github.com/SebastianoDruda/weekwise-agile/pull/32) · [#33](https://github.com/SebastianoDruda/weekwise-agile/pull/33) |
+| Release `v0.1.0` | <https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0> |
+| CI runs on `main` | <https://github.com/SebastianoDruda/weekwise-agile/actions?query=branch%3Amain> |
+| Open Sprint closure work (Review, research, Retrospective, report) | <https://github.com/SebastianoDruda/weekwise-agile/issues/37> |
 | Definition of Done | [definition-of-done.md](../../agile/definition-of-done.md) |
 | Demonstration | [demo-script.md](demo-script.md); recording: *to be added by the team* |
 
@@ -31,9 +38,9 @@
 > Students can open Weekwise, create courses and assignments, and reliably find their upcoming
 > deadlines in a clear responsive interface.
 
-**Planning:** held on 2026-11-15 with Sebastiano Druda (Scrum Master), Jacob Wieser and Tom Springer;
-Prince Kennedy and Mikias Eyob Woldetsadik were absent and asked to confirm
-([meeting log](meeting-log.md)).
+**Planning:** held on 2026-11-15, four days after the start of the Sprint period, with Sebastiano
+Druda (Scrum Master), Jacob Wieser and Tom Springer; Prince Kennedy and Mikias Eyob Woldetsadik were
+absent and asked to confirm ([meeting log](meeting-log.md)).
 
 **Sprint Backlog:** US-01 to US-05 (16 SP), broken into engineering tasks T1.1 – T5.6 (no story points
 of their own) and sprint-level work S1 – S7, as listed in [sprint-backlog.md](sprint-backlog.md) and as
@@ -49,19 +56,24 @@ Planning. The technology stack was accepted in
 
 A story counts as completed only if it meets the whole Definition of Done by the end of the Sprint.
 
-| Story | SP planned | Status on 2026-11-16 | SP completed | Evidence |
-|---|---:|---|---:|---|
-| US-01 Find my way around | 2 | Done: accepted 15 Nov (merged, CI green); teammate approval 16 Nov | 2 | [#29](https://github.com/SebastianoDruda/weekwise-agile/pull/29), `tests/e2e/navigation.e2e.ts` |
-| US-02 Keep my information | 3 | Done: accepted 15 Nov (merged, CI green); teammate approval 16 Nov | 3 | [#30](https://github.com/SebastianoDruda/weekwise-agile/pull/30), `database.integration.test.ts`, `tests/e2e/first-launch.e2e.ts` |
-| US-03 Organize courses | 3 | Done: accepted 15 Nov (merged, CI green); teammate approval 16 Nov | 3 | [#31](https://github.com/SebastianoDruda/weekwise-agile/pull/31), `courses.integration.test.ts`, `tests/e2e/courses.e2e.ts` |
-| US-04 Track assignments | 5 | Done: accepted 15 Nov (merged, CI green); teammate approval 16 Nov | 5 | [#32](https://github.com/SebastianoDruda/weekwise-agile/pull/32), `assignments.integration.test.ts`, `tests/e2e/assignments.e2e.ts` |
-| US-05 See approaching deadlines | 3 | Done: accepted 15 Nov (merged, CI green); teammate approval 16 Nov | 3 | [#33](https://github.com/SebastianoDruda/weekwise-agile/pull/33), `deadlines.test.ts`, `tests/e2e/deadlines.e2e.ts` |
-| **Total** | **16** | All five Done | **16** | |
+| Story | SP planned | Issue | Pull request | Merged | Teammate approval | SP Done |
+|---|---:|---|---|---|---|---:|
+| US-01 Find my way around | 2 | [#1](https://github.com/SebastianoDruda/weekwise-agile/issues/1) | [#29](https://github.com/SebastianoDruda/weekwise-agile/pull/29) | 15 Nov | 16 Nov (Jacob Wieser) | 2 |
+| US-02 Keep my information | 3 | [#2](https://github.com/SebastianoDruda/weekwise-agile/issues/2) | [#30](https://github.com/SebastianoDruda/weekwise-agile/pull/30) | 15 Nov | 16 Nov (Jacob Wieser) | 3 |
+| US-03 Organize courses | 3 | [#3](https://github.com/SebastianoDruda/weekwise-agile/issues/3) | [#31](https://github.com/SebastianoDruda/weekwise-agile/pull/31) | 15 Nov | 16 Nov (Jacob Wieser) | 3 |
+| US-04 Track assignments | 5 | [#4](https://github.com/SebastianoDruda/weekwise-agile/issues/4) | [#32](https://github.com/SebastianoDruda/weekwise-agile/pull/32) | 15 Nov | 16 Nov (Jacob Wieser) | 5 |
+| US-05 See approaching deadlines | 3 | [#5](https://github.com/SebastianoDruda/weekwise-agile/issues/5) | [#33](https://github.com/SebastianoDruda/weekwise-agile/pull/33) | 15 Nov | 16 Nov (Jacob Wieser) | 3 |
+| **Total** | **16** | | | | | **16** |
+
+Tests per story: `navigation.e2e.ts` (US-01); `database.integration.test.ts` and `first-launch.e2e.ts`
+(US-02); `courses.integration.test.ts` and `courses.e2e.ts` (US-03); `assignments.integration.test.ts`
+and `assignments.e2e.ts` (US-04); `deadlines.test.ts` and `deadlines.e2e.ts` (US-05).
 
 Forecast and actual match: **16 of 16 SP** were completed. The stories were implemented, merged and
 accepted by the Scrum Master on behalf of the team on 15 November, four days into the Sprint period;
 the last Definition of Done item, the teammate review, was given on 16 November (see section 6). Only
-from that day do the stories count as Done. This is the team's first observed
+from that day do the stories count as Done. This statement concerns the selected stories only: the
+Sprint itself ends on 25 November. This is the team's first observed
 velocity, but it should be used with care for Sprint 2: most of the implementation was done by one
 member with AI assistance (see section 8).
 
@@ -70,6 +82,11 @@ member with AI assistance (see section 8).
 No planned story is incomplete: US-01 – US-05 were implemented, integrated and accepted on
 2026-11-15, and the **teammate review** of pull requests #29 – #33, the last open Definition of Done
 item, was given on 2026-11-16. Nothing is carried over to Sprint 2.
+
+Sprint-level work still open at the cut-off, tracked in
+[#37](https://github.com/SebastianoDruda/weekwise-agile/issues/37): logging of further team meetings (S3),
+early validation with students (S4), the Sprint Review (S5), the Retrospective (S6) and the closeout of
+this report (S7).
 
 Known limitations that are outside the Sprint 1 acceptance criteria and stay in the Product Backlog:
 assignments cannot be marked as finished or deleted (task progress comes with US-06/US-07), the Planner
@@ -109,19 +126,32 @@ Evidence:
 
 ## 5. Stakeholder feedback
 
-*To be completed by the team.* Who gave feedback (anonymized, e.g. P1–P3, or "course lecturer"), when,
-how (demo, observation, interview), and what they said. Link the entries in the
-[research log](../../agile/reviews-and-retrospectives.md#research-log).
+**No stakeholder feedback is recorded as of the report cut-off.** The Sprint Review with a
+demonstration (S5) and a short task-based observation with two or three students (S4) are planned
+before the end of the Sprint. Participants are anonymized (P1, P2, …) and take part only with their
+consent; the results go into the
+[research log](../../agile/reviews-and-retrospectives.md#research-log) and into this report afterwards.
 
-| Feedback | Decision (accept / postpone / reject) | Reason | Backlog change (Issue) |
-|---|---|---|---|
-| *…* | *…* | *…* | *…* |
+Planned questions, in addition to those in the [demo script](demo-script.md#questions-for-stakeholders):
+which step was unclear; whether the deadline list matched expectations; whether the optional effort
+field was understandable; what would make students use Weekwise regularly; what should be postponed to
+keep the planner simple.
+
+Each observation will be recorded with a decision:
+
+| Date | Source | Observation | Decision (accept / postpone / reject) | Reason | Issue | Owner |
+|---|---|---|---|---|---|---|
+| *none recorded yet* | | | | | | |
 
 ## 6. Impediments and changes
 
 - **Late start of the Sprint records.** The Sprint period began on 11 November, but Planning was held
   and recorded on 15 November; the Project iterations still had placeholder dates and were corrected
-  to 11–25 November the same day (item assignments kept).
+  to 11–25 November the same day (item assignments kept). For Sprint 2, a
+  [pre-Sprint planning checklist](../../agile/sprint-goals.md#before-sprint-2-planning) is proposed.
+- **Capacity not recorded.** Individual availability was not recorded at Planning, so the 16 SP
+  selection was not checked against the team's capacity, and most of the implementation was done by one
+  member. Availability is to be collected before Sprint 2 Planning.
 - **New framework versions.** SvelteKit 3 had been released in October 2026; its APIs were checked
   against the installed types before use, and the stack was recorded in ADR 0001.
 - **A defect found by the tests.** End-to-end tests showed that every form submitted to the production
@@ -131,14 +161,16 @@ how (demo, observation, interview), and what they said. Link the entries in the
 - **Dependency chain.** US-01 → US-05 depend on each other, so the work was delivered as stacked pull
   requests, merged in order with merge commits to keep the history readable.
 - **Process deviation.** Pull requests #28 – #34 were merged into `main` on 2026-11-15 by the
-  repository administrator **without the teammate review** required by working agreement 3 and the
-  Definition of Done. The stories were nevertheless accepted on the same day by the Scrum Master on
+  repository administrator **without the teammate review** required by the Definition of Done (and by
+  the proposed working agreement 3). The stories were nevertheless accepted on the same day by the Scrum Master on
   behalf of the team. The reviews were given afterwards: on 16 November Jacob Wieser approved the five
   story pull requests #29 – #33 on GitHub, which completed the Definition of Done. A review after the
-  merge can no longer prevent a defect from reaching `main`. *Discuss in the Retrospective* (for
-  example: no merge before a teammate approval in Sprint 2).
+  merge can no longer prevent a defect from reaching `main`. The exception is recorded in the
+  [Definition of Done](../../agile/definition-of-done.md#exceptions); a pre-merge review gate is proposed
+  for Sprint 2 and will be decided at the Retrospective.
 - **Course schedule.** The report deadline (18 November) is before the end of the Sprint period
-  (25 November); to be clarified with the lecturer.
+  (25 November), so this is an interim report; how to submit the results of the Review and
+  Retrospective is to be agreed with the lecturer.
 - **Duplicate files from iCloud.** The repository lived in an iCloud-synced Desktop folder; iCloud
   created 216 identical copies such as `index 2.ts` (also inside `.git`). They were never committed,
   were moved out of the project on 15 November, and `git fsck` reported no damage. The same day the
@@ -146,41 +178,75 @@ how (demo, observation, interview), and what they said. Link the entries in the
   repository outside synced folders.
 - **Release before the Sprint Review.** `v0.1.0` was published on 15 November, right after acceptance,
   instead of after the Sprint Review as the release process foresees (Administrator's decision);
-  feedback from the Review goes into the Sprint 2 backlog.
+  feedback from the Review goes into the Sprint 2 backlog. Recorded as an exception in the
+  [release process](../../agile/release-process.md#exceptions); later releases require the Review record
+  first.
 - **Scope changes:** one addition without story points — the design system was applied to the
-  existing screens (#38) after the Scrum Master reviewed the running app; no new features. Within the stories, effort is stored in whole minutes and accessibility
-  checks were extended to WCAG 2.2, following the
+  existing screens (#38) after the Scrum Master reviewed the running app; no new features. Within the
+  stories, effort is stored in whole minutes and accessibility checks were extended to WCAG 2.2,
+  following the
   [best-practices review](../../architecture/best-practices-review.md).
 
 ## 7. Sprint Retrospective
 
-*To be completed by the team after the Sprint Review.* Summarize the
-[Retrospective record](../../agile/reviews-and-retrospectives.md#retrospectives):
+**Proposed reflection — pending team validation.** The Retrospective has not taken place yet; it is
+planned after the Sprint Review and before the end of the Sprint. The analysis below was prepared from
+the repository evidence as input for that meeting. It is **not** a team conclusion: the team confirms,
+changes or rejects it at the Retrospective, and the agreed outcome is recorded in
+[reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#retrospectives).
 
-- What went well: *…*
-- Difficulties and impediments: *…*
-- How effectively the team collaborated: *…*
-- Was Sprint Planning realistic? *…*
-- Improvement action(s) for Sprint 2, each with an owner: *…*
+**What went well.** The five stories formed a coherent vertical slice: a student can open the app,
+manage courses and assignments and see deadlines without the later planning features. The Sprint Goal
+and the 16 SP scope from Delivery 02 were kept. Work was split into linked Issues and feature branches,
+integrated in order and backed by automated tests and checks. The local SQLite approach gave a
+demonstrable result without accounts or hosting. The design system (#38) made navigation consistent on
+desktop and mobile.
+
+**What slowed us down.** Sprint Planning was held four days after the Sprint period started, and
+individual capacity was not written down. The stories formed a strict dependency chain, which put
+pressure on integration. The story pull requests were merged before the required teammate approval;
+the approvals on 16 November gave feedback but could not prevent a defect from reaching `main`. The
+cloud-synced project folder created duplicate files and disrupted work (none were committed). The
+release was published before the Sprint Review.
+
+**Collaboration and planning.** The recorded implementation work was concentrated on one member, with
+AI assistance disclosed in the commits. Jacob Wieser contributed the recorded reviews and Tom Springer
+took part in the Planning; contributions by Prince Kennedy and Mikias Eyob Woldetsadik are not yet
+recorded. The 16 SP were completed, but they are not a reliable velocity until the team knows its
+capacity and shares the work more widely. The Sprint shows strong technical progress and weaker
+evidence of ongoing team coordination.
+
+**Proposed improvement actions for Sprint 2 (not yet agreed).** The team should choose one or two at
+the Retrospective rather than adopting all of them.
+
+| Proposal | Suggested owner | Observable success criterion |
+|---|---|---|
+| Teammate approval and green checks **before** merging to `main` | Repository administrator and reviewing teammate | Every merged Sprint 2 pull request has an approval recorded before its merge time and green checks |
+| Record availability, dependency risks and one realistic Sprint Goal at Planning, before the Sprint starts | Scrum Master with the whole team | Capacity and selection are documented before Sprint 2 begins |
+| Short, logged coordination meetings; implementation spread across members | Whole team | Dated entries in the meeting log; more than one member with merged implementation work |
+| A small student usability observation turned into backlog refinement | Volunteer, to be agreed | At least one dated, anonymized observation with a linked accept / postpone / reject decision |
 
 ## 8. Individual contributions
 
-Facts from the Git history, pull requests, the board and the Planning record as of 2026-11-15. Each
-member completes or corrects their own row; disclose AI assistance according to the course rules.
+Facts from the Git history, pull requests, the board and the meeting log as of 17 November 2026. Only
+verifiable work is listed. Each member confirms, completes or corrects their own row before
+submission; AI assistance is disclosed according to the course rules.
 
 | Member | Contribution |
 |---|---|
 | Sebastiano Druda | Scrum Master and repository administrator. Prepared the Sprint 1 records (Sprint Backlog, meeting log, report, demo script) and facilitated the Sprint Planning on 15 November. Implemented US-01 – US-05 with tests, CI and the release preparation with AI assistance (Claude Code; disclosed with a `Co-Authored-By` trailer on every commit). Maintained the GitHub Project. |
 | Jacob Wieser | Took part in the Sprint Planning on 15 November and in the decision to accept ADR 0001. Reviewed and approved the story pull requests #29 – #33 on 16 November. *Further contributions to be completed by Jacob.* |
 | Tom Springer | Took part in the Sprint Planning on 15 November and in the decision to accept ADR 0001. *Further contributions to be completed by Tom.* |
-| Prince Kennedy | *To be completed by Prince.* |
-| Mikias Eyob Woldetsadik | *To be completed by Mikias.* |
+| Prince Kennedy | Absent from the Sprint Planning on 15 November. No Sprint 1 contribution is recorded in the repository, on the board or in the meeting log as of 17 November. *To be completed or confirmed by Prince.* |
+| Mikias Eyob Woldetsadik | Absent from the Sprint Planning on 15 November. No Sprint 1 contribution is recorded in the repository, on the board or in the meeting log as of 17 November. *To be completed or confirmed by Mikias.* |
 
 ## 9. Next Sprint direction
 
 The forecast for Sprint 2 is [release plan v0.2.2](../../plans/02_Weekwise_v0.2.2_Academic_Planning.md):
 turn assignments into tasks, plan the week and see overload (US-06 – US-12, 24 SP, of which 18 SP are
-P0). Open questions for Sprint 2 Planning: the US-10 overload example (one day or a week), the five
+P0). This is a forecast, not a commitment: the selection is decided at Sprint 2 Planning against the
+team's recorded availability. The quality candidates #39 – #42 (7 SP) stay optional until they are
+refined. Open questions for Sprint 2 Planning: the US-10 overload example (one day or a week), the five
 proposals of the [best-practices review](../../architecture/best-practices-review.md), and spreading the
 implementation work across more team members. *Complete after the Review* with the observed velocity,
 any carryover and the feedback received.
