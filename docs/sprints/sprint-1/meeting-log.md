@@ -44,6 +44,12 @@ Keep this table in sync with the log, one row per meeting.
 |---|---|---:|---|
 | 2026-11-15 | Sprint Planning | 3 | Sprint Goal and US-01 – US-05 (16 SP) agreed; Definition of Done and ADR 0001 accepted |
 
+## Planned, not yet held
+
+The Sprint Review, the student usability evaluation and the Retrospective have not taken place yet.
+Their agendas and ready-to-fill records are in [closure.md](closure.md); each is logged below only
+after it has actually happened, with its real date and attendees.
+
 ## Log
 
 ### 2026-11-15 — Sprint Planning
