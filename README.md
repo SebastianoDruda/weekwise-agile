@@ -169,7 +169,9 @@ transactional migrations; a database created by a newer version of Weekwise is r
 modified.
 
 **Starting over.** Stop the app and delete `data/weekwise.db` together with the `-wal` and `-shm` files
-next to it. Sample data alone can be removed from within the app (My Work → *Remove sample data…*).
+next to it; this removes all your records. Sample data alone can be removed from within the app (My
+Work → *Remove sample data…*). To try Weekwise without touching your data, for example for a demo, start
+it with a separate file instead: `WEEKWISE_DB_PATH=data/demo.db npm start`.
 
 **Security.** While it listens on `127.0.0.1`, the server only accepts requests addressed to
 `localhost`, `127.0.0.1` or `[::1]`, which protects against DNS-rebinding attacks from malicious web
@@ -263,9 +265,9 @@ Deviations from the design system are recorded there.
 
 | Release | Sprint | Focus | Status |
 |---|---|---|---|
-| [`v0.1.0` Usable Foundation](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0) | Sprint 1, 11–25 Nov 2026 | Navigation, storage, courses, assignments, deadlines (US-01 – US-05, 16 SP) | Released 15 Nov 2026 |
-| `v0.2.2` Academic Planning | Sprint 2 | Task breakdown and progress, weekly availability and planning, overload warnings, priorities, backup (US-06 – US-12, 24 SP forecast) | Forecast |
-| `v1.0.0` Weekwise MVP | Sprint 3 | Study invitations, saved opportunities, explained suggestions (US-13 – US-17, 16 SP forecast; US-18 – US-20 optional) | Forecast |
+| [`v0.1.0` Usable Foundation](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0) | Sprint 1, 11–25 Nov 2026 | Navigation, storage, courses, assignments, deadlines (US-01 – US-05, 16 SP) | Released 15 Nov 2026; the Sprint runs until 25 Nov (Review and Retrospective pending) |
+| `v0.2.2` Academic Planning | Sprint 2 (dates provisional) | Task breakdown and progress, weekly availability and planning, overload warnings, priorities, backup (US-06 – US-12, 24 SP forecast) | Forecast |
+| `v1.0.0` Weekwise MVP | Sprint 3 (dates provisional) | Study invitations, saved opportunities, explained suggestions (US-13 – US-17, 16 SP forecast; US-18 – US-20 optional) | Forecast |
 
 Only the current Sprint is agreed at its Planning; later Sprints are forecasts and change with what the
 team learns. The [roadmap timeline](docs/plans/roadmap.md) shows the dates, and the detailed scope of
