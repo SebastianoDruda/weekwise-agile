@@ -13,8 +13,8 @@ invent dates, capacity or results.
 
 | Sprint | Release | Sprint Goal | Selection | Status |
 |---|---|---|---|---|
-| Sprint 1 | `v0.1.0` — Usable Foundation | Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface. | US-01 – US-05 (16 SP), agreed | Planned and accepted on 15 Nov; teammate review on 16 Nov (16 SP Done); `v0.1.0` released 15 Nov; Sprint Review pending |
-| Sprint 2 | `v0.2.2` — Academic Planning | Students can turn assignments into smaller tasks, place work in their week, and recognize when the plan is too full. | US-06 – US-12 (24 SP forecast) | Forecast |
+| Sprint 1 | `v0.1.0` — Usable Foundation | Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface. | US-01 – US-05 (16 SP), agreed | Stories Done (16 SP: accepted 15 Nov, teammate review 16 Nov); `v0.1.0` released 15 Nov. Sprint still open until 25 Nov: Review and Retrospective pending (#37) |
+| Sprint 2 | `v0.2.2` — Academic Planning | Students can turn assignments into smaller tasks, place work in their week, and recognize when the plan is too full. | US-06 – US-12 (24 SP forecast); quality candidates #39 – #42 (7 SP) optional until refined | Forecast, not committed |
 | Sprint 3 | `v1.0.0` — Weekwise MVP | Students can invite classmates to study, keep a simple list of opportunities, and receive explained suggestions for their next task. | US-13 – US-17 (16 SP forecast); US-18 candidate (5 SP) | Forecast |
 
 ## Sprint 1
@@ -44,11 +44,28 @@ Meetings: [Sprint 1 meeting log](../sprints/sprint-1/meeting-log.md).
   recorded as a deviation in the [Sprint 1 report](../sprints/sprint-1/report.md#6-impediments-and-changes).
   The review followed on 2026-11-16: the story pull requests #29 – #33 were approved on GitHub by Jacob
   Wieser, which completed the Definition of Done for US-01 – US-05.
+- **Sprint closure:** open. Story completion is recorded above; the Sprint itself closes only after the
+  Sprint Review and the Retrospective, by 25 November 2026
+  ([#37](https://github.com/SebastianoDruda/weekwise-agile/issues/37)).
 
 ## Sprint 2
 
 Planned after the Sprint 1 Review and Retrospective. See
-[release plan v0.2.2](../plans/02_Weekwise_v0.2.2_Academic_Planning.md).
+[release plan v0.2.2](../plans/02_Weekwise_v0.2.2_Academic_Planning.md). The 24 SP are a forecast from
+Delivery 02, not a commitment; the selection is made at Planning against the recorded availability.
+
+### Before Sprint 2 Planning
+
+Sprint 1 Planning was held four days after the Sprint period started and without recorded capacity.
+To avoid repeating this, the following is prepared **before** the first day of Sprint 2:
+
+- [ ] Sprint 2 dates confirmed (placeholder: 26 November – 9 December 2026).
+- [ ] Product Owner accountability agreed and recorded in the [team agreements](team-agreements.md).
+- [ ] Availability of each member collected for the Sprint (story points are not converted into hours).
+- [ ] Sprint 1 Review feedback and Retrospective actions reflected in the Product Backlog.
+- [ ] Planning date set on or before the first day of the Sprint, with all five members invited.
+- [ ] At Planning: Sprint Goal, selection within capacity, dependencies and risks recorded here and in
+      the meeting log; Definition of Done confirmed, including the pre-merge review decision.
 
 ## Sprint 3
 
