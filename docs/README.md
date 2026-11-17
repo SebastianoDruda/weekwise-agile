@@ -18,7 +18,8 @@ the [release process](agile/release-process.md), [Sprint Goals and Planning reco
 and the [Reviews, Retrospectives and research log](agile/reviews-and-retrospectives.md).
 
 **[`sprints/`](sprints/README.md)** — one folder per Sprint with its Sprint Backlog, meeting log, demo
-script and report, as required by the course deliverables.
+script, closure materials (Review, student evaluation, Retrospective) and report, as required by the
+course deliverables.
 
 **[`architecture/`](architecture/README.md)** — how the software is built. The architecture notes, the
 [Architecture Decision Records](architecture/adr/README.md), the

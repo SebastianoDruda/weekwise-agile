@@ -6,8 +6,8 @@ meetings and outcomes. Sprint Goals and Planning outcomes for all Sprints are su
 [sprint-goals.md](../agile/sprint-goals.md); Reviews, Retrospectives and research in
 [reviews-and-retrospectives.md](../agile/reviews-and-retrospectives.md).
 
-| Sprint | Period | Sprint Backlog | Meeting log | Demo script | Report |
-|---|---|---|---|---|---|
-| Sprint 1 | 11–25 November 2026 | [sprint-backlog.md](sprint-1/sprint-backlog.md) | [meeting-log.md](sprint-1/meeting-log.md) | [demo-script.md](sprint-1/demo-script.md) | [report.md](sprint-1/report.md) |
-| Sprint 2 | to be scheduled | — | — | — | — |
-| Sprint 3 | to be scheduled | — | — | — | — |
+| Sprint | Period | Sprint Backlog | Meeting log | Demo script | Closure | Report |
+|---|---|---|---|---|---|---|
+| Sprint 1 | 11–25 November 2026 | [sprint-backlog.md](sprint-1/sprint-backlog.md) | [meeting-log.md](sprint-1/meeting-log.md) | [demo-script.md](sprint-1/demo-script.md) | [closure.md](sprint-1/closure.md) | [report.md](sprint-1/report.md) |
+| Sprint 2 | to be scheduled | — | — | — | — | — |
+| Sprint 3 | to be scheduled | — | — | — | — | — |
