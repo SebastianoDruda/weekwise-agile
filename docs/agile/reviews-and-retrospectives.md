@@ -19,7 +19,14 @@ Record only what actually happened. Empty sections mean the event has not taken 
 
 -->
 
-No Sprint Review has taken place yet.
+### Sprint 1 Review — held before 23 November 2026
+
+- **Status:** held; confirmed by the Scrum Master, Sebastiano Druda, on 2026-11-23.
+- **Demonstrated:** `v0.1.0` from `main`, following the [demo script](../sprints/sprint-1/demo-script.md).
+- **Accepted work:** US-01 – US-05 (16 SP); Definition of Done met on 16 November.
+- **Not done / carried over:** nothing.
+- **Date, attendees, feedback and backlog decisions:** *to be added by the participants.* They were not
+  written into the repository when the closure was confirmed and are not reconstructed here.
 
 ## Retrospectives
 
@@ -39,14 +46,18 @@ No Sprint Review has taken place yet.
 
 -->
 
-No Retrospective has taken place yet.
+### Sprint 1 Retrospective — held before 23 November 2026
 
-### Sprint 1 — draft input (not yet conducted)
+- **Status:** held; confirmed by the Scrum Master, Sebastiano Druda, on 2026-11-23.
+- **Input:** the proposed reflection in the
+  [Sprint 1 report, section 7](../sprints/sprint-1/report.md#7-sprint-retrospective).
+- **Improvement action in force for Sprint 2:**
 
-A proposed reflection and four candidate improvement actions, prepared from the repository evidence,
-are in the [Sprint 1 report, section 7](../sprints/sprint-1/report.md#7-sprint-retrospective). They are
-input for the meeting, not its outcome. After the Retrospective, record here the date and attendees,
-what the team confirmed, changed or rejected, and one or two agreed actions with an owner.
+  | Action | Owner | Check at |
+  |---|---|---|
+  | Pre-merge review gate: every pull request is approved by a teammate other than the author (Tom Springer, `tom-spri`) and all checks are green **before** it is merged | Sebastiano Druda (repository administrator), Tom Springer (reviewer) | Sprint 2 Retrospective: every merged Sprint 2 pull request shows an approval earlier than its merge |
+
+- **Date, attendees and further outcomes:** *to be added by the participants* (not reconstructed here).
 
 ## Research log
 
@@ -60,4 +71,6 @@ assignments, and observe whether they can create and find an assignment in Weekw
 
 -->
 
-No research has been carried out yet.
+**Sprint 1 student usability evaluation:** held before 23 November 2026 (confirmed by the Scrum Master
+on 2026-11-23). The anonymized observations are added below by the team members who collected them;
+none are reconstructed here.
