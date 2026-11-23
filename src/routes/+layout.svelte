@@ -119,10 +119,19 @@
       </ul>
     </nav>
 
-    <p class="sidebar__footer">
-      <HardDrive size={16} aria-hidden="true" />
-      Saved on this device
-    </p>
+    <div class="sidebar__footer">
+      <p class="sidebar__saved">
+        <HardDrive size={16} aria-hidden="true" />
+        Saved on this device
+      </p>
+      <a
+        class="sidebar__backup"
+        href={resolve('/backup')}
+        aria-current={page.url.pathname.startsWith('/backup') ? 'page' : undefined}
+      >
+        Backup and restore
+      </a>
+    </div>
   </aside>
 
   <div class="content" inert={menuOpen}>
@@ -231,12 +240,27 @@
 
   .sidebar__footer {
     margin: auto 0 0;
-    display: flex;
-    align-items: center;
-    gap: var(--ww-space-2);
     padding: var(--ww-space-3);
     color: var(--ww-text-muted);
     font-size: 0.8125rem;
+  }
+
+  .sidebar__saved {
+    display: flex;
+    align-items: center;
+    gap: var(--ww-space-2);
+    margin: 0 0 var(--ww-space-1);
+  }
+
+  .sidebar__backup {
+    display: inline-block;
+    min-height: 24px;
+    padding: 2px 0;
+    font-weight: 600;
+  }
+
+  .sidebar__backup[aria-current='page'] {
+    text-decoration-thickness: 2px;
   }
 
   .close-button,

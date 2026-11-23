@@ -12,12 +12,17 @@ const root = path.resolve(import.meta.dirname, '../..');
  *   depend on each other.
  * - "first-launch": used only by first-launch.e2e.ts, which needs a truly empty app
  *   (empty states, loading and removing sample data).
+ * - "backup": used only by backup.e2e.ts, because restoring a backup replaces all data.
  * The app is built once by `npm run test:e2e` before the servers start.
  */
 const servers = {
   shared: { port: 4173, database: 'data/e2e/shared.db' },
-  firstLaunch: { port: 4174, database: 'data/e2e/first-launch.db' }
+  firstLaunch: { port: 4174, database: 'data/e2e/first-launch.db' },
+  backup: { port: 4175, database: 'data/e2e/backup.db' }
 };
+
+/** Files with a server of their own; the shared projects skip them. */
+const ownServerFiles = ['first-launch.e2e.ts', 'backup.e2e.ts'];
 
 const baseURL = (port: number) => `http://127.0.0.1:${port}`;
 
@@ -41,14 +46,19 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], baseURL: baseURL(servers.firstLaunch.port) }
     },
     {
+      name: 'backup',
+      testMatch: 'backup.e2e.ts',
+      use: { ...devices['Desktop Chrome'], baseURL: baseURL(servers.backup.port) }
+    },
+    {
       name: 'desktop',
-      testIgnore: 'first-launch.e2e.ts',
+      testIgnore: ownServerFiles,
       use: { ...devices['Desktop Chrome'], baseURL: baseURL(servers.shared.port) }
     },
     {
       // Narrow touch screen (412 px wide) to check the responsive layout.
       name: 'mobile',
-      testIgnore: 'first-launch.e2e.ts',
+      testIgnore: ownServerFiles,
       use: { ...devices['Pixel 7'], baseURL: baseURL(servers.shared.port) }
     }
   ],

@@ -18,6 +18,7 @@ export const notices = {
   'assignment-saved': 'Changes saved.',
   'task-added': 'Task added.',
   'task-saved': 'Task saved.',
+  'backup-restored': 'Backup restored. Your data now matches the backup file.',
   'availability-saved': 'Available study time saved.',
   'session-planned': 'Task planned.',
   'session-saved': 'Plan changed.',
