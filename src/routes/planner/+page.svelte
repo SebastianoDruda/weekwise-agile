@@ -10,6 +10,7 @@
   import { formatEffort } from '#lib/domain/effort.ts';
   import { availabilityToInput, formatAvailability } from '#lib/domain/availability.ts';
   import { formatDayLong, formatWeekRange } from '#lib/domain/weeks.ts';
+  import { dayLoad, describeDayLoad, weekLoad } from '#lib/domain/workload.ts';
   import { enhanceWithFocus } from '#lib/ui/forms.ts';
   import type { PageProps } from './$types';
 
@@ -56,6 +57,8 @@
       };
     })
   );
+  const week = $derived(weekLoad(days));
+  const dayName = (date: string) => formatDayLong(date).split(',')[0];
   const dayOptions = $derived(
     data.dates.map((date) => ({
       value: date,
@@ -89,11 +92,48 @@
   {#if data.isCurrentWeek}<span class="current-week">This week</span>{/if}
 </h2>
 
+<div
+  class="week-summary"
+  class:week-summary--over={week.overDays.length > 0}
+  data-testid="week-summary"
+>
+  <p>
+    <strong>{formatEffort(week.planned)}</strong> planned this week{#if week.daysWithAvailability > 0},
+      <strong>{formatEffort(week.available)}</strong> available{#if week.daysWithAvailability < 7}
+        on the {week.daysWithAvailability}
+        {week.daysWithAvailability === 1 ? 'day' : 'days'} with time set{/if}{/if}.
+  </p>
+  {#if week.overDays.length > 0}
+    <p class="warning-text">
+      <span aria-hidden="true">⚠</span>
+      <strong>
+        {week.overDays.length === 1 ? '1 day is' : `${week.overDays.length} days are`} over your available
+        time
+      </strong>
+      ({week.overDays.map(dayName).join(', ')}; {formatEffort(week.overBy)} in total). Move or shorten
+      some work, or add available time.
+    </p>
+  {:else if week.planned > 0 && week.uncheckedDays.length === 0}
+    <p><span aria-hidden="true">✓</span> Every day fits into your available time.</p>
+  {/if}
+  {#if week.uncheckedDays.length > 0}
+    <p class="muted">
+      Not checked: {week.uncheckedDays.map(dayName).join(', ')} — work is planned but no available time
+      is set.
+    </p>
+  {/if}
+</div>
+
 <section class="plan" aria-labelledby="plan-heading">
   <h3 id="plan-heading" class="visually-hidden">Plan for the week</h3>
   <ol class="days" aria-labelledby="plan-heading">
     {#each days as day (day.date)}
-      <li class="day card" class:day--today={day.date === data.today}>
+      {@const load = dayLoad(day.planned, day.available)}
+      <li
+        class="day card"
+        class:day--today={day.date === data.today}
+        class:day--over={load.status === 'over'}
+      >
         <h4 class="day__title">
           {formatDayLong(day.date)}
           {#if day.date === data.today}<span class="today">Today</span>{/if}
@@ -102,6 +142,15 @@
           Planned: <strong>{formatEffort(day.planned)}</strong> · Available:
           <strong>{formatAvailability(day.available)}</strong>
         </p>
+        {#if load.status !== 'nothing-planned'}
+          <p class="load load--{load.status}" data-testid="day-load">
+            {#if load.status === 'over'}<span aria-hidden="true"
+                >⚠
+              </span>{:else if load.status === 'within'}<span aria-hidden="true"
+                >✓
+              </span>{/if}{describeDayLoad(load)}
+          </p>
+        {/if}
         {#if day.sessions.length === 0}
           <p class="day__empty">Nothing planned.</p>
         {:else}
@@ -283,6 +332,62 @@
 
   .day {
     padding: var(--ww-space-4);
+  }
+
+  .week-summary {
+    margin: 0 0 var(--ww-space-5);
+    padding: var(--ww-space-3) var(--ww-space-4);
+    border: 1px solid var(--ww-border);
+    border-radius: var(--ww-radius-lg);
+    background: var(--ww-surface);
+  }
+
+  .week-summary p {
+    margin: 0;
+  }
+
+  .week-summary p + p {
+    margin-top: var(--ww-space-2);
+  }
+
+  .week-summary--over {
+    border-color: var(--ww-warning);
+    border-left-width: 4px;
+    background: var(--ww-warning-tint);
+  }
+
+  .muted {
+    color: var(--ww-text-muted);
+  }
+
+  .load {
+    margin: 0 0 var(--ww-space-3);
+    padding: var(--ww-space-1) var(--ww-space-2);
+    border-radius: var(--ww-radius-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .load span {
+    margin-right: 0.25rem;
+  }
+
+  .load--over {
+    background: var(--ww-warning-tint);
+    border-left: 3px solid var(--ww-warning);
+  }
+
+  .load--within {
+    background: var(--ww-success-tint);
+  }
+
+  .load--no-availability {
+    background: var(--ww-surface-muted);
+    font-weight: 500;
+  }
+
+  .day--over {
+    border-color: var(--ww-warning);
   }
 
   .day--today {
