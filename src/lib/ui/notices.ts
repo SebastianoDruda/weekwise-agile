@@ -15,7 +15,10 @@ export const notices = {
     'Course archived. Nothing was deleted: you can find it under “Archived courses” and restore it.',
   'course-restored': 'Course restored.',
   'assignment-added': 'Assignment added.',
-  'assignment-saved': 'Changes saved.'
+  'assignment-saved': 'Changes saved.',
+  'task-added': 'Task added.',
+  'task-saved': 'Task saved.',
+  'task-removed': 'Task removed. The assignment and its other tasks were not changed.'
 } as const;
 
 export type NoticeKey = keyof typeof notices;

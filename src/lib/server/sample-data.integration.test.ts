@@ -29,7 +29,8 @@ describe('US-02 sample data', () => {
       sampleCourses: 0,
       assignments: 0,
       removableAssignments: 0,
-      ownAssignmentsInSampleCourses: 0
+      ownAssignmentsInSampleCourses: 0,
+      removableTasks: 0
     });
   });
 
@@ -104,7 +105,8 @@ describe('US-02 sample data', () => {
 
     expect(dataSummary(db)).toMatchObject({
       removableAssignments: 6,
-      ownAssignmentsInSampleCourses: 1
+      ownAssignmentsInSampleCourses: 1,
+      removableTasks: 6
     });
     expect(removeSampleData(db)).toEqual({ courses: 3, assignments: 6 });
     expect(dataSummary(db).assignments).toBe(0);

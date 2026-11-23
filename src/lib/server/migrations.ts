@@ -61,6 +61,29 @@ export const migrations: readonly Migration[] = [
       CREATE INDEX assignments_due_date ON assignments (due_date);
       CREATE INDEX assignments_course_id ON assignments (course_id);
     `
+  },
+  {
+    version: 4,
+    description: 'Create tasks',
+    // Tasks belong to exactly one assignment and disappear with it (only sample data removal
+    // deletes assignments). `position` orders the tasks of one assignment; gaps are allowed.
+    sql: `
+      CREATE TABLE tasks (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        assignment_id INTEGER NOT NULL REFERENCES assignments (id) ON DELETE CASCADE,
+        title TEXT NOT NULL CHECK (length(trim(title)) BETWEEN 1 AND 120),
+        position INTEGER NOT NULL CHECK (typeof(position) = 'integer' AND position >= 1),
+        -- Whole minutes; NULL means "not estimated", which is different from zero.
+        effort_minutes INTEGER CHECK (
+          effort_minutes IS NULL
+          OR (typeof(effort_minutes) = 'integer' AND effort_minutes BETWEEN 1 AND 30000)
+        ),
+        is_sample INTEGER NOT NULL DEFAULT 0 CHECK (is_sample IN (0, 1)),
+        created_at TEXT NOT NULL DEFAULT (${timestampNow}),
+        updated_at TEXT NOT NULL DEFAULT (${timestampNow})
+      );
+      CREATE INDEX tasks_assignment_position ON tasks (assignment_id, position);
+    `
   }
 ];
 
