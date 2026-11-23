@@ -28,6 +28,13 @@ async function openDay(page: Page, weekday: string) {
   return dialog;
 }
 
+/** Closes a popup with Escape and waits until the address no longer opens it. */
+async function closeDialog(page: Page, dialog: ReturnType<Page['getByRole']>) {
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(page).not.toHaveURL(/[?&](day|panel)=/);
+}
+
 /** Opens "Set hours for the week" and returns the dialog. */
 async function openWeekHours(page: Page) {
   await page.getByRole('link', { name: 'Set hours for the week' }).click();
@@ -84,8 +91,7 @@ test.describe('US-08 Set available study time', () => {
     await expect(hours.getByLabel(/^Wednesday/)).toHaveAccessibleDescription('Saved: 1 h 30 min');
     await expect(hours.getByLabel(/^Thursday/)).toHaveAccessibleDescription('Saved: Not set');
     await expectNoAccessibilityViolations(page);
-    await page.keyboard.press('Escape');
-    await expect(hours).toHaveCount(0);
+    await closeDialog(page, hours);
     await expectNoHorizontalScroll(page);
 
     // One day at a time in its popup; clearing makes it "not set" again.
@@ -155,7 +161,7 @@ test.describe('US-09 Plan tasks for the week', () => {
     await expect(planned.getByRole('listitem')).toHaveCount(1);
     await expect(planned).toContainText(`${title} · ${course} · 1 h 30 min`);
     await expectNoAccessibilityViolations(page);
-    await page.keyboard.press('Escape');
+    await closeDialog(page, tuesday);
     await expect(dayCard(page, 'Tuesday')).toContainText(task);
     await expectNoHorizontalScroll(page);
 
@@ -226,7 +232,7 @@ test.describe('US-10 Spot overloaded days', () => {
       '8 h over: 20 h planned, 12 h available.'
     );
     await expectNoAccessibilityViolations(page);
-    await page.keyboard.press('Escape');
+    await closeDialog(page, tuesday);
 
     await expect(dayCard(page, 'Tuesday').getByTestId('day-status')).toContainText('8 h over');
     const summary = page.getByTestId('week-summary');
@@ -261,7 +267,7 @@ test.describe('US-10 Spot overloaded days', () => {
     await expect(friday.getByTestId('day-load')).toContainText(
       '2 h planned; set your available time to check this day.'
     );
-    await page.keyboard.press('Escape');
+    await closeDialog(page, friday);
     await expect(dayCard(page, 'Friday').getByTestId('day-status')).toContainText('Not checked');
     await expect(page.getByTestId('week-summary')).toContainText('Not checked: Friday');
   });
