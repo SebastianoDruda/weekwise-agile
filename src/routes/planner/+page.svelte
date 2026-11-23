@@ -1,10 +1,13 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
   import { resolve } from '$app/paths';
+  import EmptyState from '#lib/ui/components/EmptyState.svelte';
   import ErrorSummary from '#lib/ui/components/ErrorSummary.svelte';
   import Notice from '#lib/ui/components/Notice.svelte';
   import PageHeader from '#lib/ui/components/PageHeader.svelte';
+  import SelectField from '#lib/ui/components/SelectField.svelte';
   import TextField from '#lib/ui/components/TextField.svelte';
+  import { formatEffort } from '#lib/domain/effort.ts';
   import { availabilityToInput, formatAvailability } from '#lib/domain/availability.ts';
   import { formatDayLong, formatWeekRange } from '#lib/domain/weeks.ts';
   import { enhanceWithFocus } from '#lib/ui/forms.ts';
@@ -12,11 +15,11 @@
 
   let { data, form }: PageProps = $props();
 
-  const availabilityErrors = $derived(
-    form?.action === 'availability' && 'errors' in form ? (form.errors ?? {}) : {}
+  const availabilityErrors: Partial<Record<string, string>> = $derived(
+    form && 'dayErrors' in form ? (form.dayErrors ?? {}) : {}
   );
-  const availabilityValues = $derived(
-    form?.action === 'availability' && 'values' in form ? (form.values ?? {}) : null
+  const availabilityValues: Record<string, string> | null = $derived(
+    form && 'dayValues' in form ? (form.dayValues ?? null) : null
   );
   const summaryErrors = $derived(
     data.dates
@@ -26,10 +29,43 @@
         message: `${formatDayLong(date)}: ${availabilityErrors[date]}`
       }))
   );
+
+  const planFailed = $derived(form?.action === 'plan' && 'errors' in form);
+  const planErrors = $derived(planFailed && form && 'errors' in form ? (form.errors ?? {}) : {});
+  const planValues = $derived(planFailed && form && 'values' in form ? form.values : null);
+  const planSummary = $derived(
+    (
+      [
+        ['plan-task', planErrors.taskId],
+        ['plan-date', planErrors.date],
+        ['plan-hours', planErrors.hours]
+      ] as const
+    )
+      .filter(([, message]) => message)
+      .map(([fieldId, message]) => ({ fieldId, message: message! }))
+  );
+
+  const days = $derived(
+    data.dates.map((date) => {
+      const sessions = data.sessions.filter((session) => session.date === date);
+      return {
+        date,
+        sessions,
+        planned: sessions.reduce((sum, session) => sum + session.minutes, 0),
+        available: data.availability[date] ?? null
+      };
+    })
+  );
+  const dayOptions = $derived(
+    data.dates.map((date) => ({
+      value: date,
+      label: `${formatDayLong(date)}${date === data.today ? ' (today)' : ''}`
+    }))
+  );
 </script>
 
 <svelte:head>
-  <title>{summaryErrors.length > 0 ? 'Error: ' : ''}Planner · Weekwise</title>
+  <title>{summaryErrors.length + planSummary.length > 0 ? 'Error: ' : ''}Planner · Weekwise</title>
 </svelte:head>
 
 <PageHeader title="Planner" description="Plan your study time for the week." />
@@ -52,6 +88,119 @@
   Week of {formatWeekRange(data.week)}
   {#if data.isCurrentWeek}<span class="current-week">This week</span>{/if}
 </h2>
+
+<section class="plan" aria-labelledby="plan-heading">
+  <h3 id="plan-heading" class="visually-hidden">Plan for the week</h3>
+  <ol class="days" aria-labelledby="plan-heading">
+    {#each days as day (day.date)}
+      <li class="day card" class:day--today={day.date === data.today}>
+        <h4 class="day__title">
+          {formatDayLong(day.date)}
+          {#if day.date === data.today}<span class="today">Today</span>{/if}
+        </h4>
+        <p class="day__totals">
+          Planned: <strong>{formatEffort(day.planned)}</strong> · Available:
+          <strong>{formatAvailability(day.available)}</strong>
+        </p>
+        {#if day.sessions.length === 0}
+          <p class="day__empty">Nothing planned.</p>
+        {:else}
+          <ul class="sessions" aria-label={`Planned on ${formatDayLong(day.date)}`}>
+            {#each day.sessions as session (session.id)}
+              <li class="session" class:session--done={session.taskDone}>
+                <p class="session__task">
+                  <a href={resolve('/work/assignments/[id]', { id: String(session.assignmentId) })}>
+                    {session.taskTitle}
+                  </a>
+                  {#if session.taskDone}<span class="done-label">Done</span>{/if}
+                </p>
+                <p class="session__meta">
+                  {session.assignmentTitle} · {session.courseName} ·
+                  <strong>{formatEffort(session.minutes)}</strong>
+                </p>
+                <div class="session__actions">
+                  <a
+                    class="text-action"
+                    href={resolve('/planner/sessions/[id]', { id: String(session.id) })}
+                  >
+                    Change<span class="visually-hidden">
+                      plan for “{session.taskTitle}” on {formatDayLong(day.date)}</span
+                    >
+                  </a>
+                  <form method="POST" action={`?/removeSession&week=${data.week}`} use:enhance>
+                    <input type="hidden" name="week" value={data.week} />
+                    <input type="hidden" name="sessionId" value={session.id} />
+                    <button type="submit" class="text-action">
+                      Remove<span class="visually-hidden">
+                        “{session.taskTitle}” from {formatDayLong(day.date)}</span
+                      >
+                    </button>
+                  </form>
+                </div>
+              </li>
+            {/each}
+          </ul>
+        {/if}
+      </li>
+    {/each}
+  </ol>
+</section>
+
+<section class="plan-form" aria-labelledby="plan-form-heading">
+  <h3 id="plan-form-heading">Plan a task</h3>
+  {#if data.taskOptions.length === 0}
+    <EmptyState title="No open tasks to plan" level={4}>
+      <p>
+        Planning works with tasks. Open an assignment in <a href={resolve('/work')}>My Work</a> and break
+        it down into tasks first.
+      </p>
+    </EmptyState>
+  {:else}
+    <p class="section-hint">
+      Choose an open task, a day of this week and how long you plan to work on it.
+    </p>
+    <ErrorSummary errors={planSummary} />
+    <form
+      method="POST"
+      action={`?/planSession&week=${data.week}`}
+      aria-labelledby="plan-form-heading"
+      use:enhance={enhanceWithFocus}
+      novalidate
+      class="plan-fields"
+    >
+      <input type="hidden" name="week" value={data.week} />
+      <SelectField
+        id="plan-task"
+        name="taskId"
+        label="Task"
+        placeholder="Choose a task"
+        options={data.taskOptions}
+        value={planValues?.taskId ?? ''}
+        error={planErrors.taskId ?? null}
+      />
+      <SelectField
+        id="plan-date"
+        name="date"
+        label="Day"
+        placeholder="Choose a day"
+        options={dayOptions}
+        value={planValues?.date ?? ''}
+        error={planErrors.date ?? null}
+      />
+      <TextField
+        id="plan-hours"
+        name="hours"
+        label="Hours"
+        hint="For example 1.5"
+        inputmode="decimal"
+        autocomplete="off"
+        value={planValues?.hours ?? ''}
+        error={planErrors.hours ?? null}
+      />
+      <button type="submit" class="button-primary">Plan task</button>
+    </form>
+  {/if}
+</section>
 
 <section class="availability" aria-labelledby="availability-heading">
   <h3 id="availability-heading">Available study time</h3>
@@ -84,7 +233,7 @@
         />
       {/each}
     </div>
-    <button type="submit" class="button-primary">Save available time</button>
+    <button type="submit" class="button-secondary">Save available time</button>
   </form>
 </section>
 
@@ -113,8 +262,144 @@
     font-weight: 650;
   }
 
+  .plan-form h3,
   .availability h3 {
     margin: 0 0 var(--ww-space-1);
+  }
+
+  .plan-form,
+  .availability {
+    margin-top: var(--ww-space-10);
+  }
+
+  .days {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: var(--ww-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .day {
+    padding: var(--ww-space-4);
+  }
+
+  .day--today {
+    border-color: var(--ww-brand);
+    box-shadow: inset 3px 0 0 var(--ww-brand);
+  }
+
+  .day__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ww-space-2);
+    margin: 0 0 var(--ww-space-1);
+    font-size: 1rem;
+  }
+
+  .today {
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    background: var(--ww-brand-tint);
+    color: var(--ww-brand-hover);
+    font-size: 0.75rem;
+    font-weight: 650;
+  }
+
+  .day__totals,
+  .day__empty {
+    margin: 0 0 var(--ww-space-3);
+    color: var(--ww-text-muted);
+    font-size: 0.875rem;
+  }
+
+  .day__totals strong {
+    color: var(--ww-text);
+  }
+
+  .day__empty {
+    margin: 0;
+  }
+
+  .sessions {
+    display: grid;
+    gap: var(--ww-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .session {
+    padding: var(--ww-space-2) var(--ww-space-3);
+    border-radius: var(--ww-radius-md);
+    background: var(--ww-surface-muted);
+  }
+
+  .session p {
+    margin: 0;
+  }
+
+  .session__task {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ww-space-2);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .session--done .session__task a {
+    text-decoration: line-through;
+  }
+
+  .session__meta {
+    color: var(--ww-text-muted);
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
+  }
+
+  .session__meta strong {
+    color: var(--ww-text);
+  }
+
+  .session__actions {
+    display: flex;
+    gap: var(--ww-space-3);
+  }
+
+  .text-action {
+    display: inline-block;
+    min-height: 24px;
+    padding: 2px 0;
+    border: 0;
+    background: none;
+    color: var(--ww-brand-hover);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .done-label {
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    background: var(--ww-success-tint);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .plan-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: var(--ww-space-4);
+    align-items: end;
+  }
+
+  .plan-fields button {
+    justify-self: start;
   }
 
   .day-fields {

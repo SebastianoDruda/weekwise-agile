@@ -25,3 +25,4 @@ Name files `NNNN-short-title.md` (for example `0001-technology-stack.md`) and us
 |---|---|---|
 | [0001](0001-technology-stack.md) | Technology stack | Accepted |
 | [0002](0002-code-organisation.md) | Code organisation in three layers | Accepted |
+| [0003](0003-weekly-planning-model.md) | Weekly planning model | Proposed (US-09) |
