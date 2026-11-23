@@ -93,3 +93,28 @@
     <a class="button-secondary" href={cancelHref}>Cancel</a>
   </div>
 </form>
+
+<style>
+  /* One card holds the whole form, so it reads as one task with one primary action. */
+  .assignment-form {
+    max-width: 40rem;
+    padding: var(--ww-space-5) var(--ww-space-6);
+    border: 1px solid var(--ww-border);
+    border-radius: var(--ww-radius-lg);
+    background: var(--ww-surface);
+  }
+
+  .assignment-form :global(.field__control) {
+    max-width: none;
+  }
+
+  .button-row {
+    margin-top: var(--ww-space-2);
+  }
+
+  @media (max-width: 30rem) {
+    .assignment-form {
+      padding: var(--ww-space-4);
+    }
+  }
+</style>

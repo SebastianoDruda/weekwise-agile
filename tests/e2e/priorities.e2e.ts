@@ -29,10 +29,12 @@ test.describe('US-11 Understand basic priorities', () => {
     const list = page.getByRole('list', { name: /^Next tasks/ });
     const items = list.getByRole('listitem');
     await expect(items.nth(0)).toContainText(`Quiz prep ${tag}`);
-    await expect(items.nth(0)).toContainText('days overdue · task 1 of the assignment');
+    // The position is explained by the due status and the task's place in its assignment.
+    await expect(items.nth(0)).toContainText('days overdue');
+    await expect(items.nth(0)).toContainText(`Quiz ${tag} · task 1`);
     await expect(items.nth(1)).toContainText(`Report part 1 ${tag}`);
     await expect(items.nth(2)).toContainText(`Report part 2 ${tag}`);
-    await expect(items.nth(2)).toContainText('task 2 of the assignment');
+    await expect(items.nth(2)).toContainText(`Report ${tag} · task 2`);
 
     await page.getByText('How this order is made').click();
     await expect(page.getByText('Tasks of overdue assignments come first.')).toBeVisible();

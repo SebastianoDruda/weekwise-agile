@@ -58,59 +58,71 @@
     </form>
   </section>
 {:else}
-  <section aria-labelledby="export-heading">
-    <h2 id="export-heading">Save a backup</h2>
-    <p class="section-hint">
-      One file with all your courses, assignments, tasks, available time and plans. You have {describeSummary(
-        data.current
-      )}.
-    </p>
-    <a class="button-primary" href={resolve('/backup/download')} download>Download backup</a>
-  </section>
+  <div class="backup-grid">
+    <section class="panel" aria-labelledby="export-heading">
+      <h2 id="export-heading">Save a backup</h2>
+      <p class="section-hint">
+        One file with all your courses, assignments, tasks, available time and plans. You have {describeSummary(
+          data.current
+        )}.
+      </p>
+      <a class="button-primary" href={resolve('/backup/download')} download>Download backup</a>
+    </section>
 
-  <section aria-labelledby="restore-heading">
-    <h2 id="restore-heading">Restore a backup</h2>
-    <p class="section-hint">
-      Choose a backup file saved by Weekwise. It is checked completely first; you then see what it
-      contains and decide whether to replace your current data. An invalid file never changes
-      anything.
-    </p>
-    <form
-      method="POST"
-      action="?/check"
-      enctype="multipart/form-data"
-      aria-labelledby="restore-heading"
-      use:enhance
-      class="restore-form"
-    >
-      <div class="field" class:field--invalid={Boolean(checkError)}>
-        <label class="field__label" for="backup-file">Backup file</label>
-        <p class="field__hint" id="backup-file-hint">
-          A .json file, for example weekwise-backup-2026-11-23.json.
-        </p>
-        {#if checkError}
-          <p class="field__error" id="backup-file-error" role="alert">
-            <span class="field__icon" aria-hidden="true">⚠</span>{checkError}
+    <section class="panel" aria-labelledby="restore-heading">
+      <h2 id="restore-heading">Restore a backup</h2>
+      <p class="section-hint">
+        Choose a backup file saved by Weekwise. It is checked completely first; you then see what it
+        contains and decide whether to replace your current data. An invalid file never changes
+        anything.
+      </p>
+      <form
+        method="POST"
+        action="?/check"
+        enctype="multipart/form-data"
+        aria-labelledby="restore-heading"
+        use:enhance
+        class="restore-form"
+      >
+        <div class="field" class:field--invalid={Boolean(checkError)}>
+          <label class="field__label" for="backup-file">Backup file</label>
+          <p class="field__hint" id="backup-file-hint">
+            A .json file, for example weekwise-backup-2026-11-23.json.
           </p>
-        {/if}
-        <input
-          class="field__control"
-          id="backup-file"
-          name="file"
-          type="file"
-          accept=".json,application/json"
-          aria-invalid={checkError ? 'true' : undefined}
-          aria-describedby={checkError ? 'backup-file-error backup-file-hint' : 'backup-file-hint'}
-        />
-      </div>
-      <button type="submit" class="button-secondary">Check file</button>
-    </form>
-  </section>
+          {#if checkError}
+            <p class="field__error" id="backup-file-error" role="alert">
+              <span class="field__icon" aria-hidden="true">⚠</span>{checkError}
+            </p>
+          {/if}
+          <input
+            class="field__control"
+            id="backup-file"
+            name="file"
+            type="file"
+            accept=".json,application/json"
+            aria-invalid={checkError ? 'true' : undefined}
+            aria-describedby={checkError
+              ? 'backup-file-error backup-file-hint'
+              : 'backup-file-hint'}
+          />
+        </div>
+        <button type="submit" class="button-secondary">Check file</button>
+      </form>
+    </section>
+  </div>
 {/if}
 
 <style>
-  section + section {
-    margin-top: 2.5rem;
+  .backup-grid {
+    display: grid;
+    gap: var(--ww-space-4);
+    align-items: start;
+  }
+
+  @media (min-width: 56rem) {
+    .backup-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
   }
 
   .confirm {
