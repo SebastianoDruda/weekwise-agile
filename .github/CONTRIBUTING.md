@@ -148,16 +148,19 @@ tests next to them. Database access lives in `src/lib/server/`, which SvelteKit 
 browser. Everything that renders — components, design tokens, assets, navigation and form helpers —
 lives in `src/lib/ui/`. Pages and form actions in `src/routes/` connect the layers. `domain/` imports
 nothing from the other layers, and `server/` and `ui/` do not import each other; ESLint fails the build
-if a change breaks this rule. Browser tests live in `tests/e2e/`. The
+if a change breaks this rule. Inside `domain/` and `server/`, code is grouped by app section (`work/`,
+`planner/`, `backup/`, plus `shared/`) with one-way dependencies
+([ADR 0005](../docs/architecture/adr/0005-feature-folders-inside-layers.md)); components are grouped
+in `forms/`, `layout/` and `status/`. Browser tests live in `tests/e2e/`. The
 [architecture notes](../docs/architecture/README.md#repository-map) contain the full map.
 
-**Imports.** Use the `#lib/...` alias with the file extension, for example `#lib/domain/dates.ts`.
+**Imports.** Use the `#lib/...` alias with the file extension, for example `#lib/domain/shared/dates.ts`.
 
 **Changing data.** Every change goes through a SvelteKit form action that validates the input with the
 domain rules, writes inside a transaction and redirects afterwards (Post/Redirect/Get). Forms must keep
 working without client-side JavaScript.
 
-**Database schema.** Add a new numbered migration in `src/lib/server/migrations.ts` for every schema
+**Database schema.** Add a new numbered migration in `src/lib/server/shared/migrations.ts` for every schema
 change, and an integration test showing that existing data survives the upgrade. Never edit a
 migration that has been merged, because existing databases have already applied it.
 

@@ -1,6 +1,6 @@
 # Sprint 2 — Sprint Backlog
 
-**Release:** `v0.2.2 — Academic Planning` · **Plan:** [02_Weekwise_v0.2.2_Academic_Planning.md](../../plans/02_Weekwise_v0.2.2_Academic_Planning.md)
+**Release:** `v0.2.2 — Academic Planning` · **Plan:** [v0.2.2-academic-planning.md](../../product/release-plans/v0.2.2-academic-planning.md)
 **Sprint period:** 26 November – 9 December 2026 (GitHub Project iteration *Sprint 2*; placeholder dates
 until the course confirms them)
 

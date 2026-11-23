@@ -1,6 +1,6 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { countAssignmentsByCourse, listAssignments } from '#lib/server/assignments.ts';
-import { getDatabase } from '#lib/server/database.ts';
+import { countAssignmentsByCourse, listAssignments } from '#lib/server/work/assignments.ts';
+import { getDatabase } from '#lib/server/shared/database.ts';
 import {
   addCourse,
   archiveCourse,
@@ -8,9 +8,9 @@ import {
   renameCourse,
   restoreCourse,
   type CourseChange
-} from '#lib/server/courses.ts';
-import { dataSummary, loadSampleData } from '#lib/server/sample-data.ts';
-import { taskCountsByAssignment } from '#lib/server/tasks.ts';
+} from '#lib/server/work/courses.ts';
+import { dataSummary, loadSampleData } from '#lib/server/work/sample-data.ts';
+import { taskCountsByAssignment } from '#lib/server/work/tasks.ts';
 import { noticeFrom, type NoticeKey } from '#lib/ui/notices.ts';
 import type { Actions, PageServerLoad } from './$types';
 

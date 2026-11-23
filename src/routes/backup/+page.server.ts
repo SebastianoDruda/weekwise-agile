@@ -1,12 +1,12 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { MAX_BACKUP_BYTES, parseBackupText } from '#lib/domain/backup.ts';
+import { MAX_BACKUP_BYTES, parseBackupText } from '#lib/domain/backup/backup.ts';
 import {
   currentSummary,
   holdForConfirmation,
   restoreBackup,
   takeConfirmed
-} from '#lib/server/backup.ts';
-import { getDatabase } from '#lib/server/database.ts';
+} from '#lib/server/backup/backup.ts';
+import { getDatabase } from '#lib/server/shared/database.ts';
 import { noticeFrom } from '#lib/ui/notices.ts';
 import type { Actions, PageServerLoad } from './$types';
 

@@ -1,9 +1,14 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { addDays, isIsoDate, todayIso } from '#lib/domain/dates.ts';
-import { formatDayShort, startOfWeek, weekDates, weekFromParam } from '#lib/domain/weeks.ts';
-import { getAvailability, saveAvailability } from '#lib/server/availability.ts';
-import { getDatabase } from '#lib/server/database.ts';
-import { listSessions, plannableTasks, planSession, removeSession } from '#lib/server/planning.ts';
+import { addDays, isIsoDate, todayIso } from '#lib/domain/shared/dates.ts';
+import { formatDayShort, startOfWeek, weekDates, weekFromParam } from '#lib/domain/shared/weeks.ts';
+import { getAvailability, saveAvailability } from '#lib/server/planner/availability.ts';
+import { getDatabase } from '#lib/server/shared/database.ts';
+import {
+  listSessions,
+  plannableTasks,
+  planSession,
+  removeSession
+} from '#lib/server/planner/planning.ts';
 import { noticeFrom } from '#lib/ui/notices.ts';
 import type { Actions, PageServerLoad } from './$types';
 

@@ -1,19 +1,19 @@
 <script lang="ts">
   import type { ComponentProps } from 'svelte';
   import { page } from '$app/state';
-  import RouteModal from '#lib/ui/components/RouteModal.svelte';
+  import RouteModal from '#lib/ui/components/layout/RouteModal.svelte';
   import { openInModal } from '#lib/ui/modal.ts';
   import NewAssignmentPage from './work/assignments/new/+page.svelte';
   import SampleDataPage from './work/sample-data/+page.svelte';
   import { resolve } from '$app/paths';
-  import DeadlineStatus from '#lib/ui/components/DeadlineStatus.svelte';
-  import EmptyState from '#lib/ui/components/EmptyState.svelte';
-  import PageHeader from '#lib/ui/components/PageHeader.svelte';
-  import SampleBadge from '#lib/ui/components/SampleBadge.svelte';
-  import { daysBetween, formatDate } from '#lib/domain/dates.ts';
-  import { formatEffort } from '#lib/domain/effort.ts';
-  import { formatDayShort } from '#lib/domain/weeks.ts';
-  import { PRIORITY_RULES } from '#lib/domain/priorities.ts';
+  import DeadlineStatus from '#lib/ui/components/status/DeadlineStatus.svelte';
+  import EmptyState from '#lib/ui/components/layout/EmptyState.svelte';
+  import PageHeader from '#lib/ui/components/layout/PageHeader.svelte';
+  import SampleBadge from '#lib/ui/components/status/SampleBadge.svelte';
+  import { daysBetween, formatDate } from '#lib/domain/shared/dates.ts';
+  import { formatEffort } from '#lib/domain/shared/effort.ts';
+  import { formatDayShort } from '#lib/domain/shared/weeks.ts';
+  import { PRIORITY_RULES } from '#lib/domain/planner/priorities.ts';
 
   /** The Overview shows the first few; the full order is the same everywhere. */
   const NEXT_TASKS_SHOWN = 5;

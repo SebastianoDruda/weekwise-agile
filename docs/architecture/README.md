@@ -44,28 +44,43 @@ rules are unit tested without a browser or a database.
 ```text
 .
 ├── src/
-│   ├── routes/                 Pages and form actions
-│   │   ├── +layout.svelte      App shell: skip link, sidebar, menu drawer, <main>
-│   │   ├── +page.*             Overview (/) with next tasks and deadlines
-│   │   ├── backup/             Backup download and restore (/backup)
-│   │   ├── planner/            Week view, availability, planned sessions (/planner)
-│   │   └── work/               My Work (/work), assignments and their tasks, sample-data removal
+│   ├── routes/                     Pages and form actions, one folder per app section
+│   │   ├── +layout.svelte          App shell: skip link, sidebar, menu drawer, <main>
+│   │   ├── +page.*                 Overview (/) with next tasks and deadlines
+│   │   ├── work/                   My Work (/work), assignments and their tasks, sample-data removal
+│   │   ├── planner/                Week timeline, availability, planned sessions (/planner)
+│   │   └── backup/                 Backup download and restore (/backup)
 │   ├── lib/
-│   │   ├── domain/             Rules and types (+ *.test.ts unit tests)
-│   │   ├── server/             SQLite, migrations, data access (+ *.integration.test.ts)
-│   │   │   └── testing/        Helpers for integration tests
+│   │   ├── domain/                 Pure rules and types (+ *.test.ts unit tests)
+│   │   │   ├── shared/             Dates, weeks, effort, text and the shared domain types
+│   │   │   ├── work/               Courses, assignments, deadlines, tasks, progress
+│   │   │   ├── planner/            Availability, planned sessions, workload, priorities
+│   │   │   └── backup/             Backup file format and validation
+│   │   ├── server/                 SQLite access and server-side use cases (+ *.integration.test.ts)
+│   │   │   ├── shared/             Database, migrations, route parameters, test helpers (testing/)
+│   │   │   ├── work/               Courses, assignments, tasks, sample data
+│   │   │   ├── planner/            Availability and planned sessions
+│   │   │   └── backup/             Backup export and restore
 │   │   └── ui/
-│   │       ├── components/     Reusable Svelte components
-│   │       ├── styles/         Design tokens (tokens.css)
-│   │       ├── assets/         Logo
-│   │       └── *.ts            Navigation model, messages, form enhancement
-│   ├── app.css · app.html      Global styles and HTML template
-│   └── hooks.server.ts         Prepares the database before the first request
-├── tests/e2e/                  Playwright journeys, accessibility scans and their configuration
-├── scripts/                    Production server start and the end-to-end test server
-├── docs/                       Product, process, Sprint records, architecture, design, plans, releases
-└── .github/                    Workflows, issue forms, pull request template, contributing guide
+│   │       ├── components/
+│   │       │   ├── forms/          Form fields, error summary, assignment form
+│   │       │   ├── layout/         Page header, breadcrumbs, empty state, dialog, opening animation
+│   │       │   └── status/         Notices, deadline status, sample badge
+│   │       ├── styles/             Design tokens (tokens.css)
+│   │       ├── assets/             Logo
+│   │       └── *.ts                Navigation model, notices, dialogs, form enhancement
+│   ├── app.css · app.html          Global styles and HTML template
+│   └── hooks.server.ts             Prepares the database before the first request
+├── tests/e2e/                      Playwright journeys, accessibility scans, configuration
+│   └── support/                    Shared helpers and the end-to-end test server
+├── scripts/                        Production server start
+├── docs/                           Product, way of working, Sprint records, architecture, design, releases
+└── .github/                        Workflows, issue forms, pull request template, contributing guide
 ```
+
+The same three section names (`work`, `planner`, `backup`) are used in the routes and inside every
+layer, so the code for one part of the app is found in the same place at each level; code used by more
+than one section lives in `shared/` ([ADR 0005](adr/0005-feature-folders-inside-layers.md)).
 
 Configuration files that tools only discover in the repository root (`package.json`, `tsconfig.json`,
 `vite.config.ts`, `eslint.config.js`, `.editorconfig`, `.npmrc`, `.nvmrc`, `.prettierignore`,
@@ -75,10 +90,12 @@ Configuration files that tools only discover in the repository root (`package.js
 
 - Unit tests sit next to the code they test (`dates.ts` → `dates.test.ts`); SQLite integration tests
   use the suffix `.integration.test.ts`; browser tests live in `tests/e2e/` as `*.e2e.ts`.
-- Imports use the `#lib/...` alias with the file extension, for example `#lib/domain/dates.ts` or
-  `#lib/ui/components/PageHeader.svelte`; inside a layer, relative imports are fine.
-- A new feature adds its rules to `domain/`, its storage to `server/`, its components to
-  `ui/components/` and its pages to `src/routes/`, following the dependency direction above.
+- Imports use the `#lib/...` alias with the file extension, for example
+  `#lib/domain/shared/dates.ts` or `#lib/ui/components/layout/PageHeader.svelte`; files in the same
+  folder import each other with `./`.
+- A new feature adds its rules to `domain/<section>/`, its storage to `server/<section>/`, its
+  components to `ui/components/` and its pages to `src/routes/<section>/`, following the dependency
+  direction above. A module moves to `shared/` only when a second section needs it.
 
 ## Request flow
 
@@ -102,7 +119,7 @@ stored in whole minutes so workload sums are exact; it is entered in hours and a
 format (“2 h 30 min”). The application validates the same rules first and gives friendly messages; the
 database constraints are a second line of defence. Schema changes are append-only, numbered
 migrations tracked with `PRAGMA user_version`, each applied in a transaction
-(`src/lib/server/migrations.ts`). Sprint 2 added tasks (with their order and completion), availability
+(`src/lib/server/shared/migrations.ts`). Sprint 2 added tasks (with their order and completion), availability
 per date and planned sessions (schema version 7); see
 [ADR 0003](adr/0003-weekly-planning-model.md) for the planning model and
 [ADR 0004](adr/0004-backup-format.md) for backups.
@@ -114,7 +131,7 @@ per date and planned sessions (schema version 7); see
   names (DNS rebinding).
 - `src/hooks.server.ts` opens the database and applies migrations before the first request; startup
   never resets or re-seeds data.
-- `scripts/e2e-server.js` is test-only: it starts the build with a fresh database inside `data/e2e/`
+- `tests/e2e/support/server.js` is test-only: it starts the build with a fresh database inside `data/e2e/`
   and refuses any other path.
 
 ## Principles

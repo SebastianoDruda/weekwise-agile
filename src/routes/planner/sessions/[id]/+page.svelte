@@ -1,11 +1,11 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
   import { resolve } from '$app/paths';
-  import ErrorSummary from '#lib/ui/components/ErrorSummary.svelte';
-  import PageHeader from '#lib/ui/components/PageHeader.svelte';
-  import TextField from '#lib/ui/components/TextField.svelte';
-  import { availabilityToInput } from '#lib/domain/availability.ts';
-  import { formatDayLong } from '#lib/domain/weeks.ts';
+  import ErrorSummary from '#lib/ui/components/forms/ErrorSummary.svelte';
+  import PageHeader from '#lib/ui/components/layout/PageHeader.svelte';
+  import TextField from '#lib/ui/components/forms/TextField.svelte';
+  import { availabilityToInput } from '#lib/domain/planner/availability.ts';
+  import { formatDayLong } from '#lib/domain/shared/weeks.ts';
   import { enhanceWithFocus } from '#lib/ui/forms.ts';
   import type { PageProps } from './$types';
 

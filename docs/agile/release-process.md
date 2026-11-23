@@ -9,9 +9,9 @@ decision). Notes live in [docs/releases/](../releases/).
 
 | Milestone | Planned with | Release plan |
 |---|---|---|
-| `v0.1.0 — Usable Foundation` | Sprint 1 | [01_Weekwise_v0.1.0_Foundation.md](../plans/01_Weekwise_v0.1.0_Foundation.md) |
-| `v0.2.2 — Academic Planning` | Sprint 2 | [02_Weekwise_v0.2.2_Academic_Planning.md](../plans/02_Weekwise_v0.2.2_Academic_Planning.md) |
-| `v1.0.0 — Weekwise MVP` | Sprint 3 | [03_Weekwise_v1.0.0_MVP.md](../plans/03_Weekwise_v1.0.0_MVP.md) |
+| `v0.1.0 — Usable Foundation` | Sprint 1 | [v0.1.0-usable-foundation.md](../product/release-plans/v0.1.0-usable-foundation.md) |
+| `v0.2.2 — Academic Planning` | Sprint 2 | [v0.2.2-academic-planning.md](../product/release-plans/v0.2.2-academic-planning.md) |
+| `v1.0.0 — Weekwise MVP` | Sprint 3 | [v1.0.0-mvp.md](../product/release-plans/v1.0.0-mvp.md) |
 
 Milestone due dates follow the Sprint ends: `v0.1.0` 25 November 2026 (closed, released 15 November);
 `v0.2.2` 9 December and `v1.0.0` 23 December 2026 are forecasts based on the placeholder Sprint 2 and 3
