@@ -49,6 +49,7 @@ past work look compliant.
 | Date | Items | Deviation | Handling |
 |---|---|---|---|
 | 2026-11-15 / 16 | US-01 – US-05 (pull requests #29 – #33) | Merged on 15 November before any teammate approval; Jacob Wieser approved all five on 16 November. | The stories count as Done from 16 November. Topic for the Sprint 1 Retrospective. |
+| 2026-11-23 – 2026-12-01 | Sprint 2 pull requests #56 – #65 | **Required CI checks could not run:** GitHub Actions was suspended for the account because the free monthly minutes were used up (no paid plan; the quota resets on 1 December). | Before each merge, the same commands as the CI workflows (CI, E2E, Repository checks) are run locally on the pull request's branch and their output is attached to the pull request as a comment. Tom Springer's approval is still required. After the reset, the workflows are re-run on `main`; any failure is fixed before new work is merged. Decided by the Scrum Master (2026-11-23). |
 
 ## Pre-merge review gate (from Sprint 2)
 

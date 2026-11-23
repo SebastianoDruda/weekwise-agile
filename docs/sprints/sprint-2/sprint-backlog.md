@@ -156,6 +156,9 @@ Tasks are engineering steps of a story and have no story points of their own.
 - **Development started before the iteration.** Sprint 1 was closed on 23 November with no work left,
   and development of Sprint 2 started the same day. The iteration dates on the board are unchanged
   (26 November – 9 December); nothing counts as Done before its pull request is approved and merged.
+- **GitHub Actions unavailable until 1 December.** The account's free Actions minutes are used up, so
+  the CI checks do not start. The same commands are run locally and attached to each pull request; the
+  exception is recorded in the [Definition of Done](../../agile/definition-of-done.md#exceptions).
 - **Single reviewer.** All approvals depend on one teammate. If Tom Springer is unavailable for more than
   two working days, the team agrees a substitute in the meeting log; an approval is never skipped.
 
