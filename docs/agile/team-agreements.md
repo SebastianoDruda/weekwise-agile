@@ -21,7 +21,8 @@ administration and the contact for the course. It is **not** an official Scrum a
 
 | Accountability | Who | Status |
 |---|---|---|
-| Product Owner (orders the Product Backlog, owns the Product Goal) | — | To be agreed |
+| Product Owner (orders the Product Backlog, owns the Product Goal) | *name to be recorded* | Agreed by the team before 23 November 2026 (confirmed by the Scrum Master) |
+| Approving reviewer, Sprint 2 | Tom Springer (`tom-spri`) | Decided 2026-11-23 |
 | Scrum Master (facilitates events, removes impediments, coaches the process) | Sebastiano Druda | Agreed at Sprint 1 Planning (2026-11-15) |
 | Developers (build the increment, own the Sprint Backlog) | All team members | Default |
 | Repository administrator | Sebastiano Druda | Agreed in Delivery 01 |
@@ -52,7 +53,8 @@ These are proposals from repository setup, to be confirmed or changed at the fir
 
 1. Every piece of work has an Issue in the GitHub Project; the board reflects reality.
 2. Work in progress: at most one or two items *In Progress* per person.
-3. Every pull request gets at least one teammate review before merge.
+3. Every pull request gets at least one teammate review before merge. **Sprint 2:** Tom Springer
+   (`tom-spri`) approves every pull request before it is merged (decided 2026-11-23).
 4. `main` stays releasable; a failing check is fixed before new work is merged.
 5. Estimates are relative and owned by the whole team. Story points are never used to compare
    individuals.
