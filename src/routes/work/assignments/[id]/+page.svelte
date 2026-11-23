@@ -1,4 +1,10 @@
 <script lang="ts">
+  import type { ComponentProps } from 'svelte';
+  import { page } from '$app/state';
+  import RouteModal from '#lib/ui/components/RouteModal.svelte';
+  import { openInModal } from '#lib/ui/modal.ts';
+  import EditAssignmentPage from './edit/+page.svelte';
+  import RemoveTaskPage from './tasks/[taskId]/remove/+page.svelte';
   import { tick } from 'svelte';
   import { enhance } from '$app/forms';
   import { resolve } from '$app/paths';
@@ -80,8 +86,9 @@
   {/snippet}
   {#snippet actions()}
     <a
-      class="button-primary"
+      class="button-secondary"
       href={resolve('/work/assignments/[id]/edit', { id: String(assignment.id) })}
+      onclick={(event) => openInModal(event, 'edit-assignment')}
     >
       Edit assignment
     </a>
@@ -107,7 +114,7 @@
     <dt>Estimated effort</dt>
     <dd>{formatEffort(assignment.effortMinutes)}</dd>
   </div>
-  <div>
+  <div class="details__notes">
     <dt>Notes</dt>
     <dd class="notes">
       {#if assignment.notes}{assignment.notes}{:else}<span class="muted">No notes</span>{/if}
@@ -116,10 +123,9 @@
 </dl>
 
 <section id="tasks" class="tasks" aria-labelledby="tasks-heading" tabindex="-1">
-  <h2 id="tasks-heading">Tasks</h2>
-  <p class="section-hint">
-    Break the assignment into smaller steps, in the order you want to do them.
-  </p>
+  <div class="section-head">
+    <h2 id="tasks-heading">Tasks</h2>
+  </div>
 
   {#if taskMessage}
     <p class="error-banner" role="alert">{taskMessage}</p>
@@ -143,7 +149,7 @@
         {progress.percent} %
       </progress>
     </div>
-    <ol class="task-list card" aria-labelledby="tasks-heading">
+    <ol class="rows task-list" aria-labelledby="tasks-heading">
       {#each tasks as task (task.id)}
         {@const editFailed = form?.action === 'update' && form?.taskId === task.id}
         {@const isDone = task.completedAt !== null}
@@ -164,18 +170,23 @@
                 <span class="visually-hidden">Done: {task.title}</span>
               </button>
             </form>
-            <span class="task__number" aria-hidden="true">{task.position}.</span>
-            <span class="task__title">{task.title}</span>
-            {#if isDone}<span class="done-label">Done</span>{/if}
-            {#if task.isSample}<SampleBadge />{/if}
-            <span class="task__effort">{formatEffort(task.effortMinutes)}</span>
-            {#if planned.length > 0}
-              <span class="task__planned">
-                Planned: {planned
-                  .map((s) => `${formatDayShort(s.date)} (${formatEffort(s.minutes)})`)
-                  .join(', ')}
-              </span>
-            {/if}
+            <div class="task__text">
+              <p class="task__line">
+                <span class="task__number" aria-hidden="true">{task.position}.</span>
+                <span class="task__title">{task.title}</span>
+                {#if isDone}<span class="chip chip--success done-label">Done</span>{/if}
+                {#if task.isSample}<SampleBadge />{/if}
+              </p>
+              <p class="meta">
+                <span class="task__effort">{formatEffort(task.effortMinutes)}</span
+                >{#if planned.length > 0}
+                  · <span class="task__planned"
+                    >Planned: {planned
+                      .map((s) => `${formatDayShort(s.date)} (${formatEffort(s.minutes)})`)
+                      .join(', ')}</span
+                  >{/if}
+              </p>
+            </div>
           </div>
           <div class="task__actions">
             <form method="POST" action="?/moveTask" use:enhance={enhanceMove} class="move">
@@ -184,7 +195,7 @@
                 type="submit"
                 name="direction"
                 value="up"
-                class="button-secondary button-icon"
+                class="button-ghost button-icon"
                 data-move-task={task.id}
                 data-direction="up"
                 disabled={task.position === 1}
@@ -196,7 +207,7 @@
                 type="submit"
                 name="direction"
                 value="down"
-                class="button-secondary button-icon"
+                class="button-ghost button-icon"
                 data-move-task={task.id}
                 data-direction="down"
                 disabled={task.position === tasks.length}
@@ -206,7 +217,7 @@
               </button>
             </form>
             <details open={editFailed}>
-              <summary class="button-secondary">
+              <summary class="button-ghost">
                 Change<span class="visually-hidden"> “{task.title}”</span>
               </summary>
               <form
@@ -240,11 +251,12 @@
               </form>
             </details>
             <a
-              class="button-secondary"
+              class="button-ghost button-ghost--danger"
               href={resolve('/work/assignments/[id]/tasks/[taskId]/remove', {
                 id: String(assignment.id),
                 taskId: String(task.id)
               })}
+              onclick={(event) => openInModal(event, 'remove-task')}
             >
               Remove<span class="visually-hidden"> “{task.title}”</span>
             </a>
@@ -255,7 +267,7 @@
   {/if}
 
   {#if tasks.length < MAX_TASKS_PER_ASSIGNMENT}
-    <div class="add-task">
+    <div class="add-task panel">
       <h3 id="add-task-heading">Add a task</h3>
       <form
         method="POST"
@@ -263,7 +275,7 @@
         aria-labelledby="add-task-heading"
         use:enhance={enhanceWithFocus}
         novalidate
-        class="task-form"
+        class="add-form"
       >
         <TextField
           id="new-task-title"
@@ -280,7 +292,7 @@
           name="effortHours"
           label="Estimated effort in hours"
           optional
-          hint="For example 1.5. Leave it empty if you do not know yet."
+          hint="Leave empty if unknown."
           inputmode="decimal"
           value={fieldValue('effortHours', 'add', null) ?? ''}
           error={fieldError('effortHours', 'add', null)}
@@ -296,14 +308,32 @@
   {/if}
 </section>
 
-<p><a href={resolve('/work')}>Back to My Work</a></p>
+{#if page.state.modal?.key === 'edit-assignment'}
+  <RouteModal label="Edit assignment" onclose={() => history.back()}>
+    <EditAssignmentPage
+      data={page.state.modal.data as ComponentProps<typeof EditAssignmentPage>['data']}
+      form={page.form as ComponentProps<typeof EditAssignmentPage>['form']}
+      params={{} as ComponentProps<typeof EditAssignmentPage>['params']}
+    />
+  </RouteModal>
+{/if}
+{#if page.state.modal?.key === 'remove-task'}
+  <RouteModal label="Remove task" onclose={() => history.back()}>
+    <RemoveTaskPage
+      data={page.state.modal.data as ComponentProps<typeof RemoveTaskPage>['data']}
+      form={page.form as ComponentProps<typeof RemoveTaskPage>['form']}
+      params={{} as ComponentProps<typeof RemoveTaskPage>['params']}
+    />
+  </RouteModal>
+{/if}
 
 <style>
   .details {
     display: grid;
-    gap: 0;
-    margin: 1rem 0 1.5rem;
-    max-width: 40rem;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: var(--ww-space-4) var(--ww-space-6);
+    margin: 0;
+    padding: var(--ww-space-4) var(--ww-space-5);
     border: 1px solid var(--ww-border);
     border-radius: var(--ww-radius-lg);
     background: var(--ww-surface);
@@ -311,16 +341,17 @@
 
   .details div {
     display: grid;
-    grid-template-columns: minmax(8rem, 12rem) 1fr;
-    gap: 0.25rem 1rem;
-    padding: 0.75rem 1rem;
+    align-content: start;
+    gap: 0.125rem;
   }
 
-  .details div + div {
-    border-top: 1px solid var(--ww-border);
+  .details__notes {
+    grid-column: 1 / -1;
   }
 
   dt {
+    color: var(--ww-text-muted);
+    font-size: 0.8125rem;
     font-weight: 600;
   }
 
@@ -339,8 +370,7 @@
   }
 
   .tasks {
-    max-width: 48rem;
-    margin: 2rem 0;
+    margin: 0 0 var(--ww-space-8);
   }
 
   .tasks:focus {
@@ -351,57 +381,76 @@
     color: var(--ww-text-muted);
   }
 
-  .task-list {
-    list-style: none;
-    margin: 0 0 1.5rem;
-    padding: 0;
+  .progress {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ww-space-2) var(--ww-space-4);
+    margin: 0 0 var(--ww-space-3);
+  }
+
+  .progress__text {
+    margin: 0;
+  }
+
+  progress {
+    flex: 1 1 10rem;
+    max-width: 16rem;
+    height: 0.5rem;
+    accent-color: var(--ww-success);
   }
 
   .task {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
-    gap: 0.5rem 1rem;
-    padding: 0.75rem 1rem;
-  }
-
-  .task + .task {
-    border-top: 1px solid var(--ww-border);
+    gap: var(--ww-space-1) var(--ww-space-3);
   }
 
   .task__main {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.25rem 0.5rem;
+    align-items: flex-start;
+    gap: var(--ww-space-2);
     min-width: 0;
-    flex: 1 1 14rem;
-    padding-top: 0.5rem;
+    flex: 1 1 16rem;
   }
 
-  .progress {
-    margin: 0 0 1rem;
+  .task__text {
+    min-width: 0;
   }
 
-  .progress__text {
-    margin: 0 0 0.5rem;
+  .task__line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.125rem var(--ww-space-2);
+    margin: 0.5rem 0 0;
   }
 
-  progress {
-    width: 100%;
-    max-width: 24rem;
-    height: 0.5rem;
-    accent-color: var(--ww-success);
+  .task__number {
+    color: var(--ww-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .task__title {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .task--done .task__title {
+    text-decoration: line-through;
+    color: var(--ww-text-muted);
   }
 
   .check {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex: none;
     width: 2.75rem;
     height: 2.75rem;
-    margin: -0.625rem 0 -0.625rem -0.625rem;
+    margin: -0.125rem -0.25rem 0 -0.75rem;
     padding: 0;
     border: 0;
     background: none;
@@ -431,68 +480,69 @@
     background: var(--ww-success);
   }
 
-  .task--done .task__title {
-    text-decoration: line-through;
-    color: var(--ww-text-muted);
-  }
-
-  .done-label {
-    padding: 0 0.5rem;
-    border-radius: 999px;
-    background: var(--ww-success-tint);
-    color: var(--ww-text);
-    font-size: 0.8125rem;
-    font-weight: 600;
-  }
-
-  .task__number {
-    color: var(--ww-text-muted);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .task__title {
-    font-weight: 600;
-    overflow-wrap: anywhere;
-  }
-
-  .task__planned {
-    flex-basis: 100%;
-    color: var(--ww-text-muted);
-    font-size: 0.8125rem;
-  }
-
-  .task__effort {
-    color: var(--ww-text-muted);
-    font-size: 0.875rem;
-  }
-
   .task__actions {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 0.5rem;
+    align-items: center;
+    gap: 0.125rem;
   }
 
   .move {
     display: flex;
-    gap: 0.25rem;
   }
 
   .task__actions details[open] {
     flex-basis: 100%;
+    order: 1;
+  }
+
+  .task__actions summary {
+    list-style: none;
+  }
+
+  .task__actions summary::-webkit-details-marker {
+    display: none;
   }
 
   .task-form {
     display: grid;
-    gap: 0.75rem;
+    gap: var(--ww-space-1);
     justify-items: start;
-    margin-top: 0.75rem;
+    margin-top: var(--ww-space-2);
+    padding: var(--ww-space-4);
+    border-radius: var(--ww-radius-md);
+    background: var(--ww-surface-muted);
     max-width: 28rem;
   }
 
-  .add-task h3 {
-    margin: 0 0 0.25rem;
-    font-size: 1rem;
+  .add-task {
+    margin-top: var(--ww-space-4);
+  }
+
+  .add-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem auto;
+    align-items: end;
+    gap: 0 var(--ww-space-3);
+  }
+
+  .add-form :global(.field) {
+    margin-bottom: 0;
+  }
+
+  .add-form :global(.field__control) {
+    max-width: none;
+  }
+
+  @media (max-width: 40rem) {
+    .add-form {
+      grid-template-columns: 1fr;
+    }
+
+    .add-form button {
+      justify-self: start;
+      margin-top: var(--ww-space-3);
+    }
   }
 
   .error-banner {
@@ -505,7 +555,7 @@
   }
 
   @media (max-width: 30rem) {
-    .details div {
+    .details {
       grid-template-columns: 1fr;
     }
   }

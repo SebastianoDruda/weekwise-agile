@@ -38,7 +38,9 @@ export default defineConfig({
   reporter: isCI
     ? [['list'], ['html', { open: 'never', outputFolder: path.join(root, 'playwright-report') }]]
     : 'list',
-  use: { trace: 'retain-on-failure' },
+  // Reduced motion: decorative animations (the welcome clouds) are skipped, as for users who
+  // ask for it, so they never overlap the pages under test.
+  use: { trace: 'retain-on-failure', reducedMotion: 'reduce' },
   projects: [
     {
       name: 'first-launch',

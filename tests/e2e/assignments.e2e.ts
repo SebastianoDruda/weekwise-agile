@@ -103,12 +103,14 @@ test.describe('US-04 Track assignments', () => {
     await fillAssignment(page, { title, course, dueDate: '2026-12-01', effort: '4' });
     await page.getByRole('button', { name: 'Add assignment' }).click();
 
+    // The edit form opens in a dialog on top of the assignment page.
     await page.getByRole('link', { name: 'Edit assignment' }).click();
-    await expect(page.getByLabel(/Estimated effort/)).toHaveValue('4');
-    await page.getByLabel('Title').fill(`${title} v2`);
-    await page.getByLabel('Due date').fill('2026-12-08');
-    await page.getByLabel(/Estimated effort/).fill('');
-    await page.getByRole('button', { name: 'Save changes' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Edit assignment' });
+    await expect(dialog.getByLabel(/Estimated effort/)).toHaveValue('4');
+    await dialog.getByLabel('Title').fill(`${title} v2`);
+    await dialog.getByLabel('Due date').fill('2026-12-08');
+    await dialog.getByLabel(/Estimated effort/).fill('');
+    await dialog.getByRole('button', { name: 'Save changes' }).click();
 
     await expect(page.getByRole('status')).toContainText('Changes saved.');
     await expect(page.getByRole('heading', { level: 1, name: `${title} v2` })).toBeVisible();
@@ -125,8 +127,9 @@ test.describe('US-04 Track assignments', () => {
     await page.getByRole('button', { name: 'Add assignment' }).click();
 
     await page.getByRole('link', { name: 'Edit assignment' }).click();
-    await page.getByLabel('Title').fill('Something else');
-    await page.getByRole('link', { name: 'Cancel' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Edit assignment' });
+    await dialog.getByLabel('Title').fill('Something else');
+    await dialog.getByRole('link', { name: 'Cancel' }).click();
     await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
   });
 

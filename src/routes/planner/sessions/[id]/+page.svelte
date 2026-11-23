@@ -72,7 +72,11 @@
 
   .session-form {
     display: grid;
-    gap: var(--ww-space-4);
-    max-width: 24rem;
+    gap: var(--ww-space-1);
+    max-width: 28rem;
+    padding: var(--ww-space-5);
+    border: 1px solid var(--ww-border);
+    border-radius: var(--ww-radius-lg);
+    background: var(--ww-surface);
   }
 </style>
