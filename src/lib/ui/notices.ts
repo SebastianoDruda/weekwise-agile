@@ -18,6 +18,7 @@ export const notices = {
   'assignment-saved': 'Changes saved.',
   'task-added': 'Task added.',
   'task-saved': 'Task saved.',
+  'availability-saved': 'Available study time saved.',
   'task-removed': 'Task removed. The assignment and its other tasks were not changed.'
 } as const;
 
