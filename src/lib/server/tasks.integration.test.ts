@@ -11,6 +11,8 @@ import {
   listTasks,
   moveTask,
   removeTask,
+  setTaskDone,
+  taskCountsByAssignment,
   updateTask,
   type TaskChange
 } from './tasks.ts';
@@ -162,6 +164,40 @@ describe('tasks survive a restart', () => {
         ['B', 30],
         ['A', null]
       ]);
+      db.close();
+    } finally {
+      cleanup();
+    }
+  });
+});
+
+describe('US-07 see task progress', () => {
+  it('completes and reopens tasks, and the status survives a restart', () => {
+    const { filePath, cleanup } = temporaryDatabasePath();
+    try {
+      let db = openDatabase(filePath);
+      const assignmentId = createTestAssignment(db);
+      const a = savedId(addTask(db, assignmentId, { title: 'A' }));
+      const b = savedId(addTask(db, assignmentId, { title: 'B' }));
+      savedId(addTask(db, assignmentId, { title: 'C' }));
+
+      const first = setTaskDone(db, a, true);
+      expect(first).toMatchObject({ status: 'saved', task: { completedAt: expect.any(String) } });
+      setTaskDone(db, b, true);
+      setTaskDone(db, b, false);
+      expect(taskCountsByAssignment(db).get(assignmentId)).toEqual({ total: 3, done: 1 });
+      db.close();
+
+      db = openDatabase(filePath);
+      expect(listTasks(db, assignmentId).map((t) => [t.title, t.completedAt !== null])).toEqual([
+        ['A', true],
+        ['B', false],
+        ['C', false]
+      ]);
+      // Marking an already done task again keeps its original completion time.
+      const completedAt = getTask(db, a)!.completedAt;
+      expect(setTaskDone(db, a, true)).toMatchObject({ task: { completedAt } });
+      expect(setTaskDone(db, 9999, true)).toEqual({ status: 'not-found' });
       db.close();
     } finally {
       cleanup();

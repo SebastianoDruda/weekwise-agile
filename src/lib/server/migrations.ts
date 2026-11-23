@@ -84,6 +84,12 @@ export const migrations: readonly Migration[] = [
       );
       CREATE INDEX tasks_assignment_position ON tasks (assignment_id, position);
     `
+  },
+  {
+    version: 5,
+    description: 'Record when a task was completed',
+    // NULL while the task is open; reopening a task sets it back to NULL.
+    sql: `ALTER TABLE tasks ADD COLUMN completed_at TEXT;`
   }
 ];
 

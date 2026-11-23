@@ -4,7 +4,15 @@ import { isMoveDirection } from '#lib/domain/tasks.ts';
 import { getAssignment } from '#lib/server/assignments.ts';
 import { getDatabase } from '#lib/server/database.ts';
 import { idParam } from '#lib/server/params.ts';
-import { addTask, getTask, listTasks, moveTask, updateTask } from '#lib/server/tasks.ts';
+import { formatProgress, taskProgress } from '#lib/domain/progress.ts';
+import {
+  addTask,
+  getTask,
+  listTasks,
+  moveTask,
+  setTaskDone,
+  updateTask
+} from '#lib/server/tasks.ts';
 import { noticeFrom } from '#lib/ui/notices.ts';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -89,6 +97,23 @@ export const actions: Actions = {
       taskId: task.id,
       direction,
       moved: `${result.status === 'moved' ? 'Moved' : 'Not moved:'} “${task.title}”. ${where}`
+    };
+  },
+
+  /** Marks a task as done or reopens it; answers without a redirect to keep keyboard focus. */
+  toggleTask: async ({ params, request }) => {
+    const assignmentId = idParam(params.id, 'Assignment');
+    const form = await request.formData();
+    const task = ownTask(assignmentId, taskIdFrom(form));
+    const done = form.get('done') === 'true';
+    if (!task || setTaskDone(getDatabase(), task.id, done).status !== 'saved') {
+      return fail(404, { action: 'toggle', taskId: null, message: taskGoneMessage });
+    }
+    const progress = formatProgress(taskProgress(listTasks(getDatabase(), assignmentId)));
+    return {
+      action: 'toggle',
+      taskId: task.id,
+      moved: `${done ? 'Done' : 'Reopened'}: “${task.title}”. ${progress}.`
     };
   }
 };
