@@ -8,6 +8,7 @@ import {
   addTask,
   countTasksByAssignment,
   getTask,
+  listOpenTasks,
   listTasks,
   moveTask,
   removeTask,
@@ -202,5 +203,26 @@ describe('US-07 see task progress', () => {
     } finally {
       cleanup();
     }
+  });
+});
+
+describe('US-11 open tasks for the priority list', () => {
+  it('lists only unfinished tasks of active courses, with their place in the assignment', () => {
+    const db = openDatabase(':memory:');
+    const assignmentId = createTestAssignment(db);
+    const a = savedId(addTask(db, assignmentId, { title: 'A' }));
+    savedId(addTask(db, assignmentId, { title: 'B' }));
+    const c = savedId(addTask(db, assignmentId, { title: 'C' }));
+    moveTask(db, c, 'up');
+    setTaskDone(db, a, true);
+    expect(
+      listOpenTasks(db)
+        .map((t) => [t.title, t.position, t.dueDate])
+        .sort()
+    ).toEqual([
+      ['B', 3, '2026-12-04'],
+      ['C', 2, '2026-12-04']
+    ]);
+    db.close();
   });
 });
