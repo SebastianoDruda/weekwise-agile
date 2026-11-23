@@ -1,4 +1,9 @@
 <script lang="ts">
+  import type { ComponentProps } from 'svelte';
+  import { page } from '$app/state';
+  import RouteModal from '#lib/ui/components/RouteModal.svelte';
+  import { openInModal } from '#lib/ui/modal.ts';
+  import SessionPage from './sessions/[id]/+page.svelte';
   import { enhance } from '$app/forms';
   import { resolve } from '$app/paths';
   import EmptyState from '#lib/ui/components/EmptyState.svelte';
@@ -76,6 +81,15 @@
       label: `${formatDayLong(date)}${date === data.today ? ' (today)' : ''}`
     }))
   );
+
+  /** The text after the planned hours, e.g. " planned · 2 h available" or "Not set". */
+  function dayTotals(planned: number, available: number | null): string {
+    const time =
+      available !== null && available > 0
+        ? `${formatAvailability(available)} available`
+        : formatAvailability(available);
+    return planned > 0 ? ` planned · ${time}` : time;
+  }
 
   /** Width of the planned bar, relative to the available time (or to the plan if none is set). */
   function fill(planned: number, available: number | null): number {
@@ -158,10 +172,10 @@
                 {#if day.date === data.today}<span class="chip chip--brand">Today</span>{/if}
               </h4>
               <p class="day__totals">
-                {#if day.planned > 0}<strong>{formatEffort(day.planned)}</strong> planned ·
-                {/if}{day.available !== null && day.available > 0
-                  ? `${formatAvailability(day.available)} available`
-                  : formatAvailability(day.available)}
+                {#if day.planned > 0}<strong>{formatEffort(day.planned)}</strong>{/if}{dayTotals(
+                  day.planned,
+                  day.available
+                )}
               </p>
             </div>
             {#if day.planned > 0}
@@ -204,6 +218,7 @@
                       <a
                         class="button-ghost"
                         href={resolve('/planner/sessions/[id]', { id: String(session.id) })}
+                        onclick={(event) => openInModal(event, 'session')}
                       >
                         Change<span class="visually-hidden">
                           plan for “{session.taskTitle}” on {formatDayLong(day.date)}</span
@@ -229,7 +244,7 @@
     </section>
   </div>
 
-  <aside class="side-column" aria-label="Plan and available time">
+  <div class="side-column">
     <section class="panel" aria-labelledby="plan-form-heading">
       <h3 id="plan-form-heading">Plan a task</h3>
       {#if data.taskOptions.length === 0}
@@ -240,7 +255,6 @@
           </p>
         </EmptyState>
       {:else}
-        <p class="section-hint">Pick an open task, a day and how long you will work on it.</p>
         <ErrorSummary errors={planSummary} />
         <form
           method="POST"
@@ -307,9 +321,7 @@
             <div class="avail-row" class:avail-row--invalid={Boolean(error)}>
               <div class="avail-row__text">
                 <label class="avail-row__label" for={id}>
-                  {formatDayLong(date)}{#if date === data.today}<span class="today-mark">
-                      (today)</span
-                    >{/if}
+                  {formatDayLong(date)}{date === data.today ? ' (today)' : ''}
                 </label>
                 <span class="avail-row__hint" id={`${id}-hint`}
                   >Saved: {formatAvailability(data.availability[date] ?? null)}</span
@@ -338,8 +350,18 @@
         <button type="submit" class="button-secondary">Save available time</button>
       </form>
     </section>
-  </aside>
+  </div>
 </div>
+
+{#if page.state.modal?.key === 'session'}
+  <RouteModal label="Change plan" onclose={() => history.back()}>
+    <SessionPage
+      data={page.state.modal.data as ComponentProps<typeof SessionPage>['data']}
+      form={page.form as ComponentProps<typeof SessionPage>['form']}
+      params={{} as ComponentProps<typeof SessionPage>['params']}
+    />
+  </RouteModal>
+{/if}
 
 <style>
   .week-bar {
@@ -371,33 +393,26 @@
     color: var(--ww-brand-hover);
   }
 
+  /* Everything in one column, in the order of use: plan, check the week, set time. */
   .layout {
     display: grid;
-    gap: var(--ww-space-6);
-  }
-
-  @media (min-width: 70rem) {
-    .layout {
-      grid-template-columns: minmax(0, 1fr) 20rem;
-      align-items: start;
-    }
-
-    .side-column {
-      position: sticky;
-      top: var(--ww-space-6);
-    }
-  }
-
-  /* On small screens, planning comes before the long list of days. */
-  @media (max-width: 69.9375rem) {
-    .side-column {
-      order: -1;
-    }
+    gap: var(--ww-space-4);
   }
 
   .side-column {
-    display: grid;
-    gap: var(--ww-space-4);
+    display: contents;
+  }
+
+  .main-column {
+    order: 2;
+  }
+
+  .side-column > :first-child {
+    order: 1;
+  }
+
+  .side-column > :last-child {
+    order: 3;
   }
 
   .week-summary {
@@ -571,28 +586,48 @@
     margin-bottom: var(--ww-space-3);
   }
 
+  .plan-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) auto;
+    gap: 0 var(--ww-space-3);
+    align-items: end;
+  }
+
   .plan-pair {
     display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.4fr) 6rem;
     gap: var(--ww-space-3);
     align-items: end;
   }
 
+  .plan-fields button {
+    margin-bottom: var(--ww-space-3);
+  }
+
+  @media (max-width: 48rem) {
+    .plan-fields {
+      grid-template-columns: 1fr;
+    }
+
+    .plan-fields button {
+      justify-self: start;
+    }
+  }
+
   .avail-rows {
     display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: var(--ww-space-3);
     margin-bottom: var(--ww-space-4);
   }
 
   .avail-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 4.5rem;
-    align-items: center;
-    gap: var(--ww-space-1) var(--ww-space-3);
-    padding: var(--ww-space-1) 0;
-  }
-
-  .avail-row + .avail-row {
-    border-top: 1px solid var(--ww-border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--ww-space-1);
+    padding: var(--ww-space-3);
+    border-radius: var(--ww-radius-md);
+    background: var(--ww-surface-muted);
   }
 
   .avail-row__text {
@@ -605,15 +640,15 @@
     font-weight: 600;
   }
 
-  .today-mark {
-    color: var(--ww-brand-hover);
-    font-weight: 650;
-  }
-
   .avail-row__input {
+    order: 2;
+    margin-top: auto;
     min-height: var(--ww-control-height-sm);
     padding: var(--ww-space-1) var(--ww-space-2);
-    text-align: right;
+  }
+
+  .avail-row__error {
+    order: 3;
   }
 
   .avail-row--invalid .avail-row__input {

@@ -1,4 +1,10 @@
 <script lang="ts">
+  import type { ComponentProps } from 'svelte';
+  import { page } from '$app/state';
+  import RouteModal from '#lib/ui/components/RouteModal.svelte';
+  import { openInModal } from '#lib/ui/modal.ts';
+  import NewAssignmentPage from './assignments/new/+page.svelte';
+  import SampleDataPage from './sample-data/+page.svelte';
   import { enhance } from '$app/forms';
   import { resolve } from '$app/paths';
   import EmptyState from '#lib/ui/components/EmptyState.svelte';
@@ -38,7 +44,11 @@
 <PageHeader title="My Work" description="Your courses and the assignments that belong to them.">
   {#snippet actions()}
     {#if data.activeCourses.length > 0}
-      <a class="button-primary" href={resolve('/work/assignments/new')}>Add assignment</a>
+      <a
+        class="button-primary"
+        href={resolve('/work/assignments/new')}
+        onclick={(event) => openInModal(event, 'new-assignment')}>Add assignment</a
+      >
     {/if}
   {/snippet}
 </PageHeader>
@@ -55,7 +65,9 @@
       <strong>Sample data is loaded.</strong> Records marked “Sample” are fictional examples for trying
       out Weekwise.
     </p>
-    <a href={resolve('/work/sample-data')}>Remove sample data…</a>
+    <a href={resolve('/work/sample-data')} onclick={(event) => openInModal(event, 'sample-data')}
+      >Remove sample data…</a
+    >
   </aside>
 {/if}
 
@@ -156,7 +168,11 @@
             <span class="course-count">{assignmentCount(course.id)}</span>
           </p>
           <div class="course-row__actions">
-            <a class="button-ghost" href={resolve(`/work/assignments/new?course=${course.id}`)}>
+            <a
+              class="button-ghost"
+              href={resolve(`/work/assignments/new?course=${course.id}`)}
+              onclick={(event) => openInModal(event, 'new-assignment')}
+            >
               Add assignment<span class="visually-hidden"> to {course.name}</span>
             </a>
             <details open={renameFailed}>
@@ -226,6 +242,25 @@
       {/each}
     </ul>
   </section>
+{/if}
+
+{#if page.state.modal?.key === 'new-assignment'}
+  <RouteModal label="Add an assignment" onclose={() => history.back()}>
+    <NewAssignmentPage
+      data={page.state.modal.data as ComponentProps<typeof NewAssignmentPage>['data']}
+      form={page.form as ComponentProps<typeof NewAssignmentPage>['form']}
+      params={{} as ComponentProps<typeof NewAssignmentPage>['params']}
+    />
+  </RouteModal>
+{/if}
+{#if page.state.modal?.key === 'sample-data'}
+  <RouteModal label="Remove sample data" onclose={() => history.back()}>
+    <SampleDataPage
+      data={page.state.modal.data as ComponentProps<typeof SampleDataPage>['data']}
+      form={page.form as ComponentProps<typeof SampleDataPage>['form']}
+      params={{} as ComponentProps<typeof SampleDataPage>['params']}
+    />
+  </RouteModal>
 {/if}
 
 <style>

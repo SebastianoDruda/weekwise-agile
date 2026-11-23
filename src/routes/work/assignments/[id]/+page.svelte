@@ -1,4 +1,10 @@
 <script lang="ts">
+  import type { ComponentProps } from 'svelte';
+  import { page } from '$app/state';
+  import RouteModal from '#lib/ui/components/RouteModal.svelte';
+  import { openInModal } from '#lib/ui/modal.ts';
+  import EditAssignmentPage from './edit/+page.svelte';
+  import RemoveTaskPage from './tasks/[taskId]/remove/+page.svelte';
   import { tick } from 'svelte';
   import { enhance } from '$app/forms';
   import { resolve } from '$app/paths';
@@ -82,6 +88,7 @@
     <a
       class="button-secondary"
       href={resolve('/work/assignments/[id]/edit', { id: String(assignment.id) })}
+      onclick={(event) => openInModal(event, 'edit-assignment')}
     >
       Edit assignment
     </a>
@@ -249,6 +256,7 @@
                 id: String(assignment.id),
                 taskId: String(task.id)
               })}
+              onclick={(event) => openInModal(event, 'remove-task')}
             >
               Remove<span class="visually-hidden"> “{task.title}”</span>
             </a>
@@ -300,7 +308,24 @@
   {/if}
 </section>
 
-<p><a href={resolve('/work')}>Back to My Work</a></p>
+{#if page.state.modal?.key === 'edit-assignment'}
+  <RouteModal label="Edit assignment" onclose={() => history.back()}>
+    <EditAssignmentPage
+      data={page.state.modal.data as ComponentProps<typeof EditAssignmentPage>['data']}
+      form={page.form as ComponentProps<typeof EditAssignmentPage>['form']}
+      params={{} as ComponentProps<typeof EditAssignmentPage>['params']}
+    />
+  </RouteModal>
+{/if}
+{#if page.state.modal?.key === 'remove-task'}
+  <RouteModal label="Remove task" onclose={() => history.back()}>
+    <RemoveTaskPage
+      data={page.state.modal.data as ComponentProps<typeof RemoveTaskPage>['data']}
+      form={page.form as ComponentProps<typeof RemoveTaskPage>['form']}
+      params={{} as ComponentProps<typeof RemoveTaskPage>['params']}
+    />
+  </RouteModal>
+{/if}
 
 <style>
   .details {

@@ -1,4 +1,10 @@
 <script lang="ts">
+  import type { ComponentProps } from 'svelte';
+  import { page } from '$app/state';
+  import RouteModal from '#lib/ui/components/RouteModal.svelte';
+  import { openInModal } from '#lib/ui/modal.ts';
+  import NewAssignmentPage from './work/assignments/new/+page.svelte';
+  import SampleDataPage from './work/sample-data/+page.svelte';
   import { resolve } from '$app/paths';
   import DeadlineStatus from '#lib/ui/components/DeadlineStatus.svelte';
   import EmptyState from '#lib/ui/components/EmptyState.svelte';
@@ -43,7 +49,11 @@
 <PageHeader title="Overview" description={`Today is ${formatDate(data.today)}.`}>
   {#snippet actions()}
     {#if data.hasCourses}
-      <a class="button-primary" href={resolve('/work/assignments/new')}>Add assignment</a>
+      <a
+        class="button-primary"
+        href={resolve('/work/assignments/new')}
+        onclick={(event) => openInModal(event, 'new-assignment')}>Add assignment</a
+      >
     {/if}
   {/snippet}
 </PageHeader>
@@ -70,8 +80,9 @@
 {:else}
   {#if data.hasSampleData}
     <p class="sample-note">
-      Items marked “Sample” are fictional. <a href={resolve('/work/sample-data')}
-        >Remove sample data…</a
+      Items marked “Sample” are fictional. <a
+        href={resolve('/work/sample-data')}
+        onclick={(event) => openInModal(event, 'sample-data')}>Remove sample data…</a
       >
     </p>
   {/if}
@@ -188,6 +199,25 @@
   </div>
 {/if}
 
+{#if page.state.modal?.key === 'new-assignment'}
+  <RouteModal label="Add an assignment" onclose={() => history.back()}>
+    <NewAssignmentPage
+      data={page.state.modal.data as ComponentProps<typeof NewAssignmentPage>['data']}
+      form={page.form as ComponentProps<typeof NewAssignmentPage>['form']}
+      params={{} as ComponentProps<typeof NewAssignmentPage>['params']}
+    />
+  </RouteModal>
+{/if}
+{#if page.state.modal?.key === 'sample-data'}
+  <RouteModal label="Remove sample data" onclose={() => history.back()}>
+    <SampleDataPage
+      data={page.state.modal.data as ComponentProps<typeof SampleDataPage>['data']}
+      form={page.form as ComponentProps<typeof SampleDataPage>['form']}
+      params={{} as ComponentProps<typeof SampleDataPage>['params']}
+    />
+  </RouteModal>
+{/if}
+
 <style>
   .sample-note {
     margin: 0 0 var(--ww-space-5);
@@ -233,13 +263,6 @@
   .columns {
     display: grid;
     gap: 0 var(--ww-space-8);
-  }
-
-  @media (min-width: 70rem) {
-    .columns {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      align-items: start;
-    }
   }
 
   .group-title {
