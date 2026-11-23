@@ -13,7 +13,7 @@
 
 html {
   color: var(--ww-text);
-  background: var(--ww-bg);
+  background: var(--ww-backdrop-solid) var(--ww-backdrop) fixed;
   font-family: var(--ww-font-ui);
   font-size: 100%;
   -webkit-text-size-adjust: 100%;
@@ -23,7 +23,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--ww-bg);
+  background: transparent;
   font-size: 1rem; /* 16 px */
   line-height: 1.55;
   font-feature-settings: 'cv11', 'ss01';
@@ -58,6 +58,11 @@ h3 {
 }
 
 @media (min-width: 56.25rem) {
+  :root {
+    --ww-shell-gap: 16px;
+    --ww-radius-shell: 24px;
+  }
+
   h1 {
     font-size: 1.875rem; /* 30 px */
   }

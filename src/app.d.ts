@@ -5,7 +5,10 @@ declare global {
     // interface Error {}
     // interface Locals {}
     // interface PageData {}
-    // interface PageState {}
+    /** A page opened on top of the current one (see src/lib/ui/modal.ts). */
+    interface PageState {
+      modal?: { key: string; data: Record<string, unknown> };
+    }
     // interface Platform {}
   }
 }

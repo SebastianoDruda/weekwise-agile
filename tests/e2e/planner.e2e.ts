@@ -118,12 +118,14 @@ test.describe('US-09 Plan tasks for the week', () => {
 
     // Move it to Thursday of the same week and make it longer.
     await tuesday.getByRole('link', { name: /^Change/ }).click();
-    await expect(page.getByRole('heading', { level: 1, name: 'Change plan' })).toBeVisible();
+    // The change form opens in a dialog on top of the Planner.
+    const dialog = page.getByRole('dialog', { name: 'Change plan' });
+    await expect(dialog.getByRole('heading', { level: 1, name: 'Change plan' })).toBeVisible();
     const thursday = new Date(`${week}T00:00:00Z`);
     thursday.setUTCDate(thursday.getUTCDate() + 3);
-    await page.getByLabel('Day').fill(thursday.toISOString().slice(0, 10));
-    await page.getByLabel('Hours').fill('2');
-    await page.getByRole('button', { name: 'Save changes' }).click();
+    await dialog.getByLabel('Day').fill(thursday.toISOString().slice(0, 10));
+    await dialog.getByLabel('Hours').fill('2');
+    await dialog.getByRole('button', { name: 'Save changes' }).click();
     await expect(page.getByRole('status')).toContainText('Plan changed.');
     await expect(tuesday).toHaveCount(0);
     const thursdayList = page.getByRole('list', { name: /^Planned on Thursday/ });
@@ -208,9 +210,10 @@ test.describe('US-10 Spot overloaded days', () => {
 
     // Shortening the session removes the warning; nothing was blocked or changed automatically.
     await tuesday.getByRole('link', { name: /^Change/ }).click();
-    await expect(page.getByRole('heading', { level: 1, name: 'Change plan' })).toBeVisible();
-    await page.getByLabel('Hours').fill('10');
-    await page.getByRole('button', { name: 'Save changes' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Change plan' });
+    await expect(dialog.getByRole('heading', { level: 1, name: 'Change plan' })).toBeVisible();
+    await dialog.getByLabel('Hours').fill('10');
+    await dialog.getByRole('button', { name: 'Save changes' }).click();
     await expect(tuesday.getByTestId('day-load')).toContainText('Fits: 10 h planned, 2 h left.');
     await expect(summary).toContainText('Every day fits into your available time.');
 

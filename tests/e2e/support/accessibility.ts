@@ -20,10 +20,15 @@ export async function expectNoAccessibilityViolations(page: Page): Promise<void>
   expect(summary).toEqual([]);
 }
 
-/** Fails if the page is wider than the viewport, i.e. the user would have to scroll sideways. */
+/**
+ * Fails if the page is wider than the viewport, i.e. the user would have to scroll sideways.
+ * The app scrolls inside its card (`.content`), so that container is checked as well.
+ */
 export async function expectNoHorizontalScroll(page: Page): Promise<void> {
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+  const overflow = await page.evaluate(() =>
+    [document.documentElement, document.querySelector('.content')]
+      .filter((element): element is Element => element !== null)
+      .map((element) => element.scrollWidth - element.clientWidth)
   );
-  expect(overflow).toBeLessThanOrEqual(0);
+  for (const value of overflow) expect(value).toBeLessThanOrEqual(0);
 }
