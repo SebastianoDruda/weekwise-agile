@@ -15,10 +15,11 @@ interface TaskRow {
   title: string;
   position: number;
   effort_minutes: number | null;
+  completed_at: string | null;
   is_sample: number;
 }
 
-const columns = 'id, assignment_id, title, position, effort_minutes, is_sample';
+const columns = 'id, assignment_id, title, position, effort_minutes, completed_at, is_sample';
 const now = `strftime('%Y-%m-%dT%H:%M:%fZ', 'now')`;
 
 function toTask(row: TaskRow, place: number): Task {
@@ -28,6 +29,7 @@ function toTask(row: TaskRow, place: number): Task {
     title: row.title,
     position: place,
     effortMinutes: row.effort_minutes,
+    completedAt: row.completed_at,
     isSample: row.is_sample === 1
   };
 }
@@ -161,4 +163,32 @@ export function countTasksByAssignment(db: Database): Map<number, number> {
     .prepare('SELECT assignment_id, COUNT(*) AS n FROM tasks GROUP BY assignment_id')
     .all() as { assignment_id: number; n: number }[];
   return new Map(rows.map((row) => [row.assignment_id, row.n]));
+}
+
+/** Marks a task as done (keeping the first completion time) or reopens it. */
+export function setTaskDone(
+  db: Database,
+  id: number,
+  done: boolean
+): { status: 'saved'; task: Task } | { status: 'not-found' } {
+  return transaction(db, () => {
+    if (!getTask(db, id)) return { status: 'not-found' };
+    db.prepare(
+      done
+        ? `UPDATE tasks SET completed_at = COALESCE(completed_at, ${now}), updated_at = ${now} WHERE id = ?`
+        : `UPDATE tasks SET completed_at = NULL, updated_at = ${now} WHERE id = ?`
+    ).run(id);
+    return { status: 'saved', task: getTask(db, id)! };
+  });
+}
+
+/** Number of tasks and of done tasks per assignment id (assignments without tasks are absent). */
+export function taskCountsByAssignment(db: Database): Map<number, { total: number; done: number }> {
+  const rows = db
+    .prepare(
+      `SELECT assignment_id, COUNT(*) AS total, COUNT(completed_at) AS done
+       FROM tasks GROUP BY assignment_id`
+    )
+    .all() as { assignment_id: number; total: number; done: number }[];
+  return new Map(rows.map((row) => [row.assignment_id, { total: row.total, done: row.done }]));
 }
