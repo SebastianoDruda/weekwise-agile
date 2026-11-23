@@ -50,11 +50,12 @@ past work look compliant.
 |---|---|---|---|
 | 2026-11-15 / 16 | US-01 – US-05 (pull requests #29 – #33) | Merged on 15 November before any teammate approval; Jacob Wieser approved all five on 16 November. | The stories count as Done from 16 November. Topic for the Sprint 1 Retrospective. |
 
-## Proposed change for Sprint 2
+## Pre-merge review gate (from Sprint 2)
 
-*Proposal, not yet agreed:* make the order explicit — **no merge into `main` without a teammate's
-approval and green required checks**. The team accepts, changes or rejects it at the Sprint 1
-Retrospective; the decision is then added to the change log below.
+**No merge into `main` without a teammate's approval and green required checks.** In Sprint 2 the
+approving teammate for every pull request is **Tom Springer (`tom-spri`)**; the review request is sent
+when the pull request is opened. A story is Done only after its pull request has been approved and then
+merged; an approval after the merge is an exception and is recorded above.
 
 ## Release-level additions
 
@@ -68,3 +69,4 @@ end-to-end demo journey). A release is tagged only after the Sprint Review accep
 |---|---|---|
 | 2026-11-09 | Detailed checklist proposed from the v0.1.0 release plan; awaiting team confirmation. | — |
 | 2026-11-15 | Detailed checklist agreed unchanged as the initial Definition of Done. | Sprint 1 Planning |
+| 2026-11-23 | Pre-merge review gate made explicit; Tom Springer approves every Sprint 2 pull request. | Sprint 1 Retrospective action, decided by the Scrum Master (2026-11-23) |

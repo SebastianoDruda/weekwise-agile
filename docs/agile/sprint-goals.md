@@ -14,7 +14,7 @@ invent dates, capacity or results.
 | Sprint | Release | Sprint Goal | Selection | Status |
 |---|---|---|---|---|
 | Sprint 1 | `v0.1.0` — Usable Foundation | Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface. | US-01 – US-05 (16 SP), agreed | **Closed 23 Nov 2026.** 16 of 16 SP Done; `v0.1.0` released 15 Nov; Review and Retrospective held |
-| Sprint 2 | `v0.2.2` — Academic Planning | Students can turn assignments into smaller tasks, place work in their week, and recognize when the plan is too full. | US-06 – US-12 (24 SP forecast); quality candidates #39 – #42 (7 SP) optional until refined | Forecast, not committed |
+| Sprint 2 | `v0.2.2` — Academic Planning | Students can turn assignments into smaller tasks, place work in their week, and recognize when the plan is too full. | US-06 – US-12 (24 SP), selected 23 Nov; #39 – #42 not selected | **In progress** — pull requests in review by Tom Springer |
 | Sprint 3 | `v1.0.0` — Weekwise MVP | Students can invite classmates to study, keep a simple list of opportunities, and receive explained suggestions for their next task. | US-13 – US-17 (16 SP forecast); US-18 candidate (5 SP) | Forecast |
 
 ## Sprint 1
@@ -53,22 +53,38 @@ Meetings: [Sprint 1 meeting log](../sprints/sprint-1/meeting-log.md).
 
 ## Sprint 2
 
-Planned after the Sprint 1 Review and Retrospective. See
-[release plan v0.2.2](../plans/02_Weekwise_v0.2.2_Academic_Planning.md). The 24 SP are a forecast from
-Delivery 02, not a commitment; the selection is made at Planning against the recorded availability.
+Sprint Backlog and task breakdown: [Sprint 2 Sprint Backlog](../sprints/sprint-2/sprint-backlog.md).
+Meetings: [Sprint 2 meeting log](../sprints/sprint-2/meeting-log.md).
 
-### Before Sprint 2 Planning
+- **Sprint period:** 26 November – 9 December 2026 (placeholder iteration dates, unchanged).
+- **Selection date:** 2026-11-23, by the Scrum Master, Sebastiano Druda, after the closure of Sprint 1.
+  Attendees of a team Planning meeting are added to the meeting log if one is held.
+- **Sprint Goal:** Students can turn assignments into smaller tasks, place work in their week, and
+  recognize when the plan is too full. (Unchanged from Delivery 02.)
+- **Selected stories and total SP:** US-06 – US-12, **24 SP** (P0: US-06 – US-10, 18 SP). Contingency:
+  US-11, then US-12 move out first. Quality candidates #39 – #42 not selected.
+- **Definition of Done:** unchanged, with the **pre-merge review gate** now explicit: Tom Springer
+  approves every pull request before it is merged ([Definition of Done](definition-of-done.md)).
+- **Capacity / availability notes:** to be added per member in the Sprint Backlog.
+- **Changes compared to the proposal and why:** none to scope; refinement decisions for US-08 – US-12
+  (including the US-10 example, read per day) are in the
+  [Sprint Backlog](../sprints/sprint-2/sprint-backlog.md#refinement-decisions).
+- **Deviation:** development started on 23 November, before the first day of the iteration
+  (26 November), because Sprint 1 had no work left.
+
+### Before Sprint 2 Planning (checklist prepared in Sprint 1)
 
 Sprint 1 Planning was held four days after the Sprint period started and without recorded capacity.
 To avoid repeating this, the following is prepared **before** the first day of Sprint 2:
 
-- [ ] Sprint 2 dates confirmed (placeholder: 26 November – 9 December 2026).
-- [ ] Product Owner accountability agreed and recorded in the [team agreements](team-agreements.md).
+- [ ] Sprint 2 dates confirmed by the course (placeholder iteration dates kept).
+- [x] Product Owner accountability agreed (confirmed by the Scrum Master on 23 November; name to be
+      recorded in the [team agreements](team-agreements.md)).
 - [ ] Availability of each member collected for the Sprint (story points are not converted into hours).
-- [ ] Sprint 1 Review feedback and Retrospective actions reflected in the Product Backlog.
-- [ ] Planning date set on or before the first day of the Sprint, with all five members invited.
-- [ ] At Planning: Sprint Goal, selection within capacity, dependencies and risks recorded here and in
-      the meeting log; Definition of Done confirmed, including the pre-merge review decision.
+- [x] Sprint 1 Retrospective action reflected: pre-merge review gate.
+- [x] Selection made before the first day of the Sprint (23 November).
+- [x] Sprint Goal, selection, dependencies and risks recorded here and in the Sprint Backlog;
+      Definition of Done confirmed, including the pre-merge review decision.
 
 ## Sprint 3
 
