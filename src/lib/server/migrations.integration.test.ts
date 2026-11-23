@@ -111,3 +111,28 @@ function openDatabaseAtVersion(filePath: string, version: number): DatabaseSync 
   migrate(db, migrations.slice(0, version));
   return db;
 }
+
+describe('upgrading a v0.1.0 database (schema version 3)', () => {
+  it('keeps courses and assignments and adds the Sprint 2 tables empty', () => {
+    const { filePath, cleanup } = temporaryDatabasePath();
+    try {
+      const old = openDatabaseAtVersion(filePath, 3);
+      old.exec(`
+        INSERT INTO courses (name) VALUES ('Agile Practices');
+        INSERT INTO assignments (course_id, title, due_date, effort_minutes)
+          VALUES (1, 'Sprint report', '2026-11-30', 150);
+      `);
+      old.close();
+
+      const db = openDatabase(filePath);
+      expect(schemaVersion(db)).toBe(migrations.at(-1)!.version);
+      expect(db.prepare('SELECT title, due_date, effort_minutes FROM assignments').all()).toEqual([
+        { title: 'Sprint report', due_date: '2026-11-30', effort_minutes: 150 }
+      ]);
+      expect(db.prepare('SELECT COUNT(*) AS n FROM tasks').get()).toEqual({ n: 0 });
+      db.close();
+    } finally {
+      cleanup();
+    }
+  });
+});
