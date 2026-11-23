@@ -90,6 +90,21 @@ export const migrations: readonly Migration[] = [
     description: 'Record when a task was completed',
     // NULL while the task is open; reopening a task sets it back to NULL.
     sql: `ALTER TABLE tasks ADD COLUMN completed_at TEXT;`
+  },
+  {
+    version: 6,
+    description: 'Create availability',
+    // One row per calendar date with the minutes available for studying. A missing row means
+    // "not set"; a row with 0 means "no study time". The two are never treated as equal.
+    sql: `
+      CREATE TABLE availability (
+        date TEXT PRIMARY KEY CHECK (date(date) IS date),
+        minutes INTEGER NOT NULL CHECK (
+          typeof(minutes) = 'integer' AND minutes BETWEEN 0 AND 1440
+        ),
+        updated_at TEXT NOT NULL DEFAULT (${timestampNow})
+      );
+    `
   }
 ];
 
