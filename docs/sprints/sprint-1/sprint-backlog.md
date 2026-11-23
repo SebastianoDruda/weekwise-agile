@@ -1,6 +1,6 @@
 # Sprint 1 — Sprint Backlog
 
-**Release:** `v0.1.0 — Usable Foundation` · **Plan:** [01_Weekwise_v0.1.0_Foundation.md](../../plans/01_Weekwise_v0.1.0_Foundation.md)
+**Release:** `v0.1.0 — Usable Foundation` · **Plan:** [v0.1.0-usable-foundation.md](../../product/release-plans/v0.1.0-usable-foundation.md)
 **Sprint period (course schedule):** 11–25 November 2026 · **Report deadline (course):** 18 November 2026, 23:55
 
 > **Status: agreed at Sprint Planning on 2026-11-15** (Sebastiano Druda, Jacob Wieser, Tom Springer;

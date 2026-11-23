@@ -1,6 +1,6 @@
 # 0004 — Backup format and restore
 
-- Status: proposed (accepted when the US-12 pull request is approved)
+- Status: accepted (the US-12 pull request #64 was approved and merged on 2026-11-23)
 - Date: 2026-11-23
 - Deciders: Sebastiano Druda (Scrum Master), reviewed by Tom Springer
 

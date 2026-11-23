@@ -1,6 +1,6 @@
 # 0003 — Weekly planning model
 
-- Status: proposed (accepted when the US-09 pull request is approved)
+- Status: accepted (the US-09 pull request #61 was approved and merged on 2026-11-23)
 - Date: 2026-11-23
 - Deciders: Sebastiano Druda (Scrum Master), reviewed by Tom Springer
 

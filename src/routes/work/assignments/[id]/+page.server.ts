@@ -1,11 +1,11 @@
 import { error, fail, redirect } from '@sveltejs/kit';
-import { todayIso } from '#lib/domain/dates.ts';
-import { isMoveDirection } from '#lib/domain/tasks.ts';
-import { getAssignment } from '#lib/server/assignments.ts';
-import { getDatabase } from '#lib/server/database.ts';
-import { idParam } from '#lib/server/params.ts';
-import { listSessionsOfAssignment } from '#lib/server/planning.ts';
-import { formatProgress, taskProgress } from '#lib/domain/progress.ts';
+import { todayIso } from '#lib/domain/shared/dates.ts';
+import { isMoveDirection } from '#lib/domain/work/tasks.ts';
+import { getAssignment } from '#lib/server/work/assignments.ts';
+import { getDatabase } from '#lib/server/shared/database.ts';
+import { idParam } from '#lib/server/shared/params.ts';
+import { listSessionsOfAssignment } from '#lib/server/planner/planning.ts';
+import { formatProgress, taskProgress } from '#lib/domain/work/progress.ts';
 import {
   addTask,
   getTask,
@@ -13,7 +13,7 @@ import {
   moveTask,
   setTaskDone,
   updateTask
-} from '#lib/server/tasks.ts';
+} from '#lib/server/work/tasks.ts';
 import { noticeFrom } from '#lib/ui/notices.ts';
 import type { Actions, PageServerLoad } from './$types';
 

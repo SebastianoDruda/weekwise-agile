@@ -1,8 +1,8 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
-  import AssignmentForm from '#lib/ui/components/AssignmentForm.svelte';
-  import Breadcrumbs from '#lib/ui/components/Breadcrumbs.svelte';
-  import PageHeader from '#lib/ui/components/PageHeader.svelte';
+  import AssignmentForm from '#lib/ui/components/forms/AssignmentForm.svelte';
+  import Breadcrumbs from '#lib/ui/components/layout/Breadcrumbs.svelte';
+  import PageHeader from '#lib/ui/components/layout/PageHeader.svelte';
   import type { PageProps } from './$types';
 
   let { data, form }: PageProps = $props();

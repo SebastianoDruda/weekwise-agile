@@ -89,4 +89,4 @@ To avoid repeating this, the following is prepared **before** the first day of S
 ## Sprint 3
 
 Planned after the Sprint 2 Review and Retrospective. See
-[release plan v1.0.0](../plans/03_Weekwise_v1.0.0_MVP.md).
+[release plan v1.0.0](../product/release-plans/v1.0.0-mvp.md).

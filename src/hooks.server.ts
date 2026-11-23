@@ -1,6 +1,6 @@
 import type { ServerInit } from '@sveltejs/kit/hooks';
 import { building } from '$app/env';
-import { databasePathFromEnv, getDatabase } from '#lib/server/database.ts';
+import { databasePathFromEnv, getDatabase } from '#lib/server/shared/database.ts';
 
 /**
  * Prepares local storage before the first request: creates the database file on first

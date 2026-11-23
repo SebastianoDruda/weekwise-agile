@@ -1,8 +1,8 @@
 import { error, fail, redirect } from '@sveltejs/kit';
-import { startOfWeek } from '#lib/domain/weeks.ts';
-import { getDatabase } from '#lib/server/database.ts';
-import { idParam } from '#lib/server/params.ts';
-import { getSession, updateSession } from '#lib/server/planning.ts';
+import { startOfWeek } from '#lib/domain/shared/weeks.ts';
+import { getDatabase } from '#lib/server/shared/database.ts';
+import { idParam } from '#lib/server/shared/params.ts';
+import { getSession, updateSession } from '#lib/server/planner/planning.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ params }) => {
