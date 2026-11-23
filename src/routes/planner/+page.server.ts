@@ -1,12 +1,21 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { addDays, isIsoDate, todayIso } from '#lib/domain/dates.ts';
-import { startOfWeek, weekDates, weekFromParam } from '#lib/domain/weeks.ts';
+import { formatDayShort, startOfWeek, weekDates, weekFromParam } from '#lib/domain/weeks.ts';
 import { getAvailability, saveAvailability } from '#lib/server/availability.ts';
 import { getDatabase } from '#lib/server/database.ts';
 import { listSessions, plannableTasks, planSession, removeSession } from '#lib/server/planning.ts';
-import { formatDayShort } from '#lib/domain/weeks.ts';
 import { noticeFrom } from '#lib/ui/notices.ts';
 import type { Actions, PageServerLoad } from './$types';
+
+/** Which popup is open: one day of the week, or the hours of the whole week. */
+type Panel = { kind: 'day'; date: string } | { kind: 'hours' } | null;
+
+function panelFrom(url: URL, dates: readonly string[]): Panel {
+  const day = url.searchParams.get('day');
+  if (day && dates.includes(day)) return { kind: 'day', date: day };
+  if (url.searchParams.get('panel') === 'hours') return { kind: 'hours' };
+  return null;
+}
 
 export const load: PageServerLoad = ({ url }) => {
   const db = getDatabase();
@@ -17,6 +26,7 @@ export const load: PageServerLoad = ({ url }) => {
     today,
     week,
     dates,
+    panel: panelFrom(url, dates),
     isCurrentWeek: week === startOfWeek(today),
     previousWeek: addDays(week, -7),
     nextWeek: addDays(week, 7),
@@ -38,7 +48,18 @@ function weekFrom(form: FormData): string | null {
     : null;
 }
 
+/** The day popup to return to after an action started in it, if any. */
+function dayFrom(form: FormData): string | null {
+  const value = form.get('returnDay');
+  return typeof value === 'string' && isIsoDate(value) ? value : null;
+}
+
+function back(week: string, notice: string, day: string | null): never {
+  redirect(303, `/planner?week=${week}${day ? `&day=${day}` : ''}&notice=${notice}`);
+}
+
 export const actions: Actions = {
+  /** All seven days of a week at once ("Set hours for the week"). */
   saveAvailability: async ({ request }) => {
     const form = await request.formData();
     const week = weekFrom(form);
@@ -52,7 +73,23 @@ export const actions: Actions = {
         dayErrors: change.errors
       });
     }
-    redirect(303, `/planner?week=${week}&notice=availability-saved`);
+    back(week, 'availability-saved', null);
+  },
+
+  /** One day, from the day popup. Empty clears the day back to "not set". */
+  saveDay: async ({ request }) => {
+    const form = await request.formData();
+    const date = dayFrom(form);
+    if (date === null) return fail(400, { action: 'day', message: 'Unknown day.' });
+    const change = saveAvailability(getDatabase(), new Map([[date, form.get('hours')]]));
+    if (change.status === 'invalid') {
+      return fail(400, {
+        action: 'day',
+        dayValue: change.values[date] ?? '',
+        dayError: change.errors[date] ?? ''
+      });
+    }
+    back(startOfWeek(date), 'availability-saved', date);
   },
 
   planSession: async ({ request }) => {
@@ -60,8 +97,9 @@ export const actions: Actions = {
     const week = weekFrom(form);
     const change = planSession(getDatabase(), Object.fromEntries(form));
     if (change.status === 'saved') {
-      // Show the week of the planned day, which is the selected week unless the date was typed.
-      redirect(303, `/planner?week=${startOfWeek(change.session.date)}&notice=session-planned`);
+      // Show the week of the planned day, and its popup again when planning started there.
+      const date = change.session.date;
+      back(startOfWeek(date), 'session-planned', dayFrom(form) ? date : null);
     }
     if (change.status === 'invalid') {
       return fail(400, { action: 'plan', week, values: change.values, errors: change.errors });
@@ -74,7 +112,7 @@ export const actions: Actions = {
     const week = weekFrom(form) ?? '';
     const id = Number(form.get('sessionId'));
     if (Number.isInteger(id) && id > 0) removeSession(getDatabase(), id);
-    // Removing something that is already gone is not an error: the plan below is up to date.
-    redirect(303, `/planner?week=${week}&notice=session-removed`);
+    // Removing something that is already gone is not an error: the plan is up to date.
+    back(week, 'session-removed', dayFrom(form));
   }
 };
