@@ -43,12 +43,16 @@ Keep this table in sync with the log, one row per meeting.
 | Date | Type | Attendees (of 5) | Main outcome |
 |---|---|---:|---|
 | 2026-11-15 | Sprint Planning | 3 | Sprint Goal and US-01 – US-05 (16 SP) agreed; Definition of Done and ADR 0001 accepted |
+| before 2026-11-23 | Sprint Review | *to be added* | Held (confirmed 23 Nov); `v0.1.0` demonstrated |
+| before 2026-11-23 | Sprint Retrospective | *to be added* | Held (confirmed 23 Nov); pre-merge review gate applied in Sprint 2 |
+| 2026-11-23 | Sprint closure | — | Sprint 1 closed by the Scrum Master; nothing carried over |
 
-## Planned, not yet held
+## Closure events
 
-The Sprint Review, the student usability evaluation and the Retrospective have not taken place yet.
-Their agendas and ready-to-fill records are in [closure.md](closure.md); each is logged below only
-after it has actually happened, with its real date and attendees.
+The Sprint Review, the student usability evaluation and the Retrospective took place before
+23 November 2026, as confirmed by the Scrum Master on that day. Their exact dates, attendees and
+notes are added to the log below by the participants, using the template above; they are not
+reconstructed.
 
 ## Log
 
