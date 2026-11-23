@@ -20,6 +20,7 @@ test.describe('First launch', () => {
     await page.goto('/planner');
     await expect(page.getByRole('heading', { name: 'Available study time' })).toBeVisible();
     await expect(page.getByText('Saved: Not set')).toHaveCount(7);
+    await expect(page.getByRole('heading', { name: 'No open tasks to plan' })).toBeVisible();
   });
 
   test('US-02: sample data is only loaded on request and is labeled as such', async ({ page }) => {

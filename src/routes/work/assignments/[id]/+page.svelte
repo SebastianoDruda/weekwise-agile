@@ -10,6 +10,7 @@
   import SampleBadge from '#lib/ui/components/SampleBadge.svelte';
   import TextField from '#lib/ui/components/TextField.svelte';
   import { formatDate } from '#lib/domain/dates.ts';
+  import { formatDayShort } from '#lib/domain/weeks.ts';
   import { effortToInput, formatEffort } from '#lib/domain/effort.ts';
   import { formatProgress, taskProgress } from '#lib/domain/progress.ts';
   import { MAX_TASKS_PER_ASSIGNMENT, TASK_TITLE_MAX_LENGTH } from '#lib/domain/tasks.ts';
@@ -146,6 +147,7 @@
       {#each tasks as task (task.id)}
         {@const editFailed = form?.action === 'update' && form?.taskId === task.id}
         {@const isDone = task.completedAt !== null}
+        {@const planned = data.sessions.filter((session) => session.taskId === task.id)}
         <li class="task" class:task--done={isDone}>
           <div class="task__main">
             <form method="POST" action="?/toggleTask" use:enhance={enhanceToggle}>
@@ -167,6 +169,13 @@
             {#if isDone}<span class="done-label">Done</span>{/if}
             {#if task.isSample}<SampleBadge />{/if}
             <span class="task__effort">{formatEffort(task.effortMinutes)}</span>
+            {#if planned.length > 0}
+              <span class="task__planned">
+                Planned: {planned
+                  .map((s) => `${formatDayShort(s.date)} (${formatEffort(s.minutes)})`)
+                  .join(', ')}
+              </span>
+            {/if}
           </div>
           <div class="task__actions">
             <form method="POST" action="?/moveTask" use:enhance={enhanceMove} class="move">
@@ -444,6 +453,12 @@
   .task__title {
     font-weight: 600;
     overflow-wrap: anywhere;
+  }
+
+  .task__planned {
+    flex-basis: 100%;
+    color: var(--ww-text-muted);
+    font-size: 0.8125rem;
   }
 
   .task__effort {

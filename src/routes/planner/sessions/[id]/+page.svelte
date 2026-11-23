@@ -1,0 +1,78 @@
+<script lang="ts">
+  import { enhance } from '$app/forms';
+  import { resolve } from '$app/paths';
+  import ErrorSummary from '#lib/ui/components/ErrorSummary.svelte';
+  import PageHeader from '#lib/ui/components/PageHeader.svelte';
+  import TextField from '#lib/ui/components/TextField.svelte';
+  import { availabilityToInput } from '#lib/domain/availability.ts';
+  import { formatDayLong } from '#lib/domain/weeks.ts';
+  import { enhanceWithFocus } from '#lib/ui/forms.ts';
+  import type { PageProps } from './$types';
+
+  let { data, form }: PageProps = $props();
+  const session = $derived(data.session);
+  const errors = $derived(form?.errors ?? {});
+  const summary = $derived(
+    (
+      [
+        ['session-date', errors.date],
+        ['session-hours', errors.hours]
+      ] as const
+    )
+      .filter(([, message]) => message)
+      .map(([fieldId, message]) => ({ fieldId, message: message! }))
+  );
+</script>
+
+<svelte:head>
+  <title>{summary.length > 0 ? 'Error: ' : ''}Change plan · Weekwise</title>
+</svelte:head>
+
+<p class="back">
+  <a href={resolve(`/planner?week=${data.week}`)}>← Back to the Planner</a>
+</p>
+
+<PageHeader
+  title="Change plan"
+  description={`“${session.taskTitle}” (${session.assignmentTitle}), planned on ${formatDayLong(session.date)}.`}
+/>
+
+<ErrorSummary errors={summary} />
+
+<form method="POST" use:enhance={enhanceWithFocus} novalidate class="session-form">
+  <TextField
+    id="session-date"
+    name="date"
+    type="date"
+    label="Day"
+    hint="Move the work to another day, for example 2026-12-03."
+    value={form?.values?.date ?? session.date}
+    error={errors.date ?? null}
+  />
+  <TextField
+    id="session-hours"
+    name="hours"
+    label="Hours"
+    hint="For example 1.5"
+    inputmode="decimal"
+    autocomplete="off"
+    value={form?.values?.hours ?? availabilityToInput(session.minutes)}
+    error={errors.hours ?? null}
+  />
+  <div class="button-row">
+    <button type="submit" class="button-primary">Save changes</button>
+    <a class="button-secondary" href={resolve(`/planner?week=${data.week}`)}>Cancel</a>
+  </div>
+</form>
+
+<style>
+  .back {
+    margin: 0 0 var(--ww-space-4);
+  }
+
+  .session-form {
+    display: grid;
+    gap: var(--ww-space-4);
+    max-width: 24rem;
+  }
+</style>

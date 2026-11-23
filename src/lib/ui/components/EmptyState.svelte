@@ -5,7 +5,7 @@
     /** Short statement of what is missing, e.g. "No courses yet". */
     title: string;
     /** Heading level that fits the surrounding document outline. */
-    level?: 2 | 3;
+    level?: 2 | 3 | 4;
     /** Explanation and, where possible, the next step. */
     children: Snippet;
   }

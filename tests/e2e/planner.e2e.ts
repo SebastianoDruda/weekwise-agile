@@ -3,6 +3,8 @@ import {
   expectNoAccessibilityViolations,
   expectNoHorizontalScroll
 } from './support/accessibility.ts';
+import { addAssignment, addCourse, addTask, uniqueName } from './support/data.ts';
+import { isoDateFromToday } from './support/dates.ts';
 
 /** Each test uses its own week far in the future, so tests never share availability. */
 function weekFor(testIndex: number, project: string): string {
@@ -75,5 +77,91 @@ test.describe('US-08 Set available study time', () => {
     await expect(page.getByLabel(/\(today\)$/)).toHaveCount(0);
     await page.getByRole('link', { name: 'This week' }).click();
     await expect(page.getByLabel(/\(today\)$/)).toHaveCount(1);
+  });
+});
+
+test.describe('US-09 Plan tasks for the week', () => {
+  test('a task is planned on a day, moved, removed, and the plan survives a reload', async ({
+    page
+  }, testInfo) => {
+    const course = uniqueName('Databases', testInfo);
+    const title = uniqueName('SQL sheet', testInfo);
+    const task = uniqueName('Exercises 1–3', testInfo);
+    await addCourse(page, course);
+    const assignmentUrl = await addAssignment(page, {
+      title,
+      course,
+      dueDate: isoDateFromToday(10)
+    });
+    await addTask(page, task, '3');
+
+    const week = weekFor(3, testInfo.project.name);
+    await page.goto(`/planner?week=${week}`);
+    const planForm = page.getByRole('form', { name: 'Plan a task' });
+    const taskSelect = planForm.getByLabel('Task');
+    const taskValue = await taskSelect.locator('option', { hasText: task }).getAttribute('value');
+    await taskSelect.selectOption(taskValue!);
+    await planForm.getByLabel('Day').selectOption({ index: 2 }); // Tuesday
+    await planForm.getByLabel('Hours').fill('1,5');
+    await planForm.getByRole('button', { name: 'Plan task' }).click();
+    await expect(page.getByRole('status')).toContainText('Task planned.');
+
+    const tuesday = page.getByRole('list', { name: /^Planned on Tuesday/ });
+    await expect(tuesday.getByRole('listitem')).toHaveCount(1);
+    await expect(tuesday).toContainText(task);
+    await expect(tuesday).toContainText(`${title} · ${course} · 1 h 30 min`);
+    await expectNoAccessibilityViolations(page);
+    await expectNoHorizontalScroll(page);
+
+    await page.reload();
+    await expect(tuesday).toContainText(task);
+
+    // Move it to Thursday of the same week and make it longer.
+    await tuesday.getByRole('link', { name: /^Change/ }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Change plan' })).toBeVisible();
+    const thursday = new Date(`${week}T00:00:00Z`);
+    thursday.setUTCDate(thursday.getUTCDate() + 3);
+    await page.getByLabel('Day').fill(thursday.toISOString().slice(0, 10));
+    await page.getByLabel('Hours').fill('2');
+    await page.getByRole('button', { name: 'Save changes' }).click();
+    await expect(page.getByRole('status')).toContainText('Plan changed.');
+    await expect(tuesday).toHaveCount(0);
+    const thursdayList = page.getByRole('list', { name: /^Planned on Thursday/ });
+    await expect(thursdayList).toContainText('2 h');
+
+    // The assignment page shows where the task is planned.
+    await page.goto(assignmentUrl);
+    await expect(page.getByRole('list', { name: 'Tasks' })).toContainText('Planned: Thu');
+
+    await page.goto(`/planner?week=${week}`);
+    await thursdayList.getByRole('button', { name: /^Remove/ }).click();
+    await expect(page.getByRole('status')).toContainText('The task itself was not changed.');
+    await expect(thursdayList).toHaveCount(0);
+  });
+
+  test('planning without a task, day or hours lists every problem', async ({ page }, testInfo) => {
+    const course = uniqueName('Ethics', testInfo);
+    await addCourse(page, course);
+    await addAssignment(page, {
+      title: uniqueName('Essay', testInfo),
+      course,
+      dueDate: isoDateFromToday(9)
+    });
+    await addTask(page, uniqueName('Outline', testInfo));
+
+    await page.goto(`/planner?week=${weekFor(4, testInfo.project.name)}`);
+    await page.getByRole('button', { name: 'Plan task' }).click();
+    const summary = page.locator('[data-error-summary]');
+    await expect(summary).toBeFocused();
+    await expect(summary.getByRole('link')).toHaveText([
+      'Choose a task.',
+      'Choose a day.',
+      'Enter how many hours you plan, for example 1.5.'
+    ]);
+    await page.getByLabel('Hours').fill('25');
+    await page.getByRole('button', { name: 'Plan task' }).click();
+    await expect(page.getByLabel('Hours')).toHaveAccessibleDescription(
+      /A day has at most 24 hours/
+    );
   });
 });
