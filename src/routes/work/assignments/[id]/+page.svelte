@@ -1,16 +1,56 @@
 <script lang="ts">
+  import { tick } from 'svelte';
+  import { enhance } from '$app/forms';
   import { resolve } from '$app/paths';
+  import type { SubmitFunction } from '$app/forms';
   import Breadcrumbs from '#lib/ui/components/Breadcrumbs.svelte';
   import DeadlineStatus from '#lib/ui/components/DeadlineStatus.svelte';
   import Notice from '#lib/ui/components/Notice.svelte';
   import PageHeader from '#lib/ui/components/PageHeader.svelte';
   import SampleBadge from '#lib/ui/components/SampleBadge.svelte';
+  import TextField from '#lib/ui/components/TextField.svelte';
   import { formatDate } from '#lib/domain/dates.ts';
-  import { formatEffort } from '#lib/domain/effort.ts';
+  import { effortToInput, formatEffort } from '#lib/domain/effort.ts';
+  import { MAX_TASKS_PER_ASSIGNMENT, TASK_TITLE_MAX_LENGTH } from '#lib/domain/tasks.ts';
+  import { enhanceWithFocus } from '#lib/ui/forms.ts';
   import type { PageProps } from './$types';
 
-  let { data }: PageProps = $props();
+  let { data, form }: PageProps = $props();
   const assignment = $derived(data.assignment);
+  const tasks = $derived(data.tasks);
+
+  const addFailed = $derived(form?.action === 'add');
+  /** A message that does not belong to one field (e.g. a task removed in another tab). */
+  const taskMessage = $derived(
+    form && 'message' in form && form.taskId === null ? form.message : null
+  );
+  const moveNotice = $derived(form && 'moved' in form ? form.moved : null);
+
+  function fieldError(field: 'title' | 'effortHours', action: string, taskId: number | null) {
+    if (!form || form.action !== action || form.taskId !== taskId) return null;
+    return 'errors' in form ? (form.errors?.[field] ?? null) : null;
+  }
+
+  function fieldValue(field: 'title' | 'effortHours', action: string, taskId: number | null) {
+    if (!form || form.action !== action || form.taskId !== taskId) return null;
+    return 'values' in form ? (form.values?.[field] ?? null) : null;
+  }
+
+  /**
+   * Moving a task re-renders the list in its new order. Keep keyboard focus on the button the
+   * student used (or on the other one, if the task reached the top or bottom).
+   */
+  const enhanceMove: SubmitFunction = ({ formData }) => {
+    const taskId = String(formData.get('taskId'));
+    const direction = String(formData.get('direction'));
+    return async ({ update }) => {
+      await update({ reset: false });
+      await tick();
+      const buttons = document.querySelectorAll<HTMLButtonElement>(`[data-move-task="${taskId}"]`);
+      const enabled = [...buttons].filter((button) => !button.disabled);
+      (enabled.find((b) => b.dataset.direction === direction) ?? enabled[0])?.focus();
+    };
+  };
 </script>
 
 <svelte:head>
@@ -19,7 +59,7 @@
 
 <Breadcrumbs current={assignment.title} />
 
-<Notice message={data.notice} />
+<Notice message={moveNotice ?? data.notice} />
 
 <PageHeader title={assignment.title}>
   {#snippet badge()}
@@ -62,6 +102,148 @@
   </div>
 </dl>
 
+<section id="tasks" class="tasks" aria-labelledby="tasks-heading" tabindex="-1">
+  <h2 id="tasks-heading">Tasks</h2>
+  <p class="section-hint">
+    Break the assignment into smaller steps, in the order you want to do them.
+  </p>
+
+  {#if taskMessage}
+    <p class="error-banner" role="alert">{taskMessage}</p>
+  {/if}
+
+  {#if tasks.length === 0}
+    <p class="empty">No tasks yet. Add the first step below.</p>
+  {:else}
+    <ol class="task-list card" aria-labelledby="tasks-heading">
+      {#each tasks as task (task.id)}
+        {@const editFailed = form?.action === 'update' && form?.taskId === task.id}
+        <li class="task">
+          <div class="task__main">
+            <span class="task__number" aria-hidden="true">{task.position}.</span>
+            <span class="task__title">{task.title}</span>
+            {#if task.isSample}<SampleBadge />{/if}
+            <span class="task__effort">{formatEffort(task.effortMinutes)}</span>
+          </div>
+          <div class="task__actions">
+            <form method="POST" action="?/moveTask" use:enhance={enhanceMove} class="move">
+              <input type="hidden" name="taskId" value={task.id} />
+              <button
+                type="submit"
+                name="direction"
+                value="up"
+                class="button-secondary button-icon"
+                data-move-task={task.id}
+                data-direction="up"
+                disabled={task.position === 1}
+              >
+                <span aria-hidden="true">↑</span>
+                <span class="visually-hidden">Move “{task.title}” up</span>
+              </button>
+              <button
+                type="submit"
+                name="direction"
+                value="down"
+                class="button-secondary button-icon"
+                data-move-task={task.id}
+                data-direction="down"
+                disabled={task.position === tasks.length}
+              >
+                <span aria-hidden="true">↓</span>
+                <span class="visually-hidden">Move “{task.title}” down</span>
+              </button>
+            </form>
+            <details open={editFailed}>
+              <summary class="button-secondary">
+                Change<span class="visually-hidden"> “{task.title}”</span>
+              </summary>
+              <form
+                method="POST"
+                action="?/updateTask"
+                use:enhance={enhanceWithFocus}
+                novalidate
+                class="task-form"
+              >
+                <input type="hidden" name="taskId" value={task.id} />
+                <TextField
+                  id={`task-${task.id}-title`}
+                  name="title"
+                  label="Task"
+                  value={fieldValue('title', 'update', task.id) ?? task.title}
+                  error={fieldError('title', 'update', task.id)}
+                  autocomplete="off"
+                />
+                <TextField
+                  id={`task-${task.id}-effort`}
+                  name="effortHours"
+                  label="Estimated effort in hours"
+                  optional
+                  inputmode="decimal"
+                  value={fieldValue('effortHours', 'update', task.id) ??
+                    effortToInput(task.effortMinutes)}
+                  error={fieldError('effortHours', 'update', task.id)}
+                  autocomplete="off"
+                />
+                <button type="submit" class="button-primary">Save task</button>
+              </form>
+            </details>
+            <a
+              class="button-secondary"
+              href={resolve('/work/assignments/[id]/tasks/[taskId]/remove', {
+                id: String(assignment.id),
+                taskId: String(task.id)
+              })}
+            >
+              Remove<span class="visually-hidden"> “{task.title}”</span>
+            </a>
+          </div>
+        </li>
+      {/each}
+    </ol>
+  {/if}
+
+  {#if tasks.length < MAX_TASKS_PER_ASSIGNMENT}
+    <div class="add-task">
+      <h3 id="add-task-heading">Add a task</h3>
+      <form
+        method="POST"
+        action="?/addTask"
+        aria-labelledby="add-task-heading"
+        use:enhance={enhanceWithFocus}
+        novalidate
+        class="task-form"
+      >
+        <TextField
+          id="new-task-title"
+          name="title"
+          label="Task"
+          hint={`For example “Read chapter 3”. Up to ${TASK_TITLE_MAX_LENGTH} characters.`}
+          value={fieldValue('title', 'add', null) ?? ''}
+          error={fieldError('title', 'add', null) ??
+            (addFailed && form && 'message' in form ? form.message : null)}
+          autocomplete="off"
+        />
+        <TextField
+          id="new-task-effort"
+          name="effortHours"
+          label="Estimated effort in hours"
+          optional
+          hint="For example 1.5. Leave it empty if you do not know yet."
+          inputmode="decimal"
+          value={fieldValue('effortHours', 'add', null) ?? ''}
+          error={fieldError('effortHours', 'add', null)}
+          autocomplete="off"
+        />
+        <button type="submit" class="button-secondary">Add task</button>
+      </form>
+    </div>
+  {:else}
+    <p class="section-hint">
+      This assignment has the maximum of {MAX_TASKS_PER_ASSIGNMENT} tasks.
+    </p>
+  {/if}
+</section>
+
 <p><a href={resolve('/work')}>Back to My Work</a></p>
 
 <style>
@@ -102,6 +284,101 @@
 
   .muted {
     color: var(--ww-text-muted);
+  }
+
+  .tasks {
+    max-width: 48rem;
+    margin: 2rem 0;
+  }
+
+  .tasks:focus {
+    outline: none;
+  }
+
+  .empty {
+    color: var(--ww-text-muted);
+  }
+
+  .task-list {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+  }
+
+  .task {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .task + .task {
+    border-top: 1px solid var(--ww-border);
+  }
+
+  .task__main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.5rem;
+    min-width: 0;
+    flex: 1 1 14rem;
+    padding-top: 0.5rem;
+  }
+
+  .task__number {
+    color: var(--ww-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .task__title {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .task__effort {
+    color: var(--ww-text-muted);
+    font-size: 0.875rem;
+  }
+
+  .task__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .move {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .task__actions details[open] {
+    flex-basis: 100%;
+  }
+
+  .task-form {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: start;
+    margin-top: 0.75rem;
+    max-width: 28rem;
+  }
+
+  .add-task h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1rem;
+  }
+
+  .error-banner {
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--ww-error);
+    border-radius: var(--ww-radius-lg);
+    background: var(--ww-error-tint);
+    font-weight: 600;
   }
 
   @media (max-width: 30rem) {

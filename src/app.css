@@ -167,6 +167,30 @@ a:hover {
   border-color: #7f1717;
 }
 
+/* Square button for a single symbol; the accessible name comes from visually hidden text. */
+.button-icon {
+  min-width: var(--ww-control-height);
+  padding: 0;
+}
+
+/* Unavailable actions stay visible (so the layout does not jump) but look inactive. */
+.button-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.button-secondary:disabled:hover {
+  background: var(--ww-surface);
+  border-color: var(--ww-border-strong);
+}
+
+/* One short explanation under a section heading. */
+.section-hint {
+  margin: 0 0 var(--ww-space-4);
+  color: var(--ww-text-muted);
+  max-width: 60ch;
+}
+
 .button-row {
   display: flex;
   flex-wrap: wrap;

@@ -24,6 +24,9 @@
   <ul class="consequences">
     <li>{plural(summary.sampleCourses, 'sample course', 'sample courses')}</li>
     <li>{plural(summary.removableAssignments, 'assignment', 'assignments')}</li>
+    {#if summary.removableTasks > 0}
+      <li>{plural(summary.removableTasks, 'task', 'tasks')} of those assignments</li>
+    {/if}
   </ul>
   {#if summary.ownAssignmentsInSampleCourses > 0}
     <p class="warning">

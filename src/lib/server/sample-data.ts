@@ -1,6 +1,7 @@
 import { addDays, todayIso, type IsoDate } from '../domain/dates.ts';
 import { insertSampleAssignment } from './assignments.ts';
 import { transaction, type Database } from './database.ts';
+import { insertSampleTask } from './tasks.ts';
 
 /**
  * Fictional demo records for the classroom demo. They are stored with is_sample = 1,
@@ -12,19 +13,43 @@ export const sampleCourses = [
   {
     name: 'Software Engineering',
     assignments: [
-      { title: 'Requirements document', dueInDays: 5, effortMinutes: 360 },
-      { title: 'Sprint retrospective notes', dueInDays: -2, effortMinutes: null }
+      {
+        title: 'Requirements document',
+        dueInDays: 5,
+        effortMinutes: 360,
+        tasks: [
+          { title: 'Collect user stories', effortMinutes: 90 },
+          { title: 'Write acceptance criteria', effortMinutes: 120 },
+          { title: 'Review with the team', effortMinutes: null }
+        ]
+      },
+      { title: 'Sprint retrospective notes', dueInDays: -2, effortMinutes: null, tasks: [] }
     ]
   },
   {
     name: 'Human-Computer Interaction',
-    assignments: [{ title: 'Usability test report', dueInDays: 12, effortMinutes: 480 }]
+    assignments: [
+      {
+        title: 'Usability test report',
+        dueInDays: 12,
+        effortMinutes: 480,
+        tasks: [
+          { title: 'Recruit three participants', effortMinutes: 60 },
+          { title: 'Run the test sessions', effortMinutes: 180 }
+        ]
+      }
+    ]
   },
   {
     name: 'Databases',
     assignments: [
-      { title: 'Normalization quiz', dueInDays: 0, effortMinutes: 90 },
-      { title: 'SQL exercise sheet 3', dueInDays: 1, effortMinutes: 120 }
+      { title: 'Normalization quiz', dueInDays: 0, effortMinutes: 90, tasks: [] },
+      {
+        title: 'SQL exercise sheet 3',
+        dueInDays: 1,
+        effortMinutes: 120,
+        tasks: [{ title: 'Solve exercises 1–4', effortMinutes: 60 }]
+      }
     ]
   }
 ] as const;
@@ -40,6 +65,8 @@ export interface DataSummary {
   removableAssignments: number;
   /** Of those, assignments the student added to a sample course themselves. */
   ownAssignmentsInSampleCourses: number;
+  /** Tasks of the removable assignments (they are removed with them). */
+  removableTasks: number;
 }
 
 export function dataSummary(db: Database): DataSummary {
@@ -52,7 +79,10 @@ export function dataSummary(db: Database): DataSummary {
          (SELECT COUNT(*) FROM assignments a JOIN courses c ON c.id = a.course_id
             WHERE a.is_sample = 1 OR c.is_sample = 1) AS removable,
          (SELECT COUNT(*) FROM assignments a JOIN courses c ON c.id = a.course_id
-            WHERE a.is_sample = 0 AND c.is_sample = 1) AS own_in_sample`
+            WHERE a.is_sample = 0 AND c.is_sample = 1) AS own_in_sample,
+         (SELECT COUNT(*) FROM tasks t JOIN assignments a ON a.id = t.assignment_id
+            JOIN courses c ON c.id = a.course_id
+            WHERE a.is_sample = 1 OR c.is_sample = 1) AS removable_tasks`
     )
     .get() as Record<string, number>;
   return {
@@ -60,7 +90,8 @@ export function dataSummary(db: Database): DataSummary {
     sampleCourses: row.sample_courses,
     assignments: row.assignments,
     removableAssignments: row.removable,
-    ownAssignmentsInSampleCourses: row.own_in_sample
+    ownAssignmentsInSampleCourses: row.own_in_sample,
+    removableTasks: row.removable_tasks
   };
 }
 
@@ -87,13 +118,14 @@ export function loadSampleData(db: Database, today: IsoDate = todayIso()): LoadS
     for (const course of sampleCourses) {
       const courseId = Number(insertCourse.run(course.name).lastInsertRowid);
       for (const assignment of course.assignments) {
-        insertSampleAssignment(db, {
+        const assignmentId = insertSampleAssignment(db, {
           courseId,
           title: assignment.title,
           dueDate: addDays(today, assignment.dueInDays),
           effortMinutes: assignment.effortMinutes,
           notes: 'Fictional sample assignment.'
         });
+        for (const task of assignment.tasks) insertSampleTask(db, assignmentId, task);
       }
     }
     return {
@@ -106,7 +138,8 @@ export function loadSampleData(db: Database, today: IsoDate = todayIso()): LoadS
 
 /**
  * Removes every sample course and sample assignment, including assignments the student
- * added to a sample course (they cannot exist without their course). The confirmation page
+ * added to a sample course (they cannot exist without their course), and the tasks of those
+ * assignments (removed by the database together with them). The confirmation page
  * states these numbers before anything is removed. Real courses are never touched.
  */
 export function removeSampleData(db: Database): { courses: number; assignments: number } {
