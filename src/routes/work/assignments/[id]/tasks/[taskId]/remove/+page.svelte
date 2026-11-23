@@ -1,0 +1,42 @@
+<script lang="ts">
+  import { resolve } from '$app/paths';
+  import Breadcrumbs from '#lib/ui/components/Breadcrumbs.svelte';
+  import PageHeader from '#lib/ui/components/PageHeader.svelte';
+  import { formatEffort } from '#lib/domain/effort.ts';
+  import type { PageProps } from './$types';
+
+  let { data }: PageProps = $props();
+  const assignmentHref = $derived(
+    resolve('/work/assignments/[id]', { id: String(data.assignment.id) })
+  );
+</script>
+
+<svelte:head>
+  <title>Remove task · Weekwise</title>
+</svelte:head>
+
+<Breadcrumbs
+  parent={{ label: data.assignment.title, href: assignmentHref }}
+  current="Remove task"
+/>
+
+<PageHeader title="Remove this task?" />
+
+<p class="lead">
+  This permanently removes the task “{data.task.title}” from {data.assignment.title}.
+</p>
+<ul class="consequences">
+  <li>Task {data.task.position}; estimated effort: {formatEffort(data.task.effortMinutes)}</li>
+  <li>The assignment and its other tasks are not changed.</li>
+</ul>
+
+<form method="POST" class="button-row">
+  <button type="submit" class="button-danger">Remove task</button>
+  <a class="button-secondary" href={assignmentHref}>Cancel</a>
+</form>
+
+<style>
+  .consequences {
+    margin: 0 0 1.5rem;
+  }
+</style>

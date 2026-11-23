@@ -24,3 +24,14 @@ export interface Assignment {
   notes: string;
   isSample: boolean;
 }
+
+/** A step of an assignment. Tasks of one assignment are kept in the order the student chose. */
+export interface Task {
+  id: number;
+  assignmentId: number;
+  title: string;
+  /** 1-based place within the assignment's task list (after ordering, not the stored value). */
+  position: number;
+  effortMinutes: EffortMinutes;
+  isSample: boolean;
+}
