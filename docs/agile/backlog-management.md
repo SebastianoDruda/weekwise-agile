@@ -50,12 +50,17 @@ Priority, Area and Iteration are Project fields and are **not** duplicated as la
 ### Current values
 
 - US-01 – US-05 → Sprint 1 / `v0.1.0`: accepted and released on 2026-11-15.
-- US-06 – US-12 → Sprint 2 / `v0.2.2` (forecast); quality items #39 – #42 → Sprint 2 / `v0.2.2`
-  (forecast, P1/P2 candidates).
+- US-06 – US-12 → Sprint 2 / `v0.2.2`: selected on 2026-11-23, implemented and merged.
+- Quality items #39 – #42 → Sprint 3 / `v1.0.0` as **candidates**, not committed: not selected for
+  Sprint 2 (P1/P2).
 - US-13 – US-17 → Sprint 3 / `v1.0.0` (forecast); US-18 – US-20 → Sprint 3 / `v1.0.0` as **P2
   candidates**, not committed.
-- Epics have a priority (the highest of their stories) but no story points, iteration or milestone:
-  they span several Sprints. Their progress is shown in the *06 Epics* view.
+- Epics have a priority (the highest of their stories) and the Sprint and milestone in which their
+  last story is planned, so every board cell is filled; an epic is closed when all its stories are
+  Done. Epics have no story points, because their stories already carry them and sums per Sprint would
+  count them twice. Their progress is shown in the *06 Epics* view.
+- Sprint process chores (planning records, Review, Retrospective) have no story points either, so
+  velocity counts only product work; their priority and area follow the matching Sprint 1 chore.
 - Only the current Sprint is agreed at its Planning; later Sprints are forecasts.
 
 ## Views
