@@ -18,9 +18,10 @@ test.describe('First launch', () => {
     await expect(page.getByRole('button', { name: 'Load sample data' })).toBeVisible();
 
     await page.goto('/planner');
-    await expect(page.getByRole('heading', { name: 'Available study time' })).toBeVisible();
-    await expect(page.getByText('Saved: Not set')).toHaveCount(7);
     await expect(page.getByRole('heading', { name: 'No open tasks to plan' })).toBeVisible();
+    await page.getByRole('link', { name: 'Set hours for the week' }).click();
+    const hours = page.getByRole('dialog', { name: 'Available study time' });
+    await expect(hours.getByText('Saved: Not set')).toHaveCount(7);
   });
 
   test('US-02: sample data is only loaded on request and is labeled as such', async ({ page }) => {

@@ -11,6 +11,7 @@
   import Menu from '@lucide/svelte/icons/menu';
   import X from '@lucide/svelte/icons/x';
   import favicon from '#lib/ui/assets/favicon.svg';
+  import CloudIntro from '#lib/ui/components/CloudIntro.svelte';
   import { isCurrentSection, mainSections } from '#lib/ui/navigation.ts';
   import type { LayoutProps } from './$types';
 
@@ -30,7 +31,22 @@
   async function openMenu() {
     menuOpen = true;
     await tick();
-    sidebar?.querySelector<HTMLElement>('nav a')?.focus();
+    focusFirstLink();
+  }
+
+  /**
+   * Moves focus into the drawer. Right after it opens, Chromium can refuse the focus for a few
+   * frames (seen with reduced motion, where the drawer appears without a transition), so the
+   * move is retried briefly until it sticks.
+   */
+  function focusFirstLink(attempts = 10) {
+    // A retry must never take the focus back after the drawer was closed again.
+    if (!menuOpen) return;
+    const link = sidebar?.querySelector<HTMLElement>('nav a');
+    link?.focus();
+    if (link && document.activeElement !== link && attempts > 0 && menuOpen) {
+      requestAnimationFrame(() => focusFirstLink(attempts - 1));
+    }
   }
 
   async function closeMenu(returnFocus = true) {
@@ -43,8 +59,13 @@
 
   // Choosing a destination closes the mobile menu; focus then follows SvelteKit's
   // normal navigation handling instead of jumping back to the menu button.
-  afterNavigate(() => {
+  let content: HTMLElement | undefined = $state();
+
+  afterNavigate(({ type, to }) => {
     if (menuOpen) closeMenu(false);
+    // The page scrolls inside the app card, not the window: start new pages at the top,
+    // as a normal page load would (Back keeps the browser's own behaviour; anchors scroll).
+    if (content && type !== 'popstate' && !to?.url.hash) content.scrollTop = 0;
   });
 
   function onKeydown(event: KeyboardEvent) {
@@ -60,6 +81,8 @@
 </svelte:head>
 
 <svelte:window onkeydown={onKeydown} />
+
+<CloudIntro />
 
 <a class="skip-link" href="#main">Skip to main content</a>
 
@@ -134,7 +157,7 @@
     </div>
   </aside>
 
-  <div class="content" inert={menuOpen}>
+  <div class="content" inert={menuOpen} bind:this={content}>
     <main id="main" tabindex="-1">
       {@render children()}
     </main>
@@ -298,9 +321,15 @@
   }
 
   /* ---------- Small screens: header + drawer ---------- */
+  .content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
   .mobile-header {
-    position: sticky;
-    top: 0;
+    position: relative;
     z-index: 10;
     display: flex;
     align-items: center;
@@ -349,6 +378,14 @@
       transition: transform 180ms ease;
     }
 
+    /* Reduced motion: no slide, and no delayed visibility that could block the focus move. */
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar,
+      .sidebar--open {
+        transition: none;
+      }
+    }
+
     /* Without JavaScript the menu button cannot open the drawer: show the navigation inline. */
     :global(.no-js) .sidebar {
       position: static;
@@ -366,19 +403,44 @@
     }
   }
 
+  /*
+   * ---------- The whole app sits in one rounded card on a fixed backdrop ----------
+   * The card fills the screen and never moves; only the content inside it scrolls.
+   */
+  :global(html),
+  :global(body) {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 2 * var(--ww-shell-gap));
+    height: calc(100dvh - 2 * var(--ww-shell-gap));
+    margin: var(--ww-shell-gap);
+    border-radius: var(--ww-radius-shell);
+    background: var(--ww-bg);
+    box-shadow: 0 24px 60px rgba(40, 6, 12, 0.28);
+    /* clip, not hidden: hidden would break the sticky header and sidebar. */
+    overflow: clip;
+  }
+
   /* ---------- Large screens: persistent sidebar ---------- */
   @media (min-width: 56.25rem) {
     .app-shell {
       display: grid;
       grid-template-columns: var(--ww-sidebar-width) minmax(0, 1fr);
-      min-height: 100vh;
-      /* Keeps the sidebar column white for the full page height while the sidebar itself sticks. */
-      background: linear-gradient(
-        to right,
-        var(--ww-surface) calc(var(--ww-sidebar-width) - 1px),
-        var(--ww-border) calc(var(--ww-sidebar-width) - 1px) var(--ww-sidebar-width),
-        transparent var(--ww-sidebar-width)
-      );
+      grid-template-rows: minmax(0, 1fr);
+      /* Keeps the sidebar column white for the full card height while the sidebar itself sticks. */
+      background:
+        linear-gradient(
+          to right,
+          var(--ww-surface) calc(var(--ww-sidebar-width) - 1px),
+          var(--ww-border) calc(var(--ww-sidebar-width) - 1px) var(--ww-sidebar-width),
+          transparent var(--ww-sidebar-width)
+        ),
+        var(--ww-bg);
     }
 
     .mobile-header,
@@ -388,9 +450,7 @@
     }
 
     .sidebar {
-      position: sticky;
-      top: 0;
-      height: 100vh;
+      height: 100%;
       padding: var(--ww-space-6) var(--ww-space-4);
     }
 

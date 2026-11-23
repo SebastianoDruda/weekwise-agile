@@ -1,11 +1,18 @@
 <script lang="ts">
+  import type { ComponentProps } from 'svelte';
+  import { page } from '$app/state';
+  import RouteModal from '#lib/ui/components/RouteModal.svelte';
+  import { openInModal } from '#lib/ui/modal.ts';
+  import NewAssignmentPage from './work/assignments/new/+page.svelte';
+  import SampleDataPage from './work/sample-data/+page.svelte';
   import { resolve } from '$app/paths';
   import DeadlineStatus from '#lib/ui/components/DeadlineStatus.svelte';
   import EmptyState from '#lib/ui/components/EmptyState.svelte';
   import PageHeader from '#lib/ui/components/PageHeader.svelte';
   import SampleBadge from '#lib/ui/components/SampleBadge.svelte';
-  import { formatDate } from '#lib/domain/dates.ts';
+  import { daysBetween, formatDate } from '#lib/domain/dates.ts';
   import { formatEffort } from '#lib/domain/effort.ts';
+  import { formatDayShort } from '#lib/domain/weeks.ts';
   import { PRIORITY_RULES } from '#lib/domain/priorities.ts';
 
   /** The Overview shows the first few; the full order is the same everywhere. */
@@ -29,6 +36,9 @@
     }
   ]);
   const total = $derived(data.overdue.length + data.upcoming.length);
+  const dueThisWeek = $derived(
+    data.upcoming.filter((item) => daysBetween(data.today, item.dueDate) <= 7).length
+  );
   const shownTasks = $derived(data.nextTasks.slice(0, NEXT_TASKS_SHOWN));
 </script>
 
@@ -36,13 +46,14 @@
   <title>Overview · Weekwise</title>
 </svelte:head>
 
-<PageHeader
-  title="Overview"
-  description={`See what is coming next: your upcoming and overdue deadlines. Today is ${formatDate(data.today)}.`}
->
+<PageHeader title="Overview" description={`Today is ${formatDate(data.today)}.`}>
   {#snippet actions()}
     {#if data.hasCourses}
-      <a class="button-primary" href={resolve('/work/assignments/new')}>Add assignment</a>
+      <a
+        class="button-primary"
+        href={resolve('/work/assignments/new')}
+        onclick={(event) => openInModal(event, 'new-assignment')}>Add assignment</a
+      >
     {/if}
   {/snippet}
 </PageHeader>
@@ -69,123 +80,259 @@
 {:else}
   {#if data.hasSampleData}
     <p class="sample-note">
-      Items marked “Sample” are fictional. <a href={resolve('/work/sample-data')}
-        >Remove sample data…</a
+      Items marked “Sample” are fictional. <a
+        href={resolve('/work/sample-data')}
+        onclick={(event) => openInModal(event, 'sample-data')}>Remove sample data…</a
       >
     </p>
   {/if}
 
-  <section aria-labelledby="next-heading" class="next">
-    <h2 id="next-heading">
-      Next tasks {#if data.nextTasks.length > 0}<span class="count">({data.nextTasks.length})</span
-        >{/if}
-    </h2>
-    {#if data.nextTasks.length === 0}
-      <p class="section-hint">
-        No open tasks. Break an assignment into tasks on its page to see here what to do next.
-      </p>
-    {:else}
-      <details class="rules">
-        <summary>How this order is made</summary>
-        <ol>
-          {#each PRIORITY_RULES as rule (rule)}<li>{rule}</li>{/each}
-        </ol>
-        <p>Weekwise never changes or completes a task on its own.</p>
-      </details>
-      <ol class="next-list card" aria-labelledby="next-heading">
-        {#each shownTasks as task (task.taskId)}
-          <li class="next-task" class:next-task--overdue={task.overdue}>
-            <span class="next-task__rank" aria-hidden="true">{task.rank}</span>
-            <div class="next-task__main">
-              <a
-                class="next-task__title"
-                href={resolve('/work/assignments/[id]', { id: String(task.assignmentId) })}
-              >
-                {task.title}
-              </a>
-              <p class="next-task__meta">{task.assignmentTitle} — {task.reason}</p>
-            </div>
-          </li>
-        {/each}
-      </ol>
-      {#if data.nextTasks.length > shownTasks.length}
-        <p class="section-hint">
-          And {data.nextTasks.length - shownTasks.length} more open
-          {data.nextTasks.length - shownTasks.length === 1 ? 'task' : 'tasks'} in the same order.
-        </p>
-      {/if}
-    {/if}
-  </section>
+  <ul class="stats" aria-label="At a glance">
+    <li class="stat" class:stat--warning={data.overdue.length > 0}>
+      <span class="stat__value">{data.overdue.length}</span>
+      <span class="stat__label">overdue</span>
+    </li>
+    <li class="stat">
+      <span class="stat__value">{dueThisWeek}</span>
+      <span class="stat__label">due in the next 7 days</span>
+    </li>
+    <li class="stat">
+      <span class="stat__value">{data.nextTasks.length}</span>
+      <span class="stat__label">open {data.nextTasks.length === 1 ? 'task' : 'tasks'}</span>
+    </li>
+  </ul>
 
-  {#each groups as group (group.id)}
-    {#if group.items.length > 0}
-      <section aria-labelledby={`${group.id}-heading`}>
-        <h2 id={`${group.id}-heading`}>
-          {group.heading} <span class="count">({group.items.length})</span>
+  <div class="columns">
+    <section aria-labelledby="next-heading">
+      <div class="section-head">
+        <h2 id="next-heading">
+          Next tasks{#if data.nextTasks.length > 0}<span class="count"
+              >({data.nextTasks.length})</span
+            >{/if}
         </h2>
-        <p class="section-hint">{group.hint}</p>
-        <ol class="deadline-list card" aria-labelledby={`${group.id}-heading`}>
-          {#each group.items as assignment (assignment.id)}
-            <li class={`deadline deadline--${group.id}`}>
-              <div class="deadline__main">
+      </div>
+      {#if data.nextTasks.length === 0}
+        <p class="section-hint">
+          No open tasks. Break an assignment into tasks on its page to see here what to do next.
+        </p>
+      {:else}
+        <ol class="rows" aria-labelledby="next-heading">
+          {#each shownTasks as task (task.taskId)}
+            <li class="row" class:row--overdue={task.overdue}>
+              <span class="rank" aria-hidden="true">{task.rank}</span>
+              <div class="row__main">
                 <a
-                  class="deadline__title"
-                  href={resolve('/work/assignments/[id]', { id: String(assignment.id) })}
+                  class="row__title"
+                  href={resolve('/work/assignments/[id]', { id: String(task.assignmentId) })}
                 >
-                  {assignment.title}
+                  {task.title}
                 </a>
-                {#if assignment.isSample}<SampleBadge />{/if}
-                <p class="deadline__meta">
-                  {assignment.courseName} · Effort: {formatEffort(assignment.effortMinutes)}
-                </p>
+                <p class="meta">{task.assignmentTitle} · task {task.position}</p>
               </div>
-              <div class="deadline__when">
-                <DeadlineStatus dueDate={assignment.dueDate} today={data.today} />
-                <time datetime={assignment.dueDate}>{formatDate(assignment.dueDate)}</time>
-              </div>
+              <DeadlineStatus dueDate={task.dueDate} today={data.today} />
             </li>
           {/each}
         </ol>
-      </section>
-    {/if}
-  {/each}
+        {#if data.nextTasks.length > shownTasks.length}
+          <p class="meta more">
+            And {data.nextTasks.length - shownTasks.length} more in the same order.
+          </p>
+        {/if}
+        <details class="rules">
+          <summary>How this order is made</summary>
+          <ol>
+            {#each PRIORITY_RULES as rule (rule)}<li>{rule}</li>{/each}
+          </ol>
+          <p>Weekwise never changes or completes a task on its own.</p>
+        </details>
+      {/if}
+    </section>
 
-  {#if data.overdue.length === 0}
-    <p class="all-clear">Nothing is overdue.</p>
-  {/if}
+    <section aria-labelledby="deadlines-heading">
+      <div class="section-head">
+        <h2 id="deadlines-heading">Deadlines</h2>
+      </div>
+      {#each groups as group (group.id)}
+        {#if group.items.length > 0}
+          <h3 id={`${group.id}-heading`} class="group-title">
+            {group.heading} <span class="count">({group.items.length})</span>
+          </h3>
+          <ol class="rows" aria-labelledby={`${group.id}-heading`}>
+            {#each group.items as assignment (assignment.id)}
+              <li class="row" class:row--overdue={group.id === 'overdue'}>
+                <div class="row__main">
+                  <a
+                    class="row__title"
+                    href={resolve('/work/assignments/[id]', { id: String(assignment.id) })}
+                  >
+                    {assignment.title}
+                  </a>
+                  {#if assignment.isSample}<SampleBadge />{/if}
+                  <p class="meta">
+                    {assignment.courseName} ·
+                    <time datetime={assignment.dueDate}>{formatDayShort(assignment.dueDate)}</time>
+                    · Effort: {formatEffort(assignment.effortMinutes)}
+                  </p>
+                </div>
+                <DeadlineStatus dueDate={assignment.dueDate} today={data.today} />
+              </li>
+            {/each}
+          </ol>
+        {/if}
+      {/each}
 
-  {#if data.hiddenArchived > 0}
-    <p class="section-hint">
-      {data.hiddenArchived}
-      {data.hiddenArchived === 1
-        ? 'assignment of an archived course is'
-        : 'assignments of archived courses are'}
-      not shown here. You can still find {data.hiddenArchived === 1 ? 'it' : 'them'} in
-      <a href={resolve('/work')}>My Work</a>.
-    </p>
-  {/if}
+      {#if data.overdue.length === 0}
+        <p class="meta all-clear">Nothing is overdue.</p>
+      {/if}
+
+      {#if data.hiddenArchived > 0}
+        <p class="meta all-clear">
+          {data.hiddenArchived}
+          {data.hiddenArchived === 1
+            ? 'assignment of an archived course is'
+            : 'assignments of archived courses are'}
+          not shown here. You can still find {data.hiddenArchived === 1 ? 'it' : 'them'} in
+          <a href={resolve('/work')}>My Work</a>.
+        </p>
+      {/if}
+    </section>
+  </div>
+{/if}
+
+{#if page.state.modal?.key === 'new-assignment'}
+  <RouteModal label="Add an assignment" onclose={() => history.back()}>
+    <NewAssignmentPage
+      data={page.state.modal.data as ComponentProps<typeof NewAssignmentPage>['data']}
+      form={page.form as ComponentProps<typeof NewAssignmentPage>['form']}
+      params={{} as ComponentProps<typeof NewAssignmentPage>['params']}
+    />
+  </RouteModal>
+{/if}
+{#if page.state.modal?.key === 'sample-data'}
+  <RouteModal label="Remove sample data" onclose={() => history.back()}>
+    <SampleDataPage
+      data={page.state.modal.data as ComponentProps<typeof SampleDataPage>['data']}
+      form={page.form as ComponentProps<typeof SampleDataPage>['form']}
+      params={{} as ComponentProps<typeof SampleDataPage>['params']}
+    />
+  </RouteModal>
 {/if}
 
 <style>
-  .count {
+  .sample-note {
+    margin: 0 0 var(--ww-space-5);
     color: var(--ww-text-muted);
-    font-weight: 400;
+    font-size: 0.9375rem;
   }
 
-  .section-hint {
-    margin: 0 0 0.75rem;
-    color: var(--ww-text-muted);
-    max-width: 60ch;
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--ww-space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .next {
-    margin-bottom: 2.5rem;
+  .stat {
+    display: grid;
+    gap: 0.125rem;
+    padding: var(--ww-space-4);
+    border: 1px solid var(--ww-border);
+    border-radius: var(--ww-radius-lg);
+    background: var(--ww-surface);
+  }
+
+  .stat--warning {
+    border-color: var(--ww-warning);
+    background: var(--ww-warning-tint);
+  }
+
+  .stat__value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat__label {
+    color: var(--ww-text-muted);
+    font-size: 0.875rem;
+  }
+
+  .columns {
+    display: grid;
+    gap: 0 var(--ww-space-8);
+  }
+
+  .group-title {
+    margin: 0 0 var(--ww-space-2);
+    color: var(--ww-text-muted);
+    font-size: 0.8125rem;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .group-title .count {
+    font-weight: 650;
+  }
+
+  .rows + .group-title {
+    margin-top: var(--ww-space-5);
+  }
+
+  .row {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ww-space-3);
+  }
+
+  .row--overdue {
+    box-shadow: inset 3px 0 0 var(--ww-warning);
+  }
+
+  .row__main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .row__title {
+    color: var(--ww-text);
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .row__title:hover {
+    color: var(--ww-brand-hover);
+    text-decoration: underline;
+  }
+
+  .rank {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: 0.0625rem;
+    border-radius: 999px;
+    background: var(--ww-surface-muted);
+    color: var(--ww-text-muted);
+    font-size: 0.8125rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .more {
+    margin-top: var(--ww-space-2);
   }
 
   .rules {
-    margin: 0 0 0.75rem;
+    margin-top: var(--ww-space-3);
     color: var(--ww-text-muted);
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
   }
 
   .rules summary {
@@ -194,143 +341,40 @@
     padding: 2px 0;
     color: var(--ww-brand-hover);
     font-weight: 600;
-    text-decoration: underline;
     cursor: pointer;
   }
 
   .rules ol {
-    margin: 0.5rem 0;
+    margin: var(--ww-space-2) 0;
+    padding-left: var(--ww-space-5);
   }
 
   .rules p {
     margin: 0;
   }
 
-  .next-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
-  }
-
-  .next-task {
-    display: flex;
-    gap: 0.75rem;
-    padding: 0.75rem 1rem;
-  }
-
-  .next-task + .next-task {
-    border-top: 1px solid var(--ww-border);
-  }
-
-  .next-task--overdue {
-    box-shadow: inset 4px 0 0 var(--ww-warning);
-  }
-
-  .next-task__rank {
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.75rem;
-    height: 1.75rem;
-    border-radius: 999px;
-    background: var(--ww-surface-muted);
-    font-weight: 650;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .next-task__main {
-    min-width: 0;
-  }
-
-  .next-task__title {
-    color: var(--ww-text);
-    font-weight: 600;
-    text-decoration: none;
-    overflow-wrap: anywhere;
-  }
-
-  .next-task__title:hover {
-    color: var(--ww-brand-hover);
-    text-decoration: underline;
-  }
-
-  .next-task__meta {
-    margin: 0.125rem 0 0;
-    color: var(--ww-text-muted);
-    font-size: 0.9375rem;
-    overflow-wrap: anywhere;
-  }
-
-  .sample-note {
-    margin: 0 0 1rem;
-    color: var(--ww-text-muted);
-  }
-
-  .deadline-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
-  }
-
-  .deadline {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
-    padding: 0.75rem 1rem;
-  }
-
-  .deadline + .deadline {
-    border-top: 1px solid var(--ww-border);
-  }
-
-  /* Overdue rows get an amber left edge in addition to their "… overdue" wording. */
-  .deadline--overdue {
-    box-shadow: inset 4px 0 0 var(--ww-warning);
-  }
-
-  .deadline__main {
-    min-width: 0;
-    flex: 1 1 16rem;
-  }
-
-  .deadline__title {
-    color: var(--ww-text);
-    font-weight: 600;
-    text-decoration: none;
-    overflow-wrap: anywhere;
-  }
-
-  .deadline__title:hover {
-    color: var(--ww-brand-hover);
-    text-decoration: underline;
-  }
-
-  .deadline__meta {
-    margin: 0.25rem 0 0;
-    color: var(--ww-text-muted);
-    font-size: 0.9375rem;
-    overflow-wrap: anywhere;
-  }
-
-  .deadline__when {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.25rem;
-    font-size: 0.9375rem;
-  }
-
   .all-clear {
-    margin: 1.5rem 0 0;
+    margin-top: var(--ww-space-3);
   }
 
   @media (max-width: 30rem) {
-    .deadline__when {
-      align-items: flex-start;
+    .stats {
+      grid-template-columns: 1fr;
+    }
+
+    .stat {
+      grid-template-columns: auto 1fr;
+      align-items: baseline;
+      gap: var(--ww-space-2);
+      padding: var(--ww-space-3) var(--ww-space-4);
+    }
+
+    .stat__value {
+      font-size: 1.25rem;
+    }
+
+    .row {
+      flex-wrap: wrap;
     }
   }
 </style>

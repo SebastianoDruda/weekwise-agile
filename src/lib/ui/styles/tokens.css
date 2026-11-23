@@ -61,6 +61,14 @@
   --ww-control-height: 44px;
   --ww-sidebar-width: 248px;
   --ww-header-height: 64px;
-  --ww-content-max: 1280px;
+  /* Readable line length: long lines and wide empty rows made pages hard to scan. */
+  --ww-content-max: 1040px;
+  --ww-control-height-sm: 36px;
   --ww-shadow-overlay: 0 10px 34px rgba(24, 27, 36, 0.11);
+
+  /* App frame: the app is one rounded card on a deep brand backdrop. */
+  --ww-backdrop: radial-gradient(120% 90% at 15% 0%, #c8404c 0%, #9a2430 45%, #5e1119 100%);
+  --ww-backdrop-solid: #7e1a25;
+  --ww-shell-gap: 8px;
+  --ww-radius-shell: 18px;
 }

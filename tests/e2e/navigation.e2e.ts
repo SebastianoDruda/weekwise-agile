@@ -30,6 +30,8 @@ test.describe('US-01 Find my way around', () => {
       await expect(page).toHaveURL(section.path);
       await expect(page.getByRole('heading', { level: 1, name: section.heading })).toBeVisible();
       await expect(page).toHaveTitle(new RegExp(`^${section.heading} · Weekwise$`));
+      // On small screens the drawer closes after navigating; open it again to inspect it.
+      await openNavigation(page);
       await expect(nav.getByRole('link', { name: section.label, exact: true })).toHaveAttribute(
         'aria-current',
         'page'
@@ -94,5 +96,28 @@ test.describe('US-01 keyboard navigation', () => {
       await expect(page).toHaveURL(section.path);
       await expect(page.getByRole('heading', { level: 1, name: section.heading })).toBeVisible();
     }
+  });
+});
+
+test.describe('Dialogs', () => {
+  test('a page opened in a dialog closes with Escape and keeps the page below', async ({
+    page
+  }) => {
+    await page.goto('/work');
+    await page.getByLabel('Course name', { exact: true }).fill(`Dialog course ${Date.now()}`);
+    await page.getByRole('button', { name: 'Add course' }).click();
+    await expect(page.getByRole('status')).toContainText('Course added.');
+
+    await page.getByRole('link', { name: 'Add assignment', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: 'Add an assignment' });
+    await expect(
+      dialog.getByRole('heading', { level: 1, name: 'Add an assignment' })
+    ).toBeVisible();
+    await expect(page).toHaveURL(/\/work\/assignments\/new$/);
+
+    await page.keyboard.press('Escape');
+    await expect(dialog).toHaveCount(0);
+    await expect(page).toHaveURL(/\/work(\?|$)/);
+    await expect(page.getByRole('heading', { level: 1, name: 'My Work' })).toBeVisible();
   });
 });
