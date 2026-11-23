@@ -1,0 +1,37 @@
+# 0004 — Backup format and restore
+
+- Status: proposed (accepted when the US-12 pull request is approved)
+- Date: 2026-11-23
+- Deciders: Sebastiano Druda (Scrum Master), reviewed by Tom Springer
+
+## Context
+
+Weekwise stores everything in one local SQLite file. US-12 asks for a backup that can be exported and
+restored, where restore requires confirmation and invalid or incompatible data never overwrites the
+current records.
+
+## Decision
+
+- **One JSON file** (`weekwise-backup-YYYY-MM-DD.json`) with `format: "weekwise-backup"`, a format
+  `version` (1), `exportedAt` and `data` with five lists: `courses`, `assignments`, `tasks`,
+  `availability`, `plannedSessions`. Records keep their ids, so references stay intact. Creation and
+  change timestamps are not part of the format.
+- **Format version, not schema version.** The file format is versioned on its own, so internal schema
+  migrations do not break existing backups. A file with a higher version is refused with a message to
+  update Weekwise.
+- **Check everything first.** The whole file is validated before anything is written: format, version,
+  every field (the same limits as the database), unique ids and active course names, and every
+  reference (assignment → course, task → assignment, session → task).
+- **Confirm, then replace in one transaction.** After the check the student sees what the file contains
+  and what will be replaced, with a link to download the current data first. Only then are all records
+  replaced inside one transaction; any error rolls everything back. The checked file is held in memory
+  for 15 minutes and used once.
+- **Replace, not merge.** Restore makes the data equal to the backup; merging would need conflict rules
+  that no story asks for.
+
+## Consequences
+
+- Backups are readable and can be inspected or archived by the student.
+- Uploads are limited (5 MB accepted by the app, 10 MB by the local server), far above a student's data.
+- Format version 2 will be needed if a later Sprint stores new kinds of records; version 1 files must
+  then still be accepted.

@@ -23,6 +23,10 @@ const onlyLocalRequests = loopbackAddresses.has(host);
 const protocolHeader = 'x-weekwise-local-protocol';
 process.env.PROTOCOL_HEADER = protocolHeader;
 
+// Restoring a backup uploads a file; allow up to 10 MB (the app itself refuses backups above
+// 5 MB with a clear message). Must also be set before the handler is imported.
+process.env.BODY_SIZE_LIMIT ||= '10M';
+
 const handlerFile = new URL('../build/handler.js', import.meta.url);
 if (!existsSync(handlerFile)) {
   console.error('No build found. Run "npm run build" before "npm start".');
