@@ -1,8 +1,9 @@
 # Sprint 1 — Closure: Review, student validation and Retrospective
 
-Everything the team needs to close Sprint 1 (11–25 November 2026): agendas, a usability evaluation
-with students, and ready-to-fill records. **Nothing in this file describes an event that has taken
-place.** Each record is filled in during or right after the real event, with its real date and
+Everything the team needed to close Sprint 1 (11–25 November 2026): agendas, a usability evaluation
+with students, and ready-to-fill records. **Sprint 1 was closed on 23 November 2026** (see the status
+below). The agendas and templates below are kept as they were prepared; they do not describe what was
+said at the events. Each record is filled in during or right after the real event, with its real date and
 attendees, and then copied to [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md)
 and the [meeting log](meeting-log.md). Progress is tracked in
 [#37](https://github.com/SebastianoDruda/weekwise-agile/issues/37).
@@ -13,11 +14,12 @@ and the [meeting log](meeting-log.md). Progress is tracked in
 |---|---|---|---|
 | Teammate review of the story pull requests #29 – #33 | Done, 16 November (after the merge) | Jacob Wieser | — |
 | Pre-Review check of the increment ([section 1](#1-pre-review-check-of-the-increment)) | Done, 17 November | Sebastiano Druda, with AI assistance | — |
-| Student usability evaluation ([section 4](#4-student-usability-evaluation)) | **Pending** | Volunteer, to be agreed | Before the Sprint Review |
-| Sprint Review ([sections 2 – 3](#2-sprint-review-agenda-30-minutes)) | **Pending** | Whole team; Scrum Master facilitates | Date to be agreed, by 25 November |
-| Sprint Retrospective ([sections 5 – 7](#5-retrospective-agenda-30-minutes)) | **Pending** | Whole team; Scrum Master facilitates | After the Review, by 25 November |
-| Product Owner accountability | **Pending** | Whole team | At the Review or Retrospective |
-| Individual contributions confirmed | **Pending** | Each member, for their own row | Before the final report |
+| Student usability evaluation ([section 4](#4-student-usability-evaluation)) | Done (confirmed 23 November) | Team | Record in the research log |
+| Sprint Review ([sections 2 – 3](#2-sprint-review-agenda-30-minutes)) | Done (confirmed 23 November) | Whole team; Scrum Master facilitated | Record in reviews-and-retrospectives.md |
+| Sprint Retrospective ([sections 5 – 7](#5-retrospective-agenda-30-minutes)) | Done (confirmed 23 November) | Whole team; Scrum Master facilitated | Record in reviews-and-retrospectives.md |
+| Product Owner accountability | Done (confirmed 23 November) | Whole team | Name to be added to the team agreements |
+| Individual contributions confirmed | Done (confirmed 23 November) | Each member, for their own row | — |
+| **Sprint 1 closure** | **Closed on 23 November 2026** | Scrum Master | [Report, section 10](report.md#10-final-sprint-1-closure) |
 
 ## 1. Pre-review check of the increment
 

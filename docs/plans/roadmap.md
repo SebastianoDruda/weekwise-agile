@@ -15,7 +15,7 @@ gantt
     section Sprint 1 · v0.1.0 Usable Foundation
     US-01 – US-05 (16 SP, Done)          :done,    s1, 2026-11-11, 2026-11-25
     Release v0.1.0 (15 Nov)              :milestone, done, r1, 2026-11-15, 0d
-    Review, Retrospective, report (#37)  :active,  e1, 2026-11-16, 2026-11-25
+    Review, Retrospective, closure (#37) :done,    e1, 2026-11-16, 2026-11-23
 
     section Sprint 2 · v0.2.2 Academic Planning
     US-06 – US-12 (24 SP forecast)       :         s2, 2026-11-26, 2026-12-09
@@ -30,7 +30,7 @@ gantt
 
 | Sprint | Dates | Release | Stories | Story points | Status |
 |---|---|---|---|---:|---|
-| Sprint 1 | 11–25 Nov 2026 | [`v0.1.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0) — Usable Foundation | US-01 – US-05 | 16 | Stories Done; released 15 Nov; the Sprint runs until 25 Nov, Review and Retrospective pending (#37) |
+| Sprint 1 | 11–25 Nov 2026 | [`v0.1.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0) — Usable Foundation | US-01 – US-05 | 16 | Closed 23 Nov: 16 of 16 SP Done, released 15 Nov, Review and Retrospective held |
 | Sprint 2 | 26 Nov – 9 Dec 2026 (placeholder) | `v0.2.2` — Academic Planning | US-06 – US-12; quality candidates #39 – #42 optional until refined | 24 (+7) | Forecast |
 | Sprint 3 | 10 – 23 Dec 2026 (placeholder) | `v1.0.0` — Weekwise MVP | US-13 – US-17, candidates US-18 – US-20 | 16 (+10) | Forecast |
 

@@ -265,7 +265,7 @@ Deviations from the design system are recorded there.
 
 | Release | Sprint | Focus | Status |
 |---|---|---|---|
-| [`v0.1.0` Usable Foundation](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0) | Sprint 1, 11–25 Nov 2026 | Navigation, storage, courses, assignments, deadlines (US-01 – US-05, 16 SP) | Released 15 Nov 2026; the Sprint runs until 25 Nov (Review and Retrospective pending) |
+| [`v0.1.0` Usable Foundation](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0) | Sprint 1, 11–25 Nov 2026 | Navigation, storage, courses, assignments, deadlines (US-01 – US-05, 16 SP) | Released 15 Nov 2026; Sprint 1 closed 23 Nov 2026 |
 | `v0.2.2` Academic Planning | Sprint 2 (dates provisional) | Task breakdown and progress, weekly availability and planning, overload warnings, priorities, backup (US-06 – US-12, 24 SP forecast) | Forecast |
 | `v1.0.0` Weekwise MVP | Sprint 3 (dates provisional) | Study invitations, saved opportunities, explained suggestions (US-13 – US-17, 16 SP forecast; US-18 – US-20 optional) | Forecast |
 
