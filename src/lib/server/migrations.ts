@@ -105,6 +105,26 @@ export const migrations: readonly Migration[] = [
         updated_at TEXT NOT NULL DEFAULT (${timestampNow})
       );
     `
+  },
+  {
+    version: 7,
+    description: 'Create planned sessions',
+    // A task planned on a date for a duration. A task can have several sessions; they
+    // disappear with the task. The 24-hour limit per day is checked by the application.
+    sql: `
+      CREATE TABLE planned_sessions (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        task_id INTEGER NOT NULL REFERENCES tasks (id) ON DELETE CASCADE,
+        date TEXT NOT NULL CHECK (date(date) IS date),
+        minutes INTEGER NOT NULL CHECK (
+          typeof(minutes) = 'integer' AND minutes BETWEEN 1 AND 1440
+        ),
+        created_at TEXT NOT NULL DEFAULT (${timestampNow}),
+        updated_at TEXT NOT NULL DEFAULT (${timestampNow})
+      );
+      CREATE INDEX planned_sessions_date ON planned_sessions (date);
+      CREATE INDEX planned_sessions_task ON planned_sessions (task_id);
+    `
   }
 ];
 

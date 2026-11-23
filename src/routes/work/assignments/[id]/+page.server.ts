@@ -4,6 +4,7 @@ import { isMoveDirection } from '#lib/domain/tasks.ts';
 import { getAssignment } from '#lib/server/assignments.ts';
 import { getDatabase } from '#lib/server/database.ts';
 import { idParam } from '#lib/server/params.ts';
+import { listSessionsOfAssignment } from '#lib/server/planning.ts';
 import { formatProgress, taskProgress } from '#lib/domain/progress.ts';
 import {
   addTask,
@@ -23,6 +24,7 @@ export const load: PageServerLoad = ({ params, url }) => {
   return {
     assignment,
     tasks: listTasks(db, assignment.id),
+    sessions: listSessionsOfAssignment(db, assignment.id),
     today: todayIso(),
     notice: noticeFrom(url)
   };
