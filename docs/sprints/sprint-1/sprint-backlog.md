@@ -122,11 +122,11 @@ below is merged (✓).
 |---|---|---|---|
 | S1 | Sprint Planning: confirm goal, selection, tasks, capacity and Definition of Done. | [sprint-goals.md](../../agile/sprint-goals.md#sprint-1) | Done (2026-11-15) |
 | S2 | Keep the Sprint Board current during the Sprint (not reconstructed at the end). | [GitHub Project](https://github.com/users/SebastianoDruda/projects/4) | Ongoing |
-| S3 | Log every team meeting (Planning, Daily Scrums, Review, Retrospective). | [meeting-log.md](meeting-log.md) | Ongoing (Planning logged) |
-| S4 | Early validation: ask a few students how they track assignments; observe whether they can create and find an assignment without guidance. | [research log](../../agile/reviews-and-retrospectives.md#research-log) | Not started |
-| S5 | Sprint Review with a demonstration and stakeholder feedback. | [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) | Not started |
-| S6 | Sprint Retrospective with at least one improvement action for Sprint 2. | [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) | Not started |
-| S7 | Sprint 1 report. | [report.md](report.md) | Interim version (cut-off 17 Nov); closeout after Review and Retrospective |
+| S3 | Log every team meeting (Planning, Daily Scrums, Review, Retrospective). | [meeting-log.md](meeting-log.md) | Done (23 Nov); event details added by the participants |
+| S4 | Early validation: ask a few students how they track assignments; observe whether they can create and find an assignment without guidance. | [research log](../../agile/reviews-and-retrospectives.md#research-log) | Done (confirmed 23 Nov) |
+| S5 | Sprint Review with a demonstration and stakeholder feedback. | [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) | Done (confirmed 23 Nov) |
+| S6 | Sprint Retrospective with at least one improvement action for Sprint 2. | [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) | Done (confirmed 23 Nov) |
+| S7 | Sprint 1 report. | [report.md](report.md) | Final (Sprint 1 closed 23 Nov) |
 
 ## Definition of Done for Sprint 1
 

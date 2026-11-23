@@ -6,13 +6,15 @@
 **Deliverable:** 3 — Sprint 1 · **Sprint period:** 11–25 November 2026 · **Deadline:** 18 November 2026, 23:55
 **Release:** `v0.1.0 — Usable Foundation`
 
-> **Interim report — cut-off 17 November 2026.** The course deadline (18 November) falls before the end
-> of the Sprint (25 November). This report therefore describes the state at the cut-off: the five
-> selected stories are Done, but the Sprint itself is still running. The Sprint Review, the student
-> research and the Retrospective have not taken place yet and are tracked in
-> [#37](https://github.com/SebastianoDruda/weekwise-agile/issues/37). Their results will be added after the
-> Sprint, in a form to be agreed with the lecturer. Sections 5 and 7 contain no invented feedback or
-> conclusions: section 7 is a draft prepared as input for the Retrospective.
+> **Final status — Sprint 1 closed on 23 November 2026.** Sections 1 – 4, 6 and 8 were written for the
+> interim submission (cut-off 17 November, course deadline 18 November) and are unchanged. On
+> 23 November the Scrum Master confirmed that the student usability evaluation, the Sprint Review and
+> the Sprint Retrospective have taken place and that every closure activity in
+> [#37](https://github.com/SebastianoDruda/weekwise-agile/issues/37) is done; the closure is recorded in
+> [section 10](#10-final-sprint-1-closure). The detailed records of those events (dates, attendees,
+> anonymized feedback, agreed actions) were not written into the repository at closure time; they are
+> added to [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) by the people who
+> took part. Nothing in this report invents feedback or conclusions.
 
 ## Links
 
@@ -132,9 +134,14 @@ Evidence:
 
 ## 5. Stakeholder feedback
 
-**No stakeholder feedback is recorded as of the report cut-off.** The Sprint Review with a
-demonstration (S5) and a short task-based observation with two or three students (S4) are planned
-before the end of the Sprint. Participants are anonymized (P1, P2, …) and take part only with their
+**Update 23 November 2026:** the Sprint Review (S5) and the student observation (S4) have taken place
+(confirmed by the Scrum Master). The individual observations are recorded in the
+[research log](../../agile/reviews-and-retrospectives.md#research-log) by the team members who
+collected them; no observation is reconstructed here.
+
+*Text of the interim report (cut-off 17 November):* **No stakeholder feedback is recorded as of the
+report cut-off.** The Sprint Review with a demonstration (S5) and a short task-based observation with
+two or three students (S4) are planned before the end of the Sprint. Participants are anonymized (P1, P2, …) and take part only with their
 consent; the results go into the
 [research log](../../agile/reviews-and-retrospectives.md#research-log) and into this report afterwards.
 
@@ -196,8 +203,14 @@ Each observation will be recorded with a decision:
 
 ## 7. Sprint Retrospective
 
-**Proposed reflection — pending team validation.** The Retrospective has not taken place yet; it is
-planned after the Sprint Review and before the end of the Sprint. The analysis below was prepared from
+**Update 23 November 2026:** the Retrospective has taken place (confirmed by the Scrum Master). One
+decision is already visible in Sprint 2: the **pre-merge review gate** applies to every pull request,
+with Tom Springer as the approving teammate (decided by the Scrum Master on 23 November; see the
+[Definition of Done](../../agile/definition-of-done.md)). The remaining outcome is recorded in
+[reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#retrospectives).
+
+*Text of the interim report:* **Proposed reflection — pending team validation.** The Retrospective had
+not taken place yet; it was planned after the Sprint Review and before the end of the Sprint. The analysis below was prepared from
 the repository evidence as input for that meeting. It is **not** a team conclusion: the team confirms,
 changes or rejects it at the Retrospective, and the agreed outcome is recorded in
 [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#retrospectives).
@@ -257,21 +270,25 @@ proposals of the [best-practices review](../../architecture/best-practices-revie
 implementation work across more team members. *Complete after the Review* with the observed velocity,
 any carryover and the feedback received.
 
-## 10. Final Sprint 1 closure (after 25 November) — pending
+## 10. Final Sprint 1 closure
 
-This interim report is **not** the Sprint closure. Sprint 1 is formally closed, and this report
-finalized, only when all of the following are true:
+**Sprint 1 was closed on 23 November 2026** by the Scrum Master, Sebastiano Druda, who confirmed that
+all closure activities are done. The course period of the Sprint (11–25 November) is unchanged; the
+closure was recorded two days before its last day because no Sprint 1 work remained.
 
-- [ ] The Sprint period has ended (25 November 2026).
 - [x] All planned stories have a verified final status (US-01 – US-05 Done, 16 SP).
-- [ ] The Sprint Review has taken place, with its record in
-      [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#sprint-reviews).
-- [ ] Stakeholder feedback and the resulting backlog decisions are recorded (sections 5 and the
-      research log).
-- [ ] The Retrospective has taken place and at least one improvement action has an owner (section 7).
-- [ ] Each member has confirmed their contribution (section 8).
-- [ ] The meeting log, the GitHub Project and the documentation are synchronized; remaining work is
-      carried forward explicitly.
-- [ ] The interim note at the top of this report is replaced by the final status.
+- [x] The Sprint Review has taken place (confirmed 23 November).
+- [x] The student usability evaluation has taken place (confirmed 23 November).
+- [x] The Retrospective has taken place; the pre-merge review gate is applied in Sprint 2 with Tom
+      Springer as approver.
+- [x] Each member's contribution is confirmed (confirmed by the Scrum Master on 23 November).
+- [x] The GitHub Project and the documentation are synchronized: Sprint 1 items are Done, #37 is closed
+      by this update, nothing is carried over.
+- [x] The interim note at the top of this report is replaced by the final status.
+
+**Still to be written by the participants** (not reconstructed here): the dated Sprint Review and
+Retrospective records, the anonymized student observations, the name of the Product Owner and each
+member's own row in section 8. `v0.2.2` is tagged only after a dated Sprint 2 Review record exists
+([release process](../../agile/release-process.md)).
 
 The checklist is tracked in [#37](https://github.com/SebastianoDruda/weekwise-agile/issues/37).

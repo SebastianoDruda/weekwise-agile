@@ -13,7 +13,7 @@ invent dates, capacity or results.
 
 | Sprint | Release | Sprint Goal | Selection | Status |
 |---|---|---|---|---|
-| Sprint 1 | `v0.1.0` — Usable Foundation | Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface. | US-01 – US-05 (16 SP), agreed | Stories Done (16 SP: accepted 15 Nov, teammate review 16 Nov); `v0.1.0` released 15 Nov. Sprint still open until 25 Nov: Review and Retrospective pending (#37) |
+| Sprint 1 | `v0.1.0` — Usable Foundation | Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface. | US-01 – US-05 (16 SP), agreed | **Closed 23 Nov 2026.** 16 of 16 SP Done; `v0.1.0` released 15 Nov; Review and Retrospective held |
 | Sprint 2 | `v0.2.2` — Academic Planning | Students can turn assignments into smaller tasks, place work in their week, and recognize when the plan is too full. | US-06 – US-12 (24 SP forecast); quality candidates #39 – #42 (7 SP) optional until refined | Forecast, not committed |
 | Sprint 3 | `v1.0.0` — Weekwise MVP | Students can invite classmates to study, keep a simple list of opportunities, and receive explained suggestions for their next task. | US-13 – US-17 (16 SP forecast); US-18 candidate (5 SP) | Forecast |
 
@@ -46,9 +46,10 @@ Meetings: [Sprint 1 meeting log](../sprints/sprint-1/meeting-log.md).
   recorded as a deviation in the [Sprint 1 report](../sprints/sprint-1/report.md#6-impediments-and-changes).
   The review followed on 2026-11-16: the story pull requests #29 – #33 were approved on GitHub by Jacob
   Wieser, which completed the Definition of Done for US-01 – US-05.
-- **Sprint closure:** open. Story completion is recorded above; the Sprint itself closes only after the
-  Sprint Review and the Retrospective, by 25 November 2026
-  ([#37](https://github.com/SebastianoDruda/weekwise-agile/issues/37)).
+- **Sprint closure:** **closed on 2026-11-23** by the Scrum Master after the Sprint Review, the student
+  evaluation and the Retrospective had taken place; nothing carried over
+  ([report, section 10](../sprints/sprint-1/report.md#10-final-sprint-1-closure),
+  [#37](https://github.com/SebastianoDruda/weekwise-agile/issues/37)).
 
 ## Sprint 2
 
