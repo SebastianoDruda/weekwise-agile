@@ -26,6 +26,8 @@ decisions. Use the template of the [Sprint 1 meeting log](../sprint-1/meeting-lo
     US-12 move out first.
   - Pre-merge review gate: Tom Springer (`tom-spri`) approves every pull request before it is merged.
   - Refinement decisions for US-08 – US-12 recorded in the [Sprint Backlog](sprint-backlog.md#refinement-decisions).
+  - GitHub Actions quota used up until 1 December: CI commands are run locally and attached to each
+    pull request (exception in the [Definition of Done](../../agile/definition-of-done.md#exceptions)).
 - **Board changes:** US-06 – US-12 in iteration Sprint 2, status Ready; #37 closed with the Sprint 1
   closure pull request.
 
