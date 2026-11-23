@@ -1,9 +1,9 @@
 import { error, fail, redirect } from '@sveltejs/kit';
-import { effortToInput } from '#lib/domain/effort.ts';
-import { getAssignment, updateAssignment } from '#lib/server/assignments.ts';
-import { courseOptions } from '#lib/server/course-options.ts';
-import { getDatabase } from '#lib/server/database.ts';
-import { idParam } from '#lib/server/params.ts';
+import { effortToInput } from '#lib/domain/shared/effort.ts';
+import { getAssignment, updateAssignment } from '#lib/server/work/assignments.ts';
+import { courseOptions } from '#lib/server/work/course-options.ts';
+import { getDatabase } from '#lib/server/shared/database.ts';
+import { idParam } from '#lib/server/shared/params.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ params }) => {

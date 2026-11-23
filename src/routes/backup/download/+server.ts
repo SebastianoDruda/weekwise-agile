@@ -1,6 +1,6 @@
-import { todayIso } from '#lib/domain/dates.ts';
-import { exportBackup } from '#lib/server/backup.ts';
-import { getDatabase } from '#lib/server/database.ts';
+import { todayIso } from '#lib/domain/shared/dates.ts';
+import { exportBackup } from '#lib/server/backup/backup.ts';
+import { getDatabase } from '#lib/server/shared/database.ts';
 import type { RequestHandler } from './$types';
 
 /** Downloads a complete backup as a JSON file named after today's date. */

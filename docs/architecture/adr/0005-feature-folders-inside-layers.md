@@ -1,0 +1,47 @@
+# 0005 — Section folders inside each layer
+
+- Status: proposed (accepted when the pull request that introduces it is approved)
+- Date: 2026-11-23
+- Deciders: Sebastiano Druda (Scrum Master), to be reviewed by Tom Springer
+
+## Context
+
+[ADR 0002](0002-code-organisation.md) split `src/lib` into three layers and noted that a layer could
+get sub-folders once a feature grew. After Sprint 2 the layers had grown flat: 28 files in
+`src/lib/domain`, 20 in `src/lib/server` and 13 components in one folder. Code for one part of the app
+was spread over a long alphabetical list, so changing a feature meant searching through every layer.
+
+The Software Architecture course shows two ways to group code (by part of the domain or by
+architectural role) and asks to gather what changes for the same reason (Common Closure Principle)
+without creating dependency cycles (Acyclic Dependencies Principle).
+
+Options considered:
+
+1. **Keep the flat layers.** No change, but the lists keep growing with each Sprint.
+2. **Feature folders at the top** (`features/planner/{domain,server,ui}`). This gives the strongest
+   cohesion per feature, but the planner, the work list and backup share dates, effort and
+   assignments. Cross-feature imports would make cycles likely, and the ESLint layer rules would have
+   to match many folders.
+3. **Section folders inside each layer.** Keep the three layers and their one-way rule. Inside
+   `domain/` and `server/`, group modules by the app section they serve (`work/`, `planner/`,
+   `backup/`), and put modules used by more than one section in `shared/`. Group components by role
+   (`forms/`, `layout/`, `status/`).
+
+## Decision
+
+Option 3. The section names match the routes (`src/routes/work`, `src/routes/planner`,
+`src/routes/backup`) and the navigation labels, so one part of the app sits under the same name at
+every level. Inside a layer, dependencies point one way only: `backup/` → `planner/` → `work/` →
+`shared/` (backup copies everything, the planner schedules tasks, tasks belong to assignments).
+`shared/` uses no section, and ESLint rejects imports against this direction. Imports use the `#lib/...`
+alias, except between files in the same folder.
+
+## Consequences
+
+- Behaviour, routes, data and tests are unchanged. Only file locations and import paths change, and the
+  whole test suite passed after the move.
+- The ESLint layer rules still apply: they match whole layers, and their patterns now also catch
+  relative imports from deeper folders. New rules keep the section graph free of cycles.
+- A new module goes into the section that uses it and moves to `shared/` only when a second section
+  needs it.
+- Historical Sprint records keep the file paths that were true when they were written.

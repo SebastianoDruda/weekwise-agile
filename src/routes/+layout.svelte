@@ -11,7 +11,7 @@
   import Menu from '@lucide/svelte/icons/menu';
   import X from '@lucide/svelte/icons/x';
   import favicon from '#lib/ui/assets/favicon.svg';
-  import CloudIntro from '#lib/ui/components/CloudIntro.svelte';
+  import CloudIntro from '#lib/ui/components/layout/CloudIntro.svelte';
   import { isCurrentSection, mainSections } from '#lib/ui/navigation.ts';
   import type { LayoutProps } from './$types';
 

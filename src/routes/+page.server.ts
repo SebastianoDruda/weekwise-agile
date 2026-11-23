@@ -1,10 +1,10 @@
-import { todayIso } from '#lib/domain/dates.ts';
-import { groupDeadlines } from '#lib/domain/deadlines.ts';
-import { listAssignments } from '#lib/server/assignments.ts';
-import { getDatabase } from '#lib/server/database.ts';
-import { dataSummary } from '#lib/server/sample-data.ts';
-import { rankTasks } from '#lib/domain/priorities.ts';
-import { listOpenTasks } from '#lib/server/tasks.ts';
+import { todayIso } from '#lib/domain/shared/dates.ts';
+import { groupDeadlines } from '#lib/domain/work/deadlines.ts';
+import { listAssignments } from '#lib/server/work/assignments.ts';
+import { getDatabase } from '#lib/server/shared/database.ts';
+import { dataSummary } from '#lib/server/work/sample-data.ts';
+import { rankTasks } from '#lib/domain/planner/priorities.ts';
+import { listOpenTasks } from '#lib/server/work/tasks.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = () => {

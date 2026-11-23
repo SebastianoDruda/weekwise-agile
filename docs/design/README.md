@@ -13,7 +13,7 @@ intentional deviation, as the design system asks. Issue: [#38](https://github.co
 | Typography | Inter Tight (variable, OFL licence) bundled with the app through `@fontsource-variable/inter-tight`, no runtime CDN. 15 px body, 25 px (small screens) / 30 px page titles, 19/20 px section titles, sentence case. | `src/app.css` |
 | Application shell | 248 px sidebar from 900 px with logo, Overview, My Work, Planner (Lucide icon plus text label) and “Saved on this device”. Current item: brand tint, red edge, semibold label. | `src/routes/+layout.svelte` |
 | Small screens | Header with a **Menu** button and the current section; the navigation opens as a drawer with backdrop, focus moved inside, Escape and Close return focus, background `inert`, closes on navigation. Without JavaScript the navigation is shown inline. | `src/routes/+layout.svelte`, `src/app.html` |
-| Page header | Title, one-sentence description and at most one primary action per page. | `src/lib/ui/components/PageHeader.svelte` |
+| Page header | Title, one-sentence description and at most one primary action per page. | `src/lib/ui/components/layout/PageHeader.svelte` |
 | Status semantics | Overdue = scheduling state in **amber** (warning), due today = info blue, upcoming = neutral; always with words. Errors use the error red only for real problems. | `DeadlineStatus.svelte` |
 | Cards | Flat surfaces with a 1 px border; the only shadow is on the open drawer. | `.card` in `src/app.css` |
 | Copy | “Saved on this device”, “Not estimated”, “Add assignment”, as in the copy rules. | components and pages |

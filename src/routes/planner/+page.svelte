@@ -5,17 +5,22 @@
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
-  import EmptyState from '#lib/ui/components/EmptyState.svelte';
-  import ErrorSummary from '#lib/ui/components/ErrorSummary.svelte';
-  import Notice from '#lib/ui/components/Notice.svelte';
-  import PageHeader from '#lib/ui/components/PageHeader.svelte';
-  import RouteModal from '#lib/ui/components/RouteModal.svelte';
-  import SelectField from '#lib/ui/components/SelectField.svelte';
-  import TextField from '#lib/ui/components/TextField.svelte';
-  import { availabilityToInput, formatAvailability } from '#lib/domain/availability.ts';
-  import { formatEffort } from '#lib/domain/effort.ts';
-  import { formatDayLong, formatWeekRange } from '#lib/domain/weeks.ts';
-  import { dayLoad, describeDayLoad, weekLoad, type DayLoad } from '#lib/domain/workload.ts';
+  import EmptyState from '#lib/ui/components/layout/EmptyState.svelte';
+  import ErrorSummary from '#lib/ui/components/forms/ErrorSummary.svelte';
+  import Notice from '#lib/ui/components/status/Notice.svelte';
+  import PageHeader from '#lib/ui/components/layout/PageHeader.svelte';
+  import RouteModal from '#lib/ui/components/layout/RouteModal.svelte';
+  import SelectField from '#lib/ui/components/forms/SelectField.svelte';
+  import TextField from '#lib/ui/components/forms/TextField.svelte';
+  import { availabilityToInput, formatAvailability } from '#lib/domain/planner/availability.ts';
+  import { formatEffort } from '#lib/domain/shared/effort.ts';
+  import { formatDayLong, formatWeekRange } from '#lib/domain/shared/weeks.ts';
+  import {
+    dayLoad,
+    describeDayLoad,
+    weekLoad,
+    type DayLoad
+  } from '#lib/domain/planner/workload.ts';
   import { enhanceWithFocus } from '#lib/ui/forms.ts';
   import { openInModal } from '#lib/ui/modal.ts';
   import SessionPage from './sessions/[id]/+page.svelte';

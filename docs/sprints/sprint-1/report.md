@@ -261,7 +261,7 @@ submission; AI assistance is disclosed according to the course rules.
 
 ## 9. Next Sprint direction
 
-The forecast for Sprint 2 is [release plan v0.2.2](../../plans/02_Weekwise_v0.2.2_Academic_Planning.md):
+The forecast for Sprint 2 is [release plan v0.2.2](../../product/release-plans/v0.2.2-academic-planning.md):
 turn assignments into tasks, plan the week and see overload (US-06 – US-12, 24 SP, of which 18 SP are
 P0). This is a forecast, not a commitment: the selection is decided at Sprint 2 Planning against the
 team's recorded availability. The quality candidates #39 – #42 (7 SP) stay optional until they are

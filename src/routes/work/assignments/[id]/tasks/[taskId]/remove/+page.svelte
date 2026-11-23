@@ -1,8 +1,8 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
-  import Breadcrumbs from '#lib/ui/components/Breadcrumbs.svelte';
-  import PageHeader from '#lib/ui/components/PageHeader.svelte';
-  import { formatEffort } from '#lib/domain/effort.ts';
+  import Breadcrumbs from '#lib/ui/components/layout/Breadcrumbs.svelte';
+  import PageHeader from '#lib/ui/components/layout/PageHeader.svelte';
+  import { formatEffort } from '#lib/domain/shared/effort.ts';
   import type { PageProps } from './$types';
 
   let { data }: PageProps = $props();

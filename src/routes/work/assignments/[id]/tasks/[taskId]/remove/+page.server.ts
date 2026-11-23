@@ -1,8 +1,8 @@
 import { error, redirect } from '@sveltejs/kit';
-import { getAssignment } from '#lib/server/assignments.ts';
-import { getDatabase } from '#lib/server/database.ts';
-import { idParam } from '#lib/server/params.ts';
-import { getTask, removeTask } from '#lib/server/tasks.ts';
+import { getAssignment } from '#lib/server/work/assignments.ts';
+import { getDatabase } from '#lib/server/shared/database.ts';
+import { idParam } from '#lib/server/shared/params.ts';
+import { getTask, removeTask } from '#lib/server/work/tasks.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 function load_(params: { id: string; taskId: string }) {

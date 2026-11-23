@@ -12,7 +12,7 @@ manageable work.**
 [![E2E](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/e2e.yml/badge.svg)](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/e2e.yml)
 [![Repository checks](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/repository-checks.yml/badge.svg)](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/repository-checks.yml)
 
-[Getting started](#getting-started) · [Features](#features) · [Roadmap](docs/plans/roadmap.md) ·
+[Getting started](#getting-started) · [Features](#features) · [Roadmap](docs/product/roadmap.md) ·
 [Task board](https://github.com/users/SebastianoDruda/projects/4) · [Contributing](.github/CONTRIBUTING.md)
 
 </div>
@@ -263,20 +263,22 @@ do not exist.
 
 ```text
 src/
-├── routes/                 Pages and form actions: Overview, My Work, assignments, Planner
+├── routes/                 Pages and form actions: Overview, work/, planner/, backup/
 ├── lib/
-│   ├── domain/             Pure rules and types: validation, dates, deadlines, tasks, weeks,
-│   │                       availability, planning, workload, priorities, backup format
-│   ├── server/             SQLite access, migrations, sample data, backup (never sent to the browser)
-│   └── ui/                 Components, design tokens, assets, navigation, form enhancement
+│   ├── domain/             Pure rules and types, grouped as shared/, work/, planner/, backup/
+│   ├── server/             SQLite access and use cases, same groups (never sent to the browser)
+│   └── ui/                 Components (forms/, layout/, status/), design tokens, assets, helpers
 ├── app.css                 Global styles built on the design tokens
 └── hooks.server.ts         Prepares the database before the first request
-tests/e2e/                  Browser journeys and accessibility scans (Playwright)
-scripts/                    Production and test server start scripts
-docs/                       Product, process, Sprint records, architecture, design, plans, releases
+tests/e2e/                  Browser journeys, accessibility scans and the test server (Playwright)
+scripts/                    Production server start
+docs/                       Product, way of working, Sprint records, architecture, design, releases
 .github/                    CI workflows, issue forms, pull request template, contributing guide
 ```
 
+Each layer uses the same section names as the app (My Work, Planner, Backup), so the code for one part
+of the app sits in the same place at every level
+([ADR 0005](docs/architecture/adr/0005-feature-folders-inside-layers.md)).
 Unit tests sit next to the code they test (`*.test.ts`), SQLite integration tests next to the storage
 code (`*.integration.test.ts`). The [architecture notes](docs/architecture/README.md#repository-map)
 contain the complete map and the placement rules; the [documentation index](docs/README.md) explains the
@@ -318,8 +320,8 @@ Deviations from the design system are recorded there.
 | `v1.0.0` Weekwise MVP | Sprint 3 (dates provisional) | Study invitations, saved opportunities, explained suggestions (US-13 – US-17, 16 SP forecast; US-18 – US-20 optional) | Forecast |
 
 Only the current Sprint is agreed at its Planning; later Sprints are forecasts and change with what the
-team learns. The [roadmap timeline](docs/plans/roadmap.md) shows the dates, and the detailed scope of
-each release is in its [release plan](docs/plans/).
+team learns. The [roadmap timeline](docs/product/roadmap.md) shows the dates, and the detailed scope of
+each release is in its [release plan](docs/product/release-plans/).
 
 ## How the team works
 
@@ -352,7 +354,7 @@ students in [`docs/agile/reviews-and-retrospectives.md`](docs/agile/reviews-and-
   [decision records](docs/architecture/adr/README.md) ·
   [best-practices review](docs/architecture/best-practices-review.md) ·
   [design notes](docs/design/README.md)
-- **Plans and releases:** [roadmap](docs/plans/roadmap.md) · [release plans](docs/plans/) ·
+- **Plans and releases:** [roadmap](docs/product/roadmap.md) · [release plans](docs/product/release-plans/) ·
   [release notes](docs/releases/) · [changelog](CHANGELOG.md)
 - **Course deliveries:** [original PDFs](docs/deliveries/README.md)
 

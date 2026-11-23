@@ -65,7 +65,7 @@ export default defineConfig({
     }
   ],
   webServer: Object.values(servers).map(({ port, database }) => ({
-    command: 'node scripts/e2e-server.js',
+    command: 'node tests/e2e/support/server.js',
     cwd: root,
     url: baseURL(port),
     // Always start fresh servers so every run begins with empty databases.

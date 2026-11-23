@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { ComponentProps } from 'svelte';
   import { page } from '$app/state';
-  import RouteModal from '#lib/ui/components/RouteModal.svelte';
+  import RouteModal from '#lib/ui/components/layout/RouteModal.svelte';
   import { openInModal } from '#lib/ui/modal.ts';
   import EditAssignmentPage from './edit/+page.svelte';
   import RemoveTaskPage from './tasks/[taskId]/remove/+page.svelte';
@@ -9,17 +9,17 @@
   import { enhance } from '$app/forms';
   import { resolve } from '$app/paths';
   import type { SubmitFunction } from '$app/forms';
-  import Breadcrumbs from '#lib/ui/components/Breadcrumbs.svelte';
-  import DeadlineStatus from '#lib/ui/components/DeadlineStatus.svelte';
-  import Notice from '#lib/ui/components/Notice.svelte';
-  import PageHeader from '#lib/ui/components/PageHeader.svelte';
-  import SampleBadge from '#lib/ui/components/SampleBadge.svelte';
-  import TextField from '#lib/ui/components/TextField.svelte';
-  import { formatDate } from '#lib/domain/dates.ts';
-  import { formatDayShort } from '#lib/domain/weeks.ts';
-  import { effortToInput, formatEffort } from '#lib/domain/effort.ts';
-  import { formatProgress, taskProgress } from '#lib/domain/progress.ts';
-  import { MAX_TASKS_PER_ASSIGNMENT, TASK_TITLE_MAX_LENGTH } from '#lib/domain/tasks.ts';
+  import Breadcrumbs from '#lib/ui/components/layout/Breadcrumbs.svelte';
+  import DeadlineStatus from '#lib/ui/components/status/DeadlineStatus.svelte';
+  import Notice from '#lib/ui/components/status/Notice.svelte';
+  import PageHeader from '#lib/ui/components/layout/PageHeader.svelte';
+  import SampleBadge from '#lib/ui/components/status/SampleBadge.svelte';
+  import TextField from '#lib/ui/components/forms/TextField.svelte';
+  import { formatDate } from '#lib/domain/shared/dates.ts';
+  import { formatDayShort } from '#lib/domain/shared/weeks.ts';
+  import { effortToInput, formatEffort } from '#lib/domain/shared/effort.ts';
+  import { formatProgress, taskProgress } from '#lib/domain/work/progress.ts';
+  import { MAX_TASKS_PER_ASSIGNMENT, TASK_TITLE_MAX_LENGTH } from '#lib/domain/work/tasks.ts';
   import { enhanceWithFocus } from '#lib/ui/forms.ts';
   import type { PageProps } from './$types';
 

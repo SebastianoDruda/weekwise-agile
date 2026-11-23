@@ -60,7 +60,7 @@ merged; an approval after the merge is an exception and is recorded above.
 
 ## Release-level additions
 
-Each release plan in [docs/plans/](../plans/) adds release-specific gates (for example a complete
+Each release plan in [docs/product/release-plans/](../product/release-plans/) adds release-specific gates (for example a complete
 end-to-end demo journey). A release is tagged only after the Sprint Review accepts the increment, see
 [release process](release-process.md).
 
