@@ -7,7 +7,29 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 
 ## [Unreleased]
 
-Nothing yet. Sprint 2 is planned as **v0.2.2 — Academic Planning**.
+Sprint 2 — planned as **v0.2.2 — Academic Planning**; in review, not released. Draft notes:
+[docs/releases/v0.2.2.md](docs/releases/v0.2.2.md).
+
+### Added
+
+- Tasks for each assignment: add, change, reorder with keyboard-friendly buttons, remove after a
+  confirmation (US-06).
+- Mark tasks as done or reopen them; progress and estimated remaining effort per assignment, also in
+  My Work (US-07).
+- Planner with week navigation and available study time per day; *not set* and *0* kept apart (US-08).
+- Plan tasks on days for a number of hours; move, resize or remove planned sessions; at most 24 planned
+  hours per day (US-09).
+- Overload warnings per day with exact quantities and a week summary (US-10).
+- *Next tasks* on the Overview, ranked by visible rules (US-11).
+- Backup download and restore with full validation and confirmation (US-12).
+- ADR 0003 (weekly planning model) and ADR 0004 (backup format).
+
+### Changed
+
+- Database schema version 7 (migrations 4 – 7); `v0.1.0` cannot open a database upgraded by this
+  version.
+- Sample data includes tasks; the sample removal page counts them.
+- The local server accepts request bodies up to 10 MB (backup upload).
 
 ## [0.1.0] — 2026-11-15 — Sprint 1: Usable Foundation
 

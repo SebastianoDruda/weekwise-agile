@@ -25,10 +25,12 @@ next. It is developed by a five-person team in three Scrum Sprints for the cours
 Processes* (MSc in Software Engineering, Free University of Bozen-Bolzano, 2026/2027).
 
 > [!NOTE]
-> **Current state — Sprint 1 of 3.** Release [`v0.1.0` *Usable Foundation*](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0)
+> **Current state — Sprint 2 of 3.** Release [`v0.1.0` *Usable Foundation*](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0)
 > (15 November 2026) contains navigation, local storage, courses, assignments and the deadline
-> overview. Task breakdown and weekly planning follow in Sprint 2, collaboration features and
-> explained suggestions in Sprint 3. This README describes only what works today; planned features are
+> overview. The Sprint 2 increment — tasks and progress, weekly planning with overload warnings,
+> priorities and backup — is implemented and **in review** for `v0.2.2` *Academic Planning*; it is
+> released only after review and the Sprint 2 Review. Collaboration features and explained suggestions
+> follow in Sprint 3. This README describes what works on the branch you run; planned features are
 > marked as such.
 
 ## Contents
@@ -96,6 +98,36 @@ top of the form and next to the field concerned, without losing what was typed. 
 date order. Each item states its status in words — “Due today”, “Due tomorrow”, “2 days overdue” — and
 opens its details. *(US-05)*
 
+### New in the Sprint 2 increment (`v0.2.2`, in review)
+
+**Tasks.** On an assignment's page, the work can be broken down into tasks with an optional effort
+estimate. Tasks can be changed, moved up and down with buttons that keep keyboard focus, and removed
+after a confirmation. *(US-06)*
+
+**Progress.** Each task can be marked as done and reopened. The assignment shows “1 of 3 tasks done”,
+a progress bar and the estimated remaining effort; My Work shows the progress of every assignment.
+*(US-07)*
+
+**Available study time.** The Planner shows one week at a time. For each day the student enters the
+hours they can study; an empty day means *not set*, `0` means *no study time*, and the two are never
+confused. Negative values and more than 24 hours are rejected. *(US-08)*
+
+**Weekly plan.** Open tasks are planned on a day for a number of hours, on one or several days. Each
+planned session can be moved, resized or removed without touching the task; a day never holds more than
+24 planned hours. *(US-09)*
+
+**Overload warnings.** Every day compares its planned work with its available time and says so in
+words and numbers — for example “8 h over: 20 h planned, 12 h available.” The week summary names the
+overloaded days. Warnings never block or change the plan. *(US-10)*
+
+**Next tasks.** The Overview ranks unfinished tasks by visible rules: overdue assignments first, then
+the earliest due date, then the order of tasks within an assignment. Each task says why it is in its
+place. *(US-11)*
+
+**Backup and restore.** *Backup and restore* (in the sidebar) downloads all data as one JSON file.
+Restoring checks the whole file first, shows what it contains and what will be replaced, and replaces
+the data in one step only after confirmation; invalid files never change anything. *(US-12)*
+
 <p align="center">
   <img src="docs/images/overview-mobile.png" alt="The Overview on a phone, with the deadlines stacked in a single column." width="260">
   &nbsp;&nbsp;
@@ -104,11 +136,12 @@ opens its details. *(US-05)*
 
 ### Known limitations
 
-- Assignments cannot be marked as finished or deleted yet, so overdue items stay listed until their due
-  date is changed. Task breakdown and progress arrive with US-06 and US-07 in Sprint 2.
-- The Planner section is a placeholder; weekly availability, planning and overload warnings are
-  Sprint 2 work (US-08 – US-10).
-- There is no backup and restore yet (US-12, Sprint 2).
+- Assignments themselves cannot be marked as finished or deleted; their tasks can. Overdue assignments
+  stay listed until their due date is changed.
+- Available time is entered week by week; there is no recurring weekly template yet.
+- Planned sessions have a day and a duration, not a clock time.
+- Restoring a backup replaces all data; merging two sets of data is not supported.
+- The screenshots above show the `v0.1.0` interface.
 
 ## Getting started
 
@@ -144,10 +177,14 @@ For development with live reload, use `npm run dev` instead and open <http://loc
 1. Open **My Work** and choose **Load sample data** to explore with fictional records, or add your first
    course with **Add course**.
 2. Choose **Add assignment**, enter a title, pick the course and set the due date.
-3. Go back to the **Overview** to see the assignment among your upcoming or overdue deadlines.
+3. On the assignment's page, add a few **tasks**.
+4. In the **Planner**, enter your available hours for the week, then plan tasks on its days and watch
+   for overload warnings.
+5. Go back to the **Overview** to see your next tasks and your upcoming or overdue deadlines.
+6. Save a backup now and then under **Backup and restore**.
 
-A guided ten-minute walkthrough, used for the Sprint Review, is available in the
-[Sprint 1 demo script](docs/sprints/sprint-1/demo-script.md).
+Guided walkthroughs for the Sprint Reviews: [Sprint 1 demo script](docs/sprints/sprint-1/demo-script.md)
+· [Sprint 2 demo script](docs/sprints/sprint-2/demo-script.md).
 
 ## Configuration and data
 
@@ -166,7 +203,13 @@ Example: `PORT=4000 npm start`.
 first launch in the folder from which the app is started. The `data/` folder is excluded from Git, so
 personal information is never committed. Schema changes are applied automatically as versioned,
 transactional migrations; a database created by a newer version of Weekwise is refused rather than
-modified.
+modified. The Sprint 2 increment upgrades the database to schema version 7, after which `v0.1.0`
+refuses to open it — try new branches with a separate `WEEKWISE_DB_PATH` (see below) if you want to go
+back to `v0.1.0` with your data.
+
+**Backups.** *Backup and restore* downloads a JSON file with every record
+([format: ADR 0004](docs/architecture/adr/0004-backup-format.md)). Keep backups outside the project
+folder; uploads larger than 5 MB are refused.
 
 **Starting over.** Stop the app and delete `data/weekwise.db` together with the `-wal` and `-shm` files
 next to it; this removes all your records. Sample data alone can be removed from within the app (My
@@ -196,10 +239,12 @@ pages; the framework's cross-site request forgery protection stays enabled.
 ### Testing strategy
 
 The tests follow the layers of the application. **Unit tests** cover the pure domain rules — validation,
-calendar dates, effort, deadline status and ordering — including leap years, year ends and daylight-
+calendar dates, effort, deadline status and ordering, weeks, availability, planning limits, overload,
+priorities and backup validation — including leap years, year ends and daylight-
 saving changes. **Integration tests** run every storage operation against real SQLite files and check
 constraints, transactions, restarts and the upgrade of older databases. **End-to-end tests** drive the
-production build in Chromium on a desktop and a phone viewport, starting from empty databases, and
+production build in Chromium on a desktop and a phone viewport, starting from empty databases (restore
+tests have a server of their own, because restoring replaces all data), and
 cover each story's acceptance criteria, keyboard use, the navigation drawer, the behaviour without
 JavaScript and the absence of horizontal scrolling at 320 px. Every page is also scanned with
 [axe](https://github.com/dequelabs/axe-core) against the WCAG 2.2 A/AA rules. Automated checks find only
@@ -220,8 +265,9 @@ do not exist.
 src/
 ├── routes/                 Pages and form actions: Overview, My Work, assignments, Planner
 ├── lib/
-│   ├── domain/             Pure rules and types: validation, dates, effort, deadlines
-│   ├── server/             SQLite access, migrations, sample data (never sent to the browser)
+│   ├── domain/             Pure rules and types: validation, dates, deadlines, tasks, weeks,
+│   │                       availability, planning, workload, priorities, backup format
+│   ├── server/             SQLite access, migrations, sample data, backup (never sent to the browser)
 │   └── ui/                 Components, design tokens, assets, navigation, form enhancement
 ├── app.css                 Global styles built on the design tokens
 └── hooks.server.ts         Prepares the database before the first request
@@ -251,7 +297,9 @@ lives in `src/lib/ui`. Pages in `src/routes` call
 the server through form actions that work without client-side JavaScript and redirect after every
 change, so refreshing a page never repeats it. The database itself enforces the most important rules a
 second time: required fields, real calendar dates, effort in whole minutes, unique active course names
-and the link between assignments and courses. Details are in the
+and the links between courses, assignments, tasks and planned sessions. The weekly planning model and
+the backup format are recorded in [ADR 0003](docs/architecture/adr/0003-weekly-planning-model.md) and
+[ADR 0004](docs/architecture/adr/0004-backup-format.md). Details are in the
 [architecture notes](docs/architecture/README.md), and the
 [best-practices review](docs/architecture/best-practices-review.md) checks the implementation against
 100 HCI and architecture practices.
@@ -266,7 +314,7 @@ Deviations from the design system are recorded there.
 | Release | Sprint | Focus | Status |
 |---|---|---|---|
 | [`v0.1.0` Usable Foundation](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0) | Sprint 1, 11–25 Nov 2026 | Navigation, storage, courses, assignments, deadlines (US-01 – US-05, 16 SP) | Released 15 Nov 2026; Sprint 1 closed 23 Nov 2026 |
-| `v0.2.2` Academic Planning | Sprint 2 (dates provisional) | Task breakdown and progress, weekly availability and planning, overload warnings, priorities, backup (US-06 – US-12, 24 SP forecast) | Forecast |
+| `v0.2.2` Academic Planning | Sprint 2, 26 Nov – 9 Dec 2026 (provisional) | Task breakdown and progress, weekly availability and planning, overload warnings, priorities, backup (US-06 – US-12, 24 SP) | Implemented; pull requests #58 – #64 in review |
 | `v1.0.0` Weekwise MVP | Sprint 3 (dates provisional) | Study invitations, saved opportunities, explained suggestions (US-13 – US-17, 16 SP forecast; US-18 – US-20 optional) | Forecast |
 
 Only the current Sprint is agreed at its Planning; later Sprints are forecasts and change with what the
