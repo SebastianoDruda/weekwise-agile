@@ -92,3 +92,47 @@ test.describe('US-06 Break down an assignment', () => {
     await expect(taskTitles(page)).toHaveText(['Keep me']);
   });
 });
+
+test.describe('US-07 See task progress', () => {
+  test('tasks can be completed and reopened; progress updates and persists', async ({
+    page
+  }, testInfo) => {
+    const course = uniqueName('Statistics', testInfo);
+    const title = uniqueName('Exercise sheet', testInfo);
+    await addCourse(page, course);
+    const url = await addAssignment(page, { title, course, dueDate: isoDateFromToday(5) });
+    await addTask(page, 'Exercise 1', '1');
+    await addTask(page, 'Exercise 2');
+
+    const progress = page.getByTestId('task-progress');
+    await expect(progress).toContainText('0 of 2 tasks done');
+    await expect(progress).toContainText('1 h estimated remaining, plus 1 task not estimated');
+
+    const done = page.getByRole('button', { name: 'Done: Exercise 1' });
+    await expect(done).toHaveAttribute('aria-pressed', 'false');
+    await done.focus();
+    await page.keyboard.press('Enter');
+    await expect(done).toHaveAttribute('aria-pressed', 'true');
+    await expect(done).toBeFocused();
+    await expect(page.getByRole('status')).toContainText('Done: “Exercise 1”. 1 of 2 tasks done.');
+    await expect(progress).toContainText('1 of 2 tasks done');
+    await expect(
+      page.getByRole('list', { name: 'Tasks' }).getByText('Done', { exact: true })
+    ).toHaveCount(1);
+    await expectNoAccessibilityViolations(page);
+
+    await page.reload();
+    await expect(progress).toContainText('1 of 2 tasks done');
+
+    await page.goto('/work');
+    const row = page.getByRole('listitem').filter({ hasText: title });
+    await expect(row).toContainText('1 of 2 tasks done');
+
+    await page.goto(url);
+    await page.getByRole('button', { name: 'Done: Exercise 2' }).click();
+    await expect(progress).toContainText('All 2 tasks done');
+    await page.getByRole('button', { name: 'Done: Exercise 1' }).click();
+    await expect(page.getByRole('status')).toContainText('Reopened: “Exercise 1”.');
+    await expect(progress).toContainText('1 of 2 tasks done');
+  });
+});

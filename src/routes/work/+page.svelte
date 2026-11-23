@@ -9,6 +9,7 @@
   import { COURSE_NAME_MAX_LENGTH } from '#lib/domain/courses.ts';
   import { formatDate } from '#lib/domain/dates.ts';
   import { formatEffort } from '#lib/domain/effort.ts';
+  import { formatProgress } from '#lib/domain/progress.ts';
   import { enhanceWithFocus } from '#lib/ui/forms.ts';
   import type { PageProps } from './$types';
 
@@ -95,6 +96,10 @@
             <div>
               <dt>Effort</dt>
               <dd>{formatEffort(assignment.effortMinutes)}</dd>
+            </div>
+            <div>
+              <dt>Tasks</dt>
+              <dd>{formatProgress(data.taskCounts[assignment.id] ?? { total: 0, done: 0 })}</dd>
             </div>
           </dl>
         </li>

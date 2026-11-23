@@ -33,5 +33,7 @@ export interface Task {
   /** 1-based place within the assignment's task list (after ordering, not the stored value). */
   position: number;
   effortMinutes: EffortMinutes;
+  /** ISO timestamp when the task was marked as done, or null while it is open. */
+  completedAt: string | null;
   isSample: boolean;
 }
