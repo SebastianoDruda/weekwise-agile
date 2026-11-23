@@ -6,6 +6,10 @@
   import SampleBadge from '#lib/ui/components/SampleBadge.svelte';
   import { formatDate } from '#lib/domain/dates.ts';
   import { formatEffort } from '#lib/domain/effort.ts';
+  import { PRIORITY_RULES } from '#lib/domain/priorities.ts';
+
+  /** The Overview shows the first few; the full order is the same everywhere. */
+  const NEXT_TASKS_SHOWN = 5;
   import type { PageProps } from './$types';
 
   let { data }: PageProps = $props();
@@ -25,6 +29,7 @@
     }
   ]);
   const total = $derived(data.overdue.length + data.upcoming.length);
+  const shownTasks = $derived(data.nextTasks.slice(0, NEXT_TASKS_SHOWN));
 </script>
 
 <svelte:head>
@@ -69,6 +74,48 @@
       >
     </p>
   {/if}
+
+  <section aria-labelledby="next-heading" class="next">
+    <h2 id="next-heading">
+      Next tasks {#if data.nextTasks.length > 0}<span class="count">({data.nextTasks.length})</span
+        >{/if}
+    </h2>
+    {#if data.nextTasks.length === 0}
+      <p class="section-hint">
+        No open tasks. Break an assignment into tasks on its page to see here what to do next.
+      </p>
+    {:else}
+      <details class="rules">
+        <summary>How this order is made</summary>
+        <ol>
+          {#each PRIORITY_RULES as rule (rule)}<li>{rule}</li>{/each}
+        </ol>
+        <p>Weekwise never changes or completes a task on its own.</p>
+      </details>
+      <ol class="next-list card" aria-labelledby="next-heading">
+        {#each shownTasks as task (task.taskId)}
+          <li class="next-task" class:next-task--overdue={task.overdue}>
+            <span class="next-task__rank" aria-hidden="true">{task.rank}</span>
+            <div class="next-task__main">
+              <a
+                class="next-task__title"
+                href={resolve('/work/assignments/[id]', { id: String(task.assignmentId) })}
+              >
+                {task.title}
+              </a>
+              <p class="next-task__meta">{task.assignmentTitle} — {task.reason}</p>
+            </div>
+          </li>
+        {/each}
+      </ol>
+      {#if data.nextTasks.length > shownTasks.length}
+        <p class="section-hint">
+          And {data.nextTasks.length - shownTasks.length} more open
+          {data.nextTasks.length - shownTasks.length === 1 ? 'task' : 'tasks'} in the same order.
+        </p>
+      {/if}
+    {/if}
+  </section>
 
   {#each groups as group (group.id)}
     {#if group.items.length > 0}
@@ -129,6 +176,91 @@
     margin: 0 0 0.75rem;
     color: var(--ww-text-muted);
     max-width: 60ch;
+  }
+
+  .next {
+    margin-bottom: 2.5rem;
+  }
+
+  .rules {
+    margin: 0 0 0.75rem;
+    color: var(--ww-text-muted);
+    font-size: 0.9375rem;
+  }
+
+  .rules summary {
+    display: inline-block;
+    min-height: 24px;
+    padding: 2px 0;
+    color: var(--ww-brand-hover);
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .rules ol {
+    margin: 0.5rem 0;
+  }
+
+  .rules p {
+    margin: 0;
+  }
+
+  .next-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .next-task {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .next-task + .next-task {
+    border-top: 1px solid var(--ww-border);
+  }
+
+  .next-task--overdue {
+    box-shadow: inset 4px 0 0 var(--ww-warning);
+  }
+
+  .next-task__rank {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    background: var(--ww-surface-muted);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .next-task__main {
+    min-width: 0;
+  }
+
+  .next-task__title {
+    color: var(--ww-text);
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .next-task__title:hover {
+    color: var(--ww-brand-hover);
+    text-decoration: underline;
+  }
+
+  .next-task__meta {
+    margin: 0.125rem 0 0;
+    color: var(--ww-text-muted);
+    font-size: 0.9375rem;
+    overflow-wrap: anywhere;
   }
 
   .sample-note {

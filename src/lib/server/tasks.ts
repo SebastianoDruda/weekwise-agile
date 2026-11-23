@@ -6,6 +6,7 @@ import {
   type TaskFormValues,
   type TaskInput
 } from '../domain/tasks.ts';
+import type { OpenTask } from '../domain/priorities.ts';
 import type { Task } from '../domain/types.ts';
 import { transaction, type Database } from './database.ts';
 
@@ -191,4 +192,20 @@ export function taskCountsByAssignment(db: Database): Map<number, { total: numbe
     )
     .all() as { assignment_id: number; total: number; done: number }[];
   return new Map(rows.map((row) => [row.assignment_id, { total: row.total, done: row.done }]));
+}
+
+/** Unfinished tasks of assignments whose course is active, with their assignment details. */
+export function listOpenTasks(db: Database): OpenTask[] {
+  const rows = db
+    .prepare(
+      `SELECT t.id AS taskId, t.title, a.id AS assignmentId, a.title AS assignmentTitle,
+              a.due_date AS dueDate,
+              (SELECT COUNT(*) FROM tasks o WHERE o.assignment_id = t.assignment_id
+                 AND (o.position < t.position OR (o.position = t.position AND o.id <= t.id))) AS position
+       FROM tasks t JOIN assignments a ON a.id = t.assignment_id
+       JOIN courses c ON c.id = a.course_id
+       WHERE t.completed_at IS NULL AND c.archived_at IS NULL`
+    )
+    .all() as unknown as OpenTask[];
+  return rows.map((row) => ({ ...row }));
 }
