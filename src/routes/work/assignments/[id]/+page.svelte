@@ -11,6 +11,7 @@
   import TextField from '#lib/ui/components/TextField.svelte';
   import { formatDate } from '#lib/domain/dates.ts';
   import { effortToInput, formatEffort } from '#lib/domain/effort.ts';
+  import { formatProgress, taskProgress } from '#lib/domain/progress.ts';
   import { MAX_TASKS_PER_ASSIGNMENT, TASK_TITLE_MAX_LENGTH } from '#lib/domain/tasks.ts';
   import { enhanceWithFocus } from '#lib/ui/forms.ts';
   import type { PageProps } from './$types';
@@ -18,6 +19,7 @@
   let { data, form }: PageProps = $props();
   const assignment = $derived(data.assignment);
   const tasks = $derived(data.tasks);
+  const progress = $derived(taskProgress(tasks));
 
   const addFailed = $derived(form?.action === 'add');
   /** A message that does not belong to one field (e.g. a task removed in another tab). */
@@ -49,6 +51,16 @@
       const buttons = document.querySelectorAll<HTMLButtonElement>(`[data-move-task="${taskId}"]`);
       const enabled = [...buttons].filter((button) => !button.disabled);
       (enabled.find((b) => b.dataset.direction === direction) ?? enabled[0])?.focus();
+    };
+  };
+
+  /** Marking a task done changes its button label; keep focus on that button. */
+  const enhanceToggle: SubmitFunction = ({ formData }) => {
+    const taskId = String(formData.get('taskId'));
+    return async ({ update }) => {
+      await update({ reset: false });
+      await tick();
+      document.querySelector<HTMLButtonElement>(`[data-toggle-task="${taskId}"]`)?.focus();
     };
   };
 </script>
@@ -115,13 +127,44 @@
   {#if tasks.length === 0}
     <p class="empty">No tasks yet. Add the first step below.</p>
   {:else}
+    <div class="progress" data-testid="task-progress">
+      <p class="progress__text">
+        <strong>{formatProgress(progress)}</strong>
+        {#if progress.done < progress.total}
+          <span class="muted">
+            · {formatEffort(progress.remainingMinutes)} estimated remaining{#if progress.openWithoutEstimate > 0}
+              , plus {progress.openWithoutEstimate}
+              {progress.openWithoutEstimate === 1 ? 'task' : 'tasks'} not estimated{/if}
+          </span>
+        {/if}
+      </p>
+      <progress max={progress.total} value={progress.done} aria-label="Tasks done">
+        {progress.percent} %
+      </progress>
+    </div>
     <ol class="task-list card" aria-labelledby="tasks-heading">
       {#each tasks as task (task.id)}
         {@const editFailed = form?.action === 'update' && form?.taskId === task.id}
-        <li class="task">
+        {@const isDone = task.completedAt !== null}
+        <li class="task" class:task--done={isDone}>
           <div class="task__main">
+            <form method="POST" action="?/toggleTask" use:enhance={enhanceToggle}>
+              <input type="hidden" name="taskId" value={task.id} />
+              <input type="hidden" name="done" value={String(!isDone)} />
+              <button
+                type="submit"
+                class="check"
+                class:check--done={isDone}
+                data-toggle-task={task.id}
+                aria-pressed={isDone}
+              >
+                <span class="check__box" aria-hidden="true">{isDone ? '✓' : ''}</span>
+                <span class="visually-hidden">Done: {task.title}</span>
+              </button>
+            </form>
             <span class="task__number" aria-hidden="true">{task.position}.</span>
             <span class="task__title">{task.title}</span>
+            {#if isDone}<span class="done-label">Done</span>{/if}
             {#if task.isSample}<SampleBadge />{/if}
             <span class="task__effort">{formatEffort(task.effortMinutes)}</span>
           </div>
@@ -326,6 +369,71 @@
     min-width: 0;
     flex: 1 1 14rem;
     padding-top: 0.5rem;
+  }
+
+  .progress {
+    margin: 0 0 1rem;
+  }
+
+  .progress__text {
+    margin: 0 0 0.5rem;
+  }
+
+  progress {
+    width: 100%;
+    max-width: 24rem;
+    height: 0.5rem;
+    accent-color: var(--ww-success);
+  }
+
+  .check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: -0.625rem 0 -0.625rem -0.625rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .check__box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    border: 2px solid var(--ww-border-strong);
+    border-radius: 0.375rem;
+    background: var(--ww-surface);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.875rem;
+  }
+
+  .check:hover .check__box {
+    border-color: var(--ww-text-muted);
+  }
+
+  .check--done .check__box {
+    border-color: var(--ww-success);
+    background: var(--ww-success);
+  }
+
+  .task--done .task__title {
+    text-decoration: line-through;
+    color: var(--ww-text-muted);
+  }
+
+  .done-label {
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    background: var(--ww-success-tint);
+    color: var(--ww-text);
+    font-size: 0.8125rem;
+    font-weight: 600;
   }
 
   .task__number {

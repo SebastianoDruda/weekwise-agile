@@ -10,6 +10,7 @@ import {
   type CourseChange
 } from '#lib/server/courses.ts';
 import { dataSummary, loadSampleData } from '#lib/server/sample-data.ts';
+import { taskCountsByAssignment } from '#lib/server/tasks.ts';
 import { noticeFrom, type NoticeKey } from '#lib/ui/notices.ts';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -21,6 +22,10 @@ export const load: PageServerLoad = ({ url }) => {
     archivedCourses: courses.filter((course) => course.archivedAt !== null),
     assignments: listAssignments(db),
     assignmentCounts: Object.fromEntries(countAssignmentsByCourse(db)) as Record<number, number>,
+    taskCounts: Object.fromEntries(taskCountsByAssignment(db)) as Record<
+      number,
+      { total: number; done: number }
+    >,
     summary: dataSummary(db),
     notice: noticeFrom(url)
   };
