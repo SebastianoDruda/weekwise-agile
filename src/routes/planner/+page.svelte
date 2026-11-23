@@ -105,11 +105,22 @@
     }
   }
 
-  /** Width of the planned bar, relative to the available time (or full if none is set). */
-  function fill(planned: number, available: number | null): number {
-    if (planned === 0) return 0;
-    if (available === null || available === 0) return 100;
-    return Math.min(100, Math.round((planned / available) * 100));
+  /**
+   * One hour scale for the whole week, so the days can be compared: the longest day (planned or
+   * available), at least 4 hours, rounded up to the tick step.
+   */
+  const scale = $derived.by(() => {
+    const longest = Math.max(240, ...days.map((day) => Math.max(day.planned, day.available ?? 0)));
+    const step = longest <= 8 * 60 ? 60 : longest <= 16 * 60 ? 120 : 240;
+    return { minutes: Math.ceil(longest / step) * step, step };
+  });
+  const ticks = $derived(
+    Array.from({ length: scale.minutes / scale.step + 1 }, (_, index) => (index * scale.step) / 60)
+  );
+
+  /** Position or width on the week's hour scale, in percent. */
+  function percent(minutes: number): number {
+    return Math.min(100, (minutes / scale.minutes) * 100);
   }
 
   /** Closes a popup: back to the plain week, with focus on the day that was open. */
@@ -197,8 +208,18 @@
   </div>
 {/if}
 
-<div class="calendar-wrap">
-  <ol class="calendar" aria-label="Days of the week">
+<section class="timeline" aria-labelledby="timeline-heading">
+  <h3 id="timeline-heading" class="visually-hidden">Days of the week</h3>
+  <div class="timeline__scale" aria-hidden="true">
+    <span></span>
+    <span class="ticks">
+      {#each ticks as tick (tick)}
+        <span class="tick" style:left={`${percent(tick * 60)}%`}>{tick} h</span>
+      {/each}
+    </span>
+    <span></span>
+  </div>
+  <ol class="days" aria-label="Days of the week">
     {#each days as day (day.date)}
       <li
         class="day"
@@ -212,47 +233,64 @@
           data-sveltekit-reset="false"
           data-sveltekit-replacestate
         >
-          <h3 class="day__title">
+          <span class="day__name">
             <span class="day__weekday">{weekday(day.date)}</span>
-            <span class="day__date">{dayAndMonth(day.date)}</span>
-          </h3>
-          {#if day.date === data.today}<span class="chip chip--brand day__today">Today</span>{/if}
-          <span class="day__line">{availableText(day.available)}</span>
-          {#if day.planned > 0}
-            <span class="day__line day__line--strong">{formatEffort(day.planned)} planned</span>
-            <span
-              class="bar"
-              class:bar--over={day.load.status === 'over'}
-              class:bar--unknown={day.load.status === 'no-availability'}
-              aria-hidden="true"
+            <span class="day__date"
+              >{dayAndMonth(day.date)}{#if day.date === data.today}<span
+                  class="chip chip--brand day__today">Today</span
+                >{/if}</span
             >
-              <span style:width={`${fill(day.planned, day.available)}%`}></span>
-            </span>
-            <span class="status status--{day.load.status}" data-testid="day-status">
-              {#if day.load.status === 'over'}<span aria-hidden="true">⚠</span
-                >{:else if day.load.status === 'within'}<span aria-hidden="true">✓</span>{/if}
-              {shortStatus(day.load)}
-            </span>
-            <span class="day__tasks">
-              {#each day.sessions.slice(0, 4) as session (session.id)}
-                <span class="day__task" class:day__task--done={session.taskDone}
-                  ><span class="day__task-title">{session.taskTitle}</span><span
-                    class="day__task-time">{formatEffort(session.minutes)}</span
-                  ></span
-                >
-              {/each}
-              {#if day.sessions.length > 4}
-                <span class="day__more">+{day.sessions.length - 4} more</span>
-              {/if}
-            </span>
-          {:else}
-            <span class="day__line day__empty">Nothing planned</span>
-          {/if}
+          </span>
+
+          <span
+            class="track"
+            class:track--unset={day.available === null}
+            style:--ticks={scale.minutes / scale.step}
+          >
+            {#if day.available !== null && day.available > 0}
+              <span class="track__available" style:width={`${percent(day.available)}%`}></span>
+            {/if}
+            {#each day.sessions as session (session.id)}
+              <span
+                class="block"
+                class:block--done={session.taskDone}
+                style:width={`${percent(session.minutes)}%`}
+                ><span class="block__label">{session.taskTitle}</span></span
+              >
+            {/each}
+            {#if day.load.status === 'over'}
+              <span
+                class="track__over"
+                style:left={`${percent(day.available ?? 0)}%`}
+                style:width={`${percent(day.load.overBy)}%`}
+              ></span>
+            {/if}
+            {#if day.available !== null && day.available > 0}
+              <span class="track__limit" style:left={`${percent(day.available)}%`}></span>
+            {/if}
+            {#if day.planned === 0}
+              <span class="track__empty">Nothing planned</span>
+            {/if}
+          </span>
+
+          <span class="day__numbers">
+            {#if day.planned > 0}
+              <span class="day__planned">{formatEffort(day.planned)} planned</span>
+            {/if}
+            <span class="day__available">{availableText(day.available)}</span>
+            {#if day.planned > 0}
+              <span class="status status--{day.load.status}" data-testid="day-status">
+                {#if day.load.status === 'over'}<span aria-hidden="true">⚠</span
+                  >{:else if day.load.status === 'within'}<span aria-hidden="true">✓</span>{/if}
+                {shortStatus(day.load)}
+              </span>
+            {/if}
+          </span>
         </a>
       </li>
     {/each}
   </ol>
-</div>
+</section>
 
 {#if openDay}
   {@const dayName = formatDayLong(openDay.date)}
@@ -510,60 +548,57 @@
     margin-bottom: var(--ww-space-4);
   }
 
-  /* ---------- Calendar ---------- */
-  .calendar-wrap {
-    container-type: inline-size;
+  /* ---------- Week timeline: one row per day on a shared hour scale ---------- */
+  .timeline {
+    --day-col: 8.5rem;
+    --numbers-col: 8.5rem;
   }
 
-  .calendar {
+  .timeline__scale,
+  .day__link {
     display: grid;
-    gap: var(--ww-space-2);
+    grid-template-columns: var(--day-col) minmax(0, 1fr) var(--numbers-col);
+    align-items: center;
+    gap: var(--ww-space-4);
+  }
+
+  .timeline__scale {
+    padding: 0 var(--ww-space-4) var(--ww-space-1);
+  }
+
+  .ticks {
+    position: relative;
+    height: 1rem;
+  }
+
+  .tick {
+    position: absolute;
+    translate: -50% 0;
+    white-space: nowrap;
+    color: var(--ww-text-muted);
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tick:first-child {
+    translate: 0 0;
+  }
+
+  .tick:last-child {
+    translate: -100% 0;
+  }
+
+  .days {
+    display: grid;
+    gap: 0.375rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  /* Medium width: two days per row; Sunday takes the whole last row. */
-  @container (min-width: 34rem) {
-    .calendar {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .day:last-child {
-      grid-column: 1 / -1;
-    }
-  }
-
-  /*
-   * Wide: Monday–Thursday on the first row, Friday–Sunday on the second, both rows full width.
-   * The two rows share the free height of the screen, so each day has room for its tasks.
-   */
-  @container (min-width: 46rem) {
-    .calendar {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: var(--ww-space-3);
-    }
-
-    .day {
-      grid-column: span 3;
-    }
-
-    .day:nth-child(n + 5),
-    .day:last-child {
-      grid-column: span 4;
-    }
-
-    .day__link {
-      min-height: max(11rem, calc((100dvh - 24rem) / 2));
-    }
-  }
-
   .day__link {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    height: 100%;
-    padding: var(--ww-space-3);
+    min-height: 3.75rem;
+    padding: var(--ww-space-2) var(--ww-space-4);
     border: 1px solid var(--ww-border);
     border-radius: var(--ww-radius-lg);
     background: var(--ww-surface);
@@ -571,30 +606,26 @@
     text-decoration: none;
     transition:
       border-color 120ms ease,
-      box-shadow 120ms ease,
-      transform 120ms ease;
+      box-shadow 120ms ease;
   }
 
   .day__link:hover {
     border-color: var(--ww-border-strong);
-    box-shadow: 0 6px 18px rgba(24, 27, 36, 0.08);
-    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(24, 27, 36, 0.07);
   }
 
   .day--today .day__link {
     border-color: var(--ww-brand-border);
-    box-shadow: inset 0 3px 0 var(--ww-brand);
+    box-shadow: inset 3px 0 0 var(--ww-brand);
   }
 
   .day--over .day__link {
     border-color: var(--ww-warning);
   }
 
-  .day__title {
+  .day__name {
     display: grid;
-    margin: 0;
-    font-size: 1rem;
-    line-height: 1.2;
+    line-height: 1.25;
   }
 
   .day__weekday {
@@ -602,61 +633,139 @@
   }
 
   .day__date {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
     color: var(--ww-text-muted);
     font-size: 0.8125rem;
-    font-weight: 500;
   }
 
   .day__today {
-    align-self: flex-start;
-    font-size: 0.75rem;
+    font-size: 0.6875rem;
+    padding: 0 0.375rem;
   }
 
-  .day__line {
+  /* The track: hour grid lines, the available time as a pale band, tasks as blocks. */
+  .track {
+    position: relative;
+    display: flex;
+    height: 2.25rem;
+    border-radius: var(--ww-radius-sm);
+    background-color: var(--ww-surface-muted);
+    background-image: repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent calc(100% / var(--ticks, 8) - 1px),
+      rgba(24, 27, 36, 0.06) calc(100% / var(--ticks, 8) - 1px),
+      rgba(24, 27, 36, 0.06) calc(100% / var(--ticks, 8))
+    );
+    overflow: hidden;
+  }
+
+  .track--unset {
+    background-color: transparent;
+    outline: 1px dashed var(--ww-border-strong);
+    outline-offset: -1px;
+  }
+
+  .track__available {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: var(--ww-success-tint);
+  }
+
+  .block {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    margin: 0.25rem 0;
+    padding: 0 0.5rem;
+    border-left: 3px solid var(--ww-brand);
+    border-radius: 6px;
+    background: #f7d4d8;
+    color: var(--ww-text);
+    font-size: 0.75rem;
+    font-weight: 650;
+  }
+
+  .block + .block {
+    margin-left: 2px;
+  }
+
+  .block--done {
+    border-left-color: var(--ww-success);
+    background: #d9eee2;
+    color: var(--ww-text-muted);
+  }
+
+  .block__label {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .block--done .block__label {
+    text-decoration: line-through;
+  }
+
+  /* Planned beyond the available time: amber hatching over the blocks. */
+  .track__over {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+      135deg,
+      rgba(138, 84, 0, 0.32) 0 4px,
+      rgba(138, 84, 0, 0.08) 4px 8px
+    );
+    pointer-events: none;
+  }
+
+  .track__limit {
+    position: absolute;
+    top: -2px;
+    bottom: -2px;
+    width: 2px;
+    margin-left: -1px;
+    background: var(--ww-success);
+  }
+
+  .day--over .track__limit {
+    background: var(--ww-warning);
+  }
+
+  .track__empty {
+    align-self: center;
+    padding: 0 var(--ww-space-3);
     color: var(--ww-text-muted);
     font-size: 0.8125rem;
   }
 
-  .day__line--strong {
-    color: var(--ww-text);
+  .day__numbers {
+    display: grid;
+    justify-items: end;
+    line-height: 1.3;
+    text-align: right;
+  }
+
+  .day__planned {
     font-weight: 650;
   }
 
-  .day__empty {
-    margin-top: auto;
-  }
-
-  .bar {
-    display: block;
-    height: 5px;
-    margin: 0.125rem 0;
-    border-radius: 999px;
-    background: var(--ww-surface-muted);
-    overflow: hidden;
-  }
-
-  .bar > span {
-    display: block;
-    height: 100%;
-    border-radius: 999px;
-    background: var(--ww-success);
-  }
-
-  .bar--over > span {
-    background: var(--ww-warning);
-  }
-
-  .bar--unknown > span {
-    background: repeating-linear-gradient(
-      45deg,
-      var(--ww-border-strong) 0 6px,
-      var(--ww-surface-muted) 6px 12px
-    );
+  .day__available {
+    color: var(--ww-text-muted);
+    font-size: 0.8125rem;
   }
 
   .status {
     font-size: 0.8125rem;
     font-weight: 650;
+  }
+
+  .status span {
+    margin-right: 0.25rem;
   }
 
   .status--over {
@@ -671,53 +780,21 @@
     color: var(--ww-text-muted);
   }
 
-  .day__tasks {
-    display: grid;
-    gap: 0.25rem;
-    margin-top: var(--ww-space-1);
-  }
+  /* Narrow screens: day and numbers on one line, the track below at full width. */
+  @media (max-width: 40rem) {
+    .timeline__scale {
+      display: none;
+    }
 
-  .day__task {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0 var(--ww-space-2);
-    padding: 0.25rem 0.5rem;
-    border-left: 3px solid var(--ww-brand);
-    border-radius: var(--ww-radius-sm);
-    background: var(--ww-brand-tint);
-    font-size: 0.75rem;
-    font-weight: 600;
-    line-height: 1.3;
-  }
+    .day__link {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--ww-space-2) var(--ww-space-3);
+    }
 
-  .day__task-title {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    overflow-wrap: anywhere;
-  }
-
-  .day__task-time {
-    color: var(--ww-text-muted);
-    font-weight: 500;
-  }
-
-  .day__task--done {
-    border-left-color: var(--ww-success);
-    background: var(--ww-surface-muted);
-    color: var(--ww-text-muted);
-  }
-
-  .day__task--done .day__task-title {
-    text-decoration: line-through;
-  }
-
-  .day__more {
-    color: var(--ww-text-muted);
-    font-size: 0.75rem;
+    .track {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
   }
 
   /* ---------- Popups ---------- */

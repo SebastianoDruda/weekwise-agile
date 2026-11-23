@@ -40,6 +40,8 @@
    * move is retried briefly until it sticks.
    */
   function focusFirstLink(attempts = 10) {
+    // A retry must never take the focus back after the drawer was closed again.
+    if (!menuOpen) return;
     const link = sidebar?.querySelector<HTMLElement>('nav a');
     link?.focus();
     if (link && document.activeElement !== link && attempts > 0 && menuOpen) {
