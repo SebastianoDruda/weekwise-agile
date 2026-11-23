@@ -1,21 +1,21 @@
 <script lang="ts">
   import type { ComponentProps } from 'svelte';
   import { page } from '$app/state';
-  import RouteModal from '#lib/ui/components/RouteModal.svelte';
+  import RouteModal from '#lib/ui/components/layout/RouteModal.svelte';
   import { openInModal } from '#lib/ui/modal.ts';
   import NewAssignmentPage from './assignments/new/+page.svelte';
   import SampleDataPage from './sample-data/+page.svelte';
   import { enhance } from '$app/forms';
   import { resolve } from '$app/paths';
-  import EmptyState from '#lib/ui/components/EmptyState.svelte';
-  import Notice from '#lib/ui/components/Notice.svelte';
-  import PageHeader from '#lib/ui/components/PageHeader.svelte';
-  import SampleBadge from '#lib/ui/components/SampleBadge.svelte';
-  import TextField from '#lib/ui/components/TextField.svelte';
-  import { COURSE_NAME_MAX_LENGTH } from '#lib/domain/courses.ts';
-  import { formatDate } from '#lib/domain/dates.ts';
-  import { formatEffort } from '#lib/domain/effort.ts';
-  import { formatProgress } from '#lib/domain/progress.ts';
+  import EmptyState from '#lib/ui/components/layout/EmptyState.svelte';
+  import Notice from '#lib/ui/components/status/Notice.svelte';
+  import PageHeader from '#lib/ui/components/layout/PageHeader.svelte';
+  import SampleBadge from '#lib/ui/components/status/SampleBadge.svelte';
+  import TextField from '#lib/ui/components/forms/TextField.svelte';
+  import { COURSE_NAME_MAX_LENGTH } from '#lib/domain/work/courses.ts';
+  import { formatDate } from '#lib/domain/shared/dates.ts';
+  import { formatEffort } from '#lib/domain/shared/effort.ts';
+  import { formatProgress } from '#lib/domain/work/progress.ts';
   import { enhanceWithFocus } from '#lib/ui/forms.ts';
   import type { PageProps } from './$types';
 

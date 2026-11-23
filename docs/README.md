@@ -7,10 +7,14 @@ the agreed way of working, decisions and outcomes, and describe only what actual
 
 ## Folders
 
-**[`product/`](product/)** — what Weekwise should be. The living
-[Product Vision](product/product-vision.md) and the
-[Product Backlog baseline](product/backlog-baseline.md) from Delivery 02, with the refinement log that
-records every later change to the backlog.
+**[`product/`](product/)** — what Weekwise should be and where it is going, from the widest planning
+level to the narrowest: the living [Product Vision](product/product-vision.md), the
+[Product Backlog baseline](product/backlog-baseline.md) from Delivery 02 with the refinement log that
+records every later change, the [roadmap timeline](product/roadmap.md) and, in
+[`release-plans/`](product/release-plans/), one release plan per Sprint
+([v0.1.0](product/release-plans/v0.1.0-usable-foundation.md),
+[v0.2.2](product/release-plans/v0.2.2-academic-planning.md),
+[v1.0.0](product/release-plans/v1.0.0-mvp.md)). Iteration planning lives in `sprints/`.
 
 **[`agile/`](agile/)** — how the team works. [Team agreements](agile/team-agreements.md) and roles, the
 [Definition of Done](agile/definition-of-done.md), the [backlog and board guide](agile/backlog-management.md),
@@ -28,10 +32,6 @@ course deliverables.
 
 **[`design/`](design/README.md)** — how the interface looks and behaves. The implemented design and
 its deviations, and the [Weekwise design system](design/weekwise-design-system.md) it follows.
-
-**[`plans/`](plans/)** — where the product is going. The [roadmap timeline](plans/roadmap.md) and one
-release plan per Sprint ([v0.1.0](plans/01_Weekwise_v0.1.0_Foundation.md),
-[v0.2.2](plans/02_Weekwise_v0.2.2_Academic_Planning.md), [v1.0.0](plans/03_Weekwise_v1.0.0_MVP.md)).
 
 **[`releases/`](releases/)** — what was delivered. The notes of every published release, which the
 release workflow publishes as the GitHub Release; the summary is in the [changelog](../CHANGELOG.md).

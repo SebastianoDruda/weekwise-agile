@@ -1,7 +1,7 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { createAssignment } from '#lib/server/assignments.ts';
-import { courseOptions } from '#lib/server/course-options.ts';
-import { getDatabase } from '#lib/server/database.ts';
+import { createAssignment } from '#lib/server/work/assignments.ts';
+import { courseOptions } from '#lib/server/work/course-options.ts';
+import { getDatabase } from '#lib/server/shared/database.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = ({ url }) => {

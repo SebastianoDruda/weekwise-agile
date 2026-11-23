@@ -1,9 +1,9 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
   import { resolve } from '$app/paths';
-  import Notice from '#lib/ui/components/Notice.svelte';
-  import PageHeader from '#lib/ui/components/PageHeader.svelte';
-  import { describeSummary } from '#lib/domain/backup.ts';
+  import Notice from '#lib/ui/components/status/Notice.svelte';
+  import PageHeader from '#lib/ui/components/layout/PageHeader.svelte';
+  import { describeSummary } from '#lib/domain/backup/backup.ts';
   import type { PageProps } from './$types';
 
   let { data, form }: PageProps = $props();
