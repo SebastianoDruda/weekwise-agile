@@ -31,8 +31,8 @@ src/routes  ──►  src/lib/ui  ──►  src/lib/domain
 
 | Layer | Responsibility | May import |
 |---|---|---|
-| `src/lib/domain/` | Pure business rules and domain types: validation of courses and assignments, calendar dates, effort, deadline status and ordering. No framework, browser or database code. | nothing outside `domain/` |
-| `src/lib/server/` | Persistence and server-side use cases: the SQLite connection, migrations, data access for courses, assignments and sample data, request helpers. Never sent to the browser (enforced by SvelteKit). | `domain/` |
+| `src/lib/domain/` | Pure business rules and domain types: validation of courses, assignments and tasks, calendar dates and weeks, effort, deadline status and ordering, task progress, availability, planning limits, workload (overload), priority ranking and the backup format. No framework, browser or database code. | nothing outside `domain/` |
+| `src/lib/server/` | Persistence and server-side use cases: the SQLite connection, migrations, data access for courses, assignments, tasks, availability, planned sessions, sample data and backup/restore, request helpers. Never sent to the browser (enforced by SvelteKit). | `domain/` |
 | `src/lib/ui/` | Everything that renders or runs in the browser: components, design tokens and styles, assets, navigation model, confirmation messages, form enhancement. | `domain/` |
 | `src/routes/` | Pages and form actions that connect the layers: load data through `server/`, render it with `ui/`. | all of the above |
 
@@ -46,9 +46,10 @@ rules are unit tested without a browser or a database.
 ├── src/
 │   ├── routes/                 Pages and form actions
 │   │   ├── +layout.svelte      App shell: skip link, sidebar, menu drawer, <main>
-│   │   ├── +page.*             Overview (/) with deadlines
-│   │   ├── planner/            Planner placeholder (/planner)
-│   │   └── work/               My Work (/work), assignments, sample-data removal
+│   │   ├── +page.*             Overview (/) with next tasks and deadlines
+│   │   ├── backup/             Backup download and restore (/backup)
+│   │   ├── planner/            Week view, availability, planned sessions (/planner)
+│   │   └── work/               My Work (/work), assignments and their tasks, sample-data removal
 │   ├── lib/
 │   │   ├── domain/             Rules and types (+ *.test.ts unit tests)
 │   │   ├── server/             SQLite, migrations, data access (+ *.integration.test.ts)
@@ -101,7 +102,10 @@ stored in whole minutes so workload sums are exact; it is entered in hours and a
 format (“2 h 30 min”). The application validates the same rules first and gives friendly messages; the
 database constraints are a second line of defence. Schema changes are append-only, numbered
 migrations tracked with `PRAGMA user_version`, each applied in a transaction
-(`src/lib/server/migrations.ts`).
+(`src/lib/server/migrations.ts`). Sprint 2 added tasks (with their order and completion), availability
+per date and planned sessions (schema version 7); see
+[ADR 0003](adr/0003-weekly-planning-model.md) for the planning model and
+[ADR 0004](adr/0004-backup-format.md) for backups.
 
 ## Runtime and security
 
