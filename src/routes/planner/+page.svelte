@@ -59,6 +59,17 @@
   );
   const week = $derived(weekLoad(days));
   const dayName = (date: string) => formatDayLong(date).split(',')[0];
+  const weekTotals = $derived.by(() => {
+    let text = `${formatEffort(week.planned)} planned this week`;
+    if (week.daysWithAvailability > 0) {
+      text += `, ${formatEffort(week.available)} available`;
+      if (week.daysWithAvailability < 7) {
+        const days = week.daysWithAvailability === 1 ? 'day' : 'days';
+        text += ` on the ${week.daysWithAvailability} ${days} with time set`;
+      }
+    }
+    return `${text}.`;
+  });
   const dayOptions = $derived(
     data.dates.map((date) => ({
       value: date,
@@ -97,12 +108,7 @@
   class:week-summary--over={week.overDays.length > 0}
   data-testid="week-summary"
 >
-  <p>
-    <strong>{formatEffort(week.planned)}</strong> planned this week{#if week.daysWithAvailability > 0},
-      <strong>{formatEffort(week.available)}</strong> available{#if week.daysWithAvailability < 7}
-        on the {week.daysWithAvailability}
-        {week.daysWithAvailability === 1 ? 'day' : 'days'} with time set{/if}{/if}.
-  </p>
+  <p>{weekTotals}</p>
   {#if week.overDays.length > 0}
     <p class="warning-text">
       <span aria-hidden="true">⚠</span>
