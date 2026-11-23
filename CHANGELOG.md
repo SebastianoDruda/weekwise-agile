@@ -7,7 +7,8 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 
 ## [Unreleased]
 
-Sprint 2 — planned as **v0.2.2 — Academic Planning**; in review, not released. Draft notes:
+Sprint 2 — planned as **v0.2.2 — Academic Planning**; merged into `main`, not yet released (release after
+the Sprint 2 Review). Draft notes:
 [docs/releases/v0.2.2.md](docs/releases/v0.2.2.md).
 
 ### Added

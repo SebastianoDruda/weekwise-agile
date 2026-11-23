@@ -17,7 +17,7 @@ manageable work.**
 
 </div>
 
-![The Weekwise Overview on a laptop: a sidebar with Overview, My Work and Planner, and the student's overdue and upcoming deadlines in date order, each labeled in words such as “2 days overdue” or “Due tomorrow”.](docs/images/overview-desktop.png)
+![The Weekwise Overview on a laptop: a sidebar with Overview, My Work and Planner; counts of overdue assignments, assignments due in the next 7 days and open tasks; and the next tasks in order, each labeled in words such as “Due tomorrow”.](docs/images/overview-desktop.png)
 
 Weekwise is a responsive web application that runs entirely on the student's own computer. It keeps
 courses, assignments and deadlines in one place and shows, at a glance, what is overdue and what comes
@@ -28,10 +28,10 @@ Processes* (MSc in Software Engineering, Free University of Bozen-Bolzano, 2026/
 > **Current state — Sprint 2 of 3.** Release [`v0.1.0` *Usable Foundation*](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0)
 > (15 November 2026) contains navigation, local storage, courses, assignments and the deadline
 > overview. The Sprint 2 increment — tasks and progress, weekly planning with overload warnings,
-> priorities and backup — is implemented and **in review** for `v0.2.2` *Academic Planning*; it is
-> released only after review and the Sprint 2 Review. Collaboration features and explained suggestions
-> follow in Sprint 3. This README describes what works on the branch you run; planned features are
-> marked as such.
+> priorities and backup — is implemented and merged into `main`; it becomes release `v0.2.2`
+> *Academic Planning* after the Sprint 2 Review. Collaboration features and explained suggestions
+> follow in Sprint 3. This README describes what works on `main`; planned features are marked as
+> such.
 
 ## Contents
 
@@ -98,7 +98,7 @@ top of the form and next to the field concerned, without losing what was typed. 
 date order. Each item states its status in words — “Due today”, “Due tomorrow”, “2 days overdue” — and
 opens its details. *(US-05)*
 
-### New in the Sprint 2 increment (`v0.2.2`, in review)
+### New in the Sprint 2 increment (on `main`, to be released as `v0.2.2`)
 
 **Tasks.** On an assignment's page, the work can be broken down into tasks with an optional effort
 estimate. Tasks can be changed, moved up and down with buttons that keep keyboard focus, and removed
@@ -108,13 +108,14 @@ after a confirmation. *(US-06)*
 a progress bar and the estimated remaining effort; My Work shows the progress of every assignment.
 *(US-07)*
 
-**Available study time.** The Planner shows one week at a time. For each day the student enters the
-hours they can study; an empty day means *not set*, `0` means *no study time*, and the two are never
-confused. Negative values and more than 24 hours are rejected. *(US-08)*
+**Available study time.** The Planner shows one week at a time, one row per day on a shared hour
+scale. The student enters the hours they can study for a single day or for the whole week at once; an
+empty day means *not set*, `0` means *no study time*, and the two are never confused. Negative values
+and more than 24 hours are rejected. *(US-08)*
 
-**Weekly plan.** Open tasks are planned on a day for a number of hours, on one or several days. Each
-planned session can be moved, resized or removed without touching the task; a day never holds more than
-24 planned hours. *(US-09)*
+**Weekly plan.** Clicking a day opens it: open tasks are planned there for a number of hours, on one or
+several days. Each planned session can be moved, resized or removed without touching the task; a day
+never holds more than 24 planned hours. *(US-09)*
 
 **Overload warnings.** Every day compares its planned work with its available time and says so in
 words and numbers — for example “8 h over: 20 h planned, 12 h available.” The week summary names the
@@ -128,8 +129,10 @@ place. *(US-11)*
 Restoring checks the whole file first, shows what it contains and what will be replaced, and replaces
 the data in one step only after confirmation; invalid files never change anything. *(US-12)*
 
+![The Planner for one week: each day is a row on a shared hour scale with its planned tasks, its available time and a status such as “Fits” or “1 h over”, below a week summary that names the overloaded day.](docs/images/planner-desktop.png)
+
 <p align="center">
-  <img src="docs/images/overview-mobile.png" alt="The Overview on a phone, with the deadlines stacked in a single column." width="260">
+  <img src="docs/images/overview-mobile.png" alt="The Overview on a phone, with the counts and the next tasks stacked in a single column." width="260">
   &nbsp;&nbsp;
   <img src="docs/images/navigation-mobile.png" alt="The navigation drawer open on a phone, showing Overview, My Work and Planner." width="260">
 </p>
@@ -141,7 +144,6 @@ the data in one step only after confirmation; invalid files never change anythin
 - Available time is entered week by week; there is no recurring weekly template yet.
 - Planned sessions have a day and a duration, not a clock time.
 - Restoring a backup replaces all data; merging two sets of data is not supported.
-- The screenshots above show the `v0.1.0` interface.
 
 ## Getting started
 
@@ -259,6 +261,12 @@ it repeats every check on the tagged commit and publishes the GitHub Release fro
 `docs/releases/<version>.md`. Guard jobs make sure that no workflow can report success for checks that
 do not exist.
 
+> [!IMPORTANT]
+> The account's free GitHub Actions minutes are used up until 1 December 2026. Until then the same
+> commands run locally and their output is attached to each pull request, as recorded in the
+> [Definition of Done](docs/agile/definition-of-done.md); the workflows run again on `main` after the
+> reset.
+
 ### Project structure
 
 ```text
@@ -316,7 +324,7 @@ Deviations from the design system are recorded there.
 | Release | Sprint | Focus | Status |
 |---|---|---|---|
 | [`v0.1.0` Usable Foundation](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0) | Sprint 1, 11–25 Nov 2026 | Navigation, storage, courses, assignments, deadlines (US-01 – US-05, 16 SP) | Released 15 Nov 2026; Sprint 1 closed 23 Nov 2026 |
-| `v0.2.2` Academic Planning | Sprint 2, 26 Nov – 9 Dec 2026 (provisional) | Task breakdown and progress, weekly availability and planning, overload warnings, priorities, backup (US-06 – US-12, 24 SP) | Implemented; pull requests #58 – #64 in review |
+| `v0.2.2` Academic Planning | Sprint 2, 26 Nov – 9 Dec 2026 (provisional) | Task breakdown and progress, weekly availability and planning, overload warnings, priorities, backup (US-06 – US-12, 24 SP) | Implemented and merged into `main` (#58 – #64); released after the Sprint 2 Review |
 | `v1.0.0` Weekwise MVP | Sprint 3 (dates provisional) | Study invitations, saved opportunities, explained suggestions (US-13 – US-17, 16 SP forecast; US-18 – US-20 optional) | Forecast |
 
 Only the current Sprint is agreed at its Planning; later Sprints are forecasts and change with what the
@@ -342,7 +350,8 @@ students in [`docs/agile/reviews-and-retrospectives.md`](docs/agile/reviews-and-
 ## Documentation
 
 - **Product:** [Product Vision](docs/product/product-vision.md) ·
-  [Product Backlog baseline and refinement log](docs/product/backlog-baseline.md)
+  [Product Backlog baseline and refinement log](docs/product/backlog-baseline.md) ·
+  [roadmap](docs/product/roadmap.md) · [release plans](docs/product/release-plans/)
 - **Process:** [team agreements](docs/agile/team-agreements.md) ·
   [Definition of Done](docs/agile/definition-of-done.md) ·
   [backlog and board guide](docs/agile/backlog-management.md) ·
@@ -354,8 +363,7 @@ students in [`docs/agile/reviews-and-retrospectives.md`](docs/agile/reviews-and-
   [decision records](docs/architecture/adr/README.md) ·
   [best-practices review](docs/architecture/best-practices-review.md) ·
   [design notes](docs/design/README.md)
-- **Plans and releases:** [roadmap](docs/product/roadmap.md) · [release plans](docs/product/release-plans/) ·
-  [release notes](docs/releases/) · [changelog](CHANGELOG.md)
+- **Releases:** [release notes](docs/releases/) · [changelog](CHANGELOG.md)
 - **Course deliveries:** [original PDFs](docs/deliveries/README.md)
 
 ## Team
@@ -385,11 +393,11 @@ green checks. Bugs, stories and research questions are proposed through the
 ## AI assistance
 
 At the request of Sebastiano Druda, an AI assistant (Claude Code) prepared the repository scaffolding
-and, in Sprint 1, drafted the Sprint records and implemented the Sprint 1 increment — code, tests,
-continuous integration and documentation — under his direction. Every commit made with AI assistance
-carries a `Co-Authored-By` trailer, so its share of the work is visible in the history. Team members
-follow the course rules on disclosing AI assistance, and AI output never replaces the teammate review
-required by the Definition of Done.
+and, in Sprints 1 and 2, drafted the Sprint records and implemented the increments — code, tests,
+continuous integration and documentation — under the Scrum Master's direction. Commits made with AI assistance up to
+23 November 2026 carry a `Co-Authored-By` trailer; later commits do not, and this section remains the
+disclosure. Team members follow the course rules on disclosing AI assistance, and AI output never
+replaces the teammate review required by the Definition of Done.
 
 ## License and acknowledgements
 
