@@ -165,3 +165,92 @@ test.describe('US-09 Plan tasks for the week', () => {
     );
   });
 });
+
+test.describe('US-10 Spot overloaded days', () => {
+  test('20 h planned against 12 h available shows 8 h over, and changes recalculate it', async ({
+    page
+  }, testInfo) => {
+    const course = uniqueName('Thesis seminar', testInfo);
+    const task = uniqueName('Write chapter 2', testInfo);
+    await addCourse(page, course);
+    await addAssignment(page, {
+      title: uniqueName('Chapter draft', testInfo),
+      course,
+      dueDate: isoDateFromToday(20)
+    });
+    await addTask(page, task);
+
+    const week = weekFor(5, testInfo.project.name);
+    await page.goto(`/planner?week=${week}`);
+    await dayField(page, /^Tuesday/).fill('12');
+    await page.getByRole('button', { name: 'Save available time' }).click();
+    await expect(page.getByRole('status')).toContainText('Available study time saved.');
+
+    const planForm = page.getByRole('form', { name: 'Plan a task' });
+    const taskSelect = planForm.getByLabel('Task');
+    const taskValue = await taskSelect.locator('option', { hasText: task }).getAttribute('value');
+    await taskSelect.selectOption(taskValue!);
+    await planForm.getByLabel('Day').selectOption({ index: 2 });
+    await planForm.getByLabel('Hours').fill('20');
+    await planForm.getByRole('button', { name: 'Plan task' }).click();
+    await expect(page.getByRole('status')).toContainText('Task planned.');
+
+    const tuesday = page
+      .locator('.day')
+      .filter({ has: page.getByRole('heading', { name: /^Tuesday/ }) });
+    await expect(tuesday.getByTestId('day-load')).toContainText(
+      '8 h over: 20 h planned, 12 h available.'
+    );
+    const summary = page.getByTestId('week-summary');
+    await expect(summary).toContainText('1 day is over your available time');
+    await expect(summary).toContainText('(Tuesday; 8 h in total)');
+    await expectNoAccessibilityViolations(page);
+
+    // Shortening the session removes the warning; nothing was blocked or changed automatically.
+    await tuesday.getByRole('link', { name: /^Change/ }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Change plan' })).toBeVisible();
+    await page.getByLabel('Hours').fill('10');
+    await page.getByRole('button', { name: 'Save changes' }).click();
+    await expect(tuesday.getByTestId('day-load')).toContainText('Fits: 10 h planned, 2 h left.');
+    await expect(summary).toContainText('Every day fits into your available time.');
+
+    // Lowering the available time brings the warning back.
+    await dayField(page, /^Tuesday/).fill('9');
+    await page.getByRole('button', { name: 'Save available time' }).click();
+    await expect(tuesday.getByTestId('day-load')).toContainText(
+      '1 h over: 10 h planned, 9 h available.'
+    );
+  });
+
+  test('a day without available time set is named, not treated as zero', async ({
+    page
+  }, testInfo) => {
+    const course = uniqueName('Statistics', testInfo);
+    const task = uniqueName('Practice test', testInfo);
+    await addCourse(page, course);
+    await addAssignment(page, {
+      title: uniqueName('Exam prep', testInfo),
+      course,
+      dueDate: isoDateFromToday(12)
+    });
+    await addTask(page, task);
+
+    await page.goto(`/planner?week=${weekFor(6, testInfo.project.name)}`);
+    const planForm = page.getByRole('form', { name: 'Plan a task' });
+    const taskSelect = planForm.getByLabel('Task');
+    await taskSelect.selectOption(
+      (await taskSelect.locator('option', { hasText: task }).getAttribute('value'))!
+    );
+    await planForm.getByLabel('Day').selectOption({ index: 5 }); // Friday
+    await planForm.getByLabel('Hours').fill('2');
+    await planForm.getByRole('button', { name: 'Plan task' }).click();
+
+    const friday = page
+      .locator('.day')
+      .filter({ has: page.getByRole('heading', { name: /^Friday/ }) });
+    await expect(friday.getByTestId('day-load')).toHaveText(
+      '2 h planned; set your available time to check this day.'
+    );
+    await expect(page.getByTestId('week-summary')).toContainText('Not checked: Friday');
+  });
+});
