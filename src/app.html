@@ -8,14 +8,6 @@
     <script>
       // Progressive enhancement: the layout shows the navigation inline when JavaScript is off.
       document.documentElement.classList.remove('no-js');
-      // The welcome animation plays once per browser session.
-      try {
-        if (sessionStorage.getItem('ww-intro'))
-          document.documentElement.classList.add('ww-intro-seen');
-        else sessionStorage.setItem('ww-intro', '1');
-      } catch {
-        document.documentElement.classList.add('ww-intro-seen');
-      }
     </script>
     %sveltekit.head%
   </head>
