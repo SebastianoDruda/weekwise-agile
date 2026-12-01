@@ -1,15 +1,16 @@
 # Sprint 2 — Sprint Backlog
 
 **Release:** `v0.2.2 — Academic Planning` · **Plan:** [v0.2.2-academic-planning.md](../../product/release-plans/v0.2.2-academic-planning.md)
-**Sprint period:** 26 November – 9 December 2026 (GitHub Project iteration *Sprint 2*; placeholder dates
-until the course confirms them)
+**Sprint period:** 19 November – 2 December 2026 (official course schedule). The GitHub Project
+iteration *Sprint 2* first carried provisional dates (26 November – 9 December 2026); they were
+corrected to the course dates on 1 December 2026 (see [Impediments and changes](#impediments-and-changes)).
 
-> **Status: selection set on 2026-11-23** by the Scrum Master, Sebastiano Druda, following the release
-> plan v0.2.2 unchanged, after the closure of Sprint 1. Development started the same day, three days
-> before the first day of the iteration, because Sprint 1 had no work left (recorded under
-> [Impediments and changes](#impediments-and-changes)). Attendees of a Sprint 2 Planning meeting and the
-> availability of each member are added by the team. The live status of every item is on the
-> [Sprint Board](https://github.com/users/SebastianoDruda/projects/4).
+> **Status: closed — 24 of 24 SP Done, nothing carried over.** The selection was set on 2026-11-23 by
+> the Scrum Master, Sebastiano Druda, following the release plan v0.2.2 unchanged, after the closure of
+> Sprint 1. The course Sprint had already started on 19 November, so Sprint 1 closure and the start of
+> Sprint 2 overlapped (recorded under [Impediments and changes](#impediments-and-changes)). Closure
+> records: [closure.md](closure.md) and the [Sprint 2 report](report.md). The live status of every item
+> is on the [Sprint Board](https://github.com/users/SebastianoDruda/projects/4).
 
 ## Sprint Goal (Delivery 02, unchanged)
 
@@ -40,16 +41,20 @@ refinement.
 ### Capacity
 
 Sprint 1 completed 16 SP, mostly implemented by one member with AI assistance, so it is not a reliable
-velocity. The availability of each member is collected by the Scrum Master and added here; story points
-are never converted into hours or used to compare members.
+velocity. The team therefore planned with a **capacity contingency** instead of a capacity number: the
+18 P0 points carry the Sprint Goal, and the P1 stories US-11 and US-12 are postponed first if capacity
+runs short. Story points are never converted into hours or used to compare members.
 
 | Member | Availability for Sprint 2 |
 |---|---|
-| Sebastiano Druda | *to be added* |
-| Jacob Wieser | *to be added* |
-| Tom Springer | *to be added* — reviewer of every Sprint 2 pull request |
-| Prince Kennedy | *to be added* |
-| Mikias Eyob Woldetsadik | *to be added* |
+| Sebastiano Druda | Not recorded as hours — Scrum Master, implementation and integration |
+| Jacob Wieser | Not recorded as hours |
+| Tom Springer | Not recorded as hours — reviewer of the Sprint 2 pull requests |
+| Prince Kennedy | Not recorded as hours |
+| Mikias Eyob Woldetsadik | Not recorded as hours |
+
+Individual availability was **not recorded** during Sprint 2. This is a known planning gap (Sprint 2
+Retrospective, action 2) and is not backfilled here.
 
 ## Review and merge rule for this Sprint
 
@@ -153,14 +158,22 @@ Tasks are engineering steps of a story and have no story points of their own.
 
 ## Impediments and changes
 
-- **Development started before the iteration.** Sprint 1 was closed on 23 November with no work left,
-  and development of Sprint 2 started the same day. The iteration dates on the board are unchanged
-  (26 November – 9 December); nothing counts as Done before its pull request is approved and merged.
-- **GitHub Actions unavailable until 1 December.** The account's free Actions minutes are used up, so
-  the CI checks do not start. The same commands are run locally and attached to each pull request; the
-  exception is recorded in the [Definition of Done](../../agile/definition-of-done.md#exceptions).
+- **Sprint dates misaligned (historical planning issue).** The course defines Sprint 2 as
+  **19 November – 2 December 2026**, while the GitHub Project iteration and several documents used the
+  provisional dates 26 November – 9 December 2026. Sprint 1 was formally closed on 23 November and the
+  Sprint 2 selection is recorded on the same day, so the closure of Sprint 1 and the first days of the
+  course Sprint 2 overlapped (19 – 23 November). No Planning event took place on 19 November and none is
+  recorded for that date. The documents and the board were aligned with the course dates on
+  1 December 2026; Git timestamps are unchanged.
+- **GitHub Actions unavailable until 1 December (temporary).** The account's free Actions minutes were
+  used up, so the CI checks did not start. The same commands were run locally and attached to each pull
+  request; the exception is recorded in the [Definition of Done](../../agile/definition-of-done.md#exceptions).
+  After the quota reset, `CI`, `E2E` and `Repository checks` passed on GitHub on `main` on 1 December
+  2026 (commit `4467a916`).
 - **Single reviewer.** All approvals depend on one teammate. If Tom Springer is unavailable for more than
-  two working days, the team agrees a substitute in the meeting log; an approval is never skipped.
+  two working days, the team agrees a substitute in the meeting log. The story pull requests #56 – #65
+  were approved before merge; #67 – #69 were merged on 24 November without an approval (recorded in the
+  [Definition of Done exceptions](../../agile/definition-of-done.md#exceptions)).
 
 ## Risks and dependencies
 
