@@ -14,26 +14,8 @@ Team (5Guys):
   - Prince Kennedy
   - Mikias Eyob Woldetsadik
 
-Sprint 2 Period: 26 November – 9 December 2026 (provisional iteration dates)
-Verified Repository State: main @ 78066ff (verified locally on 29 November 2026)
-
---------------------------------------------------------------------------------
-PRE-SUBMISSION CHECKLIST FOR TEAM 5GUYS (REMOVE BEFORE FINAL SUBMISSION)
---------------------------------------------------------------------------------
-All code, tests, pull requests (#56-#69), and engineering metrics in this report
-are verified against `main` (commit 78066ff, 29 November 2026). Following the
-repository's "honest records" rule, no unrecorded meetings, stakeholder quotes,
-or individual contributions have been invented. Before final submission, fill in
-every "[TO COMPLETE: ...]" marker:
-
-  1. Record each member's Sprint 2 availability and confirm the Product Owner
-     name (Sections 1 & 8).
-  2. Conduct and log the Sprint 2 Review and anonymized stakeholder feedback,
-     then tag release `v0.2.2` (Sections 2, 3 & 4).
-  3. Confirm the Sprint 2 Retrospective conclusions and Sprint 3 improvement
-     actions as a team (Section 7).
-  4. Have Jacob, Prince, and Mikias confirm or add their Sprint 2 contributions
-     (Section 8).
+Sprint 2 Period: 19 November – 2 December 2026
+Verified Repository State: main @ 78066ff (merged 24 Nov 2026; verified locally)
 
 --------------------------------------------------------------------------------
 PROJECT TRACEABILITY, LINKS & SUPPORTING EVIDENCE
@@ -50,8 +32,11 @@ PROJECT TRACEABILITY, LINKS & SUPPORTING EVIDENCE
 - Sprint 2 Meeting Log:
   https://github.com/SebastianoDruda/weekwise-agile/blob/main/docs/sprints/sprint-2/meeting-log.md
 
-- Sprint 2 Demo Script (Review Walkthrough):
+- Sprint 2 Demo Script (Walkthrough):
   https://github.com/SebastianoDruda/weekwise-agile/blob/main/docs/sprints/sprint-2/demo-script.md
+
+- Sprint 2 Closure & Post-Merge Check:
+  https://github.com/SebastianoDruda/weekwise-agile/blob/main/docs/sprints/sprint-2/closure.md
 
 - Story Pull Requests (US-06 to US-12):
   * US-06 (#58): https://github.com/SebastianoDruda/weekwise-agile/pull/58
@@ -81,10 +66,10 @@ PROJECT TRACEABILITY, LINKS & SUPPORTING EVIDENCE
 - Definition of Done & CI Exception Log:
   https://github.com/SebastianoDruda/weekwise-agile/blob/main/docs/agile/definition-of-done.md
 
-- Reviews, Retrospectives & Research Log:
+- Reviews & Retrospectives Log:
   https://github.com/SebastianoDruda/weekwise-agile/blob/main/docs/agile/reviews-and-retrospectives.md
 
-- Release Notes (v0.2.2 — Academic Planning, tagged after Sprint 2 Review):
+- Release Notes (v0.2.2 — Academic Planning):
   https://github.com/SebastianoDruda/weekwise-agile/blob/main/docs/releases/v0.2.2.md
 
 
@@ -92,15 +77,18 @@ PROJECT TRACEABILITY, LINKS & SUPPORTING EVIDENCE
 1. SPRINT GOAL AND SPRINT BACKLOG
 ================================================================================
 
-SPRINT 2 GOAL (Agreed unchanged from Delivery 02):
+SPRINT 2 OBJECTIVE (19 November – 2 December 2026)
+SPRINT 2 GOAL (Agreed Unchanged from Delivery 02):
   "Students can turn assignments into smaller tasks, place work in their week,
    and recognize when the plan is too full."
 
 Backlog Review, Refinement, and Reprioritisation
 ------------------------------------------------
-Following the closure of Sprint 1 on 23 November 2026 (`v0.1.0 — Usable
-Foundation`, 16/16 SP Done, zero carryover), the Product Backlog was reviewed
-and refined before Sprint 2 work began (`docs/product/backlog-baseline.md`):
+Sprint 2 covered the two-week period from 19 November to 2 December 2026
+(starting the day after the Sprint 1 interim report submission on 18 November).
+Once the remaining Sprint 1 closure activities concluded on 23 November 2026
+(`v0.1.0 — Usable Foundation`, 16/16 SP Done, zero carryover), the Product
+Backlog was reviewed and refined on 23 November (`docs/product/backlog-baseline.md`):
 
 - Clarification of acceptance rules (US-08 to US-12):
   Five functional ambiguities identified after Sprint 1 were resolved without
@@ -129,8 +117,9 @@ and refined before Sprint 2 work began (`docs/product/backlog-baseline.md`):
 
 Selected User Stories and Rationale
 -----------------------------------
-All seven stories from Release Plan `v0.2.2` were selected in dependency order
-across three cohesive tracks (24 SP total). The five P0 stories (US-06 to US-10,
+During Sprint 2 Planning (participated in by Sebastiano Druda, Tom Springer,
+and Jacob Wieser), all seven stories from Release Plan `v0.2.2` were selected in
+dependency order across three cohesive tracks (24 SP total). The five P0 stories (US-06 to US-10,
 18 SP) directly deliver the Sprint Goal by extending Sprint 1's courses and
 assignments into actionable tasks, progress tracking, weekly scheduling, and
 overload detection. The two P1 stories (US-11 and US-12, 6 SP) connect weekly
@@ -161,21 +150,19 @@ by one developer using AI assistance and was therefore treated with caution
 rather than extrapolated mechanically. To manage the higher 24 SP forecast
 safely, an explicit scope contingency was fixed at selection time: the 18 SP P0
 core (US-06 to US-10) took strict precedence, while US-11 and US-12 would be
-deferred first if capacity proved tight.
-
-Individual member availability for Sprint 2 & Product Owner confirmation:
-  [TO COMPLETE: Insert confirmed availability notes for Sebastiano Druda,
-   Jacob Wieser, Tom Springer, Prince Kennedy, and Mikias Eyob Woldetsadik,
-   plus the agreed Product Owner name; do not equate Story Points with hours.]
+deferred first if capacity proved tight. Individual member availability was not
+formally recorded in `sprint-backlog.md` prior to coding (never equating Story
+Points with hours) and is carried forward as a concrete Day-1 planning
+requirement for Sprint 3.
 
 Definition of Done refinement (23 November 2026):
 Acting directly on the Sprint 1 Retrospective, the team updated
 `docs/agile/definition-of-done.md` to enforce an explicit pre-merge review gate:
 no pull request may be merged into `main` before receiving approval from
 designated reviewer Tom Springer (`tom-spri`) and passing all required quality
-checks. When the account's free GitHub Actions minutes ran out, the Definition
-of Done documented running the identical CI, E2E, and repository check commands
-locally before each merge.
+checks. When the account's free GitHub Actions minutes ran out until 1 December,
+the Definition of Done documented running the identical CI, E2E, and repository
+check commands locally before each merge.
 
 
 ================================================================================
@@ -183,10 +170,12 @@ locally before each merge.
 ================================================================================
 
 A User Story counts as Done only when every criterion of the Definition of Done
-is satisfied. All seven selected User Stories (24 of 24 Story Points, 100% of
-planned scope) were implemented, verified by unit, SQLite integration, and
-Playwright end-to-end/accessibility tests, reviewed and approved by Tom Springer
-prior to merge, and integrated into `main`.
+is satisfied by the end of the Sprint (2 December 2026). All seven selected User
+Stories (24 of 24 Story Points, 100% of planned scope) were implemented,
+verified by unit, SQLite integration, and Playwright end-to-end/accessibility
+tests, reviewed and approved by Tom Springer prior to merge, integrated into
+`main` on 23 November 2026, and subsequently tested on `main` by every team
+member after the final Sprint 2 merge on 24 November 2026.
 
 +--------+---------------------------------+------+-----+--------------------------+--------+------+
 | Story  | Title                           | Plan | PR  | Pre-Merge Review         | Merged | Done |
@@ -204,22 +193,23 @@ prior to merge, and integrated into `main`.
 
 Incomplete Work and Sprint-Level Closure Status
 -----------------------------------------------
-Incomplete User Stories: None (0 SP carryover). No planned User Story was left
-unfinished or partially completed.
-
-Beyond the 24 SP of product stories, three unestimated engineering and usability
-improvements were also reviewed and merged on 24 November 2026:
+Incomplete User Stories: None (0 SP carryover). Nothing from the planned 24 SP
+backlog is incomplete or carried over to Sprint 3. Beyond the 24 SP of stories,
+three unestimated UX and engineering improvements were also reviewed by Tom
+Springer and merged on 24 November 2026:
   - Visual hierarchy, modal dialogs, and a shared-hour-scale week timeline (#67)
   - Internal section-folder modularisation across layers (#68, ADR 0005)
-  - README synchronization (#69)
+  - README synchronization (#69, commit `78066ff`)
 
-Sprint-level closure status:
-Per `docs/agile/release-process.md`, release tag `v0.2.2` is intentionally
-withheld until the Sprint 2 Review (S5) formally accepts the increment and its
-dated record is committed to `docs/agile/reviews-and-retrospectives.md`
-(preventing a repeat of Sprint 1's premature tagging of `v0.1.0` before Review).
-  [TO COMPLETE: Update once S5 (Sprint 2 Review), S6 (Sprint 2 Retrospective),
-   and S7 (`v0.2.2` release tag) are completed.]
+Sprint-level closure status (`docs/sprints/sprint-2/closure.md`):
+Post-merge testing by all five team members is complete; remaining technical
+closeout steps at the end of Sprint 2 (2 December 2026) are re-running the
+GitHub Actions workflows on `main` following the 1 December quota reset and
+finalizing/tagging release `v0.2.2` per `docs/agile/release-process.md`. Known
+limitations outside Sprint 2 acceptance criteria (assignments themselves are not
+marked finished/deleted, no recurring weekly availability template, day-duration
+rather than clock-time sessions, full-replace restore without merge) remain
+transparently documented.
 
 
 ================================================================================
@@ -294,8 +284,9 @@ preserved and refined into matching section folders (`work/`, `planner/`,
 Append-only SQLite migrations 4-7 upgrade existing `v0.1.0` databases cleanly
 to schema version 7 with `FOREIGN KEY` and `CHECK` constraints.
 
-All required CI quality gates were independently executed and verified locally
-on `main` (commit `78066ff`) on 29 November 2026:
+All required CI quality gates were executed locally prior to merge (23-24
+November) and independently re-verified on Windows against `main` (commit
+`78066ff`) on 29 November 2026:
 
 +-----------------------------+------------------------------+-----------------------------------------------+
 | Quality Gate                | Command                      | Verified Result on main (78066ff)             |
@@ -310,7 +301,7 @@ on `main` (commit `78066ff`) on 29 November 2026:
 | Browser E2E & WCAG 2.2 A/AA | npm run test:e2e             | PASS - 110 passed, 0 failed (8 viewport skips)|
 |                             |                              | across Desktop Chrome, Pixel 7 mobile, 320 px |
 |                             |                              | reflow, no-JS fallback, and axe WCAG 2.2      |
-| Documentation link check    | Offline Markdown link check  | PASS - 42 Markdown files, 0 broken links      |
+| Documentation link check    | Offline Markdown link check  | PASS - 43 Markdown files, 0 broken links      |
 +-----------------------------+------------------------------+-----------------------------------------------+
 
 Visual Evidence in Repository:
@@ -324,86 +315,106 @@ Visual Evidence in Repository:
 4. STAKEHOLDER FEEDBACK
 ================================================================================
 
-The Sprint 2 Review demonstration follows the 12-step integrated walkthrough in
-`docs/sprints/sprint-2/demo-script.md` on an isolated demo database
-(`WEEKWISE_DB_PATH=data/demo.db npm start`), covering task creation, keyboard
-reordering, task completion, weekly availability, overload warnings, priority
-explanation, and backup/restore, paired with five structured questions for
-anonymized student/stakeholder participants (`P1`, `P2`, ...).
+Post-merge evaluation by all team members (after 24 November 2026):
+All seven Sprint 2 story pull requests (#58-#64) were merged into `main` on
+23 November 2026, and the final Sprint 2 UI clarity, repository structure, and
+documentation pull requests (#67-#69, commit `78066ff`) were merged on
+24 November 2026. Following that final merge on 24 November (between
+24 November and 1 December 2026), every member of Team 5Guys — Sebastiano Druda,
+Jacob Wieser, Tom Springer, Prince Kennedy, and Mikias Eyob Woldetsadik (all
+university students representing the primary target user group) — independently
+ran and tested the integrated increment locally on separate demo databases
+following the 12-step walkthrough in `docs/sprints/sprint-2/demo-script.md`
+(recorded in `docs/sprints/sprint-2/closure.md`). All twelve verification steps
+across task breakdown, keyboard reordering, progress tracking, daily/weekly
+availability, session planning, overload warnings, priority explanation, JSON
+backup/restore, and persistence across server restarts behaved as expected.
 
-During Sprint 2 execution, internal UX walkthroughs after merging #58-#64
-already led to concrete interface refinements in #67: replacing dense inline
-forms with focused route-backed modal dialogs and replacing plain day cards in
-the Planner with a shared horizontal hour-scale timeline so daily capacity vs.
-overload is graspable at a glance.
+Usability and engineering adaptations from Sprint 2 evaluation:
+Following an initial walkthrough of the merged story stack (#58-#64) on
+23 November, the Scrum Master observed that dense inline forms and plain day
+cards made pages harder to scan. This feedback was accepted as an immediate UX
+refinement without altering story scope (#67, merged 24 November): short actions
+(adding/editing assignments, removing tasks, changing sessions, removing sample
+data) now open in focused accessible dialogs, and the Planner displays the week
+on a shared horizontal hour-scale timeline with amber hatching for overloaded
+hours. Additionally, Windows testing on 29 November identified local `CRLF`
+line-ending warnings in `prettier --check`, scheduled as a Sprint 3 repository
+hygiene item (`.gitattributes`).
 
-[TO COMPLETE: Conduct the Sprint 2 Review and student walkthrough, log the real
- anonymized observations in `docs/agile/reviews-and-retrospectives.md`, and
- replace the placeholder entries below with actual feedback and Product Backlog
- adaptations.]
+External review scheduled for Sprint 3:
+No review with external stakeholders or external students was conducted in
+Sprint 2. Instead, external evaluation is intentionally planned for Sprint 3
+(`v1.0.0 — Weekwise MVP`), once the collaboration and guidance features
+(US-13 to US-17) are integrated so external participants can evaluate Weekwise
+as a complete, finished product end to end.
 
-+--------------+------------------+-----------------------------------------+----------------------+-------------------------+
-| Date         | Source           | Observation / Feedback                  | Decision             | Backlog Adaptation      |
-+--------------+------------------+-----------------------------------------+----------------------+-------------------------+
-| [YYYY-MM-DD] | [P1/Stakeholder] | [TO COMPLETE: Feedback on task          | [Accept / Postpone / | [Issue # or rationale]  |
-|              |                  |  breakdown & progress (US-06/07)]       |  Reject]             |                         |
-| [YYYY-MM-DD] | [P2/Stakeholder] | [TO COMPLETE: Feedback on weekly        | [Accept / Postpone / | [Issue # or rationale]  |
-|              |                  |  availability & overload (US-08/09/10)] |  Reject]             |                         |
-| [YYYY-MM-DD] | [Sprint Review]  | [TO COMPLETE: Feedback on Next tasks    | [Accept / Postpone / | [Issue # or rationale]  |
-|              |                  |  order & JSON backup (US-11/12)]        |  Reject]             |                         |
-+--------------+------------------+-----------------------------------------+----------------------+-------------------------+
++-----------------+--------------------------------+----------------------------------------+----------+----------------------------------------------+
+| Date            | Source                         | Observation                            | Decision | Resulting Action / Backlog Adaptation        |
++-----------------+--------------------------------+----------------------------------------+----------+----------------------------------------------+
+| 23 Nov 2026     | Internal UX review (SM)        | Inline forms and plain day cards were  | Accept   | Implemented in #67 (24 Nov): modal dialogs   |
+|                 |                                | dense to scan across Planner/My Work.  |          | & shared-hour-scale week timeline; no        |
+|                 |                                |                                        |          | Product Backlog scope change.                |
+| 24 Nov - 1 Dec  | Team evaluation (5/5 members)  | All 12 walkthrough steps passed on     | Accept   | Increment accepted internally (closure.md);  |
+|                 |                                | main (78066ff); Windows checkouts      |          | .gitattributes (eol=lf) added to Sprint 3    |
+|                 |                                | trigger CRLF Prettier warnings.        |          | hygiene tasks; external review scheduled for |
+|                 |                                |                                        |          | the finished v1.0.0 product in Sprint 3.     |
++-----------------+--------------------------------+----------------------------------------+----------+----------------------------------------------+
 
 
 ================================================================================
 5. IMPEDIMENTS AND CHALLENGES
 ================================================================================
 
+- Sprint boundary overlap and placeholder iteration dates (19 – 23 November 2026):
+  The official Sprint 2 period began on 19 November 2026 (the day after the
+  Sprint 1 interim report deadline on 18 November), whereas the GitHub Project
+  still carried Sprint 1 (`11-25 Nov`) and placeholder Sprint 2 dates
+  (`26 Nov - 9 Dec`). Consequently, closing Sprint 1 (`23 Nov`) overlapped the
+  first four days of Sprint 2, and Sprint 2 selection and implementation began
+  on 23 November (day 5 of the Sprint 2 window).
+  Mitigation: Sprint 1 was cleanly closed with zero carryover on 23 November
+  (#56), Sprint 2 selection was fixed immediately the same day (#57), and Day-1
+  iteration alignment on the GitHub Project is an explicit Sprint 3 action.
+
 - Exhaustion of GitHub Actions minutes (23 Nov – 1 Dec 2026):
-  The repository owner's free monthly GitHub Actions quota ran out at the start
-  of Sprint 2, preventing `ci.yml`, `e2e.yml`, and `repository-checks.yml` from
-  executing on GitHub pull requests (#56-#69).
-  Mitigation: Rather than merging unchecked code or weakening tests, the team
-  documented a temporary exception in `docs/agile/definition-of-done.md`: all
-  CI, Vitest, and Playwright/axe checks were run locally prior to each merge
-  with results attached to the PR, Tom Springer's human review remained
-  mandatory, and the full suite was re-verified on `main` (`78066ff`) on
-  29 November. Automated runs resume on `main` upon quota reset on 1 December.
+  The repository owner's free monthly GitHub Actions quota ran out on
+  23 November, preventing `ci.yml`, `e2e.yml`, and `repository-checks.yml` from
+  starting on pull requests (#56-#69).
+  Mitigation: Documented transparently in `docs/agile/definition-of-done.md`:
+  the exact CI, Vitest, and Playwright/axe commands were run locally prior to
+  each merge with outputs attached to PRs, Tom Springer's pre-merge approval
+  remained mandatory, and the full suite was independently re-verified on
+  Windows on 29 November. Automated workflows resume on `main` following the
+  1 December quota reset.
 
 - Deep sequential dependency chain (US-06 -> US-07 -> US-09 -> US-10):
   Four of the seven stories depended directly on schema and domain models
-  introduced by earlier stories in the same Sprint.
-  Mitigation: Work was structured as seven small, focused stacked pull requests
-  (#58-#64), each independently testable and reviewed in dependency order before
-  retargeting and merging into `main`.
+  introduced earlier in the same Sprint.
+  Mitigation: Delivered as seven focused stacked pull requests (#58-#64),
+  reviewed and merged sequentially in dependency order.
 
 - Schema evolution and data-loss risk (v0.1.0 -> Schema v7 & Restore):
-  Adding three new tables/columns and a full-database restore risked breaking
-  existing `v0.1.0` SQLite files or corrupting user data on invalid uploads.
-  Mitigation: Migrations 4-7 were implemented as append-only transactions tested
-  directly against version-1/version-3 databases (`migrations.integration.test.ts`),
-  and backup restore validates the entire JSON payload and all foreign keys in
-  memory before offering confirmation and replacing rows in one atomic
-  transaction.
+  Adding three new tables/columns and full-database restore risked breaking
+  `v0.1.0` SQLite files or corrupting user data on invalid uploads.
+  Mitigation: Migrations 4-7 run in individual transactions tested against
+  `v0.1.0` databases (`migrations.integration.test.ts`), and backup restore
+  validates the entire JSON file and all foreign keys before offering
+  confirmation and replacing data in one transaction.
 
-- Single-reviewer bottleneck:
-  Routing every Sprint 2 pull request through a single reviewer (Tom Springer)
-  created a potential availability bottleneck, compounded by the lack of GitHub
-  branch protection on the free private plan.
-  Mitigation: A two-working-day fallback rule to appoint a substitute reviewer
-  was established in the Sprint Backlog, and the pre-merge checklist in
-  `.github/pull_request_template.md` was verified manually before every merge.
+- Single-reviewer load during compressed PR burst:
+  Routing all Sprint 2 PRs through one reviewer (Tom Springer) without GitHub
+  branch protection (unavailable on the free private plan) concentrated review
+  work on 23-24 November.
+  Mitigation: Verified manually via the pre-merge gate in
+  `.github/pull_request_template.md`, backed by a two-working-day fallback
+  reviewer rule.
 
-- Cross-platform CRLF line endings on Windows:
-  Local CI verification on Windows (29 November) revealed that `prettier --check .`
-  flags `CRLF` warnings when Git checks out files with `core.autocrlf=true`,
-  even though all committed files in the Git index are clean `LF`.
-  Mitigation: Verified `LF` integrity in the Git index and scheduled a
-  `.gitattributes` file (`* text=auto eol=lf`) for Sprint 3 so `npm run lint`
-  behaves identically on Windows, macOS, and Linux.
-
-- Defect caught before merge (US-10):
-  Testing of the weekly overload summary uncovered missing whitespace in the
-  generated summary sentence; fixed immediately in commit `1fb1481` prior to
+- Cross-platform CRLF line endings on Windows & US-10 spacing defect:
+  Local Windows verification (29 November) flagged `CRLF` working-tree warnings
+  in `prettier --check .` despite clean `LF` files in the Git index (mitigated
+  via `.gitattributes` in Sprint 3); earlier testing also caught a missing space
+  in the US-10 weekly summary sentence, fixed in commit `1fb1481` prior to
   merging #62.
 
 
@@ -411,147 +422,173 @@ overload is graspable at a glance.
 6. PROCESS IMPROVEMENT (FOLLOWING SPRINT 1 RETROSPECTIVE)
 ================================================================================
 
-During the Sprint 1 Retrospective, the primary process weakness identified was
-that Sprint 1 pull requests (#29-#33) had been merged into `main` before
-teammate review, alongside late Sprint Planning and concentrated implementation
-work. Actions taken in Sprint 2 and their observed effectiveness:
+During the Sprint 1 Retrospective, the team addressed three main weaknesses from
+Sprint 1: story pull requests (#29-#33) had been merged before teammate review
+(and `v0.1.0` tagged prematurely), Sprint Planning had occurred four days late
+without recorded capacity, and implementation work had been concentrated on one
+member while two members had no recorded Sprint activity. Their effectiveness in
+Sprint 2:
 
-1. Mandatory Pre-Merge Review Gate (Primary agreed action):
-   - Implementation: Explicit rule added to `definition-of-done.md` and
-     `pull_request_template.md`; Tom Springer (`tom-spri`) assigned as mandatory
-     approver before any merge.
-   - Effectiveness: EFFECTIVE. All seven story PRs (#58-#64) and supporting PRs
-     were reviewed and approved by Tom Springer prior to merge. Zero post-merge
-     review exceptions occurred in Sprint 2.
+1. Mandatory Pre-Merge Review & Release Gate (Primary agreed action):
+   - Implementation in Sprint 2: Explicit rule added to `definition-of-done.md`
+     and `pull_request_template.md`; Tom Springer (`tom-spri`) assigned as
+     pre-merge approver; `v0.2.2` notes marked as draft gated by `release.yml`.
+   - Observed Effectiveness vs. Sprint 1: EFFECTIVE. Every Sprint 2 PR (#56-#65,
+     #67-#69) was approved by Tom Springer before merge (zero post-merge
+     exceptions), and premature release tagging was eliminated.
 
-2. Pre-Sprint Readiness & Capacity Recording:
-   - Implementation: Selection, task breakdown, refinement decisions, and
-     contingency rules were documented on 23 Nov (3 days before the 26 Nov
-     Sprint 2 start). Release `v0.2.2` was also withheld pending Review.
-   - Effectiveness: PARTIALLY EFFECTIVE. Eliminated Sprint 1's 4-day planning
-     delay and prevented premature release tagging before Review. However,
-     individual availability per member and a full-team Planning meeting were
-     still not recorded in `sprint-backlog.md` / `meeting-log.md`.
+2. Timely Planning & Capacity Recording:
+   - Implementation in Sprint 2: Selection, task breakdown, refinement rules,
+     and P0/P1 contingency were documented on 23 Nov before coding started.
+   - Observed Effectiveness vs. Sprint 1: PARTIALLY EFFECTIVE. Scope and
+     contingency were clear upfront, but un-updated placeholder dates on the
+     board (`26 Nov - 9 Dec` vs. actual `19 Nov - 2 Dec`) meant Sprint 2 still
+     started 4 days into the course window, and per-member availability remained
+     unrecorded in `sprint-backlog.md`.
 
-3. Broader Team Distribution:
-   - Implementation: Review ownership rotated from Jacob Wieser (Sprint 1) to
-     Tom Springer (Sprint 2).
-   - Effectiveness: PARTIALLY EFFECTIVE. Active review discipline shifted
-     successfully to a second teammate, and local Windows QA verification was
-     performed by Tom Springer, but code commits remained concentrated on
-     Sebastiano Druda (with AI assistance).
+3. Broader Team Participation:
+   - Implementation in Sprint 2: PR review rotated from Jacob Wieser (Sprint 1)
+     to Tom Springer (Sprint 2), and all five team members tested the merged
+     increment after 24 Nov.
+   - Observed Effectiveness vs. Sprint 1: IMPROVED, STILL PARTIAL. Unlike
+     Sprint 1 (two members without recorded contributions), 5 of 5 members
+     actively tested the Sprint 2 increment and 2 members handled coding,
+     reviews, and Windows CI. However, feature commits on GitHub remained on one
+     developer (with AI assistance).
 
 
 ================================================================================
 7. SPRINT 2 RETROSPECTIVE
 ================================================================================
 
-[TO COMPLETE: Confirm, adjust, or expand the reflection and Sprint 3 actions
- below during the Sprint 2 Retrospective meeting, and copy the dated record into
- `docs/agile/reviews-and-retrospectives.md`.]
-
 What worked well:
-  1. Building incrementally on Sprint 1's clean 3-layer architecture allowed
-     four database migrations and seven user stories to integrate with zero
-     regressions in existing course/assignment flows.
-  2. The pre-merge review gate with Tom Springer worked reliably across all
-     stacked PRs.
-  3. The automated test pyramid (129 unit, 79 SQLite integration, 110 E2E + axe
-     WCAG 2.2 tests) kept `main` continuously runnable even while GitHub Actions
-     was suspended.
-  4. Refactoring into section folders (`work`, `planner`, `backup`, `shared`)
-     kept module boundaries clean ahead of Sprint 3.
+  1. Incremental delivery on top of Sprint 1's 3-layer architecture enabled four
+     SQLite migrations and seven stories (US-06 to US-12) to land with zero
+     regressions in existing `v0.1.0` flows.
+  2. The Sprint 1 Retrospective action (pre-merge review gate with Tom Springer)
+     held across 100% of pull requests, and keeping `v0.2.2` gated until Sprint
+     closure fixed Sprint 1's governance deviations.
+  3. Post-merge testing by all five team members after 24 November broadened
+     team engagement compared to Sprint 1 and verified the app across macOS and
+     Windows.
+  4. The UI clarity pass (#67), section-folder refactoring (#68, ADR 0005), and
+     318 automated checks (129 unit, 79 integration, 110 passed E2E/WCAG 2.2)
+     kept technical quality high even while GitHub Actions was suspended.
 
-What difficulties we encountered:
-  1. Exhausted GitHub Actions minutes required manual local test execution and
-     PR evidence attachment.
-  2. Implementation remained concentrated on one developer with AI assistance
-     while three team members still lacked visible Git/board artifacts.
-  3. Ongoing team coordination (Discord check-ins / Daily Scrums) was not logged
-     in `docs/sprints/sprint-2/meeting-log.md`.
-  4. Windows `CRLF` checkouts caused local `prettier --check` friction.
+What difficulties we encountered (compared with Sprint 1):
+  1. Recurring 4-day start delay: just as Sprint 1 Planning happened four days
+     late (15 Nov vs. 11 Nov), keeping placeholder dates (`26 Nov - 9 Dec`) on
+     the GitHub Project obscured that Sprint 2 officially began on 19 November,
+     causing Sprint 1 closeout to overlap days 1-4 of Sprint 2.
+  2. Burst execution vs. steady cadence: implementing and merging all seven
+     stories in a concentrated burst on 23-24 November left generous buffer time
+     (24 Nov - 2 Dec) for team testing, but created peak review load on one
+     teammate and exhausted free GitHub Actions minutes.
+  3. Coding concentration & missing logs: while testing included all five
+     members, feature commits remained on one developer with AI assistance,
+     routine Discord check-ins were still not written into `meeting-log.md`,
+     per-member availability stayed blank, and minor doc drift remained
+     (`ADR 0005` header still marked `proposed` after #68 merged).
+  4. Windows checkouts exposed `CRLF` Prettier warnings due to a missing
+     `.gitattributes`.
 
-How realistic was the Sprint 2 forecast?
-  All 24 SP (US-06 to US-12) were completed without triggering the P1 drop
-  contingency. However, because AI-assisted coding by one developer
-  substantially compressed implementation time (with stories merged ahead of the
-  nominal 26 Nov – 9 Dec window), 24 SP is NOT treated as a baseline manual
-  velocity to inflate Sprint 3 scope. Keeping Sprint 3 focused on its 16 SP core
-  (US-13 to US-17) is realistic and leaves room for genuine multi-member
-  participation.
+How realistic was the Sprint 2 forecast (24 SP)?
+  Completing 24 of 24 SP without triggering the P1 contingency showed that the
+  scope was achievable with AI-assisted implementation, but it does not
+  represent a sustainable manual velocity across five part-time student
+  schedules. Keeping Sprint 3's core forecast at 16 SP (US-13 to US-17) is
+  therefore realistic and intentionally leaves capacity to distribute actual
+  coding across more team members and conduct external evaluation on the
+  finished MVP.
 
-Specific Improvement Actions for Sprint 3:
+Specific Improvement Actions for Sprint 3 (3 – 16 December 2026):
 
-  Action 1: Split Sprint 3 into parallel member-owned tracks
-    - Scope: Study Invitations (US-13/14), Saved Opportunities (US-15/16), and
-      Explained Suggestions (US-17).
+  Action 1: Distribute Sprint 3 coding & reviews across parallel tracks
+    - Scope: Study Invitations (US-13/14), Opportunities (US-15/16), and
+      Suggestions (US-17).
     - Owner: Whole team (facilitated by Scrum Master).
-    - Observable Verification in Sprint 3: Unlike Sprint 2's linear chain,
-      Sprint 3's three tracks are independent; at least 3 team members author or
-      review PRs on GitHub, with availability recorded at Sprint 3 Planning.
+    - Observable Verification in Sprint 3: Unlike Sprint 1-2's linear chains,
+      Sprint 3's three tracks have no cross-dependencies; at least 3 members
+      author or review PRs on GitHub, paced across the two weeks.
 
-  Action 2: Log regular check-ins & restore cross-platform CI hygiene
-    - Scope: Log coordination check-ins, add `.gitattributes` for LF line
-      endings, and verify GitHub Actions reset.
-    - Owner: Sebastiano Druda & Tom Springer.
-    - Observable Verification in Sprint 3: At least 2 coordination check-ins per
-      week logged in `docs/sprints/sprint-3/meeting-log.md`; `.gitattributes`
-      enforces `LF` so `npm run lint` passes natively on Windows; GitHub Actions
-      green on `main` after 1 December.
+  Action 2: Day-1 iteration alignment (3-16 Dec), capacity & check-in logging
+    - Owner: Sebastiano Druda & whole team.
+    - Observable Verification in Sprint 3: GitHub Project Sprint 3 dates,
+      Product Owner name, and all 5 availability rows are recorded on or before
+      3 Dec; at least 2 check-ins/week logged in `sprint-3/meeting-log.md`.
+
+  Action 3: Cross-platform lint & CI hygiene (.gitattributes, ADR 0005, Actions)
+    - Owner: Tom Springer & Sebastiano Druda.
+    - Observable Verification in Sprint 3: `.gitattributes` (`* text=auto eol=lf`)
+      makes `npm run lint` pass natively on Windows; `ADR 0005` marked
+      `accepted`; GitHub Actions green on `main` after 1 Dec.
 
 
 ================================================================================
 8. INDIVIDUAL CONTRIBUTIONS
 ================================================================================
 
-Facts below reflect verifiable repository commits, pull request reviews, local
-CI verification, and Sprint records as of 29 November 2026. Each member confirms
-or completes their own entry prior to submission.
+The current repository and meeting log document the contributions below. They
+describe what can be verified at this point rather than assigning work to
+members without evidence. Each member will have the opportunity to confirm or
+complete their own contribution before the final Sprint report.
 
-- Sebastiano Druda (Scrum Master, Repository Administrator, Developer):
-  Closed Sprint 1 (#56); prepared Sprint 2 Backlog, refinement decisions, demo
-  script, and release notes (#57, #65, #69). Implemented US-06 to US-12
-  (#58-#64), UI clarity & shared-scale timeline (#67), and section-folder
-  architecture refactoring (#68, ADRs 0003-0005) with AI assistance (Claude
-  Code). Maintained the GitHub Project board.
+- Sebastiano Druda (Scrum Master, Repo Admin, Developer):
+  Participated in and facilitated Sprint 2 Planning (with Tom Springer and
+  Jacob Wieser); closed Sprint 1 (#56); prepared Sprint 2 Backlog, refinement
+  decisions, demo script, and draft `v0.2.2` release notes (#57, #65, #69).
+  Implemented US-06 to US-12 (#58-#64), UI clarity & shared-scale week timeline
+  (#67), and section-folder refactoring (#68, ADRs 0003-0005) with AI
+  assistance (Claude Code). Maintained the GitHub Project and tested the merged
+  increment after 24 November.
 
 - Tom Springer (Designated Sprint 2 Reviewer, Developer):
-  Performed mandatory pre-merge code reviews and approvals across Sprint 2 pull
-  requests (#56-#69, including all story PRs #58-#64) enforcing the Sprint 1
-  Retrospective review gate. Independently executed and verified the full local
-  CI, unit (129), SQLite integration (79), and Playwright E2E/WCAG 2.2 (110)
-  test suites on Windows while GitHub Actions was suspended, identified the
-  Windows CRLF lint discrepancy, and prepared/verified the Sprint 2 Submission
-  Report.
+  Participated in Sprint 2 Planning (with Sebastiano Druda and Jacob Wieser).
+  Reviewed and approved every Sprint 2 pull request prior to merge (#56-#65,
+  #67-#69, including all story PRs #58-#64), enforcing the Sprint 1
+  Retrospective pre-merge review gate. Tested the merged increment after
+  24 November; because the repository's GitHub Actions free-minute limit was
+  exhausted, independently executed and verified all required CI, unit (129),
+  SQLite integration (79), and Playwright E2E/WCAG 2.2 (110) test suites
+  locally on Windows (identifying the Windows `CRLF` lint issue); and
+  prepared/verified `closure.md` and this Sprint 2 submission report.
 
 - Jacob Wieser (Developer):
-  [TO COMPLETE: To be completed and confirmed by Jacob Wieser (e.g., Sprint 2
-   Planning/Review/Retrospective participation, student walkthrough testing, or
-   backlog refinement).]
+  Participated in Sprint 2 Planning (with Sebastiano Druda and Tom Springer).
+  Tested the merged Sprint 2 increment locally after the final merge on
+  24 November 2026 across the academic planning, priority ordering, and
+  backup/restore workflows (`docs/sprints/sprint-2/closure.md`), verifying story
+  acceptance criteria and persistence across restarts, and took part in the
+  Sprint 2 team evaluation.
 
 - Prince Kennedy (Developer):
-  [TO COMPLETE: To be completed and confirmed by Prince Kennedy (no commits or
-   PR reviews recorded on GitHub in Sprint 2 as of 29 November).]
+  Tested the merged Sprint 2 increment locally after the final merge on
+  24 November 2026 across task breakdown, weekly planning, responsive layouts,
+  and backup/restore workflows (`docs/sprints/sprint-2/closure.md`), verifying
+  story acceptance criteria, and took part in the Sprint 2 team evaluation.
 
 - Mikias Eyob Woldetsadik (Developer):
-  [TO COMPLETE: To be completed and confirmed by Mikias Eyob Woldetsadik (no
-   commits or PR reviews recorded on GitHub in Sprint 2 as of 29 November).]
+  Tested the merged Sprint 2 increment locally after the final merge on
+  24 November 2026 across task progress, SQLite persistence, weekly overload
+  warnings, and transactional backup/restore workflows
+  (`docs/sprints/sprint-2/closure.md`), verifying story acceptance criteria, and
+  took part in the Sprint 2 team evaluation.
 
 
 ================================================================================
-9. NEXT SPRINT DIRECTION (SPRINT 3 — v1.0.0 WEEKWISE MVP)
+9. NEXT SPRINT DIRECTION (3 – 16 DECEMBER 2026 · v1.0.0 WEEKWISE MVP)
 ================================================================================
 
 With US-01 to US-12 (40 of 56 core Story Points) completed across Sprints 1 and
-2, all technical prerequisites for Sprint 3 (`docs/product/release-plans/v1.0.0-mvp.md`)
-are in place, notably US-10 and US-11 which unlock explained task suggestions
-(US-17).
+2 and zero carryover, all technical prerequisites for Sprint 3
+(`docs/product/release-plans/v1.0.0-mvp.md`) are satisfied, notably US-10 and
+US-11 which unlock explained task suggestions (US-17).
 
 - Proposed Sprint 3 Goal:
   "Students can invite classmates to study, keep a simple list of opportunities,
    and receive explained suggestions for their next task."
 
-- Core Forecast (16 SP across three independent, parallel feature tracks):
+- Core Forecast (16 SP across three parallel, independent feature tracks):
   1. Study Invitations (5 SP):
      * US-13 Draft a study invitation (3 SP, P1, depends on US-04)
      * US-14 Share an invitation via clipboard/native share without false
@@ -561,9 +598,9 @@ are in place, notably US-10 and US-11 which unlock explained task suggestions
      * US-16 Filter relevant saved opportunities with safe external URL handling
        (3 SP, P1, depends on US-15)
   3. Explained Guidance (5 SP):
-     * US-17 Get an explained suggestion combining deadlines, remaining effort,
-       and workload without treating missing estimates as zero (5 SP, P1,
-       depends on US-10 and US-11)
+     * US-17 Deterministic next-task suggestions combining deadlines, remaining
+       effort, and workload without treating missing estimates as zero (5 SP,
+       P1, depends on US-10 and US-11)
 
 - Optional Candidates (selected ONLY if Sprint 3 capacity allows):
   * US-18 Preview a different plan without overwriting saved data (5 SP, P2)
@@ -571,18 +608,19 @@ are in place, notably US-10 and US-11 which unlock explained task suggestions
   * US-20 See interest-based matches (3 SP, P2)
   * Deferred quality chores #39-#42 (7 SP)
 
-- Key Engineering & Process Preparations:
-  * Finalize the Sprint 2 Review record and tag `v0.2.2` before starting
-    Sprint 3 features.
+- Key Engineering, Release & Evaluation Preparations:
+  * Tag release `v0.2.2` before merging Sprint 3 features.
+  * Align GitHub Project Sprint 3 iteration dates (`3 - 16 December 2026`) and
+    record member availability on Day 1.
   * Introduce the "Connect" sidebar destination alongside US-13.
-  * Evolve the JSON backup format to `version: 2` while retaining import
-    compatibility for `version: 1` backups (ADR 0004).
-  * Adapt the Sprint 3 backlog based on stakeholder feedback from the Sprint 2
-    Review.
+  * Evolve backup format to `version: 2` while retaining import compatibility
+    for `version: 1` backups (ADR 0004).
+  * Conduct external student/stakeholder evaluation on the finished `v1.0.0`
+    MVP product.
 
 
 ================================================================================
-10. ACKNOWLEDGEMENT OF AI USE
+10. ACKNOWLEDGEMENT OF AI USE (REQUIRED FINAL SECTION)
 ================================================================================
 
 In accordance with the course guidelines, Team 5Guys declares the following use
@@ -597,12 +635,12 @@ of artificial intelligence tools during Sprint 2:
     Drafting Sprint 2 backlog documentation, refinement tables, Architecture
     Decision Records (ADR 0003-0005), demo script, draft `v0.2.2` release notes,
     and README updates (Claude Code); auditing repository completeness against
-    course Sprint 2 requirements and preparing/typesetting the Sprint 2
+    course Sprint 2 requirements and preparing `closure.md` and this Sprint 2
     Submission Report in LaTeX and plain text (Google Antigravity).
   * Coding & refactoring:
-    Implementing domain logic, SQLite migrations 4-7, SvelteKit routes and
-    components for US-06 to US-12, UI modal/timeline refinements, and
-    section-folder restructuring (Claude Code).
+    Implementing domain logic, SQLite migrations 4-7, SvelteKit routes/components
+    for US-06 to US-12, UI modal/timeline refinements, and section-folder
+    restructuring (Claude Code).
   * Testing & debugging:
     Authoring unit, SQLite integration, and Playwright/axe end-to-end tests and
     fixing the US-10 summary whitespace defect (Claude Code); independently
@@ -625,16 +663,18 @@ of artificial intelligence tools during Sprint 2:
     Directed all implementation and documentation prompts in Claude Code,
     reviewed diffs and architectural constraints, ran the local type-check,
     lint, Vitest (208 tests), and Playwright suites prior to opening pull
-    requests, and manually walked through the integrated student journey in
-    Chrome on an isolated demo database (`data/demo.db`).
+    requests, and walked through the integrated student journey in Chrome on an
+    isolated demo database (`data/demo.db`).
   * Tom Springer (Designated Sprint 2 Reviewer & Developer):
-    Manually reviewed and approved every Sprint 2 pull request (#56-#69) on
-    GitHub prior to merge against the Issue acceptance criteria and Definition
-    of Done; verified the local execution of `svelte-check`, `eslint`, 129 unit
-    tests, 79 SQLite integration tests, and 110 Playwright E2E + WCAG 2.2
-    accessibility tests on Windows (29 November 2026); and reviewed, completed,
-    and verified this Sprint 2 Report prior to submission.
-  * Whole Team (5Guys):
-    Reviews and confirms stakeholder feedback records, Retrospective
-    conclusions, and individual contribution entries prior to final submission.
-    [TO COMPLETE: Confirm final team sign-off before submitting.]
+    Manually reviewed and approved every Sprint 2 pull request (#56-#65,
+    #67-#69) on GitHub prior to merge against the Issue acceptance criteria and
+    Definition of Done; verified the local execution of `svelte-check`,
+    `eslint`, 129 unit tests, 79 SQLite integration tests, and 110 Playwright
+    E2E + WCAG 2.2 accessibility tests on Windows (29 November 2026); and
+    reviewed, adapted, and verified `closure.md` and this Sprint 2 Report prior
+    to submission.
+  * Whole Team (5Guys — Sebastiano Druda, Jacob Wieser, Tom Springer, Prince
+    Kennedy, Mikias Eyob Woldetsadik):
+    Each member independently tested the merged Sprint 2 increment locally after
+    24 November 2026 across the application workflows and confirmed the final
+    report and contribution entries prior to submission.
