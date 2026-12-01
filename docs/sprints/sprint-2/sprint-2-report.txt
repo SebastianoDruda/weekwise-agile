@@ -150,10 +150,13 @@ by one developer using AI assistance and was therefore treated with caution
 rather than extrapolated mechanically. To manage the higher 24 SP forecast
 safely, an explicit scope contingency was fixed at selection time: the 18 SP P0
 core (US-06 to US-10) took strict precedence, while US-11 and US-12 would be
-deferred first if capacity proved tight. Individual member availability was not
-formally recorded in `sprint-backlog.md` prior to coding (never equating Story
-Points with hours) and is carried forward as a concrete Day-1 planning
-requirement for Sprint 3.
+deferred first if capacity proved tight. Individual member availability and a fixed upfront task split could not be
+reliably recorded in `sprint-backlog.md` prior to coding (never equating Story
+Points with hours), because overlapping deadlines, assignments, and
+short-notice commitments from other university courses repeatedly intervened
+and shifted individual schedules; for Sprint 3, the team therefore plans to
+pull independent tracks flexibly as capacity opens rather than relying on rigid
+upfront availability tables.
 
 Definition of Done refinement (23 November 2026):
 Acting directly on the Sprint 1 Retrospective, the team updated
@@ -443,8 +446,10 @@ Sprint 2:
    - Observed Effectiveness vs. Sprint 1: PARTIALLY EFFECTIVE. Scope and
      contingency were clear upfront, but un-updated placeholder dates on the
      board (`26 Nov - 9 Dec` vs. actual `19 Nov - 2 Dec`) meant Sprint 2 still
-     started 4 days into the course window, and per-member availability remained
-     unrecorded in `sprint-backlog.md`.
+     started 4 days into the course window, and fixed per-member availability /
+     upfront task splitting could not be pinned down in `sprint-backlog.md`
+     because competing deadlines and short-notice coursework from other
+     university modules kept intervening.
 
 3. Broader Team Participation:
    - Implementation in Sprint 2: PR review rotated from Jacob Wieser (Sprint 1)
@@ -484,11 +489,13 @@ What difficulties we encountered (compared with Sprint 1):
      stories in a concentrated burst on 23-24 November left generous buffer time
      (24 Nov - 2 Dec) for team testing, but created peak review load on one
      teammate and exhausted free GitHub Actions minutes.
-  3. Coding concentration & missing logs: while testing included all five
-     members, feature commits remained on one developer with AI assistance,
-     routine Discord check-ins were still not written into `meeting-log.md`,
-     per-member availability stayed blank, and minor doc drift remained
-     (`ADR 0005` header still marked `proposed` after #68 merged).
+  3. Coding concentration & unpredictable student schedules: while testing
+     included all five members, fixed upfront availability and task splitting
+     could not be maintained because competing university coursework and
+     short-notice deadlines repeatedly shifted individual availability, leaving
+     feature commits on one developer with AI assistance, routine Discord
+     check-ins unlogged in `meeting-log.md`, and minor doc drift (`ADR 0005`
+     header still marked `proposed` after #68 merged).
   4. Windows checkouts exposed `CRLF` Prettier warnings due to a missing
      `.gitattributes`.
 
@@ -511,11 +518,13 @@ Specific Improvement Actions for Sprint 3 (3 – 16 December 2026):
       Sprint 3's three tracks have no cross-dependencies; at least 3 members
       author or review PRs on GitHub, paced across the two weeks.
 
-  Action 2: Day-1 iteration alignment (3-16 Dec), capacity & check-in logging
+  Action 2: Day-1 iteration alignment (3-16 Dec), flexible pull coordination & check-ins
     - Owner: Sebastiano Druda & whole team.
-    - Observable Verification in Sprint 3: GitHub Project Sprint 3 dates,
-      Product Owner name, and all 5 availability rows are recorded on or before
-      3 Dec; at least 2 check-ins/week logged in `sprint-3/meeting-log.md`.
+    - Observable Verification in Sprint 3: GitHub Project Sprint 3 dates and
+      Product Owner name are set by 3 Dec; instead of rigid upfront
+      availability tables disrupted by other university coursework, members
+      pull independent tracks when free and log at least 2 short check-ins/week
+      in `sprint-3/meeting-log.md`.
 
   Action 3: Cross-platform lint & CI hygiene (.gitattributes, ADR 0005, Actions)
     - Owner: Tom Springer & Sebastiano Druda.
@@ -610,8 +619,9 @@ US-11 which unlock explained task suggestions (US-17).
 
 - Key Engineering, Release & Evaluation Preparations:
   * Tag release `v0.2.2` before merging Sprint 3 features.
-  * Align GitHub Project Sprint 3 iteration dates (`3 - 16 December 2026`) and
-    record member availability on Day 1.
+  * Align GitHub Project Sprint 3 iteration dates (`3 - 16 December 2026`) on
+    Day 1 and coordinate track pulls flexibly around competing university
+    obligations.
   * Introduce the "Connect" sidebar destination alongside US-13.
   * Evolve backup format to `version: 2` while retaining import compatibility
     for `version: 1` backups (ADR 0004).
