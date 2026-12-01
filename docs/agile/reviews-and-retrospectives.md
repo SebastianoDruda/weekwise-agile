@@ -28,6 +28,38 @@ Record only what actually happened. Empty sections mean the event has not taken 
 - **Date, attendees, feedback and backlog decisions:** *to be added by the participants.* They were not
   written into the repository when the closure was confirmed and are not reconstructed here.
 
+### Sprint 2 Review — held by 1 December 2026
+
+- **Status:** held; confirmed by the Scrum Master, Sebastiano Druda, on 2026-12-01, as reported in the
+  Delivery 04 report ([Sprint 2 report](../sprints/sprint-2/report.md)). This entry is a team
+  declaration: the exact date, channel and attendance were not written down at the time and are not
+  reconstructed here.
+- **Stakeholders present:** no independent external stakeholder; the increment was reviewed by the team.
+- **Sprint Goal result:** met — students can break assignments into tasks, place work in their week and
+  see when a day is too full.
+- **Demonstrated (real increment):** the integrated journey on `main` following the 12-step
+  [demo script](../sprints/sprint-2/demo-script.md): US-06 – US-12, local persistence after restart and
+  backup/restore.
+- **Accepted work:** US-06 – US-12 (**24 of 24 SP**), each merged after Tom Springer's approval on
+  23 November ([#58](https://github.com/SebastianoDruda/weekwise-agile/pull/58) –
+  [#64](https://github.com/SebastianoDruda/weekwise-agile/pull/64)); accepted by the Scrum Master on
+  behalf of the team on 2026-12-01.
+- **Not done / carried over:** nothing (0 SP).
+- **Feedback received:**
+  - Internal UI review (before the Review): dense inline forms and plain day cards were hard to scan →
+    accepted → focused dialogs and a shared week timeline in
+    [#67](https://github.com/SebastianoDruda/weekwise-agile/pull/67).
+  - Post-merge team testing by all five members: the 12 walkthrough steps behaved as expected
+    ([closure, section 1](../sprints/sprint-2/closure.md#1-post-merge-check-and-team-testing-of-the-increment)).
+  - Windows verification (Tom Springer, 29 November): `CRLF` line-ending warnings from `npm run lint` →
+    accepted → Sprint 3 chore [#70](https://github.com/SebastianoDruda/weekwise-agile/issues/70).
+- **Backlog changes decided:** no change to story scope; Sprint 3 forecast unchanged (US-13 – US-17,
+  16 SP); external student evaluation of the complete MVP planned for Sprint 3; #70 and #71 added.
+- **Evidence:** [`docs/images/`](../images/), hosted checks on `main` on 1 December
+  ([CI](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/46743496093),
+  [E2E](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/46743495909),
+  [Repository checks](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/46743495932)).
+
 ## Retrospectives
 
 <!-- Copy this block for each Retrospective.
@@ -59,6 +91,30 @@ Record only what actually happened. Empty sections mean the event has not taken 
 
 - **Date, attendees and further outcomes:** *to be added by the participants* (not reconstructed here).
 
+### Sprint 2 Retrospective — held by 1 December 2026
+
+- **Status:** held; confirmed by the Scrum Master, Sebastiano Druda, on 2026-12-01, as reported in the
+  Delivery 04 report (section 7). Team declaration: the exact date and attendance were not written down
+  at the time and are not reconstructed here.
+- **Follow-up on the Sprint 1 action (pre-merge review gate):** met for the story and documentation pull
+  requests #56 – #65 (every approval by Tom Springer is earlier than its merge); **not met** for #67 – #69,
+  merged on 24 November without an approval
+  ([exception](definition-of-done.md#exceptions)). Release `v0.2.2` was withheld until after the Review.
+- **What helped us:** the increment built on Sprint 1 without losing saved data; review before merge;
+  one integrated user journey; repeatable local quality checks while GitHub Actions was unavailable.
+- **What slowed us down:** the Sprint dates on the board did not match the course window; high review
+  load from a short burst of stacked pull requests; coding and integration concentrated on one member
+  with AI assistance; irregular written coordination records; Windows line endings.
+- **Forecast realism:** 24 SP were completed through centralized AI-assisted implementation; this is not
+  treated as a sustainable velocity. Sprint 3 keeps the 16 SP core forecast.
+- **Improvement actions for Sprint 3 (agreed):**
+
+  | Action | Owner | Check at the Sprint 3 Retrospective |
+  |---|---|---|
+  | Member-owned, independent feature tracks (Study Invitations, Saved Opportunities, Explained Suggestions), pull requests paced across the Sprint — [#71](https://github.com/SebastianoDruda/weekwise-agile/issues/71) | Whole team, facilitated by Sebastiano Druda | At least three members authored implementation pull requests or recorded pre-merge reviews |
+  | Official Sprint 3 dates (3–16 December 2026) on the board from Day 1, availability per member, two short check-ins per week with blockers and decisions — [#71](https://github.com/SebastianoDruda/weekwise-agile/issues/71) | Sebastiano Druda (Scrum Master), whole team | Two recorded check-ins per week in the Sprint 3 meeting log; availability rows recorded |
+  | `.gitattributes` for stable LF line endings; lint clean on Windows and macOS; hosted checks required before merge — [#70](https://github.com/SebastianoDruda/weekwise-agile/issues/70) | Tom Springer, Sebastiano Druda | `npm run lint` exits `0` on fresh Windows and macOS clones; `CI`, `E2E`, `Repository checks` green |
+
 ## Research log
 
 Planned early research (Delivery 02): ask a small number of students how they currently track
@@ -70,6 +126,13 @@ assignments, and observe whether they can create and find an assignment in Weekw
 |---|---|---|---|---|---|---|---|
 
 -->
+
+**Sprint 2:** no external student or stakeholder research took place. The five team members tested the
+integrated increment locally after 24 November 2026
+([closure, section 1](../sprints/sprint-2/closure.md#1-post-merge-check-and-team-testing-of-the-increment));
+as developers they are internal evaluators, not independent stakeholders. An external usability
+evaluation with two or three students is prepared for Sprint 3
+([protocol](../sprints/sprint-2/closure.md#4-student-usability-evaluation)).
 
 **Sprint 1 student usability evaluation:** held before 23 November 2026 (confirmed by the Scrum Master
 on 2026-11-23). The anonymized observations are added below by the team members who collected them;

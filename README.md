@@ -25,13 +25,14 @@ next. It is developed by a five-person team in three Scrum Sprints for the cours
 Processes* (MSc in Software Engineering, Free University of Bozen-Bolzano, 2026/2027).
 
 > [!NOTE]
-> **Current state — Sprint 2 of 3.** Release [`v0.1.0` *Usable Foundation*](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0)
+> **Current state — Sprint 2 of 3 closed.** Release [`v0.1.0` *Usable Foundation*](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0)
 > (15 November 2026) contains navigation, local storage, courses, assignments and the deadline
-> overview. The Sprint 2 increment — tasks and progress, weekly planning with overload warnings,
-> priorities and backup — is implemented and merged into `main`; it becomes release `v0.2.2`
-> *Academic Planning* after the Sprint 2 Review. Collaboration features and explained suggestions
-> follow in Sprint 3. This README describes what works on `main`; planned features are marked as
-> such.
+> overview. Release [`v0.2.2` *Academic Planning*](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.2.2)
+> (Sprint 2, 19 November – 2 December 2026, 24 of 24 SP) adds tasks and progress, weekly planning
+> with overload warnings, priorities and backup; it was published after the Sprint 2 Review
+> ([Sprint 2 report](docs/sprints/sprint-2/report.md)). Collaboration features and explained
+> suggestions follow in Sprint 3 (3–16 December 2026). This README describes what works on `main`;
+> planned features are marked as such.
 
 ## Contents
 
@@ -98,7 +99,7 @@ top of the form and next to the field concerned, without losing what was typed. 
 date order. Each item states its status in words — “Due today”, “Due tomorrow”, “2 days overdue” — and
 opens its details. *(US-05)*
 
-### New in the Sprint 2 increment (on `main`, to be released as `v0.2.2`)
+### New in `v0.2.2` (Sprint 2)
 
 **Tasks.** On an assignment's page, the work can be broken down into tasks with an optional effort
 estimate. Tasks can be changed, moved up and down with buttons that keep keyboard focus, and removed
@@ -324,8 +325,8 @@ Deviations from the design system are recorded there.
 | Release | Sprint | Focus | Status |
 |---|---|---|---|
 | [`v0.1.0` Usable Foundation](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0) | Sprint 1, 11–25 Nov 2026 | Navigation, storage, courses, assignments, deadlines (US-01 – US-05, 16 SP) | Released 15 Nov 2026; Sprint 1 closed 23 Nov 2026 |
-| `v0.2.2` Academic Planning | Sprint 2, 26 Nov – 9 Dec 2026 (provisional) | Task breakdown and progress, weekly availability and planning, overload warnings, priorities, backup (US-06 – US-12, 24 SP) | Implemented and merged into `main` (#58 – #64); released after the Sprint 2 Review |
-| `v1.0.0` Weekwise MVP | Sprint 3 (dates provisional) | Study invitations, saved opportunities, explained suggestions (US-13 – US-17, 16 SP forecast; US-18 – US-20 optional) | Forecast |
+| [`v0.2.2` Academic Planning](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.2.2) | Sprint 2, 19 Nov – 2 Dec 2026 | Task breakdown and progress, weekly availability and planning, overload warnings, priorities, backup (US-06 – US-12, 24 SP) | 24 of 24 SP Done (#58 – #64); released after the Sprint 2 Review; Sprint 2 closed |
+| `v1.0.0` Weekwise MVP | Sprint 3, 3–16 Dec 2026 | Study invitations, saved opportunities, explained suggestions (US-13 – US-17, 16 SP forecast; US-18 – US-20 optional) | Forecast |
 
 Only the current Sprint is agreed at its Planning; later Sprints are forecasts and change with what the
 team learns. The [roadmap timeline](docs/product/roadmap.md) shows the dates, and the detailed scope of
@@ -379,8 +380,11 @@ Weekwise is built by team *5Guys*:
 | Mikias Eyob Woldetsadik | — | Developer | Database and backend |
 
 The Product Owner accountability is still to be agreed by the team. What each member contributed in a
-Sprint is recorded in that Sprint's report; for Sprint 1, see
-[individual contributions](docs/sprints/sprint-1/report.md#8-individual-contributions). The commit
+Sprint is recorded in that Sprint's report: [Sprint 1](docs/sprints/sprint-1/report.md#8-individual-contributions) ·
+[Sprint 2](docs/sprints/sprint-2/report.md#8-individual-contributions). Shared product testing (all
+five members tested the Sprint 2 increment, see the
+[post-merge record](docs/sprints/sprint-2/closure.md#1-post-merge-check-and-team-testing-of-the-increment))
+is recorded separately from code authorship and peer review. The commit
 history, pull requests and reviews on GitHub are the primary evidence.
 
 ## Contributing
@@ -392,12 +396,17 @@ green checks. Bugs, stories and research questions are proposed through the
 
 ## AI assistance
 
-At the request of Sebastiano Druda, an AI assistant (Claude Code) prepared the repository scaffolding
-and, in Sprints 1 and 2, drafted the Sprint records and implemented the increments — code, tests,
-continuous integration and documentation — under the Scrum Master's direction. Commits made with AI assistance up to
-23 November 2026 carry a `Co-Authored-By` trailer; later commits do not, and this section remains the
-disclosure. Team members follow the course rules on disclosing AI assistance, and AI output never
-replaces the teammate review required by the Definition of Done.
+At the request of Sebastiano Druda, an AI assistant (Claude Code, Anthropic) prepared the repository
+scaffolding and, in Sprints 1 and 2, drafted the Sprint records and implemented the increments — code,
+tests, refactoring, debugging, continuous integration and technical documentation — under the Scrum
+Master's direction. In Sprint 2, Tom Springer used Google Antigravity (Gemini) for repository QA,
+cross-platform verification and report preparation, and the team used ChatGPT (OpenAI) to structure and
+edit the academic report ([Sprint 2 report, section 10](docs/sprints/sprint-2/report.md#10-acknowledgement-of-ai-use)).
+Product priorities, requirements, UX decisions, acceptance criteria and verification remain human
+responsibilities. Weekwise itself does not use a generative AI model: its scheduling, workload and
+priority rules are deterministic. Commits made with AI assistance up to 23 November 2026 carry a
+`Co-Authored-By` trailer; later commits do not, and this section remains the disclosure. AI output
+never replaces the teammate review required by the Definition of Done.
 
 ## License and acknowledgements
 

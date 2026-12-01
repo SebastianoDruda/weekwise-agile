@@ -1,7 +1,9 @@
 # Weekwise roadmap
 
-Timeline of the three Sprints and their releases. Sprint 1 follows the course schedule; Sprint 2 and 3
-dates are placeholders until confirmed (see [sprint-goals.md](../agile/sprint-goals.md)). The live
+Timeline of the three Sprints and their releases, following the course schedule. Sprint 2 and 3 used
+provisional dates (26 Nov – 9 Dec and 10 – 23 Dec) until they were corrected on 1 December 2026 (see
+[sprint-goals.md](../agile/sprint-goals.md)). The course Sprints 1 and 2 overlap from 19 to 25 November;
+Sprint 1 was closed on 23 November. The live
 status of every item is on the [GitHub Project](https://github.com/users/SebastianoDruda/projects/4);
 this page is updated at each Sprint Planning and Review.
 
@@ -18,20 +20,21 @@ gantt
     Review, Retrospective, closure (#37) :done,    e1, 2026-11-16, 2026-11-23
 
     section Sprint 2 · v0.2.2 Academic Planning
-    US-06 – US-12 (24 SP, selected)      :active,  s2, 2026-11-23, 2026-12-09
-    Release v0.2.2                       :milestone, r2, 2026-12-09, 0d
+    Course Sprint 2                      :done,    c2, 2026-11-19, 2026-12-02
+    US-06 – US-12 (24 SP, Done)          :done,    s2, 2026-11-23, 2026-11-24
+    Review, Retrospective, release v0.2.2 :done,   e2, 2026-11-24, 2026-12-02
 
     section Sprint 3 · v1.0.0 Weekwise MVP
-    US-13 – US-17 (16 SP forecast)       :         s3, 2026-12-10, 2026-12-23
-    US-18 – US-20 candidates (10 SP)     :         c3, 2026-12-10, 2026-12-23
-    Release v1.0.0                       :milestone, r3, 2026-12-23, 0d
+    US-13 – US-17 (16 SP forecast)       :         s3, 2026-12-03, 2026-12-16
+    US-18 – US-20 candidates (10 SP)     :         c3, 2026-12-03, 2026-12-16
+    Release v1.0.0                       :milestone, r3, 2026-12-16, 0d
 ```
 
 | Sprint | Dates | Release | Stories | Story points | Status |
 |---|---|---|---|---:|---|
 | Sprint 1 | 11–25 Nov 2026 | [`v0.1.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0) — Usable Foundation | US-01 – US-05 | 16 | Closed 23 Nov: 16 of 16 SP Done, released 15 Nov, Review and Retrospective held |
-| Sprint 2 | 26 Nov – 9 Dec 2026 (placeholder) | `v0.2.2` — Academic Planning | US-06 – US-12 (selected 23 Nov); #39 – #42 not selected | 24 | In progress — increment merged; Sprint Review pending |
-| Sprint 3 | 10 – 23 Dec 2026 (placeholder) | `v1.0.0` — Weekwise MVP | US-13 – US-17, candidates US-18 – US-20 | 16 (+10) | Forecast |
+| Sprint 2 | 19 Nov – 2 Dec 2026 | [`v0.2.2`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.2.2) — Academic Planning | US-06 – US-12 (selected 23 Nov); #39 – #42 not selected | 24 | Closed: 24 of 24 SP Done, merged 23 Nov, Review and Retrospective held, released after the Review |
+| Sprint 3 | 3 – 16 Dec 2026 | `v1.0.0` — Weekwise MVP | US-13 – US-17, candidates US-18 – US-20 | 16 (+10) | Forecast |
 
 Release plans: [v0.1.0](release-plans/v0.1.0-usable-foundation.md) ·
 [v0.2.2](release-plans/v0.2.2-academic-planning.md) · [v1.0.0](release-plans/v1.0.0-mvp.md).

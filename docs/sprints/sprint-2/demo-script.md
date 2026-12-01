@@ -46,4 +46,4 @@ Record answers in the [research log](../../agile/reviews-and-retrospectives.md#r
 
 ## Known limitations
 
-See the [draft release notes](../../releases/v0.2.2.md#known-limitations).
+See the [release notes](../../releases/v0.2.2.md#known-limitations).
