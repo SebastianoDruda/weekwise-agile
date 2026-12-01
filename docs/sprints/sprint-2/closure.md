@@ -1,42 +1,50 @@
 # Sprint 2 — Closure: Review, team and student validation, and Retrospective
 
-Everything the team needs to close Sprint 2 (**19 November – 2 December 2026**): post-merge verification
-records, agendas, a usability evaluation with students, and ready-to-fill records. Note on dates: the
-GitHub Project iteration *Sprint 2* initially carried placeholder dates (`26 November – 9 December 2026`)
-until the official course schedule (`19 November – 2 December 2026`) was confirmed. Each event record
-below is filled in during or right after the real event, with its real date and attendees, and then
-copied to [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) and the
-[meeting log](meeting-log.md).
+Closure of Sprint 2 (**19 November – 2 December 2026**): post-merge verification records, the Review and
+Retrospective agendas and outcomes, the prepared student usability protocol (Sprint 3) and the release
+checklist. Note on dates: the GitHub Project iteration *Sprint 2* initially carried placeholder dates
+(`26 November – 9 December 2026`); it was aligned with the official course schedule
+(`19 November – 2 December 2026`) on 1 December 2026. The final records of the Review and the
+Retrospective are in [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) and the
+[meeting log](meeting-log.md); the academic report is [report.md](report.md).
+
+> **Sprint 2 closed.** 24 of 24 SP Done, nothing carried over. The Scrum Master, Sebastiano Druda,
+> confirmed on 2026-12-01 that the Sprint Review and the Sprint Retrospective were held, as reported in
+> the Delivery 04 report. Their exact date, channel and attendance were not written down at the time and
+> are not reconstructed here.
 
 ## Status
 
 | Activity | Status | Who | When |
 |---|---|---|---|
-| Pre-merge teammate review of Sprint 2 pull requests (#56 – #65, #67 – #69) | Done (before each merge) | Tom Springer (`tom-spri`) | 23 – 24 November 2026 |
+| Pre-merge teammate review of Sprint 2 pull requests #56 – #65 | Done (approved before each merge) | Tom Springer (`tom-spri`) | 23 November 2026 |
 | Story pull requests #58 – #64 merged into `main` | Done | Sebastiano Druda (after Tom Springer's approval) | 23 November 2026 |
-| UI clarity, repo structure and README pull requests #67 – #69 merged (`78066ff`) | Done | Sebastiano Druda (after Tom Springer's approval) | 24 November 2026 |
+| UI clarity, repo structure and README pull requests #67 – #69 merged (`78066ff`) | Done — **merged without a recorded approval** ([DoD exception](../../agile/definition-of-done.md#exceptions)) | Sebastiano Druda | 24 November 2026 (00:06 – 00:17 CET) |
 | Local CI, unit, integration and E2E/WCAG 2.2 checks (while Actions minutes were exhausted) | Done | Sebastiano Druda (macOS), Tom Springer (Windows) | 23 – 24 Nov & 29 Nov 2026 |
+| Hosted GitHub Actions re-run on `main` after the quota reset (`CI`, `E2E`, `Repository checks`) | Done — all green on `4467a916` ([CI](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/46743496093), [E2E](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/46743495909), [Repository checks](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/46743495932)) | GitHub Actions | 1 December 2026 |
 | Post-merge testing of the integrated increment by every team member ([section 1](#1-post-merge-check-and-team-testing-of-the-increment)) | Done | Sebastiano Druda, Jacob Wieser, Tom Springer, Prince Kennedy, Mikias Eyob Woldetsadik | After 24 November 2026 (24 Nov – 1 Dec) |
 | Student usability evaluation ([section 4](#4-student-usability-evaluation)) | Scheduled for Sprint 3 (`v1.0.0` complete MVP) | Team | Record in the research log in Sprint 3 |
-| Sprint 2 Review ([sections 2 – 3](#2-sprint-review-agenda-30-minutes)) | Planned (by 2 December) | Whole team; Scrum Master facilitates | Record in `reviews-and-retrospectives.md` |
-| Sprint 2 Retrospective ([sections 5 – 7](#5-retrospective-agenda-30-minutes)) | Planned (by 2 December) | Whole team; Scrum Master facilitates | Record in `reviews-and-retrospectives.md` |
-| Individual contributions confirmed | Done / to be confirmed per member | Whole team | Sprint 2 report, section 8 |
-| Tag and publish release `v0.2.2` ([section 8](#8-final-release-and-closure-checklist)) | Pending Sprint 2 Review record | Repository administrator, reviewed by Tom Springer | After the Sprint 2 Review |
+| Sprint 2 Review ([sections 2 – 3](#2-sprint-review-agenda-30-minutes)) | Held — 24 SP accepted; no external stakeholder present | Team; Scrum Master facilitated | By 1 December 2026 (confirmed 2026-12-01; exact date not recorded) — [record](../../agile/reviews-and-retrospectives.md#sprint-2-review--held-by-1-december-2026) |
+| Sprint 2 Retrospective ([sections 5 – 7](#5-retrospective-agenda-30-minutes)) | Held — three improvement actions agreed (#70, #71) | Team; Scrum Master facilitated | By 1 December 2026 (confirmed 2026-12-01; exact date not recorded) — [record](../../agile/reviews-and-retrospectives.md#sprint-2-retrospective--held-by-1-december-2026) |
+| Individual contributions confirmed | Done — confirmed by each member (reported by the Scrum Master on 2026-12-01) | Whole team | [Sprint 2 report, section 8](report.md#8-individual-contributions) |
+| Tag and publish release `v0.2.2` ([section 8](#8-final-release-and-closure-checklist)) | Done after the Review record and green checks | Sebastiano Druda (repository administrator) | [Release `v0.2.2`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.2.2) |
 
 ## 1. Post-merge check and team testing of the increment
 
 All seven Sprint 2 story pull requests (#58 – #64, covering US-06 – US-12, 24 SP) were approved by Tom
-Springer and merged into `main` on **23 November 2026**, followed by the UI visual-hierarchy and
-week-timeline improvements (#67), internal section-folder modularisation (#68) and README refresh (#69)
-on **24 November 2026** (`78066ff`).
+Springer and merged into `main` on **23 November 2026** (approvals 17:18 – 20:27 CET, merges 18:22 –
+22:38 CET), followed by the UI visual-hierarchy and week-timeline improvements (#67), internal
+section-folder modularisation (#68) and README refresh (#69) on **24 November 2026** (`78066ff`), which
+were merged without a recorded approval.
 
 After the final merge on **24 November 2026** (between 24 November and 1 December 2026), **every member
 of Team 5Guys** — Sebastiano Druda, Jacob Wieser, Tom Springer, Prince Kennedy and Mikias Eyob
-Woldetsadik — ran and tested the merged `main` increment locally against the Sprint 2 walkthrough
-([demo-script.md](demo-script.md)) and story acceptance criteria. This internal team evaluation verified
-the increment across separate computers and environments; external stakeholder/student observations from
-the Sprint Review are recorded separately in
-[reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md).
+Woldetsadik — ran and tested the merged `main` increment locally against the common 12-step Sprint 2
+walkthrough ([demo-script.md](demo-script.md)) and the story acceptance criteria. This is **shared
+internal product testing** by the developers: it is distinct from code authorship, from the pre-merge
+peer review, and from **independent external user feedback**, of which there was none in Sprint 2
+(see [section 4](#4-student-usability-evaluation)). The individual focus areas are in the
+[Sprint 2 report, section 8](report.md#8-individual-contributions).
 
 | Step | Story | Result |
 |---|---|---|
@@ -75,8 +83,8 @@ Before the meeting, start the app with a separate demo database, as described in
 1. **Sprint Goal (2 min).** Read it aloud (*“Students can turn assignments into smaller tasks, place work
    in their week, and recognize when the plan is too full.”*) and ask: was it met?
 2. **Demonstration (12 min).** Follow steps 1 – 12 of the [demo script](demo-script.md) with the live app.
-3. **Accepted work (3 min).** US-06 – US-12 (24 of 24 SP Done); pre-merge review gate met on every PR
-   (approved by Tom Springer before merge); local CI execution exception during the GitHub Actions
+3. **Accepted work (3 min).** US-06 – US-12 (24 of 24 SP Done); pre-merge review gate met on every story PR
+   (#56 – #65 approved by Tom Springer before merge; #67 – #69 merged without approval); local CI execution exception during the GitHub Actions
    suspension ([Definition of Done](../../agile/definition-of-done.md#exceptions)).
 4. **Feedback (8 min).** Insights from the post-merge testing by all five team members, results of any
    student usability walkthrough (section 4), and comments from stakeholders present. Decide for each
@@ -85,27 +93,14 @@ Before the meeting, start the app with a separate demo database, as described in
    16 SP across Study Invitations, Saved Opportunities and Explained Suggestions) still fit? Which
    feedback becomes a new or refined Issue?
 
-## 3. Sprint Review record (to fill in)
+## 3. Sprint Review record
 
-Copy this block to
-[reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#sprint-reviews) after the
-meeting and add a row to the [meeting log](meeting-log.md).
-
-```markdown
-### Sprint 2 Review — YYYY-MM-DD
-
-- **Attendees:** … · **Absent:** … · **Stakeholders present:** … (anonymized if students)
-- **Channel / duration:** …
-- **Sprint Goal result:** met / partially met / not met, because …
-- **Demonstrated (real increment):** demo script steps 1 – 12, `v0.2.2` candidate on `main` (`78066ff`)
-- **Accepted work:** US-06 – US-12 (24 SP); Definition of Done met (pre-merge approvals by Tom Springer;
-  local CI checks verified and attached while GitHub Actions minutes were exhausted)
-- **Post-merge team testing:** completed after 24 November 2026 by all five team members
-- **Not done / carried over:** nothing (0 SP)
-- **Feedback received:** (one line per observation; decisions in the research log)
-- **Backlog changes decided:** (Issue links)
-- **Evidence:** (`docs/images/` and `docs/sprints/sprint-2/evidence/` if captured)
-```
+Recorded in
+[reviews-and-retrospectives.md — Sprint 2 Review](../../agile/reviews-and-retrospectives.md#sprint-2-review--held-by-1-december-2026)
+and in the [meeting log](meeting-log.md). Summary: held by 1 December 2026 (confirmed by the Scrum
+Master on 2026-12-01; exact date, channel and attendance not recorded); Sprint Goal met; US-06 – US-12
+(24 SP) accepted; nothing carried over; no independent stakeholder present; internal UI feedback had
+already led to #67.
 
 ## 4. Student usability evaluation
 
@@ -161,7 +156,7 @@ backups regularly?
 4. **Decide (10 min).** Agree **two or three concrete improvement actions** for Sprint 3 (`3 – 16 December
    2026`), each with a named owner and an observable check for the Sprint 3 Retrospective.
 
-## 6. Proposed improvement actions for Sprint 3 (for discussion)
+## 6. Improvement actions for Sprint 3 (proposed, then agreed at the Retrospective)
 
 | # | Action | Proposed owner | How we check it at the Sprint 3 Retrospective |
 |---:|---|---|---|
@@ -169,29 +164,15 @@ backups regularly?
 | 2 | **Day-1 iteration alignment, capacity check and meeting log.** Set Sprint 3 on the GitHub Project to the real course dates (`3 – 16 December 2026`) on or before Day 1, record all five members' availability and the Product Owner name, and log brief coordination check-ins twice a week. | Sebastiano Druda (Scrum Master) with the whole team | Sprint 3 dates and all five availability rows are committed by 3 December, and `sprint-3/meeting-log.md` records regular team check-ins. |
 | 3 | **Cross-platform lint & CI hygiene.** Add `.gitattributes` (`* text=auto eol=lf`) so `npm run lint` passes natively on Windows checkouts without `CRLF` warnings, update ADR 0005 status from `proposed` to `accepted`, and re-run GitHub Actions on `main` after the 1 December quota reset. | Tom Springer & Sebastiano Druda | `npm run lint` exits `0` on fresh Windows and macOS clones, and `CI`, `E2E` and `Repository checks` are green on `main` on GitHub. |
 
-## 7. Retrospective record (to fill in)
+## 7. Retrospective record
 
-Copy this block to
-[reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#retrospectives) after the
-meeting, add a row to the [meeting log](meeting-log.md), and create Issues for agreed engineering chores.
-
-```markdown
-### Sprint 2 Retrospective — YYYY-MM-DD
-
-- **Attendees:** … · **Absent:** …
-- **Follow-up on Sprint 1 action (pre-merge review gate):** met — every Sprint 2 PR (#56 – #65, #67 – #69)
-  was approved by Tom Springer before merge; `v0.2.2` withheld until after Review.
-- **What helped us:** …
-- **What slowed us down:** …
-- **Collaboration & forecast realism (24 SP):** all five members tested the increment after 24 November;
-  code commits remained on one developer with AI assistance, so Sprint 3 keeps the conservative 16 SP
-  core forecast across parallel tracks.
-- **Improvement actions for Sprint 3:**
-
-  | Action | Owner | Check at |
-  |---|---|---|
-  | … | … | Sprint 3 Retrospective |
-```
+Recorded in
+[reviews-and-retrospectives.md — Sprint 2 Retrospective](../../agile/reviews-and-retrospectives.md#sprint-2-retrospective--held-by-1-december-2026)
+and in the [meeting log](meeting-log.md). The three actions proposed in section 6 were agreed with the
+owners shown there and are tracked in
+[#70](https://github.com/SebastianoDruda/weekwise-agile/issues/70) (LF line endings) and
+[#71](https://github.com/SebastianoDruda/weekwise-agile/issues/71) (member-owned tracks, Day-1
+alignment and check-ins).
 
 ## 8. Final release and closure checklist
 
@@ -202,14 +183,16 @@ Follow the [release process](../../agile/release-process.md) before closing Spri
       reviews by Tom Springer recorded on #58 – #64).
 - [x] Post-merge walkthrough and testing completed by all five team members after 24 November 2026.
 - [x] Full local CI, Vitest (208 tests) and Playwright/WCAG 2.2 (110 passed tests) suites verified.
-- [ ] Re-run the GitHub Actions workflows (`CI`, `E2E`, `Repository checks`) on `main` now that the
-      monthly quota has reset on 1 December.
-- [ ] Hold and record the Sprint 2 Review and stakeholder feedback in
-      [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md).
-- [ ] Hold and record the Sprint 2 Retrospective in
-      [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md).
-- [ ] Finalize [docs/releases/v0.2.2.md](../../releases/v0.2.2.md) (remove the draft banner, add the
-      Review date and CI links) and move `[Unreleased]` to `[0.2.2]` in `CHANGELOG.md` via a reviewed PR;
-      push the annotated tag `v0.2.2`.
-- [ ] Synchronize the GitHub Project (*03 Sprint Board* / *08 Sprint 2 Results*) and close the Sprint 2
-      closure issue.
+- [x] Re-run the GitHub Actions workflows (`CI`, `E2E`, `Repository checks`) on `main` after the
+      monthly quota reset: all green on `4467a916` on 1 December 2026 (links in the status table).
+- [x] Sprint 2 Review recorded in
+      [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#sprint-reviews)
+      (held; confirmed by the Scrum Master on 2026-12-01; no external stakeholder feedback).
+- [x] Sprint 2 Retrospective recorded in
+      [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#retrospectives)
+      (actions in #70 and #71).
+- [x] [docs/releases/v0.2.2.md](../../releases/v0.2.2.md) finalized and `CHANGELOG.md` moved to
+      `[0.2.2]` through the Sprint 2 alignment pull request; annotated tag `v0.2.2` pushed from the merged
+      `main` and published by the release workflow.
+- [x] GitHub Project synchronized (Sprint 2 iteration dates, `v0.2.2` milestone) and the Sprint 2
+      closure issue [#66](https://github.com/SebastianoDruda/weekwise-agile/issues/66) closed.

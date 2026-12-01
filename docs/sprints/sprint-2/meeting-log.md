@@ -14,6 +14,10 @@ decisions. Use the template of the [Sprint 1 meeting log](../sprint-1/meeting-lo
 | Date | Type | Attendees (of 5) | Main outcome |
 |---|---|---:|---|
 | 2026-11-23 | Sprint 2 selection (Scrum Master) | 1 | US-06 – US-12 (24 SP) selected following release plan v0.2.2; Tom Springer approves every pull request before merge |
+| 24 Nov – 1 Dec 2026 | Post-merge team testing (each member locally) | 5 | 12-step walkthrough as expected ([closure](closure.md#1-post-merge-check-and-team-testing-of-the-increment)) |
+| By 2026-12-01 (date not recorded) | Sprint 2 Review | not recorded | Sprint Goal met; US-06 – US-12 (24 SP) accepted; no carry-over; no external stakeholder ([record](../../agile/reviews-and-retrospectives.md#sprint-2-review--held-by-1-december-2026)) |
+| By 2026-12-01 (date not recorded) | Sprint 2 Retrospective | not recorded | Three improvement actions agreed (#70, #71) ([record](../../agile/reviews-and-retrospectives.md#sprint-2-retrospective--held-by-1-december-2026)) |
+| 2026-12-01 | Sprint 2 closure (Scrum Master) | 1 | Review and Retrospective confirmed as held; records, dates and release `v0.2.2` aligned |
 
 ## Log
 
@@ -37,3 +41,33 @@ decisions. Use the template of the [Sprint 1 meeting log](../sprint-1/meeting-lo
 | Review and approve the Sprint 2 pull requests in stack order | Tom Springer | During the Sprint |
 | Collect each member's availability | Sebastiano Druda | Before 26 November — not done (see Sprint 2 Retrospective) |
 | Add the details of the Sprint 1 Review and Retrospective | Participants | Before the Sprint 2 Review |
+
+### 24 November – 1 December 2026 — Post-merge team testing
+
+- **Who:** all five members, each on their own local setup, after the final merge on 24 November.
+- **What:** the common 12-step walkthrough and the story acceptance criteria; results in
+  [closure.md, section 1](closure.md#1-post-merge-check-and-team-testing-of-the-increment). Tom Springer
+  re-ran the automated checks on Windows on 29 November.
+- This is internal product testing, not a team meeting and not external user feedback.
+
+### By 1 December 2026 — Sprint 2 Review and Retrospective
+
+- **Recorded on 2026-12-01** by the Scrum Master, Sebastiano Druda, who confirmed that both events were
+  held, as reported in the Delivery 04 report. The exact dates, channel and attendees were not written
+  down at the time and are not reconstructed.
+- **Outcomes:** see the [Review](../../agile/reviews-and-retrospectives.md#sprint-2-review--held-by-1-december-2026)
+  and [Retrospective](../../agile/reviews-and-retrospectives.md#sprint-2-retrospective--held-by-1-december-2026)
+  records.
+
+| Action | Owner | Due |
+|---|---|---|
+| Stable LF line endings ([#70](https://github.com/SebastianoDruda/weekwise-agile/issues/70)) | Tom Springer, Sebastiano Druda | Sprint 3 |
+| Day-1 alignment, member-owned tracks, check-ins ([#71](https://github.com/SebastianoDruda/weekwise-agile/issues/71)) | Sebastiano Druda, whole team | 3 December 2026 and during Sprint 3 |
+
+### 2026-12-01 — Sprint 2 closure (Scrum Master)
+
+- **Who:** Sebastiano Druda (Scrum Master). A record-keeping step, not a team meeting.
+- **Decisions:** Sprint 2 dates aligned with the course (19 November – 2 December 2026) on the board and
+  in the documents; Review and Retrospective records added; individual contributions confirmed by each
+  member (as reported to the Scrum Master); release `v0.2.2` finalized and published after the Review;
+  [#66](https://github.com/SebastianoDruda/weekwise-agile/issues/66) closed.
