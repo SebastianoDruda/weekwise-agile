@@ -7,9 +7,10 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 
 ## [Unreleased]
 
-Sprint 2 — planned as **v0.2.2 — Academic Planning**; merged into `main`, not yet released (release after
-the Sprint 2 Review). Draft notes:
-[docs/releases/v0.2.2.md](docs/releases/v0.2.2.md).
+## [0.2.2] — 2026-12-01 — Sprint 2: Academic Planning
+
+Release notes: [docs/releases/v0.2.2.md](docs/releases/v0.2.2.md). US-06 – US-12, 24 of 24 SP, released
+after the Sprint 2 Review.
 
 ### Added
 
@@ -31,6 +32,8 @@ the Sprint 2 Review). Draft notes:
   version.
 - Sample data includes tasks; the sample removal page counts them.
 - The local server accepts request bodies up to 10 MB (backup upload).
+- Clearer layout, focused dialogs and a shared week timeline after an internal UI review (#67).
+- Code grouped by app section (#68, ADR 0005); README refreshed (#69).
 
 ## [0.1.0] — 2026-11-15 — Sprint 1: Usable Foundation
 
@@ -49,5 +52,6 @@ Release notes: [docs/releases/v0.1.0.md](docs/releases/v0.1.0.md).
 - `npm run demo`; CI with type checks, lint, unit, integration, end-to-end and accessibility tests;
   tag-triggered release workflow.
 
-[Unreleased]: https://github.com/SebastianoDruda/weekwise-agile/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/SebastianoDruda/weekwise-agile/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/SebastianoDruda/weekwise-agile/compare/v0.1.0...v0.2.2
 [0.1.0]: https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0
