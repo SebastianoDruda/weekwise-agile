@@ -69,7 +69,7 @@ release notes; it is not a deployment to a server.
 | Release | Deviation | Handling |
 |---|---|---|
 | `v0.1.0` (15 Nov 2026) | Published right after acceptance and **before the Sprint Review** (readiness item 6 not met), by the Administrator's decision. The teammate review of the story pull requests followed on 16 November. | The tag stays as published. Review feedback goes into the Sprint 2 backlog. |
-| `v0.2.2` (1 Dec 2026) | Readiness item 6 is met by a Review record written on 2026-12-01 from the Scrum Master's confirmation that the Review was held; its exact date and attendance were not recorded at the time. | Recorded in [reviews-and-retrospectives.md](reviews-and-retrospectives.md#sprint-2-review--held-by-1-december-2026); from Sprint 3 the Review is logged on the day it happens (Retrospective action 2). |
+| `v0.2.2` (1 Dec 2026) | Readiness item 6 is met by a Review record written on 2026-12-01 from the Scrum Master's confirmation that the Review was held; its exact date and attendance were not recorded at the time. | Recorded in [reviews-and-retrospectives.md](reviews-and-retrospectives.md#sprint-2-review--held-by-1-december-2026); from Sprint 3 the Review is logged on the day it happens (Retrospective action 2). The release pull request #72 was merged without a teammate approval ([DoD exception](definition-of-done.md#exceptions)). |
 
 From `v0.2.2` on, a release is tagged only when the readiness checklist is complete, including a dated
 Sprint Review record in [reviews-and-retrospectives.md](reviews-and-retrospectives.md). Any further
