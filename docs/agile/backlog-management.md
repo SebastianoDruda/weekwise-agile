@@ -41,7 +41,7 @@ Priority, Area and Iteration are Project fields and are **not** duplicated as la
 | Status | Single-select | Backlog · Ready · In Progress · In Review · Done |
 | Priority | Single-select | P0 Essential · P1 Important · P2 Optional |
 | Story Points | Number | 1, 2, 3, 5, 8; blank for epics and non-estimated chores |
-| Iteration | Iteration | Sprint 1 (11–25 Nov 2026, course schedule) · Sprint 2 · Sprint 3 (two-week placeholders until confirmed) |
+| Iteration | Iteration | Sprint 1 (11–25 Nov 2026) · Sprint 2 (19 Nov – 2 Dec 2026) · Sprint 3 (3–16 Dec 2026), course schedule |
 | Work Type | Single-select | Epic · User Story · Bug · Spike · Chore |
 | Area | Single-select | Foundation · Academic Work · Planning · Connect · Quality |
 | Assignees | Native | Responsible team member; may stay empty until Sprint Planning |

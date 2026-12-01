@@ -4,7 +4,8 @@ Log **every** team meeting of Sprint 2 here, on the day it happens (or the day a
 Record only what actually happened: no backfilled meetings, invented attendees or reconstructed
 decisions. Use the template of the [Sprint 1 meeting log](../sprint-1/meeting-log.md#how-to-log-a-meeting).
 
-- Sprint period: 26 November – 9 December 2026 (placeholder until confirmed)
+- Sprint period: 19 November – 2 December 2026 (course schedule; the board showed the provisional
+  dates 26 November – 9 December until 1 December 2026)
 - Sprint Goal: see [Sprint Backlog](sprint-backlog.md#sprint-goal-delivery-02-unchanged)
 - Board: [GitHub Project — 03 Sprint Board](https://github.com/users/SebastianoDruda/projects/4)
 
@@ -34,5 +35,5 @@ decisions. Use the template of the [Sprint 1 meeting log](../sprint-1/meeting-lo
 | Action | Owner | Due |
 |---|---|---|
 | Review and approve the Sprint 2 pull requests in stack order | Tom Springer | During the Sprint |
-| Collect each member's availability | Sebastiano Druda | Before 26 November |
+| Collect each member's availability | Sebastiano Druda | Before 26 November — not done (see Sprint 2 Retrospective) |
 | Add the details of the Sprint 1 Review and Retrospective | Participants | Before the Sprint 2 Review |

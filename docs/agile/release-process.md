@@ -13,9 +13,9 @@ decision). Notes live in [docs/releases/](../releases/).
 | `v0.2.2 — Academic Planning` | Sprint 2 | [v0.2.2-academic-planning.md](../product/release-plans/v0.2.2-academic-planning.md) |
 | `v1.0.0 — Weekwise MVP` | Sprint 3 | [v1.0.0-mvp.md](../product/release-plans/v1.0.0-mvp.md) |
 
-Milestone due dates follow the Sprint ends: `v0.1.0` 25 November 2026 (closed, released 15 November);
-`v0.2.2` 9 December and `v1.0.0` 23 December 2026 are forecasts based on the placeholder Sprint 2 and 3
-dates and change if those dates change.
+Milestone due dates follow the course Sprint ends: `v0.1.0` 25 November 2026 (closed, released
+15 November); `v0.2.2` 2 December 2026; `v1.0.0` 16 December 2026 (forecast). The `v0.2.2` and `v1.0.0`
+due dates were corrected on 1 December 2026 from the provisional 9 and 23 December.
 
 **Version naming:** `v0.2.2` is the identifier requested by the team for the second increment. It does
 not imply that `v0.2.0` or `v0.2.1` were published. The team should confirm this convention before the
