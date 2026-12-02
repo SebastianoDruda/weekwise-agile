@@ -14,6 +14,7 @@
   import { formatEffort } from '#lib/domain/shared/effort.ts';
   import { formatDayShort } from '#lib/domain/shared/weeks.ts';
   import { PRIORITY_RULES } from '#lib/domain/planner/priorities.ts';
+  import { SUGGESTION_RULES } from '#lib/domain/planner/suggestion.ts';
 
   /** The Overview shows the first few; the full order is the same everywhere. */
   const NEXT_TASKS_SHOWN = 5;
@@ -101,6 +102,37 @@
       <span class="stat__label">open {data.nextTasks.length === 1 ? 'task' : 'tasks'}</span>
     </li>
   </ul>
+
+  {#if data.suggestion}
+    {@const need = data.suggestion.need}
+    <section class="suggestion" aria-labelledby="suggestion-heading">
+      <h2 id="suggestion-heading" class="suggestion__label">Suggested next</h2>
+      <p class="suggestion__task">
+        <a
+          class="row__title"
+          href={resolve('/work/assignments/[id]', { id: String(need.assignmentId) })}
+          >{need.nextTask.title}</a
+        >
+      </p>
+      <p class="meta">{need.assignmentTitle} · task {need.nextTask.position}</p>
+      <p class="suggestion__decided">
+        <strong>Why this one:</strong>
+        {data.suggestion.decidedBy}
+      </p>
+      <ul class="suggestion__reasons" aria-label="Reasons">
+        {#each data.suggestion.reasons as reason, i (i)}<li>{reason}</li>{/each}
+      </ul>
+      <details class="rules">
+        <summary>How this suggestion is made</summary>
+        <ol>
+          {#each SUGGESTION_RULES as rule (rule)}<li>{rule}</li>{/each}
+        </ol>
+        <p>
+          It is only a suggestion: you decide what to do. Weekwise does not plan or move anything.
+        </p>
+      </details>
+    </section>
+  {/if}
 
   <div class="columns">
     <section aria-labelledby="next-heading">
@@ -258,6 +290,38 @@
   .stat__label {
     color: var(--ww-text-muted);
     font-size: 0.875rem;
+  }
+
+  .suggestion {
+    margin: var(--ww-space-5) 0 0;
+    padding: var(--ww-space-4) var(--ww-space-5);
+    border: 1px solid var(--ww-border);
+    border-left: 4px solid var(--ww-brand);
+    border-radius: var(--ww-radius-lg);
+    background: var(--ww-surface);
+  }
+
+  .suggestion__label {
+    margin: 0 0 var(--ww-space-1);
+    color: var(--ww-text-muted);
+    font-size: 0.8125rem;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .suggestion__task {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+
+  .suggestion__decided {
+    margin: var(--ww-space-3) 0 var(--ww-space-1);
+  }
+
+  .suggestion__reasons {
+    margin: 0;
+    padding-left: var(--ww-space-5);
   }
 
   .columns {

@@ -157,6 +157,14 @@ tag leads to all opportunities with that tag. When nothing matches, the page nam
 and offers to clear them. Links open in a new tab without access to Weekwise (`noopener`,
 `noreferrer`), and the site's name is shown before the link is followed. *(US-16)*
 
+**Explained suggestion.** The Overview suggests one task to do next and says why: how far away the
+deadline is, how much estimated work is left, how much that is per day until the deadline, and how
+much of it is already planned. Overdue assignments come first, then those due within two days, then
+the one that needs the most estimated work per day. Tasks without an estimate are never counted as
+zero: the reasons say that their work is unknown, and assignments whose work is entirely unknown
+come after those with estimates. The rules are listed under *How this suggestion is made*. The
+suggestion is only shown; Weekwise never plans, moves or completes anything on its own. *(US-17)*
+
 ![The Planner for one week: each day is a row on a shared hour scale with its planned tasks, its available time and a status such as “Fits” or “1 h over”, below a week summary that names the overloaded day.](docs/images/planner-desktop.png)
 
 <p align="center">
