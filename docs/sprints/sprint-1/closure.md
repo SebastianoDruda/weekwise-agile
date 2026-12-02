@@ -1,6 +1,7 @@
 # Sprint 1 — Closure: Review, student validation and Retrospective
 
-Everything the team needed to close Sprint 1 (11–25 November 2026): agendas, a usability evaluation
+Everything the team needed to close Sprint 1 (11–18 November 2026; first recorded as 11–25 November,
+corrected on 2026-12-02): agendas, a usability evaluation
 with students, and ready-to-fill records. **Sprint 1 was closed on 23 November 2026** (see the status
 below). The agendas and templates below are kept as they were prepared; they do not describe what was
 said at the events. Each record is filled in during or right after the real event, with its real date and

@@ -5,7 +5,7 @@ Record only what actually happened: no backfilled meetings, invented attendees o
 decisions. Use the template of the [Sprint 1 meeting log](../sprint-1/meeting-log.md#how-to-log-a-meeting).
 
 - Sprint period: 19 November – 2 December 2026 (course schedule; the board showed the provisional
-  dates 26 November – 9 December until 1 December 2026)
+  dates 26 November – 9 December until 2 December 2026)
 - Sprint Goal: see [Sprint Backlog](sprint-backlog.md#sprint-goal-delivery-02-unchanged)
 - Board: [GitHub Project — 03 Sprint Board](https://github.com/users/SebastianoDruda/projects/4)
 

@@ -2,8 +2,9 @@
 
 **Release:** `v0.2.2 — Academic Planning` · **Plan:** [v0.2.2-academic-planning.md](../../product/release-plans/v0.2.2-academic-planning.md)
 **Sprint period:** 19 November – 2 December 2026 (official course schedule). The GitHub Project
-iteration *Sprint 2* first carried provisional dates (26 November – 9 December 2026); they were
-corrected to the course dates on 1 December 2026 (see [Impediments and changes](#impediments-and-changes)).
+iteration *Sprint 2* first carried provisional dates (26 November – 9 December 2026); the documents were
+aligned with the course dates on 1 December and the board on 2 December 2026 (see
+[Impediments and changes](#impediments-and-changes)).
 
 > **Status: closed — 24 of 24 SP Done, nothing carried over.** The selection was set on 2026-11-23 by
 > the Scrum Master, Sebastiano Druda, following the release plan v0.2.2 unchanged, after the closure of
@@ -163,8 +164,9 @@ Tasks are engineering steps of a story and have no story points of their own.
   provisional dates 26 November – 9 December 2026. Sprint 1 was formally closed on 23 November and the
   Sprint 2 selection is recorded on the same day, so the closure of Sprint 1 and the first days of the
   course Sprint 2 overlapped (19 – 23 November). No Planning event took place on 19 November and none is
-  recorded for that date. The documents and the board were aligned with the course dates on
-  1 December 2026; Git timestamps are unchanged.
+  recorded for that date. The documents were aligned with the course dates on 1 December 2026 and the
+  board on 2 December 2026, when Sprint 1 was also corrected to 11–18 November (the course Sprint
+  periods themselves do not overlap); Git timestamps are unchanged.
 - **GitHub Actions unavailable until 1 December (temporary).** The account's free Actions minutes were
   used up, so the CI checks did not start. The same commands were run locally and attached to each pull
   request; the exception is recorded in the [Definition of Done](../../agile/definition-of-done.md#exceptions).

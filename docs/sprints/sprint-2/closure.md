@@ -4,7 +4,8 @@ Closure of Sprint 2 (**19 November – 2 December 2026**): post-merge verificati
 Retrospective agendas and outcomes, the prepared student usability protocol (Sprint 3) and the release
 checklist. Note on dates: the GitHub Project iteration *Sprint 2* initially carried placeholder dates
 (`26 November – 9 December 2026`); it was aligned with the official course schedule
-(`19 November – 2 December 2026`) on 1 December 2026. The final records of the Review and the
+(`19 November – 2 December 2026`) in the documents on 1 December and on the board on 2 December 2026.
+The final records of the Review and the
 Retrospective are in [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) and the
 [meeting log](meeting-log.md); the academic report is [report.md](report.md).
 
