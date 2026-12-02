@@ -13,7 +13,7 @@ import { addCourse, archiveCourse } from '#lib/server/work/courses.ts';
 import { openDatabase, type Database } from '#lib/server/shared/database.ts';
 import { planSession } from '#lib/server/planner/planning.ts';
 import { addTask, setTaskDone } from '#lib/server/work/tasks.ts';
-import { createInvitation } from '#lib/server/connect/invitations.ts';
+import { createInvitation, recordShare } from '#lib/server/connect/invitations.ts';
 
 function fill(db: Database, name: string) {
   const course = addCourse(db, name);
@@ -39,6 +39,7 @@ function fill(db: Database, name: string) {
     place: 'Library',
     message: 'Join?'
   });
+  recordShare(db, 1, 'copied');
   saveAvailability(
     db,
     new Map([
