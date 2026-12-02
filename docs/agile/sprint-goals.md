@@ -5,10 +5,13 @@ Goal becomes agreed only during that Sprint's Planning (Sprint 1: agreed on 2026
 invent dates, capacity or results.
 
 > **Iteration dates in the GitHub Project.** All iterations follow the course schedule: Sprint 1
-> **11–25 November 2026** (set on 2026-11-15), Sprint 2 **19 November – 2 December 2026** and Sprint 3
-> **3–16 December 2026** (both corrected on 2026-12-01 from the provisional dates 26 November –
-> 9 December and 10 – 23 December). The items assigned to each iteration were kept. Change dates in the
-> web UI (Project → ⋯ → Settings → *Iteration*).
+> **11–18 November 2026**, Sprint 2 **19 November – 2 December 2026** and Sprint 3 **3–16 December
+> 2026**. The board was corrected on 2026-12-02: Sprint 1 had been set to 11–25 November (on
+> 2026-11-15), Sprint 2 and 3 still carried the provisional dates 26 November – 9 December and
+> 10 – 23 December. (The documents of 2026-12-01 already gave the course dates for Sprint 2 and 3, but
+> the board itself had not been changed.) The items assigned to each iteration were kept. Change dates
+> in the web UI (Project → ⋯ → Settings → *Iteration*) or through the API with the existing iteration
+> IDs.
 
 ## Overview
 
@@ -23,7 +26,8 @@ invent dates, capacity or results.
 Sprint Backlog and task breakdown: [Sprint 1 Sprint Backlog](../sprints/sprint-1/sprint-backlog.md).
 Meetings: [Sprint 1 meeting log](../sprints/sprint-1/meeting-log.md).
 
-- **Sprint period:** 11–25 November 2026 (course schedule, Deliverable 3); report deadline 18 November 2026, 23:55
+- **Sprint period:** 11–18 November 2026 (course schedule, Deliverable 3; first recorded as 11–25 November,
+  corrected on 2026-12-02); report deadline 18 November 2026, 23:55
 - **Planning date and attendees:** 2026-11-15 — Sebastiano Druda (Scrum Master), Jacob Wieser, Tom
   Springer. Prince Kennedy and Mikias Eyob Woldetsadik were absent and are asked to confirm the outcome.
   The Planning took place four days after the Sprint period started (11 November). **Open
@@ -58,7 +62,7 @@ Sprint Backlog and task breakdown: [Sprint 2 Sprint Backlog](../sprints/sprint-2
 Meetings: [Sprint 2 meeting log](../sprints/sprint-2/meeting-log.md).
 
 - **Sprint period:** 19 November – 2 December 2026 (course schedule). The GitHub Project iteration first
-  used the provisional dates 26 November – 9 December 2026; it was corrected on 2026-12-01.
+  used the provisional dates 26 November – 9 December 2026; it was corrected on 2026-12-02.
 - **Selection date:** 2026-11-23, by the Scrum Master, Sebastiano Druda, after the closure of Sprint 1.
   No separate team Planning meeting is recorded; the selection followed the release plan unchanged.
 - **Sprint Goal:** Students can turn assignments into smaller tasks, place work in their week, and
