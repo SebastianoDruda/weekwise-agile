@@ -1,5 +1,6 @@
 import {
   validateInvitation,
+  type ShareAction,
   type Invitation,
   type InvitationAssignment,
   type InvitationFormField,
@@ -20,11 +21,14 @@ interface InvitationRow {
   place: string;
   message: string;
   updated_at: string;
+  copied_at: string | null;
+  shared_at: string | null;
 }
 
 const select = `
   SELECT i.id, i.assignment_id, a.title AS assignment_title, c.name AS course_name,
-         a.due_date, i.topic, i.date, i.time, i.place, i.message, i.updated_at
+         a.due_date, i.topic, i.date, i.time, i.place, i.message, i.updated_at,
+         i.copied_at, i.shared_at
   FROM invitations i
   LEFT JOIN assignments a ON a.id = i.assignment_id
   LEFT JOIN courses c ON c.id = a.course_id`;
@@ -47,7 +51,9 @@ function toInvitation(row: InvitationRow): Invitation {
     time: row.time,
     place: row.place,
     message: row.message,
-    updatedAt: row.updated_at
+    updatedAt: row.updated_at,
+    copiedAt: row.copied_at,
+    sharedAt: row.shared_at
   };
 }
 
@@ -149,6 +155,17 @@ export function updateInvitation(db: Database, id: number, raw: RawInvitation): 
     ).run(v.assignmentId, v.topic, v.date, v.time, v.place, v.message, id);
     return { status: 'saved', invitation: getInvitation(db, id)! };
   });
+}
+
+/**
+ * Records what the student did with an invitation (copied the text, or passed it to the
+ * device's share menu). The content and the "last changed" time are not touched.
+ * Returns false if the invitation does not exist.
+ */
+export function recordShare(db: Database, id: number, action: ShareAction): boolean {
+  const column = action === 'copied' ? 'copied_at' : 'shared_at';
+  const result = db.prepare(`UPDATE invitations SET ${column} = ${now} WHERE id = ?`).run(id);
+  return Number(result.changes) > 0;
 }
 
 /** Deletes one invitation; nothing else is affected. Returns false if it did not exist. */

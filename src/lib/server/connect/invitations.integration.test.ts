@@ -5,6 +5,7 @@ import {
   getInvitation,
   invitationAssignment,
   listInvitations,
+  recordShare,
   removeInvitation,
   updateInvitation,
   type InvitationChange
@@ -132,5 +133,27 @@ describe('US-13 draft a study invitation', () => {
     } finally {
       cleanup();
     }
+  });
+});
+
+describe('US-14 share an invitation', () => {
+  let db: Database;
+  beforeEach(() => (db = openDatabase(':memory:')));
+  afterEach(() => db.close());
+
+  it('records copying and sharing without changing the invitation', () => {
+    const invitation = saved(createInvitation(db, form({ topic: 'Share me' })));
+    expect(invitation).toMatchObject({ copiedAt: null, sharedAt: null });
+
+    expect(recordShare(db, invitation.id, 'copied')).toBe(true);
+    const copied = getInvitation(db, invitation.id)!;
+    expect(copied.copiedAt).not.toBeNull();
+    expect(copied.sharedAt).toBeNull();
+    expect(copied.updatedAt).toBe(invitation.updatedAt);
+    expect(copied.topic).toBe('Share me');
+
+    expect(recordShare(db, invitation.id, 'shared')).toBe(true);
+    expect(getInvitation(db, invitation.id)!.sharedAt).not.toBeNull();
+    expect(recordShare(db, 999, 'copied')).toBe(false);
   });
 });

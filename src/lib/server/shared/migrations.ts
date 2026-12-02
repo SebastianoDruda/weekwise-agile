@@ -148,6 +148,17 @@ export const migrations: readonly Migration[] = [
       );
       CREATE INDEX invitations_assignment ON invitations (assignment_id);
     `
+  },
+  {
+    version: 9,
+    description: 'Record when an invitation was copied or shared',
+    // What the student did with an invitation, never whether it arrived: copied_at is set when
+    // the text was copied to the clipboard, shared_at when it was handed to the device's share
+    // menu. NULL means it did not happen; a draft has both NULL.
+    sql: `
+      ALTER TABLE invitations ADD COLUMN copied_at TEXT;
+      ALTER TABLE invitations ADD COLUMN shared_at TEXT;
+    `
   }
 ];
 

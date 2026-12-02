@@ -70,6 +70,8 @@ export interface BackupInvitation {
   time: string | null;
   place: string;
   message: string;
+  copiedAt: string | null;
+  sharedAt: string | null;
 }
 
 export interface BackupData {
@@ -346,7 +348,9 @@ export function validateBackup(raw: unknown): BackupValidation {
           date: optionalDate(item, 'date', at),
           time: optionalTime(item, 'time', at),
           place: normalizeText(text(item, 'place', at, PLACE_MAX_LENGTH)),
-          message: text(item, 'message', at, MESSAGE_MAX_LENGTH).trim()
+          message: text(item, 'message', at, MESSAGE_MAX_LENGTH).trim(),
+          copiedAt: timestamp(item, 'copiedAt', at),
+          sharedAt: timestamp(item, 'sharedAt', at)
         };
         if (value.assignmentId !== null && !assignmentIds.has(value.assignmentId)) {
           throw new Invalid(`${at}: its assignment is missing.`);

@@ -40,7 +40,9 @@ function backup(data: Record<string, unknown> = {}, extra: Record<string, unknow
           date: '2026-12-03',
           time: '14:00',
           place: 'Library',
-          message: 'Join me?'
+          message: 'Join me?',
+          copiedAt: '2026-12-02T10:00:00.000Z',
+          sharedAt: null
         }
       ],
       ...data

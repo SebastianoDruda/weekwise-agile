@@ -11,6 +11,9 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 
 - *Connect* section with study invitations: draft from an assignment or a topic, with optional date,
   time, place and message; edit, preview the text and delete after a confirmation (US-13).
+- Share an invitation: copy the text, pass it to the device's share menu where available, or open an
+  e-mail draft; the invitation records *Copied* or *Passed to your share menu* and never claims
+  delivery (US-14). Migration 9 adds the two timestamps.
 - Database migration 8 (`invitations`); backup format version 2 includes invitations and still
   restores version 1 files.
 

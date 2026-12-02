@@ -32,6 +32,17 @@ export interface Invitation {
   message: string;
   /** ISO timestamp of the last change. */
   updatedAt: string;
+  /** When the student last copied the text, or null. */
+  copiedAt: string | null;
+  /** When the student last handed it to the device's share menu, or null. */
+  sharedAt: string | null;
+}
+
+/** What the student did with an invitation. Weekwise never knows whether it was delivered. */
+export type ShareAction = 'copied' | 'shared';
+
+export function isShareAction(value: unknown): value is ShareAction {
+  return value === 'copied' || value === 'shared';
 }
 
 /** Valid, normalized invitation data ready to be saved. */
@@ -173,11 +184,58 @@ export function formatWhen(invitation: Pick<Invitation, 'date' | 'time'>): strin
   return invitation.time ? `${day} at ${invitation.time}` : day;
 }
 
+/** "2 Dec 2026, 15:20" in the computer's own time zone. */
+export function formatMoment(timestamp: string): string {
+  return new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short' }).format(
+    new Date(timestamp)
+  );
+}
+
+/**
+ * The invitation's state in words: a draft, or the last thing the student did with it.
+ * The wording never claims that a message was sent, delivered or read.
+ */
+export function shareStatus(invitation: Pick<Invitation, 'copiedAt' | 'sharedAt' | 'updatedAt'>): {
+  label: string;
+  detail: string;
+  changedSince: boolean;
+} {
+  const { copiedAt, sharedAt, updatedAt } = invitation;
+  if (!copiedAt && !sharedAt) {
+    return { label: 'Draft', detail: 'Not copied or shared yet.', changedSince: false };
+  }
+  const shared = sharedAt !== null && (copiedAt === null || sharedAt >= copiedAt);
+  const last = shared ? sharedAt! : copiedAt!;
+  const changedSince = updatedAt > last;
+  return shared
+    ? {
+        label: 'Passed to your share menu',
+        detail: `On ${formatMoment(last)} you passed it to your device’s share menu. Weekwise cannot know whether it was sent or read.`,
+        changedSince
+      }
+    : {
+        label: 'Copied',
+        detail: `On ${formatMoment(last)} you copied the text. Weekwise cannot know whether you sent it.`,
+        changedSince
+      };
+}
+
+/** A mailto: address that opens the student's e-mail app with the text filled in (no recipient). */
+export function mailtoHref(
+  invitation: Omit<Invitation, 'id' | 'updatedAt' | 'copiedAt' | 'sharedAt'>
+): string {
+  const subject = encodeURIComponent(`Study session: ${invitation.topic}`);
+  const body = encodeURIComponent(invitationText(invitation));
+  return `mailto:?subject=${subject}&body=${body}`;
+}
+
 /**
  * The plain text the student shares through a channel of their choice. Lines that would be
  * empty (no date, no place) are left out instead of showing placeholders.
  */
-export function invitationText(invitation: Omit<Invitation, 'id' | 'updatedAt'>): string {
+export function invitationText(
+  invitation: Omit<Invitation, 'id' | 'updatedAt' | 'copiedAt' | 'sharedAt'>
+): string {
   const lines = [`Study session: ${invitation.topic}`];
   if (invitation.assignment) {
     lines.push(

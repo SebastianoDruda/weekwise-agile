@@ -56,7 +56,8 @@ export function exportBackup(db: Database, now: Date = new Date()): BackupFile {
       })
     ),
     invitations: all(
-      'SELECT id, assignment_id, topic, date, time, place, message FROM invitations ORDER BY id'
+      `SELECT id, assignment_id, topic, date, time, place, message, copied_at, shared_at
+       FROM invitations ORDER BY id`
     ).map((r) => ({
       id: r.id as number,
       assignmentId: r.assignment_id as number | null,
@@ -64,7 +65,9 @@ export function exportBackup(db: Database, now: Date = new Date()): BackupFile {
       date: r.date as string | null,
       time: r.time as string | null,
       place: r.place as string,
-      message: r.message as string
+      message: r.message as string,
+      copiedAt: r.copied_at as string | null,
+      sharedAt: r.shared_at as string | null
     }))
   };
   return { format: BACKUP_FORMAT, version: BACKUP_VERSION, exportedAt: now.toISOString(), data };
@@ -134,11 +137,22 @@ export function restoreBackup(db: Database, backup: BackupFile): BackupSummary {
     );
     for (const s of data.plannedSessions) session.run(s.id, s.taskId, s.date, s.minutes);
     const invitation = db.prepare(
-      `INSERT INTO invitations (id, assignment_id, topic, date, time, place, message)
-       VALUES (?, ?, ?, ?, ?, ?, ?)`
+      `INSERT INTO invitations
+         (id, assignment_id, topic, date, time, place, message, copied_at, shared_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
     );
     for (const i of data.invitations) {
-      invitation.run(i.id, i.assignmentId, i.topic, i.date, i.time, i.place, i.message);
+      invitation.run(
+        i.id,
+        i.assignmentId,
+        i.topic,
+        i.date,
+        i.time,
+        i.place,
+        i.message,
+        i.copiedAt,
+        i.sharedAt
+      );
     }
   });
   return summarize(data);
