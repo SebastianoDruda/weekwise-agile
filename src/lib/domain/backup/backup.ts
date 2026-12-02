@@ -9,12 +9,22 @@ import {
   PLACE_MAX_LENGTH,
   TOPIC_MAX_LENGTH
 } from '#lib/domain/connect/invitations.ts';
+import {
+  isOpportunityCategory,
+  MAX_TAGS,
+  normalizeLink,
+  NOTES_MAX_LENGTH as OPPORTUNITY_NOTES_MAX_LENGTH,
+  OPPORTUNITY_TITLE_MAX_LENGTH,
+  parseTags,
+  TAG_MAX_LENGTH,
+  type OpportunityCategory
+} from '#lib/domain/connect/opportunities.ts';
 
 /**
  * Backup file format (see docs/architecture/adr/0004-backup-format.md). A backup is one JSON
  * document; `format` and `version` identify it. Version 2 holds every record Weekwise stores;
- * version 1 files (made before study invitations existed) are still accepted and restored with
- * an empty list of invitations.
+ * version 1 files (made before study invitations and saved opportunities existed) are still
+ * accepted and restored with empty lists of both.
  */
 export const BACKUP_FORMAT = 'weekwise-backup';
 export const BACKUP_VERSION = 2;
@@ -74,6 +84,17 @@ export interface BackupInvitation {
   sharedAt: string | null;
 }
 
+export interface BackupOpportunity {
+  id: number;
+  title: string;
+  category: OpportunityCategory;
+  deadline: string | null;
+  link: string;
+  tags: string[];
+  notes: string;
+  isSample: boolean;
+}
+
 export interface BackupData {
   courses: BackupCourse[];
   assignments: BackupAssignment[];
@@ -81,6 +102,7 @@ export interface BackupData {
   availability: BackupAvailability[];
   plannedSessions: BackupSession[];
   invitations: BackupInvitation[];
+  opportunities: BackupOpportunity[];
 }
 
 export interface BackupFile {
@@ -97,6 +119,7 @@ export interface BackupSummary {
   availabilityDays: number;
   plannedSessions: number;
   invitations: number;
+  opportunities: number;
 }
 
 export function summarize(data: BackupData): BackupSummary {
@@ -106,7 +129,8 @@ export function summarize(data: BackupData): BackupSummary {
     tasks: data.tasks.length,
     availabilityDays: data.availability.length,
     plannedSessions: data.plannedSessions.length,
-    invitations: data.invitations.length
+    invitations: data.invitations.length,
+    opportunities: data.opportunities.length
   };
 }
 
@@ -366,7 +390,56 @@ export function validateBackup(raw: unknown): BackupValidation {
       'invitation id'
     );
 
-    const data = { courses, assignments, tasks, availability, plannedSessions, invitations };
+    // Version 1 files have no saved opportunities either.
+    const opportunities: BackupOpportunity[] = list(
+      raw.data,
+      'opportunities',
+      raw.version === 1
+    ).map((item, index) => {
+      const at = where('opportunities', index);
+      const category = item.category;
+      if (!isOpportunityCategory(category)) {
+        throw new Invalid(`${at}: “category” must be one of the listed categories.`);
+      }
+      const rawLink = text(item, 'link', at, 500);
+      const link = rawLink === '' ? '' : normalizeLink(rawLink);
+      if (link === null || link !== rawLink) {
+        throw new Invalid(`${at}: “link” must be an http or https address.`);
+      }
+      if (!Array.isArray(item.tags) || !item.tags.every((tag) => typeof tag === 'string')) {
+        throw new Invalid(`${at}: “tags” must be a list of words.`);
+      }
+      const tags = parseTags(item.tags.join(','));
+      if (tags.length > MAX_TAGS || tags.some((tag) => tag.length > TAG_MAX_LENGTH)) {
+        throw new Invalid(
+          `${at}: “tags” must be at most ${MAX_TAGS} tags of ${TAG_MAX_LENGTH} characters.`
+        );
+      }
+      return {
+        id: id(item, 'id', at),
+        title: title(item, 'title', at, OPPORTUNITY_TITLE_MAX_LENGTH),
+        category,
+        deadline: optionalDate(item, 'deadline', at),
+        link,
+        tags,
+        notes: text(item, 'notes', at, OPPORTUNITY_NOTES_MAX_LENGTH).trim(),
+        isSample: bool(item, 'isSample', at)
+      };
+    });
+    unique(
+      opportunities.map((o) => o.id),
+      'opportunity id'
+    );
+
+    const data = {
+      courses,
+      assignments,
+      tasks,
+      availability,
+      plannedSessions,
+      invitations,
+      opportunities
+    };
     return {
       ok: true,
       backup: { format: BACKUP_FORMAT, version: BACKUP_VERSION, exportedAt, data },
@@ -394,7 +467,7 @@ export function parseBackupText(content: string): BackupValidation {
 
 /**
  * "3 courses, 5 assignments, 12 tasks, 7 days of available time, 4 planned sessions,
- * 2 study invitations".
+ * 2 study invitations, 1 saved opportunity".
  */
 export function describeSummary(summary: BackupSummary): string {
   const n = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
@@ -404,6 +477,7 @@ export function describeSummary(summary: BackupSummary): string {
     n(summary.tasks, 'task', 'tasks'),
     n(summary.availabilityDays, 'day of available time', 'days of available time'),
     n(summary.plannedSessions, 'planned session', 'planned sessions'),
-    n(summary.invitations, 'study invitation', 'study invitations')
+    n(summary.invitations, 'study invitation', 'study invitations'),
+    n(summary.opportunities, 'saved opportunity', 'saved opportunities')
   ].join(', ');
 }

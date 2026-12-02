@@ -14,6 +14,7 @@ import { openDatabase, type Database } from '#lib/server/shared/database.ts';
 import { planSession } from '#lib/server/planner/planning.ts';
 import { addTask, setTaskDone } from '#lib/server/work/tasks.ts';
 import { createInvitation, recordShare } from '#lib/server/connect/invitations.ts';
+import { createOpportunity } from '#lib/server/connect/opportunities.ts';
 
 function fill(db: Database, name: string) {
   const course = addCourse(db, name);
@@ -40,6 +41,14 @@ function fill(db: Database, name: string) {
     message: 'Join?'
   });
   recordShare(db, 1, 'copied');
+  createOpportunity(db, {
+    title: `${name} summer school`,
+    category: 'event',
+    deadline: '2027-03-01',
+    link: 'https://example.org/',
+    tags: 'AI, HCI',
+    notes: ''
+  });
   saveAvailability(
     db,
     new Map([
@@ -78,7 +87,8 @@ describe('US-12 protect my saved work', () => {
         tasks: 2,
         availabilityDays: 2,
         plannedSessions: 1,
-        invitations: 1
+        invitations: 1,
+        opportunities: 1
       }
     });
     expect(file.data.courses[0].archivedAt).not.toBeNull();

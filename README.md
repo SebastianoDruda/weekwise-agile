@@ -144,6 +144,12 @@ the text and no recipient. Without these features the text can be selected and c
 invitation shows what the student did last — *Draft*, *Copied* or *Passed to your share menu* — and
 always says that Weekwise cannot know whether a message was sent or read. *(US-14)*
 
+**Saved opportunities.** *Connect* also keeps a personal list of workshops, internships, events,
+scholarships and competitions. Title and category are required; a deadline, a link (only `http` or
+`https` addresses are accepted), tags and notes are optional. The list shows each deadline in words,
+and opportunities can be edited or deleted after a confirmation. The sample data includes three
+fictional opportunities marked “Sample”, removed together with the other sample records. *(US-15)*
+
 ![The Planner for one week: each day is a row on a shared hour scale with its planned tasks, its available time and a status such as “Fits” or “1 h over”, below a week summary that names the overloaded day.](docs/images/planner-desktop.png)
 
 <p align="center">

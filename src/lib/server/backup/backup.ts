@@ -7,6 +7,8 @@ import {
   type BackupFile,
   type BackupSummary
 } from '#lib/domain/backup/backup.ts';
+import type { OpportunityCategory } from '#lib/domain/connect/opportunities.ts';
+import { storedTags } from '#lib/server/connect/opportunities.ts';
 import { transaction, type Database } from '#lib/server/shared/database.ts';
 
 /** Every record Weekwise stores, in the backup format. */
@@ -68,6 +70,19 @@ export function exportBackup(db: Database, now: Date = new Date()): BackupFile {
       message: r.message as string,
       copiedAt: r.copied_at as string | null,
       sharedAt: r.shared_at as string | null
+    })),
+    opportunities: all(
+      `SELECT id, title, category, deadline, link, tags, notes, is_sample
+       FROM opportunities ORDER BY id`
+    ).map((r) => ({
+      id: r.id as number,
+      title: r.title as string,
+      category: r.category as OpportunityCategory,
+      deadline: r.deadline as string | null,
+      link: r.link as string,
+      tags: (r.tags as string) === '' ? [] : (r.tags as string).split(','),
+      notes: r.notes as string,
+      isSample: r.is_sample === 1
     }))
   };
   return { format: BACKUP_FORMAT, version: BACKUP_VERSION, exportedAt: now.toISOString(), data };
@@ -87,6 +102,7 @@ export function restoreBackup(db: Database, backup: BackupFile): BackupSummary {
   transaction(db, () => {
     // Children first, so foreign keys never point to missing rows.
     for (const table of [
+      'opportunities',
       'invitations',
       'planned_sessions',
       'tasks',
@@ -152,6 +168,22 @@ export function restoreBackup(db: Database, backup: BackupFile): BackupSummary {
         i.message,
         i.copiedAt,
         i.sharedAt
+      );
+    }
+    const opportunity = db.prepare(
+      `INSERT INTO opportunities (id, title, category, deadline, link, tags, notes, is_sample)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+    );
+    for (const o of data.opportunities) {
+      opportunity.run(
+        o.id,
+        o.title,
+        o.category,
+        o.deadline,
+        o.link,
+        storedTags(o.tags),
+        o.notes,
+        o.isSample ? 1 : 0
       );
     }
   });

@@ -14,6 +14,9 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 - Share an invitation: copy the text, pass it to the device's share menu where available, or open an
   e-mail draft; the invitation records *Copied* or *Passed to your share menu* and never claims
   delivery (US-14). Migration 9 adds the two timestamps.
+- Saved opportunities in Connect: title and category required; optional deadline, safe
+  http(s) link, tags and notes; edit and delete after a confirmation; three fictional sample
+  opportunities in the sample data (US-15). Migration 10 creates `opportunities`.
 - Database migration 8 (`invitations`); backup format version 2 includes invitations and still
   restores version 1 files.
 
