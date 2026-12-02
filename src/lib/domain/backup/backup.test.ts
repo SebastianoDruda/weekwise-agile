@@ -45,6 +45,18 @@ function backup(data: Record<string, unknown> = {}, extra: Record<string, unknow
           sharedAt: null
         }
       ],
+      opportunities: [
+        {
+          id: 6,
+          title: 'Summer school',
+          category: 'event',
+          deadline: '2027-03-01',
+          link: 'https://example.org/',
+          tags: ['ai', 'hci'],
+          notes: '',
+          isSample: false
+        }
+      ],
       ...data
     },
     ...extra
@@ -62,7 +74,8 @@ describe('validateBackup', () => {
         tasks: 1,
         availabilityDays: 1,
         plannedSessions: 1,
-        invitations: 1
+        invitations: 1,
+        opportunities: 1
       }
     });
   });
@@ -70,8 +83,12 @@ describe('validateBackup', () => {
   it('still accepts version 1 files, made before study invitations existed', () => {
     const old = backup({}, { version: 1 });
     delete (old.data as Record<string, unknown>).invitations;
+    delete (old.data as Record<string, unknown>).opportunities;
     const result = validateBackup(old);
-    expect(result).toMatchObject({ ok: true, summary: { courses: 1, invitations: 0 } });
+    expect(result).toMatchObject({
+      ok: true,
+      summary: { courses: 1, invitations: 0, opportunities: 0 }
+    });
     expect(result.ok && result.backup.version).toBe(2);
   });
 
@@ -96,6 +113,25 @@ describe('validateBackup', () => {
         backup({ invitations: [{ ...invitation, assignmentId: null, date: null, time: null }] })
       )
     ).toMatchObject({ ok: true });
+  });
+
+  it('checks the saved opportunities of a version 2 file', () => {
+    const opportunity = backup().data.opportunities[0];
+    const check = (changes: Record<string, unknown>) =>
+      validateBackup(backup({ opportunities: [{ ...opportunity, ...changes }] }));
+    expect(check({ link: 'javascript:alert(1)' })).toMatchObject({
+      ok: false,
+      message: 'opportunities, entry 1: “link” must be an http or https address.'
+    });
+    expect(check({ category: 'party' })).toMatchObject({
+      ok: false,
+      message: expect.stringContaining('listed categories')
+    });
+    expect(check({ tags: 'ai' })).toMatchObject({
+      ok: false,
+      message: expect.stringContaining('list of words')
+    });
+    expect(check({ link: '', deadline: null, tags: [] })).toMatchObject({ ok: true });
   });
 
   it('refuses files that are not Weekwise backups or come from a newer version', () => {
@@ -190,10 +226,11 @@ describe('describeSummary', () => {
         tasks: 0,
         availabilityDays: 1,
         plannedSessions: 3,
-        invitations: 1
+        invitations: 1,
+        opportunities: 2
       })
     ).toBe(
-      '1 course, 2 assignments, 0 tasks, 1 day of available time, 3 planned sessions, 1 study invitation'
+      '1 course, 2 assignments, 0 tasks, 1 day of available time, 3 planned sessions, 1 study invitation, 2 saved opportunities'
     );
   });
 });
