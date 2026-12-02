@@ -130,6 +130,14 @@ place. *(US-11)*
 Restoring checks the whole file first, shows what it contains and what will be replaced, and replaces
 the data in one step only after confirmation; invalid files never change anything. *(US-12)*
 
+### In progress for `v1.0.0` (Sprint 3, on `main` but not yet released)
+
+**Study invitations.** The new *Connect* section keeps drafts of invitations to study with classmates.
+An invitation starts from an assignment (*Invite classmates* on its page, which suggests the topic and
+a message) or from any topic. Date, time, place and message are optional and can be edited at any
+time; the page shows the exact text classmates will read. Drafts are stored only on this device;
+Weekwise never sends anything and asks for no contact details. *(US-13)*
+
 ![The Planner for one week: each day is a row on a shared hour scale with its planned tasks, its available time and a status such as “Fits” or “1 h over”, below a week summary that names the overloaded day.](docs/images/planner-desktop.png)
 
 <p align="center">

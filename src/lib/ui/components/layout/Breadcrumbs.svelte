@@ -3,18 +3,26 @@
   import type { ResolvedPathname } from '$app/types';
 
   interface Props {
+    /** The section the page belongs to; My Work unless said otherwise. */
+    section?: 'work' | 'connect';
     /** Optional intermediate page; `href` is already resolved by the caller with resolve(). */
     parent?: { label: string; href: ResolvedPathname };
     current: string;
   }
 
-  let { parent, current }: Props = $props();
+  let { section = 'work', parent, current }: Props = $props();
 </script>
 
-<!-- Shows where the page sits inside My Work and offers a way back. -->
+<!-- Shows where the page sits inside its section and offers a way back. -->
 <nav aria-label="Breadcrumb" class="breadcrumbs">
   <ol>
-    <li><a href={resolve('/work')}>My Work</a></li>
+    <li>
+      {#if section === 'connect'}
+        <a href={resolve('/connect')}>Connect</a>
+      {:else}
+        <a href={resolve('/work')}>My Work</a>
+      {/if}
+    </li>
     {#if parent}
       <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved by the caller (typed ResolvedPathname) -->
       <li><a href={parent.href}>{parent.label}</a></li>

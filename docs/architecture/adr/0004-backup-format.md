@@ -35,3 +35,11 @@ current records.
 - Uploads are limited (5 MB accepted by the app, 10 MB by the local server), far above a student's data.
 - Format version 2 will be needed if a later Sprint stores new kinds of records; version 1 files must
   then still be accepted.
+
+## Update — format version 2 (Sprint 3, 2026-12-02)
+
+Study invitations (US-13) are a new kind of record, so the format moved to **version 2**: `data` gains
+an `invitations` list (topic, optional assignment, date, time, place, message). Version 1 files are still
+accepted and restored with no invitations; the exported file is always version 2. Each invitation's
+assignment reference is checked like the other references, and a time is only valid together with a
+date. Later Sprint 3 records join version 2 as long as it has not been released.

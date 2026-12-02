@@ -7,6 +7,13 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 
 ## [Unreleased]
 
+### Added
+
+- *Connect* section with study invitations: draft from an assignment or a topic, with optional date,
+  time, place and message; edit, preview the text and delete after a confirmation (US-13).
+- Database migration 8 (`invitations`); backup format version 2 includes invitations and still
+  restores version 1 files.
+
 ## [0.2.2] — 2026-12-01 — Sprint 2: Academic Planning
 
 Release notes: [docs/releases/v0.2.2.md](docs/releases/v0.2.2.md). US-06 – US-12, 24 of 24 SP, released

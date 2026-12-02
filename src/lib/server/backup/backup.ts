@@ -54,7 +54,18 @@ export function exportBackup(db: Database, now: Date = new Date()): BackupFile {
         date: r.date as string,
         minutes: r.minutes as number
       })
-    )
+    ),
+    invitations: all(
+      'SELECT id, assignment_id, topic, date, time, place, message FROM invitations ORDER BY id'
+    ).map((r) => ({
+      id: r.id as number,
+      assignmentId: r.assignment_id as number | null,
+      topic: r.topic as string,
+      date: r.date as string | null,
+      time: r.time as string | null,
+      place: r.place as string,
+      message: r.message as string
+    }))
   };
   return { format: BACKUP_FORMAT, version: BACKUP_VERSION, exportedAt: now.toISOString(), data };
 }
@@ -72,7 +83,14 @@ export function restoreBackup(db: Database, backup: BackupFile): BackupSummary {
   const { data } = backup;
   transaction(db, () => {
     // Children first, so foreign keys never point to missing rows.
-    for (const table of ['planned_sessions', 'tasks', 'assignments', 'courses', 'availability']) {
+    for (const table of [
+      'invitations',
+      'planned_sessions',
+      'tasks',
+      'assignments',
+      'courses',
+      'availability'
+    ]) {
       db.exec(`DELETE FROM ${table}`);
     }
     const course = db.prepare(
@@ -115,6 +133,13 @@ export function restoreBackup(db: Database, backup: BackupFile): BackupSummary {
       'INSERT INTO planned_sessions (id, task_id, date, minutes) VALUES (?, ?, ?, ?)'
     );
     for (const s of data.plannedSessions) session.run(s.id, s.taskId, s.date, s.minutes);
+    const invitation = db.prepare(
+      `INSERT INTO invitations (id, assignment_id, topic, date, time, place, message)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`
+    );
+    for (const i of data.invitations) {
+      invitation.run(i.id, i.assignmentId, i.topic, i.date, i.time, i.place, i.message);
+    }
   });
   return summarize(data);
 }

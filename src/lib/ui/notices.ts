@@ -23,7 +23,10 @@ export const notices = {
   'session-planned': 'Task planned.',
   'session-saved': 'Plan changed.',
   'session-removed': 'Removed from the plan. The task itself was not changed.',
-  'task-removed': 'Task removed. The assignment and its other tasks were not changed.'
+  'task-removed': 'Task removed. The assignment and its other tasks were not changed.',
+  'invitation-added': 'Invitation saved as a draft on this device. Nothing has been sent.',
+  'invitation-saved': 'Invitation saved. Nothing has been sent.',
+  'invitation-removed': 'Invitation deleted. Your assignments were not changed.'
 } as const;
 
 export type NoticeKey = keyof typeof notices;

@@ -125,6 +125,29 @@ export const migrations: readonly Migration[] = [
       CREATE INDEX planned_sessions_date ON planned_sessions (date);
       CREATE INDEX planned_sessions_task ON planned_sessions (task_id);
     `
+  },
+  {
+    version: 8,
+    description: 'Create study invitations',
+    // A study invitation the student drafts for classmates. It can start from an assignment
+    // (kept as a link; if that assignment is ever removed, the invitation stays as a topic) or
+    // from a topic alone. Date, time and place are optional; time needs a date.
+    sql: `
+      CREATE TABLE invitations (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        assignment_id INTEGER REFERENCES assignments (id) ON DELETE SET NULL,
+        topic TEXT NOT NULL CHECK (length(trim(topic)) BETWEEN 1 AND 120),
+        date TEXT CHECK (date IS NULL OR date(date) IS date),
+        time TEXT CHECK (
+          time IS NULL OR (time GLOB '[0-2][0-9]:[0-5][0-9]' AND time <= '23:59' AND date IS NOT NULL)
+        ),
+        place TEXT NOT NULL DEFAULT '' CHECK (length(place) <= 120),
+        message TEXT NOT NULL DEFAULT '' CHECK (length(message) <= 1000),
+        created_at TEXT NOT NULL DEFAULT (${timestampNow}),
+        updated_at TEXT NOT NULL DEFAULT (${timestampNow})
+      );
+      CREATE INDEX invitations_assignment ON invitations (assignment_id);
+    `
   }
 ];
 

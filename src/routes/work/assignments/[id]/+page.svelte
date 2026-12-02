@@ -92,6 +92,12 @@
     >
       Edit assignment
     </a>
+    <a
+      class="button-secondary"
+      href={resolve(`/connect/invitations/new?assignment=${assignment.id}`)}
+    >
+      Invite classmates
+    </a>
   {/snippet}
 </PageHeader>
 
