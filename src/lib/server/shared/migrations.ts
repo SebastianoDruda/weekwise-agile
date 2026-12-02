@@ -159,6 +159,33 @@ export const migrations: readonly Migration[] = [
       ALTER TABLE invitations ADD COLUMN copied_at TEXT;
       ALTER TABLE invitations ADD COLUMN shared_at TEXT;
     `
+  },
+  {
+    version: 10,
+    description: 'Create saved opportunities',
+    // Workshops, internships, events and similar offers the student saves by hand. Title and
+    // category are required; deadline, link (http or https only), tags and notes are optional.
+    // Tags are stored lower case, separated by commas. Sample entries are marked like the
+    // other sample records.
+    sql: `
+      CREATE TABLE opportunities (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        title TEXT NOT NULL CHECK (length(trim(title)) BETWEEN 1 AND 120),
+        category TEXT NOT NULL CHECK (
+          category IN ('workshop', 'internship', 'event', 'scholarship', 'competition', 'other')
+        ),
+        deadline TEXT CHECK (deadline IS NULL OR date(deadline) IS deadline),
+        link TEXT NOT NULL DEFAULT '' CHECK (
+          link = '' OR ((link LIKE 'https://%' OR link LIKE 'http://%') AND length(link) <= 500)
+        ),
+        tags TEXT NOT NULL DEFAULT '' CHECK (length(tags) <= 300),
+        notes TEXT NOT NULL DEFAULT '' CHECK (length(notes) <= 1000),
+        is_sample INTEGER NOT NULL DEFAULT 0 CHECK (is_sample IN (0, 1)),
+        created_at TEXT NOT NULL DEFAULT (${timestampNow}),
+        updated_at TEXT NOT NULL DEFAULT (${timestampNow})
+      );
+      CREATE INDEX opportunities_deadline ON opportunities (deadline);
+    `
   }
 ];
 

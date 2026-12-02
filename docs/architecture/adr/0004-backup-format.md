@@ -40,7 +40,8 @@ current records.
 
 Study invitations (US-13) are a new kind of record, so the format moved to **version 2**: `data` gains
 an `invitations` list (topic, optional assignment, date, time, place, message, and when it was last
-copied or shared, US-14). Version 1 files are still
+copied or shared, US-14) and an `opportunities` list (title, category, deadline, link, tags, notes,
+sample flag, US-15). Links in a file must already be safe `http` or `https` addresses. Version 1 files are still
 accepted and restored with no invitations; the exported file is always version 2. Each invitation's
 assignment reference is checked like the other references, and a time is only valid together with a
 date. Later Sprint 3 records join version 2 as long as it has not been released.

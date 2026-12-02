@@ -37,6 +37,14 @@ test.describe('First launch', () => {
       await expect(items.nth(index)).toContainText('Sample');
     }
     await expectNoAccessibilityViolations(page);
+
+    // US-15: the sample opportunities in Connect are labeled as fictional too.
+    await page.goto('/connect');
+    const opportunities = page
+      .getByRole('list', { name: /^Saved opportunities/ })
+      .getByRole('listitem');
+    await expect(opportunities).toHaveCount(3);
+    for (const item of await opportunities.all()) await expect(item).toContainText('Sample');
   });
 
   test('US-05: the Overview lists the sample deadlines with overdue work first', async ({
@@ -75,6 +83,7 @@ test.describe('First launch', () => {
     ).toBeVisible();
     await expect(page.locator('main')).toContainText('3 sample courses');
     await expect(page.locator('main')).toContainText('5 assignments');
+    await expect(page.locator('main')).toContainText('3 sample opportunities in Connect');
     await expectNoAccessibilityViolations(page);
 
     await page.getByRole('link', { name: 'Cancel' }).click();
@@ -95,6 +104,8 @@ test.describe('First launch', () => {
 
     await page.goto('/');
     await expect(page.getByRole('heading', { name: 'Nothing to show yet' })).toBeVisible();
+    await page.goto('/connect');
+    await expect(page.getByRole('heading', { name: 'No saved opportunities yet' })).toBeVisible();
   });
 
   test('US-02: the confirmation page explains when there is nothing to remove', async ({
