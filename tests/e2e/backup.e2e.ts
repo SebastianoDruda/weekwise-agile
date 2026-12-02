@@ -29,7 +29,7 @@ test.describe('US-12 Protect my saved work', () => {
     await download.saveAs(file);
     expect(JSON.parse(readFileSync(file, 'utf8'))).toMatchObject({
       format: 'weekwise-backup',
-      version: 1
+      version: 2
     });
 
     await addCourse(page, 'Added after the backup');

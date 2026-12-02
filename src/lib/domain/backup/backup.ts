@@ -4,13 +4,22 @@ import { isIsoDate, MAX_YEAR, MIN_YEAR } from '#lib/domain/shared/dates.ts';
 import { MAX_EFFORT_MINUTES } from '#lib/domain/shared/effort.ts';
 import { TASK_TITLE_MAX_LENGTH } from '#lib/domain/work/tasks.ts';
 import { comparisonKey, normalizeText } from '#lib/domain/shared/text.ts';
+import {
+  MESSAGE_MAX_LENGTH,
+  PLACE_MAX_LENGTH,
+  TOPIC_MAX_LENGTH
+} from '#lib/domain/connect/invitations.ts';
 
 /**
  * Backup file format (see docs/architecture/adr/0004-backup-format.md). A backup is one JSON
- * document; `format` and `version` identify it. Version 1 holds every record Weekwise stores.
+ * document; `format` and `version` identify it. Version 2 holds every record Weekwise stores;
+ * version 1 files (made before study invitations existed) are still accepted and restored with
+ * an empty list of invitations.
  */
 export const BACKUP_FORMAT = 'weekwise-backup';
-export const BACKUP_VERSION = 1;
+export const BACKUP_VERSION = 2;
+/** Versions that can still be restored. */
+const READABLE_VERSIONS = new Set([1, 2]);
 /** Larger files are refused before they are read. A year of a student's data is far smaller. */
 export const MAX_BACKUP_BYTES = 5 * 1024 * 1024;
 
@@ -53,12 +62,23 @@ export interface BackupSession {
   minutes: number;
 }
 
+export interface BackupInvitation {
+  id: number;
+  assignmentId: number | null;
+  topic: string;
+  date: string | null;
+  time: string | null;
+  place: string;
+  message: string;
+}
+
 export interface BackupData {
   courses: BackupCourse[];
   assignments: BackupAssignment[];
   tasks: BackupTask[];
   availability: BackupAvailability[];
   plannedSessions: BackupSession[];
+  invitations: BackupInvitation[];
 }
 
 export interface BackupFile {
@@ -74,6 +94,7 @@ export interface BackupSummary {
   tasks: number;
   availabilityDays: number;
   plannedSessions: number;
+  invitations: number;
 }
 
 export function summarize(data: BackupData): BackupSummary {
@@ -82,7 +103,8 @@ export function summarize(data: BackupData): BackupSummary {
     assignments: data.assignments.length,
     tasks: data.tasks.length,
     availabilityDays: data.availability.length,
-    plannedSessions: data.plannedSessions.length
+    plannedSessions: data.plannedSessions.length,
+    invitations: data.invitations.length
   };
 }
 
@@ -94,8 +116,13 @@ class Invalid extends Error {}
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
-function list(data: Record<string, unknown>, key: keyof BackupData): Record<string, unknown>[] {
+function list(
+  data: Record<string, unknown>,
+  key: keyof BackupData,
+  missingAllowed = false
+): Record<string, unknown>[] {
   const value = data[key];
+  if (value === undefined && missingAllowed) return [];
   if (!Array.isArray(value)) throw new Invalid(`The file has no list of ${key}.`);
   return value.map((item, index) => {
     if (!isObject(item)) throw new Invalid(`Entry ${index + 1} of ${key} is not a record.`);
@@ -179,6 +206,19 @@ function minutes(
   return value;
 }
 
+function optionalDate(item: Record<string, unknown>, field: string, at: string): string | null {
+  return item[field] === null ? null : date(item, field, at);
+}
+
+function optionalTime(item: Record<string, unknown>, field: string, at: string): string | null {
+  const value = item[field];
+  if (value === null) return null;
+  if (typeof value !== 'string' || !/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) {
+    throw new Invalid(`${at}: “${field}” must be a time (HH:MM) or null.`);
+  }
+  return value;
+}
+
 function unique<T>(values: T[], what: string): void {
   if (new Set(values).size !== values.length)
     throw new Invalid(`The file contains the same ${what} twice.`);
@@ -199,7 +239,9 @@ export function validateBackup(raw: unknown): BackupValidation {
         'This backup was made by a newer version of Weekwise and cannot be restored here. Update Weekwise first.'
       );
     }
-    if (raw.version !== BACKUP_VERSION) throw new Invalid('This backup version is not supported.');
+    if (!READABLE_VERSIONS.has(raw.version)) {
+      throw new Invalid('This backup version is not supported.');
+    }
     if (!isObject(raw.data)) throw new Invalid('The backup file contains no data.');
     const exportedAt = typeof raw.exportedAt === 'string' ? raw.exportedAt : '';
 
@@ -293,7 +335,34 @@ export function validateBackup(raw: unknown): BackupValidation {
       'planned session id'
     );
 
-    const data = { courses, assignments, tasks, availability, plannedSessions };
+    // Version 1 files have no invitations; an empty list is the faithful reading.
+    const invitations: BackupInvitation[] = list(raw.data, 'invitations', raw.version === 1).map(
+      (item, index) => {
+        const at = where('invitations', index);
+        const value = {
+          id: id(item, 'id', at),
+          assignmentId: item.assignmentId === null ? null : id(item, 'assignmentId', at),
+          topic: title(item, 'topic', at, TOPIC_MAX_LENGTH),
+          date: optionalDate(item, 'date', at),
+          time: optionalTime(item, 'time', at),
+          place: normalizeText(text(item, 'place', at, PLACE_MAX_LENGTH)),
+          message: text(item, 'message', at, MESSAGE_MAX_LENGTH).trim()
+        };
+        if (value.assignmentId !== null && !assignmentIds.has(value.assignmentId)) {
+          throw new Invalid(`${at}: its assignment is missing.`);
+        }
+        if (value.time !== null && value.date === null) {
+          throw new Invalid(`${at}: a time needs a date.`);
+        }
+        return value;
+      }
+    );
+    unique(
+      invitations.map((i) => i.id),
+      'invitation id'
+    );
+
+    const data = { courses, assignments, tasks, availability, plannedSessions, invitations };
     return {
       ok: true,
       backup: { format: BACKUP_FORMAT, version: BACKUP_VERSION, exportedAt, data },
@@ -319,7 +388,10 @@ export function parseBackupText(content: string): BackupValidation {
   return validateBackup(raw);
 }
 
-/** "3 courses, 5 assignments, 12 tasks, 7 days of available time, 4 planned sessions". */
+/**
+ * "3 courses, 5 assignments, 12 tasks, 7 days of available time, 4 planned sessions,
+ * 2 study invitations".
+ */
 export function describeSummary(summary: BackupSummary): string {
   const n = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
   return [
@@ -327,6 +399,7 @@ export function describeSummary(summary: BackupSummary): string {
     n(summary.assignments, 'assignment', 'assignments'),
     n(summary.tasks, 'task', 'tasks'),
     n(summary.availabilityDays, 'day of available time', 'days of available time'),
-    n(summary.plannedSessions, 'planned session', 'planned sessions')
+    n(summary.plannedSessions, 'planned session', 'planned sessions'),
+    n(summary.invitations, 'study invitation', 'study invitations')
   ].join(', ');
 }

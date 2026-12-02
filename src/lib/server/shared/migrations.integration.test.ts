@@ -136,3 +136,33 @@ describe('upgrading a v0.1.0 database (schema version 3)', () => {
     }
   });
 });
+
+describe('upgrading a v0.2.2 database (schema version 7)', () => {
+  it('keeps the planning data and adds the Sprint 3 tables empty', () => {
+    const { filePath, cleanup } = temporaryDatabasePath();
+    try {
+      const old = openDatabaseAtVersion(filePath, 7);
+      old.exec(`
+        INSERT INTO courses (name) VALUES ('Agile Processes and Practices');
+        INSERT INTO assignments (course_id, title, due_date) VALUES (1, 'Sprint 3 report', '2026-12-16');
+        INSERT INTO tasks (assignment_id, title, position, effort_minutes) VALUES (1, 'Write', 1, 90);
+        INSERT INTO availability (date, minutes) VALUES ('2026-12-03', 180);
+        INSERT INTO planned_sessions (task_id, date, minutes) VALUES (1, '2026-12-03', 90);
+      `);
+      old.close();
+
+      const db = openDatabase(filePath);
+      expect(schemaVersion(db)).toBe(migrations.at(-1)!.version);
+      expect(db.prepare('SELECT title, effort_minutes FROM tasks').all()).toEqual([
+        { title: 'Write', effort_minutes: 90 }
+      ]);
+      expect(db.prepare('SELECT date, minutes FROM planned_sessions').all()).toEqual([
+        { date: '2026-12-03', minutes: 90 }
+      ]);
+      expect(db.prepare('SELECT COUNT(*) AS n FROM invitations').get()).toEqual({ n: 0 });
+      db.close();
+    } finally {
+      cleanup();
+    }
+  });
+});
