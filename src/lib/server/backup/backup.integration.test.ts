@@ -13,6 +13,7 @@ import { addCourse, archiveCourse } from '#lib/server/work/courses.ts';
 import { openDatabase, type Database } from '#lib/server/shared/database.ts';
 import { planSession } from '#lib/server/planner/planning.ts';
 import { addTask, setTaskDone } from '#lib/server/work/tasks.ts';
+import { createInvitation } from '#lib/server/connect/invitations.ts';
 
 function fill(db: Database, name: string) {
   const course = addCourse(db, name);
@@ -30,6 +31,14 @@ function fill(db: Database, name: string) {
   planSession(db, { taskId: String(task.task.id), date: '2026-12-02', hours: '1' });
   setTaskDone(db, task.task.id, true);
   addTask(db, assignment.assignment.id, { title: 'Polish' });
+  createInvitation(db, {
+    assignmentId: String(assignment.assignment.id),
+    topic: `${name} study group`,
+    date: '2026-12-03',
+    time: '10:00',
+    place: 'Library',
+    message: 'Join?'
+  });
   saveAvailability(
     db,
     new Map([
@@ -57,12 +66,19 @@ describe('US-12 protect my saved work', () => {
     const file = exportBackup(db, new Date('2026-11-23T12:00:00Z'));
     expect(file).toMatchObject({
       format: 'weekwise-backup',
-      version: 1,
+      version: 2,
       exportedAt: '2026-11-23T12:00:00.000Z'
     });
     expect(validateBackup(JSON.parse(JSON.stringify(file)))).toMatchObject({
       ok: true,
-      summary: { courses: 1, assignments: 1, tasks: 2, availabilityDays: 2, plannedSessions: 1 }
+      summary: {
+        courses: 1,
+        assignments: 1,
+        tasks: 2,
+        availabilityDays: 2,
+        plannedSessions: 1,
+        invitations: 1
+      }
     });
     expect(file.data.courses[0].archivedAt).not.toBeNull();
   });

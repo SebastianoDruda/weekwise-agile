@@ -2,7 +2,8 @@
 export const mainSections = [
   { href: '/', label: 'Overview' },
   { href: '/work', label: 'My Work' },
-  { href: '/planner', label: 'Planner' }
+  { href: '/planner', label: 'Planner' },
+  { href: '/connect', label: 'Connect' }
 ] as const;
 
 export type MainSection = (typeof mainSections)[number];

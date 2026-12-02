@@ -4,7 +4,7 @@ import { describeSummary, parseBackupText, validateBackup } from './backup.ts';
 function backup(data: Record<string, unknown> = {}, extra: Record<string, unknown> = {}) {
   return {
     format: 'weekwise-backup',
-    version: 1,
+    version: 2,
     exportedAt: '2026-11-23T10:00:00.000Z',
     data: {
       courses: [{ id: 1, name: 'Databases', archivedAt: null, isSample: false }],
@@ -32,6 +32,17 @@ function backup(data: Record<string, unknown> = {}, extra: Record<string, unknow
       ],
       availability: [{ date: '2026-12-01', minutes: 0 }],
       plannedSessions: [{ id: 4, taskId: 3, date: '2026-12-01', minutes: 90 }],
+      invitations: [
+        {
+          id: 5,
+          assignmentId: 2,
+          topic: 'SQL practice',
+          date: '2026-12-03',
+          time: '14:00',
+          place: 'Library',
+          message: 'Join me?'
+        }
+      ],
       ...data
     },
     ...extra
@@ -43,8 +54,46 @@ describe('validateBackup', () => {
     const result = validateBackup(backup());
     expect(result).toMatchObject({
       ok: true,
-      summary: { courses: 1, assignments: 1, tasks: 1, availabilityDays: 1, plannedSessions: 1 }
+      summary: {
+        courses: 1,
+        assignments: 1,
+        tasks: 1,
+        availabilityDays: 1,
+        plannedSessions: 1,
+        invitations: 1
+      }
     });
+  });
+
+  it('still accepts version 1 files, made before study invitations existed', () => {
+    const old = backup({}, { version: 1 });
+    delete (old.data as Record<string, unknown>).invitations;
+    const result = validateBackup(old);
+    expect(result).toMatchObject({ ok: true, summary: { courses: 1, invitations: 0 } });
+    expect(result.ok && result.backup.version).toBe(2);
+  });
+
+  it('checks the invitations of a version 2 file', () => {
+    const invitation = backup().data.invitations[0];
+    expect(validateBackup(backup({ invitations: undefined }))).toMatchObject({
+      ok: false,
+      message: 'The file has no list of invitations.'
+    });
+    expect(
+      validateBackup(backup({ invitations: [{ ...invitation, assignmentId: 99 }] }))
+    ).toMatchObject({ ok: false, message: 'invitations, entry 1: its assignment is missing.' });
+    expect(validateBackup(backup({ invitations: [{ ...invitation, date: null }] }))).toMatchObject({
+      ok: false,
+      message: 'invitations, entry 1: a time needs a date.'
+    });
+    expect(
+      validateBackup(backup({ invitations: [{ ...invitation, time: '25:00' }] }))
+    ).toMatchObject({ ok: false, message: expect.stringContaining('must be a time (HH:MM)') });
+    expect(
+      validateBackup(
+        backup({ invitations: [{ ...invitation, assignmentId: null, date: null, time: null }] })
+      )
+    ).toMatchObject({ ok: true });
   });
 
   it('refuses files that are not Weekwise backups or come from a newer version', () => {
@@ -52,7 +101,7 @@ describe('validateBackup', () => {
       ok: false,
       message: 'This is not a Weekwise backup file.'
     });
-    expect(validateBackup(backup({}, { version: 2 }))).toMatchObject({
+    expect(validateBackup(backup({}, { version: 3 }))).toMatchObject({
       ok: false,
       message: expect.stringContaining('newer version of Weekwise')
     });
@@ -138,8 +187,11 @@ describe('describeSummary', () => {
         assignments: 2,
         tasks: 0,
         availabilityDays: 1,
-        plannedSessions: 3
+        plannedSessions: 3,
+        invitations: 1
       })
-    ).toBe('1 course, 2 assignments, 0 tasks, 1 day of available time, 3 planned sessions');
+    ).toBe(
+      '1 course, 2 assignments, 0 tasks, 1 day of available time, 3 planned sessions, 1 study invitation'
+    );
   });
 });

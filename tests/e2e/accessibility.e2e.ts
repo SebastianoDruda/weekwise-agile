@@ -5,6 +5,8 @@ const pages = [
   { name: 'Overview', path: '/' },
   { name: 'My Work', path: '/work' },
   { name: 'Planner', path: '/planner' },
+  { name: 'Connect', path: '/connect' },
+  { name: 'New invitation', path: '/connect/invitations/new' },
   { name: 'Not found', path: '/does-not-exist' }
 ];
 
