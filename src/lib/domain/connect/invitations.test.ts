@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   draftFromAssignment,
+  isShareAction,
+  mailtoHref,
+  shareStatus,
   formatWhen,
   invitationText,
   invitationToForm,
@@ -133,7 +136,9 @@ const invitation: Invitation = {
   time: '14:30',
   place: 'Library',
   message: 'Bring your notes.',
-  updatedAt: '2026-12-02T10:00:00.000Z'
+  updatedAt: '2026-12-02T10:00:00.000Z',
+  copiedAt: null,
+  sharedAt: null
 };
 
 describe('invitation text', () => {
@@ -178,5 +183,59 @@ describe('invitation text', () => {
       place: 'Library',
       message: 'Bring your notes.'
     });
+  });
+});
+
+describe('US-14 sharing', () => {
+  it('describes a draft, a copy and a share without ever claiming delivery', () => {
+    expect(shareStatus(invitation)).toEqual({
+      label: 'Draft',
+      detail: 'Not copied or shared yet.',
+      changedSince: false
+    });
+    const copied = shareStatus({ ...invitation, copiedAt: '2026-12-02T11:00:00.000Z' });
+    expect(copied.label).toBe('Copied');
+    expect(copied.detail).toContain('Weekwise cannot know whether you sent it.');
+    const shared = shareStatus({
+      ...invitation,
+      copiedAt: '2026-12-02T11:00:00.000Z',
+      sharedAt: '2026-12-02T12:00:00.000Z'
+    });
+    expect(shared.label).toBe('Passed to your share menu');
+    expect(shared.detail).toContain('cannot know whether it was sent or read');
+    for (const status of [copied, shared]) {
+      expect(`${status.label} ${status.detail}`).not.toMatch(/\b(delivered|received)\b/i);
+    }
+  });
+
+  it('uses the most recent action and notices changes made afterwards', () => {
+    expect(
+      shareStatus({
+        ...invitation,
+        sharedAt: '2026-12-02T11:00:00.000Z',
+        copiedAt: '2026-12-02T12:00:00.000Z'
+      }).label
+    ).toBe('Copied');
+    expect(
+      shareStatus({
+        ...invitation,
+        copiedAt: '2026-12-02T09:00:00.000Z',
+        updatedAt: '2026-12-02T10:00:00.000Z'
+      }).changedSince
+    ).toBe(true);
+  });
+
+  it('builds an e-mail draft with the text and no recipient', () => {
+    const href = mailtoHref(invitation);
+    expect(href.startsWith('mailto:?subject=Study%20session%3A%20Sprint%20report&body=')).toBe(
+      true
+    );
+    expect(decodeURIComponent(href.split('body=')[1])).toBe(invitationText(invitation));
+  });
+
+  it('accepts only the two share actions', () => {
+    expect(isShareAction('copied')).toBe(true);
+    expect(isShareAction('shared')).toBe(true);
+    expect(isShareAction('sent')).toBe(false);
   });
 });

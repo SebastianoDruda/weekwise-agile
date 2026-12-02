@@ -138,6 +138,12 @@ a message) or from any topic. Date, time, place and message are optional and can
 time; the page shows the exact text classmates will read. Drafts are stored only on this device;
 Weekwise never sends anything and asks for no contact details. *(US-13)*
 
+**Sharing an invitation.** *Copy text* puts the invitation on the clipboard, *Share…* opens the
+device's own share menu where the browser offers one, and *Open in e-mail app* starts an e-mail with
+the text and no recipient. Without these features the text can be selected and copied by hand. The
+invitation shows what the student did last — *Draft*, *Copied* or *Passed to your share menu* — and
+always says that Weekwise cannot know whether a message was sent or read. *(US-14)*
+
 ![The Planner for one week: each day is a row on a shared hour scale with its planned tasks, its available time and a status such as “Fits” or “1 h over”, below a week summary that names the overloaded day.](docs/images/planner-desktop.png)
 
 <p align="center">
