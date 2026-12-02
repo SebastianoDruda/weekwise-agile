@@ -63,6 +63,44 @@ test.describe('First launch', () => {
     await expectNoAccessibilityViolations(page);
   });
 
+  test('US-17: the Overview suggests one task and explains why', async ({ page }) => {
+    await page.goto('/');
+    const card = page.getByRole('region', { name: 'Suggested next' });
+    // Only "SQL exercise sheet 3" (due tomorrow) is due within 2 days and has open tasks.
+    await expect(card.getByRole('link', { name: 'Solve exercises 1–4' })).toBeVisible();
+    await expect(card).toContainText('SQL exercise sheet 3 · task 1');
+    await expect(card).toContainText('Why this one: Its deadline is within 2 days.');
+    const reasons = card.getByRole('list', { name: 'Reasons' }).getByRole('listitem');
+    await expect(reasons).toHaveText([
+      '“SQL exercise sheet 3” is due tomorrow.',
+      'About 1 h of estimated work is left in 1 open task.',
+      'That is about 30 min per day over the 2 days left, today included.',
+      'None of it is planned in the Planner yet.'
+    ]);
+    await card.getByText('How this suggestion is made').click();
+    await expect(card).toContainText('Overdue assignments come first');
+    await expect(card).toContainText('It is only a suggestion');
+    await expectNoAccessibilityViolations(page);
+
+    // With that task done, the most work per day decides; the missing estimate is named.
+    await card.getByRole('link', { name: 'Solve exercises 1–4' }).click();
+    const toggle = page.getByRole('button', { name: 'Done: Solve exercises 1–4' });
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await page.goto('/');
+    await expect(card.getByRole('link', { name: 'Collect user stories' })).toBeVisible();
+    await expect(card).toContainText('It needs the most estimated work per day');
+    await expect(card).toContainText(
+      'At least 3 h 30 min of work is left in 3 open tasks; 1 task is not estimated, so the real amount may be more.'
+    );
+
+    // Nothing else was changed by the suggestion; reopen the task to leave the data as loaded.
+    await page.goto('/work');
+    await page.getByRole('link', { name: 'SQL exercise sheet 3' }).first().click();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  });
+
   test('US-02: saved records are still there after reopening the app', async ({ browser }) => {
     // A brand-new browser context has no cookies, cache or client state: like reopening.
     const context = await browser.newContext();
