@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import {
+  allTags,
   categoryLabel,
   deadlineText,
+  describeFilter,
+  filterFromParams,
+  filterOpportunities,
+  isFiltered,
+  noFilter,
+  type OpportunityCategory,
+  type OpportunityFilter,
   linkHost,
   MAX_TAGS,
   normalizeLink,
@@ -146,5 +154,58 @@ describe('deadlineText', () => {
     expect(deadlineText('2026-12-12', today)).toBe('Deadline in 10 days');
     expect(deadlineText('2026-12-01', today)).toBe('Deadline passed yesterday');
     expect(deadlineText('2026-11-25', today)).toBe('Deadline passed 7 days ago');
+  });
+});
+
+describe('US-16 filtering', () => {
+  const today = '2026-12-02';
+  const list = [
+    { id: 1, category: 'workshop', deadline: '2026-12-05', tags: ['ai'] },
+    { id: 2, category: 'internship', deadline: '2026-12-20', tags: ['career', 'ai'] },
+    { id: 3, category: 'event', deadline: '2026-11-20', tags: [] },
+    { id: 4, category: 'internship', deadline: null, tags: ['career'] }
+  ] as const satisfies readonly {
+    id: number;
+    category: OpportunityCategory;
+    deadline: string | null;
+    tags: readonly string[];
+  }[];
+  const ids = (filter: Partial<OpportunityFilter>) =>
+    filterOpportunities(
+      list.map((o) => ({ ...o, tags: [...o.tags] })),
+      { ...noFilter, ...filter },
+      today
+    ).map((o) => o.id);
+
+  it('shows everything without a filter', () => {
+    expect(ids({})).toEqual([1, 2, 3, 4]);
+  });
+
+  it('filters by category, deadline and tag, and combines them', () => {
+    expect(ids({ category: 'internship' })).toEqual([2, 4]);
+    expect(ids({ deadline: 'next-7' })).toEqual([1]);
+    expect(ids({ deadline: 'next-30' })).toEqual([1, 2]);
+    expect(ids({ deadline: 'open' })).toEqual([1, 2, 4]);
+    expect(ids({ deadline: 'passed' })).toEqual([3]);
+    expect(ids({ deadline: 'none' })).toEqual([4]);
+    expect(ids({ tag: 'ai' })).toEqual([1, 2]);
+    expect(ids({ category: 'internship', tag: 'ai', deadline: 'next-30' })).toEqual([2]);
+    expect(ids({ category: 'scholarship' })).toEqual([]);
+  });
+
+  it('reads the filter from the address and ignores unknown values', () => {
+    expect(
+      filterFromParams(new URLSearchParams('category=internship&deadline=next-7&tag= AI '))
+    ).toEqual({ category: 'internship', deadline: 'next-7', tag: 'ai' });
+    expect(filterFromParams(new URLSearchParams('category=party&deadline=soon'))).toEqual(noFilter);
+    expect(isFiltered(noFilter)).toBe(false);
+    expect(isFiltered({ ...noFilter, tag: 'ai' })).toBe(true);
+  });
+
+  it('lists the tags in use and describes the filter in words', () => {
+    expect(allTags(list.map((o) => ({ tags: [...o.tags] })))).toEqual(['ai', 'career']);
+    expect(describeFilter({ category: 'internship', deadline: 'next-7', tag: 'ai' })).toBe(
+      'category Internship, deadline: in the next 7 days, tag “ai”'
+    );
   });
 });

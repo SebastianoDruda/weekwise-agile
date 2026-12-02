@@ -41,7 +41,7 @@ test.describe('US-15 Save useful opportunities', () => {
 
     // The record persists and can be edited.
     await page.reload();
-    await row.getByRole('link', { name: title }).click();
+    await row.getByRole('link', { name: title, exact: true }).click();
     await expect(page.getByLabel(/^Link/)).toHaveValue('https://example.org/jobs');
     await expect(page.getByLabel(/^Tags/)).toHaveValue('ai, career');
     await page.getByLabel(/^Deadline/).fill('');
@@ -58,7 +58,7 @@ test.describe('US-15 Save useful opportunities', () => {
     await page.getByRole('button', { name: 'Save opportunity' }).click();
     await expect(page.getByRole('status')).toContainText('Opportunity saved.');
 
-    await page.getByRole('link', { name: title }).click();
+    await page.getByRole('link', { name: title, exact: true }).click();
     await page.getByRole('link', { name: 'Delete opportunity…' }).click();
     await page.getByRole('link', { name: 'Cancel' }).click();
     await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
