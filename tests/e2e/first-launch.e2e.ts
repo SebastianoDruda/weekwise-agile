@@ -42,7 +42,8 @@ test.describe('First launch', () => {
     await page.goto('/connect');
     const opportunities = page
       .getByRole('list', { name: /^Saved opportunities/ })
-      .getByRole('listitem');
+      // Direct rows only: each row also holds a nested list of its tags (US-16).
+      .locator(':scope > li');
     await expect(opportunities).toHaveCount(3);
     for (const item of await opportunities.all()) await expect(item).toContainText('Sample');
   });

@@ -211,3 +211,93 @@ export function deadlineText(deadline: IsoDate | null, today: IsoDate): string {
   if (days === 1) return 'Deadline tomorrow';
   return `Deadline in ${days} days`;
 }
+
+/** Deadline filters, in the order they are offered. */
+export const DEADLINE_FILTERS = [
+  { value: 'any', label: 'Any deadline' },
+  { value: 'next-7', label: 'In the next 7 days' },
+  { value: 'next-30', label: 'In the next 30 days' },
+  { value: 'open', label: 'Not passed yet (or no deadline)' },
+  { value: 'passed', label: 'Already passed' },
+  { value: 'none', label: 'No deadline' }
+] as const;
+
+export type DeadlineFilter = (typeof DEADLINE_FILTERS)[number]['value'];
+
+export interface OpportunityFilter {
+  /** A category, or '' for all categories. */
+  category: OpportunityCategory | '';
+  deadline: DeadlineFilter;
+  /** A tag, or '' for all tags. */
+  tag: string;
+}
+
+export const noFilter: OpportunityFilter = { category: '', deadline: 'any', tag: '' };
+
+/**
+ * Reads the filter from the page address (?category=…&deadline=…&tag=…). Unknown values are
+ * ignored, so an old or edited link never breaks the page; it just shows more results.
+ */
+export function filterFromParams(params: URLSearchParams): OpportunityFilter {
+  const category = params.get('category') ?? '';
+  const deadline = params.get('deadline') ?? '';
+  const [tag = ''] = parseTags(params.get('tag') ?? '');
+  return {
+    category: isOpportunityCategory(category) ? category : '',
+    deadline: DEADLINE_FILTERS.some((f) => f.value === deadline)
+      ? (deadline as DeadlineFilter)
+      : 'any',
+    tag: tag.length <= TAG_MAX_LENGTH ? tag : ''
+  };
+}
+
+export function isFiltered(filter: OpportunityFilter): boolean {
+  return filter.category !== '' || filter.deadline !== 'any' || filter.tag !== '';
+}
+
+function matchesDeadline(
+  deadline: IsoDate | null,
+  filter: DeadlineFilter,
+  today: IsoDate
+): boolean {
+  if (filter === 'any') return true;
+  if (filter === 'none') return deadline === null;
+  if (filter === 'open') return deadline === null || deadline >= today;
+  if (deadline === null) return false;
+  const days = daysBetween(today, deadline);
+  if (filter === 'passed') return days < 0;
+  return days >= 0 && days <= (filter === 'next-7' ? 7 : 30);
+}
+
+/** The opportunities that match every part of the filter, in their original order. */
+export function filterOpportunities<T extends Pick<Opportunity, 'category' | 'deadline' | 'tags'>>(
+  opportunities: readonly T[],
+  filter: OpportunityFilter,
+  today: IsoDate
+): T[] {
+  return opportunities.filter(
+    (o) =>
+      (filter.category === '' || o.category === filter.category) &&
+      matchesDeadline(o.deadline, filter.deadline, today) &&
+      (filter.tag === '' || o.tags.includes(filter.tag))
+  );
+}
+
+/** Every tag used by the given opportunities, alphabetically, without repeats. */
+export function allTags(opportunities: readonly Pick<Opportunity, 'tags'>[]): string[] {
+  return [...new Set(opportunities.flatMap((o) => o.tags))].sort((a, b) =>
+    a.localeCompare(b, 'en')
+  );
+}
+
+/** The active filter in words, e.g. "category Internship, deadline in the next 7 days, tag “ai”". */
+export function describeFilter(filter: OpportunityFilter): string {
+  const parts: string[] = [];
+  if (filter.category) parts.push(`category ${categoryLabel(filter.category)}`);
+  if (filter.deadline !== 'any') {
+    const label = DEADLINE_FILTERS.find((f) => f.value === filter.deadline)!.label;
+    parts.push(`deadline: ${label.toLocaleLowerCase('en')}`);
+  }
+  if (filter.tag) parts.push(`tag “${filter.tag}”`);
+  return parts.join(', ');
+}

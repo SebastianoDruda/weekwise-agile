@@ -17,6 +17,8 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 - Saved opportunities in Connect: title and category required; optional deadline, safe
   http(s) link, tags and notes; edit and delete after a confirmation; three fictional sample
   opportunities in the sample data (US-15). Migration 10 creates `opportunities`.
+- Filter saved opportunities by category, deadline and tag; tags shown on each opportunity; a clear
+  message when nothing matches; links open safely in a new tab with the site named (US-16).
 - Database migration 8 (`invitations`); backup format version 2 includes invitations and still
   restores version 1 files.
 

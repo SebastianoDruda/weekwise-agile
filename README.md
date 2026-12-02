@@ -150,6 +150,13 @@ scholarships and competitions. Title and category are required; a deadline, a li
 and opportunities can be edited or deleted after a confirmation. The sample data includes three
 fictional opportunities marked “Sample”, removed together with the other sample records. *(US-15)*
 
+**Finding opportunities.** The saved opportunities can be filtered by category, by deadline (next 7 or
+30 days, not passed yet, already passed, no deadline) and by tag; the filter is part of the page
+address, so it works without JavaScript and can be bookmarked. Each opportunity shows its tags, and a
+tag leads to all opportunities with that tag. When nothing matches, the page names the active filters
+and offers to clear them. Links open in a new tab without access to Weekwise (`noopener`,
+`noreferrer`), and the site's name is shown before the link is followed. *(US-16)*
+
 ![The Planner for one week: each day is a row on a shared hour scale with its planned tasks, its available time and a status such as “Fits” or “1 h over”, below a week summary that names the overloaded day.](docs/images/planner-desktop.png)
 
 <p align="center">
