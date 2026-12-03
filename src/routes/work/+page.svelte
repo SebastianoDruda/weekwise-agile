@@ -53,7 +53,16 @@
   {/snippet}
 </PageHeader>
 
-<Notice message={data.notice} />
+<Notice message={data.notice}>
+  {#if data.undoCourse}
+    <form method="POST" action="?/restoreCourse" use:enhance>
+      <input type="hidden" name="courseId" value={data.undoCourse.id} />
+      <button type="submit" class="button-secondary button-sm">
+        Undo<span class="visually-hidden"> archiving {data.undoCourse.name}</span>
+      </button>
+    </form>
+  {/if}
+</Notice>
 
 {#if generalError || form?.action === 'archive'}
   <p class="error-banner" role="alert">{form?.message}</p>

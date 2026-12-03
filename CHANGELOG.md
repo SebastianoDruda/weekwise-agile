@@ -22,6 +22,7 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 - *Suggested next* on the Overview: one task with the reasons (deadline, remaining estimated work,
   work per day, planned time) and the rules it follows; missing estimates are named, never counted
   as zero; nothing is changed automatically (US-17).
+- *Undo* in the confirmation after archiving a course (#39).
 - Database migration 8 (`invitations`); backup format version 2 includes invitations and still
   restores version 1 files.
 

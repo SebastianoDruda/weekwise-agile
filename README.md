@@ -165,6 +165,9 @@ zero: the reasons say that their work is unknown, and assignments whose work is 
 come after those with estimates. The rules are listed under *How this suggestion is made*. The
 suggestion is only shown; Weekwise never plans, moves or completes anything on its own. *(US-17)*
 
+**Undo after archiving.** The confirmation shown after archiving a course offers *Undo*, which
+restores the course at once; it is still available under *Archived courses* later. *(#39)*
+
 ![The Planner for one week: each day is a row on a shared hour scale with its planned tasks, its available time and a status such as “Fits” or “1 h over”, below a week summary that names the overloaded day.](docs/images/planner-desktop.png)
 
 <p align="center">
