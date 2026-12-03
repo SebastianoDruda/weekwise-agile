@@ -168,6 +168,11 @@ suggestion is only shown; Weekwise never plans, moves or completes anything on i
 **Undo after archiving.** The confirmation shown after archiving a course offers *Undo*, which
 restores the course at once; it is still available under *Archived courses* later. *(#39)*
 
+**Recovery page for database problems.** If the local database cannot be opened (a damaged file, a
+locked file, or data saved by a newer Weekwise), every page names the data file and lists what to
+do instead of showing a generic error; a newer database is never changed. The server log records
+the cause without request data or record contents. *(#40)*
+
 ![The Planner for one week: each day is a row on a shared hour scale with its planned tasks, its available time and a status such as “Fits” or “1 h over”, below a week summary that names the overloaded day.](docs/images/planner-desktop.png)
 
 <p align="center">
