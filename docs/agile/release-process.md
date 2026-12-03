@@ -14,9 +14,10 @@ decision) and [`v0.2.2`](https://github.com/SebastianoDruda/weekwise-agile/relea
 | `v0.2.2 — Academic Planning` | Sprint 2 | [v0.2.2-academic-planning.md](../product/release-plans/v0.2.2-academic-planning.md) |
 | `v1.0.0 — Weekwise MVP` | Sprint 3 | [v1.0.0-mvp.md](../product/release-plans/v1.0.0-mvp.md) |
 
-Milestone due dates follow the course Sprint ends: `v0.1.0` 25 November 2026 (closed, released
+Milestone due dates follow the course Sprint ends: `v0.1.0` 18 November 2026 (closed, released
 15 November); `v0.2.2` 2 December 2026; `v1.0.0` 16 December 2026 (forecast). The `v0.2.2` and `v1.0.0`
-due dates were corrected on 1 December 2026 from the provisional 9 and 23 December.
+due dates were corrected on 1 December 2026 from the provisional 9 and 23 December; the `v0.1.0` due
+date was corrected on 2 December 2026 from 25 November.
 
 **Version naming:** `v0.2.2` is the identifier requested by the team for the second increment. It does
 not imply that `v0.2.0` or `v0.2.1` were published. The team should confirm this convention before the

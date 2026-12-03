@@ -1,7 +1,14 @@
 # Sprint 1 — Sprint Backlog
 
 **Release:** `v0.1.0 — Usable Foundation` · **Plan:** [v0.1.0-usable-foundation.md](../../product/release-plans/v0.1.0-usable-foundation.md)
-**Sprint period (course schedule):** 11–25 November 2026 · **Report deadline (course):** 18 November 2026, 23:55
+**Sprint period (course schedule):** 11–18 November 2026 · **Report deadline (course):** 18 November 2026, 23:55
+
+> **Date correction (2026-12-02).** The course period of Sprint 1 is **11–18 November 2026**, not
+> 11–25 November as this document first recorded; the board iteration and the `v0.1.0` milestone were
+> corrected on 2 December 2026. Statements below that rely on the 25 November end (an interim report,
+> a closure before the last day, an overlap with Sprint 2) are kept as written at the time: the Sprint
+> period ended on 18 November, and the Review, Retrospective and closure (23 November) took place after
+> it, during Sprint 2.
 
 > **Status: agreed at Sprint Planning on 2026-11-15** (Sebastiano Druda, Jacob Wieser, Tom Springer;
 > see [sprint-goals.md](../../agile/sprint-goals.md#sprint-1) and the [meeting log](meeting-log.md)),

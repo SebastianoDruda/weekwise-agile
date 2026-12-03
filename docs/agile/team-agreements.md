@@ -64,7 +64,8 @@ These are proposals from repository setup, to be confirmed or changed at the fir
 ## Open decisions
 
 - [ ] Product Owner accountability (Scrum Master: Sebastiano Druda, agreed 2026-11-15).
-- [x] Sprint 1 dates: 11–25 November 2026 (course schedule). Sprint 2 and 3 dates still to be confirmed.
+- [x] Sprint dates (course schedule): Sprint 1 11–18 November, Sprint 2 19 November – 2 December,
+  Sprint 3 3–16 December 2026 (confirmed 2026-12-02; Sprint 1 was first recorded as 11–25 November).
 - [x] Technology stack: [ADR 0001](../architecture/adr/0001-technology-stack.md), accepted 2026-11-15.
 - [ ] License for the repository.
 - [ ] Whether a `CODE_OF_CONDUCT.md` adds value beyond these agreements.
