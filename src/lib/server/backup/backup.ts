@@ -8,6 +8,7 @@ import {
   type BackupSummary
 } from '#lib/domain/backup/backup.ts';
 import type { OpportunityCategory } from '#lib/domain/connect/opportunities.ts';
+import { listInterests } from '#lib/server/connect/interests.ts';
 import { storedTags } from '#lib/server/connect/opportunities.ts';
 import { transaction, type Database } from '#lib/server/shared/database.ts';
 
@@ -83,7 +84,8 @@ export function exportBackup(db: Database, now: Date = new Date()): BackupFile {
       tags: (r.tags as string) === '' ? [] : (r.tags as string).split(','),
       notes: r.notes as string,
       isSample: r.is_sample === 1
-    }))
+    })),
+    interests: listInterests(db)
   };
   return { format: BACKUP_FORMAT, version: BACKUP_VERSION, exportedAt: now.toISOString(), data };
 }
@@ -102,6 +104,7 @@ export function restoreBackup(db: Database, backup: BackupFile): BackupSummary {
   transaction(db, () => {
     // Children first, so foreign keys never point to missing rows.
     for (const table of [
+      'interests',
       'opportunities',
       'invitations',
       'planned_sessions',
@@ -186,6 +189,8 @@ export function restoreBackup(db: Database, backup: BackupFile): BackupSummary {
         o.isSample ? 1 : 0
       );
     }
+    const interest = db.prepare('INSERT INTO interests (tag, position) VALUES (?, ?)');
+    data.interests.forEach((tag, index) => interest.run(tag, index + 1));
   });
   return summarize(data);
 }

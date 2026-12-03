@@ -162,6 +162,12 @@ the opportunity as an all-day entry on its deadline or on another date the stude
 calendar app can open it, with no online account. The file contains no alarm, and the page says
 that Weekwise sends no reminders. *(US-19)*
 
+**Matches with your interests.** Under *Saved opportunities* the student can enter a few interests
+(for example `ai, career`). Every opportunity is compared with them on this device. A match names
+the shared tags (“Matches your interest “ai”.”), and an opportunity without a match says so and why,
+including when it has no tags to compare. A summary counts the matches. No recommendation service
+is used, and the interests are part of the backup. *(US-20)*
+
 **Explained suggestion.** The Overview suggests one task to do next and says why: how far away the
 deadline is, how much estimated work is left, how much that is per day until the deadline, and how
 much of it is already planned. Overdue assignments come first, then those due within two days, then

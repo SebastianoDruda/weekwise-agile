@@ -57,6 +57,7 @@ function backup(data: Record<string, unknown> = {}, extra: Record<string, unknow
           isSample: false
         }
       ],
+      interests: ['ai', 'career'],
       ...data
     },
     ...extra
@@ -132,6 +133,25 @@ describe('validateBackup', () => {
       message: expect.stringContaining('list of words')
     });
     expect(check({ link: '', deadline: null, tags: [] })).toMatchObject({ ok: true });
+  });
+
+  it('checks the interests and accepts files made before interests existed (US-20)', () => {
+    expect(validateBackup(backup())).toMatchObject({ ok: true, summary: { interests: 2 } });
+    const early = backup();
+    delete (early.data as Record<string, unknown>).interests;
+    const result = validateBackup(early);
+    expect(result).toMatchObject({ ok: true, summary: { interests: 0 } });
+    expect(result.ok && result.backup.data.interests).toEqual([]);
+    expect(validateBackup(backup({ interests: 'ai' }))).toMatchObject({
+      ok: false,
+      message: '“interests” must be a list of words.'
+    });
+    for (const interests of [['AI'], ['ai', 'ai'], [' ai'], ['x'.repeat(31)]]) {
+      expect(validateBackup(backup({ interests }))).toMatchObject({
+        ok: false,
+        message: expect.stringContaining('different lower-case words')
+      });
+    }
   });
 
   it('refuses files that are not Weekwise backups or come from a newer version', () => {
@@ -227,10 +247,11 @@ describe('describeSummary', () => {
         availabilityDays: 1,
         plannedSessions: 3,
         invitations: 1,
-        opportunities: 2
+        opportunities: 2,
+        interests: 1
       })
     ).toBe(
-      '1 course, 2 assignments, 0 tasks, 1 day of available time, 3 planned sessions, 1 study invitation, 2 saved opportunities'
+      '1 course, 2 assignments, 0 tasks, 1 day of available time, 3 planned sessions, 1 study invitation, 2 saved opportunities, 1 interest'
     );
   });
 });

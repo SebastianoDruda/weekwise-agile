@@ -14,6 +14,7 @@ import { openDatabase, type Database } from '#lib/server/shared/database.ts';
 import { planSession } from '#lib/server/planner/planning.ts';
 import { addTask, setTaskDone } from '#lib/server/work/tasks.ts';
 import { createInvitation, recordShare } from '#lib/server/connect/invitations.ts';
+import { listInterests, saveInterests } from '#lib/server/connect/interests.ts';
 import { createOpportunity } from '#lib/server/connect/opportunities.ts';
 
 function fill(db: Database, name: string) {
@@ -56,6 +57,7 @@ function fill(db: Database, name: string) {
       ['2026-12-02', '3']
     ])
   );
+  saveInterests(db, [`${name.toLowerCase().replace(/\s+/g, '-')}`, 'ai']);
   return course.course.id;
 }
 
@@ -88,10 +90,12 @@ describe('US-12 protect my saved work', () => {
         availabilityDays: 2,
         plannedSessions: 1,
         invitations: 1,
-        opportunities: 1
+        opportunities: 1,
+        interests: 2
       }
     });
     expect(file.data.courses[0].archivedAt).not.toBeNull();
+    expect(file.data.interests).toEqual(['databases', 'ai']);
   });
 
   it('restores a backup into another database exactly (round trip)', () => {
@@ -102,6 +106,7 @@ describe('US-12 protect my saved work', () => {
     fill(other, 'Second course');
     expect(restoreBackup(other, file)).toEqual(currentSummary(db));
     expect(exportBackup(other).data).toEqual(exportBackup(db).data);
+    expect(listInterests(other)).toEqual(['databases', 'ai']);
     // New records continue after the restored ids.
     expect(addCourse(other, 'New after restore')).toMatchObject({ status: 'saved' });
     other.close();

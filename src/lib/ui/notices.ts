@@ -29,7 +29,9 @@ export const notices = {
   'invitation-removed': 'Invitation deleted. Your assignments were not changed.',
   'opportunity-added': 'Opportunity saved.',
   'opportunity-saved': 'Changes saved.',
-  'opportunity-removed': 'Opportunity deleted.'
+  'opportunity-removed': 'Opportunity deleted.',
+  'interests-saved':
+    'Interests saved. They stay on this device and are only compared with your tags.'
 } as const;
 
 export type NoticeKey = keyof typeof notices;

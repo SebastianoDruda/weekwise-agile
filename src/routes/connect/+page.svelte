@@ -1,5 +1,9 @@
 <script lang="ts">
+  import { enhance } from '$app/forms';
   import { resolve } from '$app/paths';
+  import { MAX_INTERESTS } from '#lib/domain/connect/interests.ts';
+  import TextField from '#lib/ui/components/forms/TextField.svelte';
+  import { enhanceWithFocus } from '#lib/ui/forms.ts';
   import { formatWhen } from '#lib/domain/connect/invitations.ts';
   import ExternalLink from '@lucide/svelte/icons/external-link';
   import {
@@ -18,7 +22,7 @@
   import Notice from '#lib/ui/components/status/Notice.svelte';
   import type { PageProps } from './$types';
 
-  let { data }: PageProps = $props();
+  let { data, form }: PageProps = $props();
 
   const filtered = $derived(isFiltered(data.filter));
   const tagHref = (tag: string) => resolve(`/connect?tag=${encodeURIComponent(tag)}#opportunities`);
@@ -139,6 +143,34 @@
       </div>
     </form>
 
+    <!-- US-20: interests are compared with the tags on this device; nothing is sent anywhere. -->
+    <form
+      id="interests"
+      method="POST"
+      action="?/saveInterests"
+      use:enhance={enhanceWithFocus}
+      novalidate
+      class="interests"
+      aria-label="Compare with your interests"
+      tabindex="-1"
+    >
+      <TextField
+        id="interests-field"
+        name="interests"
+        label="Your interests"
+        optional
+        hint={`Words such as ai, career or design, separated by commas (up to ${MAX_INTERESTS}). Each opportunity whose tags include one of them is marked as a match, with the shared tags named. Leave empty to stop comparing.`}
+        value={form?.interests ?? data.interests.join(', ')}
+        error={form?.error}
+        autocomplete="off"
+      />
+      <button type="submit" class="button-secondary">Save interests</button>
+    </form>
+
+    {#if data.matchSummary}
+      <p class="meta results">{data.matchSummary}</p>
+    {/if}
+
     {#if filtered}
       <p class="meta results">
         Showing {data.opportunities.length} of {data.opportunityCount} saved opportunities for
@@ -168,9 +200,13 @@
               {categoryLabel(opportunity.category)} ·
               {#if opportunity.deadline}<time datetime={opportunity.deadline}
                   >{formatDayShort(opportunity.deadline)}</time
-                > ·
-              {/if}{deadlineText(opportunity.deadline, data.today)}
+                > ·&nbsp;{/if}{deadlineText(opportunity.deadline, data.today)}
             </p>
+            {#if opportunity.match}
+              <p class="match" class:match--yes={opportunity.match.shared.length > 0}>
+                {opportunity.match.reason}
+              </p>
+            {/if}
             {#if opportunity.tags.length > 0}
               <ul class="tags" aria-label={`Tags of ${opportunity.title}`}>
                 {#each opportunity.tags as tag (tag)}
@@ -235,6 +271,33 @@
 
   .results {
     margin: 0 0 var(--ww-space-3);
+  }
+
+  .interests {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0 var(--ww-space-4);
+    margin: 0 0 var(--ww-space-4);
+  }
+
+  .interests :global(.field) {
+    flex: 1 1 20rem;
+  }
+
+  .interests button {
+    margin-bottom: var(--ww-space-4);
+  }
+
+  .match {
+    margin: var(--ww-space-1) 0 0;
+    color: var(--ww-text-muted);
+    font-size: 0.875rem;
+  }
+
+  .match--yes {
+    color: var(--ww-text);
+    font-weight: 600;
   }
 
   .tags {
