@@ -3,7 +3,8 @@
 Review of 100 HCI and software architecture practices against the repository as of **2026-11-15**
 (Sprint 1, increment US-01 – US-05 on the stacked pull requests #29 – #33). It records what is already
 in place, what is partly in place, and what is planned with a later story, so the team can decide what
-to improve. It does not add features outside the current backlog.
+to improve. It does not add features outside the current backlog. Practices 101–300 are reviewed in the
+[continuation of this review](best-practices-review-101-300.md).
 
 **Status:** ✅ satisfied · ◐ partially satisfied · ✗ missing · ⏳ planned with a later story · — not
 applicable to the current product.
