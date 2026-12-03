@@ -24,6 +24,7 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 - *Suggested next* on the Overview: one task with the reasons (deadline, remaining estimated work,
   work per day, planned time) and the rules it follows; missing estimates are named, never counted
   as zero; nothing is changed automatically (US-17).
+- *Preview the effect* of other available hours on each day and on the week before saving; *Apply these hours* saves, *Cancel* keeps everything (US-18).
 - *Undo* in the confirmation after archiving a course (#39).
 - A recovery page when the local database cannot be opened, naming the file and the steps to take (#40).
 - Editing an assignment that was saved meanwhile in another tab asks before overwriting it and lists the differences (#41).

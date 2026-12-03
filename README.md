@@ -176,6 +176,11 @@ zero: the reasons say that their work is unknown, and assignments whose work is 
 come after those with estimates. The rules are listed under *How this suggestion is made*. The
 suggestion is only shown; Weekwise never plans, moves or completes anything on its own. *(US-17)*
 
+**Preview a different plan.** In *Set hours for the week*, *Preview the effect* shows what other
+available hours would change, before anything is saved: for each changed day, its status now and
+with the new hours ("1 h over" → "Fits"), and the week before and after. *Apply these hours* saves
+them; *Cancel* keeps the saved hours and the plan exactly as they were. *(US-18)*
+
 **Undo after archiving.** The confirmation shown after archiving a course offers *Undo*, which
 restores the course at once; it is still available under *Archived courses* later. *(#39)*
 

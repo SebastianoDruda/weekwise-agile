@@ -272,3 +272,54 @@ test.describe('US-10 Spot overloaded days', () => {
     await expect(page.getByTestId('week-summary')).toContainText('Not checked: Friday');
   });
 });
+
+test.describe('US-18 Preview a different plan', () => {
+  test('other hours are previewed without saving; Cancel keeps the plan; Apply is explicit', async ({
+    page
+  }, testInfo) => {
+    const { task } = await addTaskToPlan(page, testInfo, 'Preview');
+    await page.goto(`/planner?week=${weekFor(7, testInfo.project.name)}`);
+
+    const tuesday = await openDay(page, 'Tuesday');
+    await tuesday.getByLabel('Hours available').fill('2');
+    await tuesday.getByRole('button', { name: 'Save hours' }).click();
+    await expect(tuesday.getByRole('status')).toContainText('Available study time saved.');
+    await planInDay(tuesday, task, '3');
+    await expect(tuesday.getByTestId('day-load')).toContainText(
+      '1 h over: 3 h planned, 2 h available.'
+    );
+    await closeDialog(page, tuesday);
+    const status = dayCard(page, 'Tuesday').getByTestId('day-status');
+    await expect(status).toContainText('1 h over');
+
+    // Preview: the effect is shown, nothing is saved.
+    let hours = await openWeekHours(page);
+    await hours.getByLabel(/^Tuesday/).fill('4');
+    await hours.getByRole('button', { name: 'Preview the effect' }).click();
+    const preview = hours.getByRole('region', { name: 'Preview — nothing is saved yet' });
+    await expect(preview).toBeFocused();
+    const row = preview.getByRole('row', { name: /^Tuesday/ });
+    await expect(row).toContainText('1 h over: 3 h planned, 2 h available.');
+    await expect(row).toContainText('Fits: 3 h planned, 1 h left.');
+    await expect(preview).toContainText('Week now: Over on 1 day (1 h in total).');
+    await expect(preview).toContainText('With these hours: No day is over.');
+    await expect(hours.getByLabel(/^Tuesday/)).toHaveValue('4');
+    await expect(hours.getByLabel(/^Tuesday/)).toHaveAccessibleDescription('Saved: 2 h');
+    await expectNoAccessibilityViolations(page);
+
+    // Cancel keeps the original plan.
+    await hours.getByRole('link', { name: 'Cancel' }).click();
+    await expect(hours).toHaveCount(0);
+    await page.reload();
+    await expect(status).toContainText('1 h over');
+
+    // Apply requires the explicit choice and then saves.
+    hours = await openWeekHours(page);
+    await expect(hours.getByLabel(/^Tuesday/)).toHaveValue('2');
+    await hours.getByLabel(/^Tuesday/).fill('4');
+    await hours.getByRole('button', { name: 'Preview the effect' }).click();
+    await hours.getByRole('button', { name: 'Apply these hours' }).click();
+    await expect(page.getByRole('status')).toContainText('Available study time saved.');
+    await expect(status).toContainText('Fits');
+  });
+});
