@@ -376,7 +376,8 @@ the backup format are recorded in [ADR 0003](docs/architecture/adr/0003-weekly-p
 [ADR 0004](docs/architecture/adr/0004-backup-format.md). Details are in the
 [architecture notes](docs/architecture/README.md), and the
 [best-practices review](docs/architecture/best-practices-review.md) checks the implementation against
-100 HCI and architecture practices.
+100 HCI and architecture practices, and its
+[continuation](docs/architecture/best-practices-review-101-300.md) against 200 more.
 
 The interface follows the [Weekwise design system](docs/design/README.md): a light palette in which the
 brand red `#B12B38` is reserved for primary actions and the current navigation item, the Inter Tight
@@ -426,6 +427,7 @@ students in [`docs/agile/reviews-and-retrospectives.md`](docs/agile/reviews-and-
 - **Engineering:** [architecture notes](docs/architecture/README.md) ·
   [decision records](docs/architecture/adr/README.md) ·
   [best-practices review](docs/architecture/best-practices-review.md) ·
+  [review 101–300](docs/architecture/best-practices-review-101-300.md) ·
   [design notes](docs/design/README.md)
 - **Releases:** [release notes](docs/releases/) · [changelog](CHANGELOG.md)
 - **Course deliveries:** [original PDFs](docs/deliveries/README.md)
