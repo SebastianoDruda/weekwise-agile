@@ -5,7 +5,7 @@
  */
 export const notices = {
   'sample-loaded':
-    'Sample data loaded. These courses and assignments are fictional examples marked "Sample".',
+    'Sample data loaded. These courses, assignments and opportunities are fictional examples marked "Sample".',
   'sample-refused':
     'Sample data was not loaded because you already have saved information. Nothing was changed.',
   'sample-removed': 'Sample data removed. Your own information was not changed.',
@@ -23,7 +23,15 @@ export const notices = {
   'session-planned': 'Task planned.',
   'session-saved': 'Plan changed.',
   'session-removed': 'Removed from the plan. The task itself was not changed.',
-  'task-removed': 'Task removed. The assignment and its other tasks were not changed.'
+  'task-removed': 'Task removed. The assignment and its other tasks were not changed.',
+  'invitation-added': 'Invitation saved as a draft on this device. Nothing has been sent.',
+  'invitation-saved': 'Invitation saved. Nothing has been sent.',
+  'invitation-removed': 'Invitation deleted. Your assignments were not changed.',
+  'opportunity-added': 'Opportunity saved.',
+  'opportunity-saved': 'Changes saved.',
+  'opportunity-removed': 'Opportunity deleted.',
+  'interests-saved':
+    'Interests saved. They stay on this device and are only compared with your tags.'
 } as const;
 
 export type NoticeKey = keyof typeof notices;

@@ -1,4 +1,5 @@
 import {
+  assignmentFormValues,
   validateAssignment,
   type AssignmentFormField,
   type AssignmentFormValues,
@@ -80,6 +81,15 @@ export type AssignmentChange =
       values: AssignmentFormValues;
       errors: Partial<Record<AssignmentFormField, string>>;
     }
+  | {
+      /** Saved meanwhile by someone else (another tab); nothing was changed (#41). */
+      status: 'conflict';
+      values: AssignmentFormValues;
+      saved: Assignment;
+      yours: AssignmentInput;
+      /** The version now saved; sending it back confirms overwriting it. */
+      version: string;
+    }
   | { status: 'not-found' };
 
 type RawAssignment = Partial<Record<AssignmentFormField, unknown>>;
@@ -114,12 +124,39 @@ export function insertSampleAssignment(db: Database, value: AssignmentInput): nu
   return insert(db, value, true);
 }
 
-export function updateAssignment(db: Database, id: number, raw: RawAssignment): AssignmentChange {
+/** When the assignment was last saved: a version that changes with every save (#41). */
+export function assignmentVersion(db: Database, id: number): string | undefined {
+  const row = db.prepare('SELECT updated_at FROM assignments WHERE id = ?').get(id) as
+    { updated_at: string } | undefined;
+  return row?.updated_at;
+}
+
+/**
+ * Saves an edit. With `expectedVersion` (the version the form was opened with), an assignment
+ * saved meanwhile elsewhere is not overwritten: the result is a conflict that names the
+ * differences, and the student decides. Without it, the last save wins as before.
+ */
+export function updateAssignment(
+  db: Database,
+  id: number,
+  raw: RawAssignment,
+  expectedVersion?: string
+): AssignmentChange {
   return transaction(db, () => {
     const current = getAssignment(db, id);
     if (!current) return { status: 'not-found' };
     const result = validateAssignment(raw, allowedCourseIds(db, current.courseId));
     if (!result.ok) return { status: 'invalid', values: result.values, errors: result.errors };
+    const version = assignmentVersion(db, id)!;
+    if (expectedVersion !== undefined && expectedVersion !== version) {
+      return {
+        status: 'conflict',
+        values: assignmentFormValues(raw),
+        saved: current,
+        yours: result.value,
+        version
+      };
+    }
     const { courseId, title, dueDate, effortMinutes, notes } = result.value;
     db.prepare(
       `UPDATE assignments

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { expectNoAccessibilityViolations } from './support/accessibility.ts';
-import { addCourse, uniqueName } from './support/data.ts';
+import { addAssignment, addCourse, uniqueName } from './support/data.ts';
 
 async function fillAssignment(
   page: Page,
@@ -131,6 +131,43 @@ test.describe('US-04 Track assignments', () => {
     await dialog.getByLabel('Title').fill('Something else');
     await dialog.getByRole('link', { name: 'Cancel' }).click();
     await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
+  });
+
+  test('#41: a save made meanwhile in another tab is not overwritten without asking', async ({
+    page,
+    context
+  }, testInfo) => {
+    const course = uniqueName('Concurrent', testInfo);
+    const title = uniqueName('Shared report', testInfo);
+    await addCourse(page, course);
+    const url = await addAssignment(page, { title, course, dueDate: '2027-01-20' });
+
+    // Two tabs open the edit page of the same assignment.
+    const other = await context.newPage();
+    await page.goto(`${url}/edit`);
+    await other.goto(`${url}/edit`);
+
+    await other.getByLabel('Title').fill(`${title} (tab B)`);
+    await other.getByRole('button', { name: 'Save changes' }).click();
+    await expect(other.getByRole('status')).toContainText('Changes saved.');
+
+    await page.getByLabel('Title').fill(`${title} (tab A)`);
+    await page.getByRole('button', { name: 'Save changes' }).click();
+    const conflict = page.getByRole('alert').filter({ hasText: 'changed elsewhere' });
+    await expect(conflict).toBeFocused();
+    await expect(conflict.getByRole('row', { name: /^Title/ })).toContainText(`${title} (tab B)`);
+    await expect(conflict.getByRole('row', { name: /^Title/ })).toContainText(`${title} (tab A)`);
+    // What was typed is kept, and nothing was overwritten yet.
+    await expect(page.getByLabel('Title')).toHaveValue(`${title} (tab A)`);
+    await expectNoAccessibilityViolations(page);
+    // Tab B is on the assignment page after saving; its version is still the saved one.
+    await other.reload();
+    await expect(other.getByRole('heading', { level: 1 })).toHaveText(`${title} (tab B)`);
+
+    await page.getByRole('button', { name: 'Save my changes anyway' }).click();
+    await expect(page.getByRole('status')).toContainText('Changes saved.');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(`${title} (tab A)`);
+    await other.close();
   });
 
   test('the course row link preselects its course', async ({ page }, testInfo) => {

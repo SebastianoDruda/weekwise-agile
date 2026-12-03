@@ -1,5 +1,11 @@
-import { isIsoDate, MAX_YEAR, MIN_YEAR, type IsoDate } from '#lib/domain/shared/dates.ts';
-import { parseEffort, type EffortMinutes } from '#lib/domain/shared/effort.ts';
+import {
+  formatDate,
+  isIsoDate,
+  MAX_YEAR,
+  MIN_YEAR,
+  type IsoDate
+} from '#lib/domain/shared/dates.ts';
+import { formatEffort, parseEffort, type EffortMinutes } from '#lib/domain/shared/effort.ts';
 import { normalizeText } from '#lib/domain/shared/text.ts';
 
 export const TITLE_MAX_LENGTH = 120;
@@ -33,6 +39,19 @@ function text(raw: unknown): string {
   return typeof raw === 'string' ? raw : '';
 }
 
+/** The form values as typed, so a form can be shown again exactly as the student left it. */
+export function assignmentFormValues(
+  raw: Partial<Record<AssignmentFormField, unknown>>
+): AssignmentFormValues {
+  return {
+    title: text(raw.title),
+    courseId: text(raw.courseId),
+    dueDate: text(raw.dueDate).trim(),
+    effortHours: text(raw.effortHours),
+    notes: text(raw.notes)
+  };
+}
+
 /**
  * Validates an assignment entered by the student.
  * @param allowedCourseIds courses the assignment may belong to (active courses, plus the
@@ -42,13 +61,7 @@ export function validateAssignment(
   raw: Partial<Record<AssignmentFormField, unknown>>,
   allowedCourseIds: ReadonlySet<number>
 ): AssignmentValidation {
-  const values: AssignmentFormValues = {
-    title: text(raw.title),
-    courseId: text(raw.courseId),
-    dueDate: text(raw.dueDate).trim(),
-    effortHours: text(raw.effortHours),
-    notes: text(raw.notes)
-  };
+  const values = assignmentFormValues(raw);
   const errors: Partial<Record<AssignmentFormField, string>> = {};
 
   const title = normalizeText(values.title);
@@ -86,4 +99,32 @@ export function validateAssignment(
     ok: true,
     value: { title, courseId, dueDate: values.dueDate, effortMinutes: effort.minutes, notes }
   };
+}
+
+/** One field that differs between the saved assignment and the student's unsaved change. */
+export interface FieldDifference {
+  label: string;
+  saved: string;
+  yours: string;
+}
+
+/**
+ * The fields where an unsaved edit differs from what is saved now (#41), in form order and in
+ * words, so the student can decide which version to keep.
+ */
+export function assignmentDifferences(
+  saved: AssignmentInput,
+  yours: AssignmentInput,
+  courseName: (courseId: number) => string
+): FieldDifference[] {
+  const rows: FieldDifference[] = [];
+  const add = (label: string, a: string, b: string) => {
+    if (a !== b) rows.push({ label, saved: a, yours: b });
+  };
+  add('Title', saved.title, yours.title);
+  add('Course', courseName(saved.courseId), courseName(yours.courseId));
+  add('Due date', formatDate(saved.dueDate), formatDate(yours.dueDate));
+  add('Effort', formatEffort(saved.effortMinutes), formatEffort(yours.effortMinutes));
+  add('Notes', saved.notes || 'No notes', yours.notes || 'No notes');
+  return rows;
 }

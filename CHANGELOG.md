@@ -7,6 +7,31 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 
 ## [Unreleased]
 
+### Added
+
+- *Connect* section with study invitations: draft from an assignment or a topic, with optional date,
+  time, place and message; edit, preview the text and delete after a confirmation (US-13).
+- Share an invitation: copy the text, pass it to the device's share menu where available, or open an
+  e-mail draft; the invitation records *Copied* or *Passed to your share menu* and never claims
+  delivery (US-14). Migration 9 adds the two timestamps.
+- Saved opportunities in Connect: title and category required; optional deadline, safe
+  http(s) link, tags and notes; edit and delete after a confirmation; three fictional sample
+  opportunities in the sample data (US-15). Migration 10 creates `opportunities`.
+- Filter saved opportunities by category, deadline and tag; tags shown on each opportunity; a clear
+  message when nothing matches; links open safely in a new tab with the site named (US-16).
+- Download a saved opportunity as a calendar file (`.ics`) on its deadline or a chosen date; no account needed and no reminder promised (US-19).
+- Interests in Connect: each saved opportunity says whether it matches them and names the shared tags, or states why not; migration 11 creates `interests`, which the backup includes (US-20).
+- *Suggested next* on the Overview: one task with the reasons (deadline, remaining estimated work,
+  work per day, planned time) and the rules it follows; missing estimates are named, never counted
+  as zero; nothing is changed automatically (US-17).
+- *Preview the effect* of other available hours on each day and on the week before saving; *Apply these hours* saves, *Cancel* keeps everything (US-18).
+- *Undo* in the confirmation after archiving a course (#39).
+- A recovery page when the local database cannot be opened, naming the file and the steps to take (#40).
+- Editing an assignment that was saved meanwhile in another tab asks before overwriting it and lists the differences (#41).
+- Review of best practices 101–300 with evidence per practice and ten proposed follow-ups (spike #42).
+- Database migration 8 (`invitations`); backup format version 2 includes invitations and still
+  restores version 1 files.
+
 ## [0.2.2] — 2026-12-01 — Sprint 2: Academic Planning
 
 Release notes: [docs/releases/v0.2.2.md](docs/releases/v0.2.2.md). US-06 – US-12, 24 of 24 SP, released

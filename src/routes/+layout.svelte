@@ -9,6 +9,7 @@
   import LayoutDashboard from '@lucide/svelte/icons/layout-dashboard';
   import ListChecks from '@lucide/svelte/icons/list-checks';
   import Menu from '@lucide/svelte/icons/menu';
+  import Users from '@lucide/svelte/icons/users';
   import X from '@lucide/svelte/icons/x';
   import favicon from '#lib/ui/assets/favicon.svg';
   import CloudIntro from '#lib/ui/components/layout/CloudIntro.svelte';
@@ -18,7 +19,12 @@
   let { children }: LayoutProps = $props();
 
   /** One small icon per section; the text label always carries the meaning. */
-  const icons = { '/': LayoutDashboard, '/work': ListChecks, '/planner': CalendarDays } as const;
+  const icons = {
+    '/': LayoutDashboard,
+    '/work': ListChecks,
+    '/planner': CalendarDays,
+    '/connect': Users
+  } as const;
 
   let menuOpen = $state(false);
   let menuButton: HTMLButtonElement | undefined = $state();

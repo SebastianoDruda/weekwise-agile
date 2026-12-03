@@ -18,6 +18,8 @@
   import {
     dayLoad,
     describeDayLoad,
+    describeWeekLoad,
+    previewWeek,
     weekLoad,
     type DayLoad
   } from '#lib/domain/planner/workload.ts';
@@ -70,6 +72,16 @@
     })
   );
   const week = $derived(weekLoad(days));
+  // US-18: the effect of the typed hours, computed from the saved plan; nothing is saved.
+  const preview = $derived(
+    form?.action === 'preview' && 'proposed' in form && form.week === data.week
+      ? previewWeek(days, form.proposed ?? {})
+      : null
+  );
+  let previewSection: HTMLElement | undefined = $state();
+  $effect(() => {
+    if (preview) previewSection?.focus();
+  });
   const openDate = $derived(data.panel?.kind === 'day' ? data.panel.date : null);
   const openDay = $derived(openDate ? days.find((day) => day.date === openDate) : undefined);
   const hasError = $derived(weekSummaryErrors.length + planSummary.length > 0 || Boolean(dayError));
@@ -482,7 +494,72 @@
           </div>
         {/each}
       </div>
-      <button type="submit" class="button-primary">Save available time</button>
+      {#if preview}
+        <section
+          class="preview"
+          aria-labelledby="preview-heading"
+          tabindex="-1"
+          bind:this={previewSection}
+        >
+          <h3 id="preview-heading">Preview — nothing is saved yet</h3>
+          {#if preview.changes.length === 0}
+            <p>These hours are the same as the saved ones.</p>
+          {:else}
+            <table class="preview__table">
+              <caption class="visually-hidden">Effect of these hours on each changed day</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Day</th>
+                  <th scope="col">Now</th>
+                  <th scope="col">With these hours</th>
+                </tr>
+              </thead>
+              <tbody>
+                {#each preview.changes as change (change.date)}
+                  <tr>
+                    <th scope="row">{weekday(change.date)}, {dayAndMonth(change.date)}</th>
+                    <td>
+                      {formatAvailability(change.availableBefore)} ·
+                      {describeDayLoad(change.before)}
+                    </td>
+                    <td>
+                      {formatAvailability(change.availableAfter)} ·
+                      {describeDayLoad(change.after)}
+                    </td>
+                  </tr>
+                {/each}
+              </tbody>
+            </table>
+          {/if}
+          <p><strong>Week now:</strong> {describeWeekLoad(preview.before)}</p>
+          <p><strong>With these hours:</strong> {describeWeekLoad(preview.after)}</p>
+          <p class="meta">
+            Your saved hours and your plan stay as they are until you choose
+            <strong>Apply these hours</strong>. <strong>Cancel</strong> keeps everything unchanged.
+          </p>
+        </section>
+      {/if}
+      <div class="button-row">
+        <button type="submit" class="button-primary"
+          >{preview ? 'Apply these hours' : 'Save available time'}</button
+        >
+        <button
+          type="submit"
+          class="button-secondary"
+          formaction={`?/previewAvailability&week=${data.week}&panel=hours`}
+          >{preview ? 'Preview again' : 'Preview the effect'}</button
+        >
+        {#if preview}
+          <a
+            class="button-ghost"
+            href={resolve(`/planner?week=${data.week}`)}
+            onclick={(event) => {
+              event.preventDefault();
+              closePanel();
+            }}>Cancel</a
+          >
+        {/if}
+      </div>
     </form>
   </RouteModal>
 {/if}
@@ -929,6 +1006,37 @@
 
   .session__actions {
     display: flex;
+  }
+
+  .preview {
+    margin: var(--ww-space-4) 0;
+    padding: var(--ww-space-4);
+    border: 1px dashed var(--ww-brand);
+    border-radius: var(--ww-radius-md);
+    background: var(--ww-surface);
+  }
+
+  .preview h3 {
+    margin: 0 0 var(--ww-space-2);
+    font-size: 1rem;
+  }
+
+  .preview p {
+    margin: var(--ww-space-2) 0 0;
+  }
+
+  .preview__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .preview__table th,
+  .preview__table td {
+    padding: var(--ww-space-1) var(--ww-space-2);
+    border-bottom: 1px solid var(--ww-border);
+    text-align: left;
+    vertical-align: top;
   }
 
   .hours-grid {

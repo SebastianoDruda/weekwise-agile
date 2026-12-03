@@ -38,3 +38,24 @@ export function availabilityToInput(minutes: AvailabilityMinutes): string {
   if (minutes === null) return '';
   return String(Math.round((minutes / 60) * 100) / 100);
 }
+
+export type AvailabilityDays =
+  | { ok: true; minutes: Map<string, AvailabilityMinutes> }
+  | { ok: false; values: Record<string, string>; errors: Partial<Record<string, string>> };
+
+/**
+ * Parses the hours typed for several days at once. Either every day is valid, or each invalid
+ * day gets its message and the typed values are returned to show the form again.
+ */
+export function parseAvailabilityDays(raw: ReadonlyMap<string, unknown>): AvailabilityDays {
+  const values: Record<string, string> = {};
+  const errors: Partial<Record<string, string>> = {};
+  const minutes = new Map<string, AvailabilityMinutes>();
+  for (const [date, input] of raw) {
+    values[date] = typeof input === 'string' ? input : '';
+    const result = parseAvailability(input);
+    if (result.ok) minutes.set(date, result.minutes);
+    else errors[date] = result.message;
+  }
+  return Object.keys(errors).length > 0 ? { ok: false, values, errors } : { ok: true, minutes };
+}

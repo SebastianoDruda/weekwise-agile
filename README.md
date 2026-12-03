@@ -130,6 +130,69 @@ place. *(US-11)*
 Restoring checks the whole file first, shows what it contains and what will be replaced, and replaces
 the data in one step only after confirmation; invalid files never change anything. *(US-12)*
 
+### In progress for `v1.0.0` (Sprint 3, on `main` but not yet released)
+
+**Study invitations.** The new *Connect* section keeps drafts of invitations to study with classmates.
+An invitation starts from an assignment (*Invite classmates* on its page, which suggests the topic and
+a message) or from any topic. Date, time, place and message are optional and can be edited at any
+time; the page shows the exact text classmates will read. Drafts are stored only on this device;
+Weekwise never sends anything and asks for no contact details. *(US-13)*
+
+**Sharing an invitation.** *Copy text* puts the invitation on the clipboard, *Share…* opens the
+device's own share menu where the browser offers one, and *Open in e-mail app* starts an e-mail with
+the text and no recipient. Without these features the text can be selected and copied by hand. The
+invitation shows what the student did last — *Draft*, *Copied* or *Passed to your share menu* — and
+always says that Weekwise cannot know whether a message was sent or read. *(US-14)*
+
+**Saved opportunities.** *Connect* also keeps a personal list of workshops, internships, events,
+scholarships and competitions. Title and category are required; a deadline, a link (only `http` or
+`https` addresses are accepted), tags and notes are optional. The list shows each deadline in words,
+and opportunities can be edited or deleted after a confirmation. The sample data includes three
+fictional opportunities marked “Sample”, removed together with the other sample records. *(US-15)*
+
+**Finding opportunities.** The saved opportunities can be filtered by category, by deadline (next 7 or
+30 days, not passed yet, already passed, no deadline) and by tag; the filter is part of the page
+address, so it works without JavaScript and can be bookmarked. Each opportunity shows its tags, and a
+tag leads to all opportunities with that tag. When nothing matches, the page names the active filters
+and offers to clear them. Links open in a new tab without access to Weekwise (`noopener`,
+`noreferrer`), and the site's name is shown before the link is followed. *(US-16)*
+
+**Opportunities in your calendar.** An opportunity's page can download a calendar file (`.ics`) with
+the opportunity as an all-day entry on its deadline or on another date the student picks. Any
+calendar app can open it, with no online account. The file contains no alarm, and the page says
+that Weekwise sends no reminders. *(US-19)*
+
+**Matches with your interests.** Under *Saved opportunities* the student can enter a few interests
+(for example `ai, career`). Every opportunity is compared with them on this device. A match names
+the shared tags (“Matches your interest “ai”.”), and an opportunity without a match says so and why,
+including when it has no tags to compare. A summary counts the matches. No recommendation service
+is used, and the interests are part of the backup. *(US-20)*
+
+**Explained suggestion.** The Overview suggests one task to do next and says why: how far away the
+deadline is, how much estimated work is left, how much that is per day until the deadline, and how
+much of it is already planned. Overdue assignments come first, then those due within two days, then
+the one that needs the most estimated work per day. Tasks without an estimate are never counted as
+zero: the reasons say that their work is unknown, and assignments whose work is entirely unknown
+come after those with estimates. The rules are listed under *How this suggestion is made*. The
+suggestion is only shown; Weekwise never plans, moves or completes anything on its own. *(US-17)*
+
+**Preview a different plan.** In *Set hours for the week*, *Preview the effect* shows what other
+available hours would change, before anything is saved: for each changed day, its status now and
+with the new hours ("1 h over" → "Fits"), and the week before and after. *Apply these hours* saves
+them; *Cancel* keeps the saved hours and the plan exactly as they were. *(US-18)*
+
+**Undo after archiving.** The confirmation shown after archiving a course offers *Undo*, which
+restores the course at once; it is still available under *Archived courses* later. *(#39)*
+
+**Recovery page for database problems.** If the local database cannot be opened (a damaged file, a
+locked file, or data saved by a newer Weekwise), every page names the data file and lists what to
+do instead of showing a generic error; a newer database is never changed. The server log records
+the cause without request data or record contents. *(#40)*
+
+**Edits from two tabs.** If an assignment is saved in another tab after its edit form was opened,
+saving does not silently overwrite it: Weekwise lists the fields that differ (saved now and yours)
+and asks whether to save anyway or to discard the change. Nothing is lost while deciding. *(#41)*
+
 ![The Planner for one week: each day is a row on a shared hour scale with its planned tasks, its available time and a status such as “Fits” or “1 h over”, below a week summary that names the overloaded day.](docs/images/planner-desktop.png)
 
 <p align="center">
@@ -313,7 +376,8 @@ the backup format are recorded in [ADR 0003](docs/architecture/adr/0003-weekly-p
 [ADR 0004](docs/architecture/adr/0004-backup-format.md). Details are in the
 [architecture notes](docs/architecture/README.md), and the
 [best-practices review](docs/architecture/best-practices-review.md) checks the implementation against
-100 HCI and architecture practices.
+100 HCI and architecture practices, and its
+[continuation](docs/architecture/best-practices-review-101-300.md) against 200 more.
 
 The interface follows the [Weekwise design system](docs/design/README.md): a light palette in which the
 brand red `#B12B38` is reserved for primary actions and the current navigation item, the Inter Tight
@@ -363,6 +427,7 @@ students in [`docs/agile/reviews-and-retrospectives.md`](docs/agile/reviews-and-
 - **Engineering:** [architecture notes](docs/architecture/README.md) ·
   [decision records](docs/architecture/adr/README.md) ·
   [best-practices review](docs/architecture/best-practices-review.md) ·
+  [review 101–300](docs/architecture/best-practices-review-101-300.md) ·
   [design notes](docs/design/README.md)
 - **Releases:** [release notes](docs/releases/) · [changelog](CHANGELOG.md)
 - **Course deliveries:** [original PDFs](docs/deliveries/README.md)

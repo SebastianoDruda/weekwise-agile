@@ -1,0 +1,16 @@
+# Line endings: every text file is stored and checked out with LF, on every operating system,
+# so Prettier and the other checks see the same files on Windows, macOS and Linux (#70).
+* text=auto eol=lf
+
+# Binary files: never converted and never diffed as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.db binary
+*.sqlite binary

@@ -2,11 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { isCurrentSection, mainSections } from './navigation.ts';
 
 describe('mainSections', () => {
-  it('lists Overview, My Work and Planner in this order', () => {
+  it('lists Overview, My Work, Planner and Connect in this order', () => {
     expect(mainSections.map((section) => section.label)).toEqual([
       'Overview',
       'My Work',
-      'Planner'
+      'Planner',
+      'Connect'
     ]);
   });
 });
