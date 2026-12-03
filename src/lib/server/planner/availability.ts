@@ -1,4 +1,7 @@
-import { parseAvailability, type AvailabilityMinutes } from '#lib/domain/planner/availability.ts';
+import {
+  parseAvailabilityDays,
+  type AvailabilityMinutes
+} from '#lib/domain/planner/availability.ts';
 import type { IsoDate } from '#lib/domain/shared/dates.ts';
 import { transaction, type Database } from '#lib/server/shared/database.ts';
 
@@ -35,16 +38,9 @@ export function saveAvailability(
   db: Database,
   raw: ReadonlyMap<IsoDate, unknown>
 ): AvailabilityChange {
-  const values: Record<IsoDate, string> = {};
-  const errors: Partial<Record<IsoDate, string>> = {};
-  const parsed = new Map<IsoDate, AvailabilityMinutes>();
-  for (const [date, input] of raw) {
-    values[date] = typeof input === 'string' ? input : '';
-    const result = parseAvailability(input);
-    if (result.ok) parsed.set(date, result.minutes);
-    else errors[date] = result.message;
-  }
-  if (Object.keys(errors).length > 0) return { status: 'invalid', values, errors };
+  const result = parseAvailabilityDays(raw);
+  if (!result.ok) return { status: 'invalid', values: result.values, errors: result.errors };
+  const parsed = result.minutes;
 
   transaction(db, () => {
     const clear = db.prepare('DELETE FROM availability WHERE date = ?');
