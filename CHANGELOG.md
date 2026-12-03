@@ -19,6 +19,7 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
   opportunities in the sample data (US-15). Migration 10 creates `opportunities`.
 - Filter saved opportunities by category, deadline and tag; tags shown on each opportunity; a clear
   message when nothing matches; links open safely in a new tab with the site named (US-16).
+- Download a saved opportunity as a calendar file (`.ics`) on its deadline or a chosen date; no account needed and no reminder promised (US-19).
 - *Suggested next* on the Overview: one task with the reasons (deadline, remaining estimated work,
   work per day, planned time) and the rules it follows; missing estimates are named, never counted
   as zero; nothing is changed automatically (US-17).

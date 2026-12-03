@@ -157,6 +157,11 @@ tag leads to all opportunities with that tag. When nothing matches, the page nam
 and offers to clear them. Links open in a new tab without access to Weekwise (`noopener`,
 `noreferrer`), and the site's name is shown before the link is followed. *(US-16)*
 
+**Opportunities in your calendar.** An opportunity's page can download a calendar file (`.ics`) with
+the opportunity as an all-day entry on its deadline or on another date the student picks. Any
+calendar app can open it, with no online account. The file contains no alarm, and the page says
+that Weekwise sends no reminders. *(US-19)*
+
 **Explained suggestion.** The Overview suggests one task to do next and says why: how far away the
 deadline is, how much estimated work is left, how much that is per day until the deadline, and how
 much of it is already planned. Overdue assignments come first, then those due within two days, then
