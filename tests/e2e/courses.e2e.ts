@@ -87,6 +87,25 @@ test.describe('US-03 Organize courses', () => {
     await expect(courseRow(page, 'Courses', name)).toBeVisible();
   });
 
+  test('#39: archiving can be undone straight from the confirmation', async ({
+    page
+  }, testInfo) => {
+    const name = uniqueName('Undo course', testInfo);
+    await addCourse(page, name);
+
+    await page.getByRole('button', { name: `Archive ${name}` }).click();
+    const status = page.getByRole('status');
+    await expect(status).toContainText('Course archived.');
+    await expect(courseRow(page, 'Archived courses', name)).toBeVisible();
+
+    await status.getByRole('button', { name: `Undo archiving ${name}` }).click();
+    await expect(status).toContainText('Course restored.');
+    await expect(courseRow(page, 'Courses', name)).toBeVisible();
+    await expect(courseRow(page, 'Archived courses', name)).toHaveCount(0);
+    // Undo is offered only right after archiving.
+    await expect(page.getByRole('button', { name: /^Undo archiving/ })).toHaveCount(0);
+  });
+
   test('courses can be added with the keyboard only', async ({ page, isMobile }, testInfo) => {
     test.skip(isMobile, 'Keyboard use is checked on the desktop project.');
     const name = uniqueName('Keyboard course', testInfo);

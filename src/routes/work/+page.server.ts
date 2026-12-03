@@ -27,9 +27,24 @@ export const load: PageServerLoad = ({ url }) => {
       { total: number; done: number }
     >,
     summary: dataSummary(db),
-    notice: noticeFrom(url)
+    notice: noticeFrom(url),
+    undoCourse: undoCourseFrom(url, courses)
   };
 };
+
+/**
+ * Right after archiving, the confirmation offers Undo for that course (#39). It is offered
+ * only while the course is still archived, so an old or edited address never shows it wrongly.
+ */
+function undoCourseFrom(
+  url: URL,
+  courses: { id: number; name: string; archivedAt: string | null }[]
+): { id: number; name: string } | null {
+  if (url.searchParams.get('notice') !== 'course-archived') return null;
+  const id = Number(url.searchParams.get('undo'));
+  const course = courses.find((c) => c.id === id && c.archivedAt !== null);
+  return course ? { id: course.id, name: course.name } : null;
+}
 
 const notFoundMessage = 'This course no longer exists. The list below is up to date.';
 
@@ -84,7 +99,7 @@ export const actions: Actions = {
     const id = courseIdFrom(await request.formData());
     const change =
       id === null ? ({ status: 'not-found' } as const) : archiveCourse(getDatabase(), id);
-    if (change.status === 'saved') done('course-archived');
+    if (change.status === 'saved') redirect(303, `/work?notice=course-archived&undo=${id}`);
     return fail(404, { action: 'archive', courseId: id, name: '', message: notFoundMessage });
   },
 
