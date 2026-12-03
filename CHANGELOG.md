@@ -7,6 +7,11 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 
 ## [Unreleased]
 
+## [1.0.0] — 2026-12-03 — Sprint 3: Weekwise MVP
+
+Release notes: [docs/releases/v1.0.0.md](docs/releases/v1.0.0.md). US-13 – US-20 and #39 – #42, 33 of
+33 SP, released before the Sprint 3 Review by the Scrum Master's decision.
+
 ### Added
 
 - *Connect* section with study invitations: draft from an assignment or a topic, with optional date,
@@ -31,6 +36,11 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 - Review of best practices 101–300 with evidence per practice and ten proposed follow-ups (spike #42).
 - Database migration 8 (`invitations`); backup format version 2 includes invitations and still
   restores version 1 files.
+
+### Changed
+
+- `.gitattributes` keeps LF line endings on every platform, so lint passes on Windows checkouts (#70).
+- Sprint dates in the documents corrected to the course schedule (#73).
 
 ## [0.2.2] — 2026-12-01 — Sprint 2: Academic Planning
 
@@ -77,6 +87,7 @@ Release notes: [docs/releases/v0.1.0.md](docs/releases/v0.1.0.md).
 - `npm run demo`; CI with type checks, lint, unit, integration, end-to-end and accessibility tests;
   tag-triggered release workflow.
 
-[Unreleased]: https://github.com/SebastianoDruda/weekwise-agile/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/SebastianoDruda/weekwise-agile/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/SebastianoDruda/weekwise-agile/compare/v0.2.2...v1.0.0
 [0.2.2]: https://github.com/SebastianoDruda/weekwise-agile/compare/v0.1.0...v0.2.2
 [0.1.0]: https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0
