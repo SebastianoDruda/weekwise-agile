@@ -24,6 +24,7 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
   as zero; nothing is changed automatically (US-17).
 - *Undo* in the confirmation after archiving a course (#39).
 - A recovery page when the local database cannot be opened, naming the file and the steps to take (#40).
+- Editing an assignment that was saved meanwhile in another tab asks before overwriting it and lists the differences (#41).
 - Database migration 8 (`invitations`); backup format version 2 includes invitations and still
   restores version 1 files.
 
