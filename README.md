@@ -25,14 +25,17 @@ next. It is developed by a five-person team in three Scrum Sprints for the cours
 Processes* (MSc in Software Engineering, Free University of Bozen-Bolzano, 2026/2027).
 
 > [!NOTE]
-> **Current state — Sprint 2 of 3 closed.** Release [`v0.1.0` *Usable Foundation*](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0)
+> **Current state — Sprint 3 of 3, `v1.0.0` released.** Release [`v0.1.0` *Usable Foundation*](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0)
 > (15 November 2026) contains navigation, local storage, courses, assignments and the deadline
 > overview. Release [`v0.2.2` *Academic Planning*](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.2.2)
 > (Sprint 2, 19 November – 2 December 2026, 24 of 24 SP) adds tasks and progress, weekly planning
 > with overload warnings, priorities and backup; it was published after the Sprint 2 Review
-> ([Sprint 2 report](docs/sprints/sprint-2/report.md)). Collaboration features and explained
-> suggestions follow in Sprint 3 (3–16 December 2026). This README describes what works on `main`;
-> planned features are marked as such.
+> ([Sprint 2 report](docs/sprints/sprint-2/report.md)). Release
+> [`v1.0.0` *Weekwise MVP*](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0)
+> (Sprint 3, 3 – 16 December 2026, 33 of 33 SP, published on 3 December before the Sprint 3 Review)
+> adds study invitations, saved opportunities with filters, calendar files and interest matches, an
+> explained suggestion and a plan preview ([release notes](docs/releases/v1.0.0.md)). This README
+> describes what works on `main`.
 
 ## Contents
 
@@ -130,7 +133,7 @@ place. *(US-11)*
 Restoring checks the whole file first, shows what it contains and what will be replaced, and replaces
 the data in one step only after confirmation; invalid files never change anything. *(US-12)*
 
-### In progress for `v1.0.0` (Sprint 3, on `main` but not yet released)
+### New in `v1.0.0` (Sprint 3)
 
 **Study invitations.** The new *Connect* section keeps drafts of invitations to study with classmates.
 An invitation starts from an assignment (*Invite classmates* on its page, which suggests the topic and
@@ -390,7 +393,7 @@ Deviations from the design system are recorded there.
 |---|---|---|---|
 | [`v0.1.0` Usable Foundation](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0) | Sprint 1, 11–18 Nov 2026 | Navigation, storage, courses, assignments, deadlines (US-01 – US-05, 16 SP) | Released 15 Nov 2026; Sprint 1 closed 23 Nov 2026 |
 | [`v0.2.2` Academic Planning](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.2.2) | Sprint 2, 19 Nov – 2 Dec 2026 | Task breakdown and progress, weekly availability and planning, overload warnings, priorities, backup (US-06 – US-12, 24 SP) | 24 of 24 SP Done (#58 – #64); released after the Sprint 2 Review; Sprint 2 closed |
-| `v1.0.0` Weekwise MVP | Sprint 3, 3–16 Dec 2026 | Study invitations, saved opportunities, explained suggestions (US-13 – US-17, 16 SP forecast; US-18 – US-20 optional) | Forecast |
+| [`v1.0.0` Weekwise MVP](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0) | Sprint 3, 3–16 Dec 2026 | Study invitations, saved opportunities, explained suggestions, plan preview, calendar files, interest matches (US-13 – US-20, #39 – #42, 33 SP) | 33 of 33 SP Done (#80); released 3 Dec 2026 before the Sprint 3 Review |
 
 Only the current Sprint is agreed at its Planning; later Sprints are forecasts and change with what the
 team learns. The [roadmap timeline](docs/product/roadmap.md) shows the dates, and the detailed scope of
