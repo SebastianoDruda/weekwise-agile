@@ -5,7 +5,8 @@ that the course can see how the team coordinated. Record only what actually happ
 meetings, invented attendees or reconstructed decisions. Discord or in-person discussions count as
 meetings when the team makes decisions or inspects progress.
 
-- Sprint period (course schedule): 11–25 November 2026
+- Sprint period (course schedule): 11–18 November 2026 (first recorded as 11–25 November; corrected
+  on 2026-12-02)
 - Sprint Goal: see [Sprint Backlog](sprint-backlog.md#sprint-goal-agreed-unchanged-from-delivery-02)
 - Board: [GitHub Project — 03 Sprint Board](https://github.com/users/SebastianoDruda/projects/4)
 

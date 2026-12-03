@@ -132,9 +132,10 @@ evaluation of the complete MVP is planned for Sprint 3
 
 - **Sprint date overlap.** The course Sprint 2 began on 19 November, while Sprint 1 was formally closed
   and the Sprint 2 selection recorded on 23 November, and the board showed placeholder dates
-  (26 November – 9 December). The seven-story scope stayed visible throughout; the board and documents
-  were aligned with the course dates on 1 December 2026 (historical planning issue, Git timestamps
-  unchanged).
+  (26 November – 9 December). The seven-story scope stayed visible throughout; the documents were
+  aligned with the course dates on 1 December 2026 and the board on 2 December 2026 (historical planning
+  issue, Git timestamps unchanged). *Correction of 2 December: the course Sprint 1 ended on
+  18 November, so the overlap concerns the late Sprint 1 closure events, not the Sprint periods.*
 - **GitHub Actions minutes exhausted.** Instead of weakening the Definition of Done, the team ran the
   same checks locally before each merge, and Tom Springer verified the increment on Windows. After the
   quota reset, `CI`, `E2E` and `Repository checks` passed on GitHub on 1 December

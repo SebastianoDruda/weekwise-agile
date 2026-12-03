@@ -3,8 +3,15 @@
 **Team:** Sebastiano Druda, Jacob Wieser, Tom Springer, Prince Kennedy, Mikias Eyob Woldetsadik (5Guys)  
 
 **Course:** Agile Practices and Processes — MSc in Software Engineering, Free University of Bozen-Bolzano, 2026/2027
-**Deliverable:** 3 — Sprint 1 · **Sprint period:** 11–25 November 2026 · **Deadline:** 18 November 2026, 23:55
+**Deliverable:** 3 — Sprint 1 · **Sprint period:** 11–18 November 2026 · **Deadline:** 18 November 2026, 23:55
 **Release:** `v0.1.0 — Usable Foundation`
+
+> **Date correction (2026-12-02).** The course period of Sprint 1 is **11–18 November 2026**, not
+> 11–25 November as this document first recorded; the board iteration and the `v0.1.0` milestone were
+> corrected on 2 December 2026. Statements below that rely on the 25 November end (an interim report,
+> a closure before the last day, an overlap with Sprint 2) are kept as written at the time: the Sprint
+> period ended on 18 November, and the Review, Retrospective and closure (23 November) took place after
+> it, during Sprint 2.
 
 > **Final status — Sprint 1 closed on 23 November 2026.** Sections 1 – 4, 6 and 8 were written for the
 > interim submission (cut-off 17 November, course deadline 18 November) and are unchanged. On
