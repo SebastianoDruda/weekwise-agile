@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { availabilityToInput, formatAvailability, parseAvailability } from './availability.ts';
+import {
+  availabilityToInput,
+  formatAvailability,
+  parseAvailability,
+  parseAvailabilityDays
+} from './availability.ts';
 
 describe('parseAvailability', () => {
   it('treats an empty field as not set and 0 as no study time', () => {
@@ -40,5 +45,36 @@ describe('formatAvailability', () => {
       '0',
       '1.5'
     ]);
+  });
+});
+
+describe('parseAvailabilityDays', () => {
+  it('parses every day or reports each invalid one with the typed values', () => {
+    expect(
+      parseAvailabilityDays(
+        new Map([
+          ['2026-12-07', '2'],
+          ['2026-12-08', '']
+        ])
+      )
+    ).toEqual({
+      ok: true,
+      minutes: new Map([
+        ['2026-12-07', 120],
+        ['2026-12-08', null]
+      ])
+    });
+    expect(
+      parseAvailabilityDays(
+        new Map([
+          ['2026-12-07', '2'],
+          ['2026-12-08', '-1']
+        ])
+      )
+    ).toEqual({
+      ok: false,
+      values: { '2026-12-07': '2', '2026-12-08': '-1' },
+      errors: { '2026-12-08': 'Hours cannot be negative. Enter 0 if you have no time.' }
+    });
   });
 });

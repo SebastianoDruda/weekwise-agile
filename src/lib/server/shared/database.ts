@@ -1,7 +1,7 @@
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { migrate } from './migrations.ts';
+import { migrate, NewerDatabaseError } from './migrations.ts';
 
 export type Database = DatabaseSync;
 
@@ -35,11 +35,39 @@ export function openDatabase(filePath: string): Database {
   return db;
 }
 
+/**
+ * The local database could not be opened (#40). Carries the file path so the error page can
+ * name it, and whether the file comes from a newer Weekwise. The original error is the cause.
+ */
+export class DatabaseUnavailableError extends Error {
+  readonly filePath: string;
+  readonly newerVersion: boolean;
+
+  constructor(filePath: string, cause: unknown) {
+    super(`The local database ${filePath} could not be opened`, { cause });
+    this.name = 'DatabaseUnavailableError';
+    this.filePath = filePath;
+    this.newerVersion = cause instanceof NewerDatabaseError;
+  }
+}
+
+/** Like openDatabase, but any failure becomes a DatabaseUnavailableError naming the file. */
+export function openAppDatabase(filePath: string): Database {
+  try {
+    return openDatabase(filePath);
+  } catch (error) {
+    throw new DatabaseUnavailableError(filePath, error);
+  }
+}
+
 let shared: Database | undefined;
 
-/** The application's database, opened on first use and kept open while the server runs. */
+/**
+ * The application's database, opened on first use and kept open while the server runs. If
+ * opening fails, the next request tries again, so a fixed problem only needs a page reload.
+ */
 export function getDatabase(): Database {
-  shared ??= openDatabase(databasePathFromEnv());
+  shared ??= openAppDatabase(databasePathFromEnv());
   return shared;
 }
 

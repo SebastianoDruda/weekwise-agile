@@ -62,9 +62,8 @@
     <section class="panel" aria-labelledby="export-heading">
       <h2 id="export-heading">Save a backup</h2>
       <p class="section-hint">
-        One file with all your courses, assignments, tasks, available time and plans. You have {describeSummary(
-          data.current
-        )}.
+        One file with all your courses, assignments, tasks, available time, plans and study
+        invitations. You have {describeSummary(data.current)}.
       </p>
       <a class="button-primary" href={resolve('/backup/download')} download>Download backup</a>
     </section>

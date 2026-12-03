@@ -5,11 +5,14 @@ import { mainNavigation, openNavigation } from './support/navigation.ts';
 const sections = [
   { label: 'Overview', path: '/', heading: 'Overview' },
   { label: 'My Work', path: '/work', heading: 'My Work' },
-  { label: 'Planner', path: '/planner', heading: 'Planner' }
+  { label: 'Planner', path: '/planner', heading: 'Planner' },
+  { label: 'Connect', path: '/connect', heading: 'Connect' }
 ];
 
 test.describe('US-01 Find my way around', () => {
-  test('Overview, My Work and Planner are visible in the main navigation', async ({ page }) => {
+  test('Overview, My Work, Planner and Connect are visible in the main navigation', async ({
+    page
+  }) => {
     await page.goto('/');
     await openNavigation(page);
     const nav = mainNavigation(page);

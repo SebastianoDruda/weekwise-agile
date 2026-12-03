@@ -84,3 +84,57 @@ export function weekLoad(
   }
   return result;
 }
+
+/** The week in one sentence: which days are over, and which cannot be checked. */
+export function describeWeekLoad(load: WeekLoad): string {
+  const days = (n: number) => `${n} ${n === 1 ? 'day' : 'days'}`;
+  const parts = [
+    load.overDays.length === 0
+      ? 'No day is over'
+      : `Over on ${days(load.overDays.length)} (${formatEffort(load.overBy)} in total)`
+  ];
+  if (load.uncheckedDays.length > 0) {
+    parts.push(`${days(load.uncheckedDays.length)} with planned work cannot be checked`);
+  }
+  return `${parts.join('; ')}.`;
+}
+
+/** One day whose available time would change in a preview (US-18). */
+export interface DayChange {
+  date: string;
+  availableBefore: AvailabilityMinutes;
+  availableAfter: AvailabilityMinutes;
+  before: DayLoad;
+  after: DayLoad;
+}
+
+export interface WeekPreview {
+  /** Only the days whose available time would change, in order. */
+  changes: DayChange[];
+  before: WeekLoad;
+  after: WeekLoad;
+}
+
+/**
+ * The effect of other available hours on the week, computed without saving anything (US-18).
+ * Planned work stays as it is; only the available time is replaced where a value is proposed.
+ */
+export function previewWeek(
+  days: readonly { date: string; planned: number; available: AvailabilityMinutes }[],
+  proposed: Readonly<Record<string, AvailabilityMinutes>>
+): WeekPreview {
+  const after = days.map((day) => ({
+    ...day,
+    available: Object.hasOwn(proposed, day.date) ? proposed[day.date] : day.available
+  }));
+  const changes = days
+    .map((day, index) => ({
+      date: day.date,
+      availableBefore: day.available,
+      availableAfter: after[index].available,
+      before: dayLoad(day.planned, day.available),
+      after: dayLoad(day.planned, after[index].available)
+    }))
+    .filter((change) => change.availableBefore !== change.availableAfter);
+  return { changes, before: weekLoad(days), after: weekLoad(after) };
+}

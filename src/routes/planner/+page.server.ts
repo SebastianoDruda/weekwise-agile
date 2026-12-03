@@ -1,4 +1,5 @@
 import { fail, redirect } from '@sveltejs/kit';
+import { parseAvailabilityDays } from '#lib/domain/planner/availability.ts';
 import { addDays, isIsoDate, todayIso } from '#lib/domain/shared/dates.ts';
 import { formatDayShort, startOfWeek, weekDates, weekFromParam } from '#lib/domain/shared/weeks.ts';
 import { getAvailability, saveAvailability } from '#lib/server/planner/availability.ts';
@@ -79,6 +80,37 @@ export const actions: Actions = {
       });
     }
     back(week, 'availability-saved', null);
+  },
+
+  /**
+   * US-18: the effect of other hours on the week, without saving anything. The page compares
+   * the proposed hours with what is saved; "Apply these hours" then saves them explicitly.
+   */
+  previewAvailability: async ({ request }) => {
+    const form = await request.formData();
+    const week = weekFrom(form);
+    if (week === null) return fail(400, { action: 'availability', message: 'Unknown week.' });
+    const result = parseAvailabilityDays(
+      new Map(weekDates(week).map((date) => [date, form.get(`hours-${date}`)]))
+    );
+    if (!result.ok) {
+      return fail(400, {
+        action: 'availability',
+        dayValues: result.values,
+        dayErrors: result.errors
+      });
+    }
+    const values: Record<string, string> = {};
+    for (const date of weekDates(week)) {
+      const typed = form.get(`hours-${date}`);
+      values[date] = typeof typed === 'string' ? typed : '';
+    }
+    return {
+      action: 'preview',
+      week,
+      dayValues: values,
+      proposed: Object.fromEntries(result.minutes)
+    };
   },
 
   /** One day, from the day popup. Empty clears the day back to "not set". */

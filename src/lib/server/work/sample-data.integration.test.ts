@@ -7,8 +7,10 @@ import {
   hasSampleData,
   loadSampleData,
   removeSampleData,
-  sampleCourseNames
+  sampleCourseNames,
+  sampleOpportunities
 } from './sample-data.ts';
+import { addDays } from '#lib/domain/shared/dates.ts';
 
 const TODAY = '2026-11-18';
 
@@ -30,7 +32,8 @@ describe('US-02 sample data', () => {
       assignments: 0,
       removableAssignments: 0,
       ownAssignmentsInSampleCourses: 0,
-      removableTasks: 0
+      removableTasks: 0,
+      sampleOpportunities: 0
     });
   });
 
@@ -81,6 +84,17 @@ describe('US-02 sample data', () => {
     expect(dataSummary(db).courses).toBe(sampleCourseNames.length);
   });
 
+  it('adds fictional sample opportunities with deadlines relative to today', () => {
+    loadSampleData(db, TODAY);
+    expect(dataSummary(db).sampleOpportunities).toBe(sampleOpportunities.length);
+    const rows = db
+      .prepare('SELECT title, deadline, is_sample FROM opportunities ORDER BY id')
+      .all() as { title: string; deadline: string | null; is_sample: number }[];
+    expect(rows.every((row) => row.is_sample === 1)).toBe(true);
+    expect(rows[0].deadline).toBe(addDays(TODAY, 10));
+    expect(rows[2].deadline).toBeNull();
+  });
+
   it('can be removed without touching records the student added', () => {
     loadSampleData(db);
     db.prepare('INSERT INTO courses (name) VALUES (?)').run('My real course');
@@ -90,8 +104,19 @@ describe('US-02 sample data', () => {
       `INSERT INTO assignments (course_id, title, due_date) VALUES (?, 'My essay', '2026-12-01')`
     ).run(realCourseId);
 
-    expect(removeSampleData(db)).toEqual({ courses: sampleCourseNames.length, assignments: 5 });
+    db.prepare(
+      `INSERT INTO opportunities (title, category) VALUES ('My own workshop', 'workshop')`
+    ).run();
+
+    expect(removeSampleData(db)).toEqual({
+      courses: sampleCourseNames.length,
+      assignments: 5,
+      opportunities: sampleOpportunities.length
+    });
     expect(listCourses(db).map((course) => course.name)).toEqual(['My real course']);
+    expect(db.prepare('SELECT title, is_sample FROM opportunities').all()).toEqual([
+      { title: 'My own workshop', is_sample: 0 }
+    ]);
     expect(listAssignments(db).map((assignment) => assignment.title)).toEqual(['My essay']);
     expect(hasSampleData(db)).toBe(false);
   });
@@ -108,12 +133,12 @@ describe('US-02 sample data', () => {
       ownAssignmentsInSampleCourses: 1,
       removableTasks: 6
     });
-    expect(removeSampleData(db)).toEqual({ courses: 3, assignments: 6 });
+    expect(removeSampleData(db)).toEqual({ courses: 3, assignments: 6, opportunities: 3 });
     expect(dataSummary(db).assignments).toBe(0);
   });
 
   it('reports zero when there is no sample data to remove', () => {
-    expect(removeSampleData(db)).toEqual({ courses: 0, assignments: 0 });
+    expect(removeSampleData(db)).toEqual({ courses: 0, assignments: 0, opportunities: 0 });
   });
 });
 

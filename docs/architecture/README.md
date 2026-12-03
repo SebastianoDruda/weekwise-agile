@@ -3,7 +3,8 @@
 This document describes the architecture that is **actually implemented**. The technology stack is
 recorded in [ADR 0001](adr/0001-technology-stack.md) and the code organisation in
 [ADR 0002](adr/0002-code-organisation.md). The [best-practices review](best-practices-review.md) checks
-the implementation against 100 HCI and architecture practices.
+the implementation against 100 HCI and architecture practices, and its
+[continuation](best-practices-review-101-300.md) against 200 more (101–300).
 
 ## Constraints from the Product Vision
 

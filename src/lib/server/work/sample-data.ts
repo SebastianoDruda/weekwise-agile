@@ -54,6 +54,38 @@ export const sampleCourses = [
   }
 ] as const;
 
+/**
+ * Fictional saved opportunities (Connect, US-15). They are inserted with SQL here, like the
+ * sample courses, because the work section must not depend on the connect section (ADR 0005).
+ * Deadlines are relative to the day the sample is loaded; null means no deadline.
+ */
+export const sampleOpportunities = [
+  {
+    title: 'Career fair on campus',
+    category: 'event',
+    deadlineInDays: 10,
+    link: '',
+    tags: 'career',
+    notes: 'Fictional sample opportunity.'
+  },
+  {
+    title: 'Research internship in a software lab',
+    category: 'internship',
+    deadlineInDays: 25,
+    link: 'https://example.org/internship',
+    tags: 'research,software engineering',
+    notes: 'Fictional sample opportunity.'
+  },
+  {
+    title: 'Accessibility workshop',
+    category: 'workshop',
+    deadlineInDays: null,
+    link: '',
+    tags: 'hci,accessibility',
+    notes: 'Fictional sample opportunity.'
+  }
+] as const;
+
 export const sampleCourseNames = sampleCourses.map((course) => course.name);
 const sampleAssignmentCount = sampleCourses.reduce((n, c) => n + c.assignments.length, 0);
 
@@ -67,6 +99,8 @@ export interface DataSummary {
   ownAssignmentsInSampleCourses: number;
   /** Tasks of the removable assignments (they are removed with them). */
   removableTasks: number;
+  /** Sample opportunities in Connect. */
+  sampleOpportunities: number;
 }
 
 export function dataSummary(db: Database): DataSummary {
@@ -82,7 +116,8 @@ export function dataSummary(db: Database): DataSummary {
             WHERE a.is_sample = 0 AND c.is_sample = 1) AS own_in_sample,
          (SELECT COUNT(*) FROM tasks t JOIN assignments a ON a.id = t.assignment_id
             JOIN courses c ON c.id = a.course_id
-            WHERE a.is_sample = 1 OR c.is_sample = 1) AS removable_tasks`
+            WHERE a.is_sample = 1 OR c.is_sample = 1) AS removable_tasks,
+         (SELECT COUNT(*) FROM opportunities WHERE is_sample = 1) AS sample_opportunities`
     )
     .get() as Record<string, number>;
   return {
@@ -91,13 +126,16 @@ export function dataSummary(db: Database): DataSummary {
     assignments: row.assignments,
     removableAssignments: row.removable,
     ownAssignmentsInSampleCourses: row.own_in_sample,
-    removableTasks: row.removable_tasks
+    removableTasks: row.removable_tasks,
+    sampleOpportunities: row.sample_opportunities
   };
 }
 
 export function hasSampleData(db: Database): boolean {
   const summary = dataSummary(db);
-  return summary.sampleCourses > 0 || summary.removableAssignments > 0;
+  return (
+    summary.sampleCourses > 0 || summary.removableAssignments > 0 || summary.sampleOpportunities > 0
+  );
 }
 
 export type LoadSampleResult =
@@ -128,6 +166,14 @@ export function loadSampleData(db: Database, today: IsoDate = todayIso()): LoadS
         for (const task of assignment.tasks) insertSampleTask(db, assignmentId, task);
       }
     }
+    const insertOpportunity = db.prepare(
+      `INSERT INTO opportunities (title, category, deadline, link, tags, notes, is_sample)
+       VALUES (?, ?, ?, ?, ?, ?, 1)`
+    );
+    for (const o of sampleOpportunities) {
+      const deadline = o.deadlineInDays === null ? null : addDays(today, o.deadlineInDays);
+      insertOpportunity.run(o.title, o.category, deadline, o.link, o.tags, o.notes);
+    }
     return {
       status: 'loaded',
       courses: sampleCourses.length,
@@ -138,11 +184,16 @@ export function loadSampleData(db: Database, today: IsoDate = todayIso()): LoadS
 
 /**
  * Removes every sample course and sample assignment, including assignments the student
- * added to a sample course (they cannot exist without their course), and the tasks of those
- * assignments (removed by the database together with them). The confirmation page
- * states these numbers before anything is removed. Real courses are never touched.
+ * added to a sample course (they cannot exist without their course), the tasks of those
+ * assignments (removed by the database together with them) and the sample opportunities.
+ * The confirmation page states these numbers before anything is removed. Real courses and
+ * the student's own opportunities are never touched.
  */
-export function removeSampleData(db: Database): { courses: number; assignments: number } {
+export function removeSampleData(db: Database): {
+  courses: number;
+  assignments: number;
+  opportunities: number;
+} {
   return transaction(db, () => {
     const assignments = db
       .prepare(
@@ -151,6 +202,11 @@ export function removeSampleData(db: Database): { courses: number; assignments: 
       )
       .run();
     const courses = db.prepare('DELETE FROM courses WHERE is_sample = 1').run();
-    return { courses: Number(courses.changes), assignments: Number(assignments.changes) };
+    const opportunities = db.prepare('DELETE FROM opportunities WHERE is_sample = 1').run();
+    return {
+      courses: Number(courses.changes),
+      assignments: Number(assignments.changes),
+      opportunities: Number(opportunities.changes)
+    };
   });
 }

@@ -36,11 +36,12 @@ const layerPatterns = {
 };
 
 // Section rules (docs/architecture/adr/0005-feature-folders-inside-layers.md): inside a layer,
-// backup → planner → work → shared, so the sections never form a cycle.
+// backup → connect → planner → work → shared, so the sections never form a cycle.
 const sectionForbidden = {
-  shared: 'work|planner|backup',
-  work: 'planner|backup',
-  planner: 'backup'
+  shared: 'work|planner|connect|backup',
+  work: 'planner|connect|backup',
+  planner: 'connect|backup',
+  connect: 'backup'
 };
 
 function importBoundaries() {

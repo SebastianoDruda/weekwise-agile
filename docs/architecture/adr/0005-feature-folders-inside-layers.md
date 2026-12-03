@@ -45,3 +45,10 @@ alias, except between files in the same folder.
 - A new module goes into the section that uses it and moves to `shared/` only when a second section
   needs it.
 - Historical Sprint records keep the file paths that were true when they were written.
+
+## Update — `connect/` section (Sprint 3, 2026-12-02)
+
+The *Connect* section (study invitations, later saved opportunities) gets its own `connect/` folder in
+`domain/` and `server/`, matching `src/routes/connect`. It may use `work/`, `planner/` and `shared/`;
+`backup/` copies it. The order is now `backup/` → `connect/` → `planner/` → `work/` → `shared/`, enforced
+by the same ESLint rules.

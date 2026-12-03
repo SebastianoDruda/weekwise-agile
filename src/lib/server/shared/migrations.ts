@@ -125,6 +125,79 @@ export const migrations: readonly Migration[] = [
       CREATE INDEX planned_sessions_date ON planned_sessions (date);
       CREATE INDEX planned_sessions_task ON planned_sessions (task_id);
     `
+  },
+  {
+    version: 8,
+    description: 'Create study invitations',
+    // A study invitation the student drafts for classmates. It can start from an assignment
+    // (kept as a link; if that assignment is ever removed, the invitation stays as a topic) or
+    // from a topic alone. Date, time and place are optional; time needs a date.
+    sql: `
+      CREATE TABLE invitations (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        assignment_id INTEGER REFERENCES assignments (id) ON DELETE SET NULL,
+        topic TEXT NOT NULL CHECK (length(trim(topic)) BETWEEN 1 AND 120),
+        date TEXT CHECK (date IS NULL OR date(date) IS date),
+        time TEXT CHECK (
+          time IS NULL OR (time GLOB '[0-2][0-9]:[0-5][0-9]' AND time <= '23:59' AND date IS NOT NULL)
+        ),
+        place TEXT NOT NULL DEFAULT '' CHECK (length(place) <= 120),
+        message TEXT NOT NULL DEFAULT '' CHECK (length(message) <= 1000),
+        created_at TEXT NOT NULL DEFAULT (${timestampNow}),
+        updated_at TEXT NOT NULL DEFAULT (${timestampNow})
+      );
+      CREATE INDEX invitations_assignment ON invitations (assignment_id);
+    `
+  },
+  {
+    version: 9,
+    description: 'Record when an invitation was copied or shared',
+    // What the student did with an invitation, never whether it arrived: copied_at is set when
+    // the text was copied to the clipboard, shared_at when it was handed to the device's share
+    // menu. NULL means it did not happen; a draft has both NULL.
+    sql: `
+      ALTER TABLE invitations ADD COLUMN copied_at TEXT;
+      ALTER TABLE invitations ADD COLUMN shared_at TEXT;
+    `
+  },
+  {
+    version: 10,
+    description: 'Create saved opportunities',
+    // Workshops, internships, events and similar offers the student saves by hand. Title and
+    // category are required; deadline, link (http or https only), tags and notes are optional.
+    // Tags are stored lower case, separated by commas. Sample entries are marked like the
+    // other sample records.
+    sql: `
+      CREATE TABLE opportunities (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        title TEXT NOT NULL CHECK (length(trim(title)) BETWEEN 1 AND 120),
+        category TEXT NOT NULL CHECK (
+          category IN ('workshop', 'internship', 'event', 'scholarship', 'competition', 'other')
+        ),
+        deadline TEXT CHECK (deadline IS NULL OR date(deadline) IS deadline),
+        link TEXT NOT NULL DEFAULT '' CHECK (
+          link = '' OR ((link LIKE 'https://%' OR link LIKE 'http://%') AND length(link) <= 500)
+        ),
+        tags TEXT NOT NULL DEFAULT '' CHECK (length(tags) <= 300),
+        notes TEXT NOT NULL DEFAULT '' CHECK (length(notes) <= 1000),
+        is_sample INTEGER NOT NULL DEFAULT 0 CHECK (is_sample IN (0, 1)),
+        created_at TEXT NOT NULL DEFAULT (${timestampNow}),
+        updated_at TEXT NOT NULL DEFAULT (${timestampNow})
+      );
+      CREATE INDEX opportunities_deadline ON opportunities (deadline);
+    `
+  },
+  {
+    version: 11,
+    description: 'Create interests',
+    // The student's interests, compared with the tags of saved opportunities (US-20). Stored
+    // like tags: trimmed and lower case, in the order they were entered.
+    sql: `
+      CREATE TABLE interests (
+        tag TEXT PRIMARY KEY CHECK (length(tag) BETWEEN 1 AND 30 AND tag = lower(trim(tag))),
+        position INTEGER NOT NULL CHECK (typeof(position) = 'integer' AND position >= 1)
+      );
+    `
   }
 ];
 

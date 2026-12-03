@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
+  assignmentVersion,
   countAssignmentsByCourse,
   createAssignment,
   getAssignment,
@@ -139,6 +140,70 @@ describe('US-04 track assignments', () => {
     createAssignment(db, form({ title: 'Earliest', dueDate: '2026-11-20' }));
     expect(listAssignments(db).map((a) => a.title)).toEqual(['Earliest', 'A first', 'b second']);
     expect(countAssignmentsByCourse(db).get(courseId)).toBe(3);
+  });
+
+  describe('#41 concurrent edits of the same assignment', () => {
+    /** Two tabs open the edit form of the same assignment, so both start from one version. */
+    function openedTwice() {
+      const assignmentId = id(createAssignment(db, form()));
+      // Saves within one millisecond share a timestamp; start from a clearly older version.
+      db.exec(`UPDATE assignments SET updated_at = '2026-01-01T00:00:00.000Z'`);
+      return { assignmentId, opened: assignmentVersion(db, assignmentId)! };
+    }
+
+    it('saves normally when nobody else saved in between', () => {
+      const { assignmentId, opened } = openedTwice();
+      const change = updateAssignment(db, assignmentId, form({ title: 'Mine' }), opened);
+      expect(change.status).toBe('saved');
+      expect(assignmentVersion(db, assignmentId)).not.toBe(opened);
+    });
+
+    it('does not overwrite a save made meanwhile and reports what differs', () => {
+      const { assignmentId, opened } = openedTwice();
+      expect(updateAssignment(db, assignmentId, form({ title: 'Tab B' }), opened).status).toBe(
+        'saved'
+      );
+
+      const change = updateAssignment(
+        db,
+        assignmentId,
+        form({ title: 'Tab A', effortHours: '2' }),
+        opened
+      );
+      expect(change).toMatchObject({
+        status: 'conflict',
+        values: { title: 'Tab A', effortHours: '2' },
+        saved: { title: 'Tab B', effortMinutes: null },
+        yours: { title: 'Tab A', effortMinutes: 120 },
+        version: assignmentVersion(db, assignmentId)
+      });
+      expect(getAssignment(db, assignmentId)?.title).toBe('Tab B');
+    });
+
+    it('overwrites only after the student confirms with the version now saved', () => {
+      const { assignmentId, opened } = openedTwice();
+      updateAssignment(db, assignmentId, form({ title: 'Tab B' }), opened);
+      const conflict = updateAssignment(db, assignmentId, form({ title: 'Tab A' }), opened);
+      if (conflict.status !== 'conflict') throw new Error('Expected a conflict');
+
+      const confirmed = updateAssignment(
+        db,
+        assignmentId,
+        form({ title: 'Tab A' }),
+        conflict.version
+      );
+      expect(confirmed.status).toBe('saved');
+      expect(getAssignment(db, assignmentId)?.title).toBe('Tab A');
+    });
+
+    it('still reports invalid input first, and keeps the old behaviour without a version', () => {
+      const { assignmentId, opened } = openedTwice();
+      updateAssignment(db, assignmentId, form({ title: 'Tab B' }), opened);
+      expect(updateAssignment(db, assignmentId, form({ title: ' ' }), opened).status).toBe(
+        'invalid'
+      );
+      expect(updateAssignment(db, assignmentId, form({ title: 'Last' })).status).toBe('saved');
+    });
   });
 });
 

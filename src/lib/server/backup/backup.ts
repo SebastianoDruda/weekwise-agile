@@ -7,6 +7,9 @@ import {
   type BackupFile,
   type BackupSummary
 } from '#lib/domain/backup/backup.ts';
+import type { OpportunityCategory } from '#lib/domain/connect/opportunities.ts';
+import { listInterests } from '#lib/server/connect/interests.ts';
+import { storedTags } from '#lib/server/connect/opportunities.ts';
 import { transaction, type Database } from '#lib/server/shared/database.ts';
 
 /** Every record Weekwise stores, in the backup format. */
@@ -54,7 +57,35 @@ export function exportBackup(db: Database, now: Date = new Date()): BackupFile {
         date: r.date as string,
         minutes: r.minutes as number
       })
-    )
+    ),
+    invitations: all(
+      `SELECT id, assignment_id, topic, date, time, place, message, copied_at, shared_at
+       FROM invitations ORDER BY id`
+    ).map((r) => ({
+      id: r.id as number,
+      assignmentId: r.assignment_id as number | null,
+      topic: r.topic as string,
+      date: r.date as string | null,
+      time: r.time as string | null,
+      place: r.place as string,
+      message: r.message as string,
+      copiedAt: r.copied_at as string | null,
+      sharedAt: r.shared_at as string | null
+    })),
+    opportunities: all(
+      `SELECT id, title, category, deadline, link, tags, notes, is_sample
+       FROM opportunities ORDER BY id`
+    ).map((r) => ({
+      id: r.id as number,
+      title: r.title as string,
+      category: r.category as OpportunityCategory,
+      deadline: r.deadline as string | null,
+      link: r.link as string,
+      tags: (r.tags as string) === '' ? [] : (r.tags as string).split(','),
+      notes: r.notes as string,
+      isSample: r.is_sample === 1
+    })),
+    interests: listInterests(db)
   };
   return { format: BACKUP_FORMAT, version: BACKUP_VERSION, exportedAt: now.toISOString(), data };
 }
@@ -72,7 +103,16 @@ export function restoreBackup(db: Database, backup: BackupFile): BackupSummary {
   const { data } = backup;
   transaction(db, () => {
     // Children first, so foreign keys never point to missing rows.
-    for (const table of ['planned_sessions', 'tasks', 'assignments', 'courses', 'availability']) {
+    for (const table of [
+      'interests',
+      'opportunities',
+      'invitations',
+      'planned_sessions',
+      'tasks',
+      'assignments',
+      'courses',
+      'availability'
+    ]) {
       db.exec(`DELETE FROM ${table}`);
     }
     const course = db.prepare(
@@ -115,6 +155,42 @@ export function restoreBackup(db: Database, backup: BackupFile): BackupSummary {
       'INSERT INTO planned_sessions (id, task_id, date, minutes) VALUES (?, ?, ?, ?)'
     );
     for (const s of data.plannedSessions) session.run(s.id, s.taskId, s.date, s.minutes);
+    const invitation = db.prepare(
+      `INSERT INTO invitations
+         (id, assignment_id, topic, date, time, place, message, copied_at, shared_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    );
+    for (const i of data.invitations) {
+      invitation.run(
+        i.id,
+        i.assignmentId,
+        i.topic,
+        i.date,
+        i.time,
+        i.place,
+        i.message,
+        i.copiedAt,
+        i.sharedAt
+      );
+    }
+    const opportunity = db.prepare(
+      `INSERT INTO opportunities (id, title, category, deadline, link, tags, notes, is_sample)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+    );
+    for (const o of data.opportunities) {
+      opportunity.run(
+        o.id,
+        o.title,
+        o.category,
+        o.deadline,
+        o.link,
+        storedTags(o.tags),
+        o.notes,
+        o.isSample ? 1 : 0
+      );
+    }
+    const interest = db.prepare('INSERT INTO interests (tag, position) VALUES (?, ?)');
+    data.interests.forEach((tag, index) => interest.run(tag, index + 1));
   });
   return summarize(data);
 }
