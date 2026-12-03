@@ -45,3 +45,8 @@ sample flag, US-15). Links in a file must already be safe `http` or `https` addr
 accepted and restored with no invitations; the exported file is always version 2. Each invitation's
 assignment reference is checked like the other references, and a time is only valid together with a
 date. Later Sprint 3 records join version 2 as long as it has not been released.
+
+Interests (US-20, 2026-12-03) joined version 2 before its release as an `interests` list of
+lower-case words in the student's order (at most 12, each up to 30 characters, no repeats). A file
+without the list, a version 1 file or a version 2 file exported earlier in Sprint 3, restores with
+no interests.

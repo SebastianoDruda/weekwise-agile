@@ -186,6 +186,18 @@ export const migrations: readonly Migration[] = [
       );
       CREATE INDEX opportunities_deadline ON opportunities (deadline);
     `
+  },
+  {
+    version: 11,
+    description: 'Create interests',
+    // The student's interests, compared with the tags of saved opportunities (US-20). Stored
+    // like tags: trimmed and lower case, in the order they were entered.
+    sql: `
+      CREATE TABLE interests (
+        tag TEXT PRIMARY KEY CHECK (length(tag) BETWEEN 1 AND 30 AND tag = lower(trim(tag))),
+        position INTEGER NOT NULL CHECK (typeof(position) = 'integer' AND position >= 1)
+      );
+    `
   }
 ];
 

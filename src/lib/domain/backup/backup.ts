@@ -19,12 +19,14 @@ import {
   TAG_MAX_LENGTH,
   type OpportunityCategory
 } from '#lib/domain/connect/opportunities.ts';
+import { MAX_INTERESTS } from '#lib/domain/connect/interests.ts';
 
 /**
  * Backup file format (see docs/architecture/adr/0004-backup-format.md). A backup is one JSON
  * document; `format` and `version` identify it. Version 2 holds every record Weekwise stores;
  * version 1 files (made before study invitations and saved opportunities existed) are still
- * accepted and restored with empty lists of both.
+ * accepted and restored with empty lists of both. Interests (US-20) were added to version 2
+ * before its release; a file without them restores an empty list.
  */
 export const BACKUP_FORMAT = 'weekwise-backup';
 export const BACKUP_VERSION = 2;
@@ -103,6 +105,8 @@ export interface BackupData {
   plannedSessions: BackupSession[];
   invitations: BackupInvitation[];
   opportunities: BackupOpportunity[];
+  /** The student's interests (US-20), lower case, in their order. */
+  interests: string[];
 }
 
 export interface BackupFile {
@@ -120,6 +124,7 @@ export interface BackupSummary {
   plannedSessions: number;
   invitations: number;
   opportunities: number;
+  interests: number;
 }
 
 export function summarize(data: BackupData): BackupSummary {
@@ -130,7 +135,8 @@ export function summarize(data: BackupData): BackupSummary {
     availabilityDays: data.availability.length,
     plannedSessions: data.plannedSessions.length,
     invitations: data.invitations.length,
-    opportunities: data.opportunities.length
+    opportunities: data.opportunities.length,
+    interests: data.interests.length
   };
 }
 
@@ -431,6 +437,23 @@ export function validateBackup(raw: unknown): BackupValidation {
       'opportunity id'
     );
 
+    // Interests: a list of words, missing in version 1 files and in early version 2 files.
+    const rawInterests = raw.data.interests ?? [];
+    if (!Array.isArray(rawInterests) || !rawInterests.every((i) => typeof i === 'string')) {
+      throw new Invalid('“interests” must be a list of words.');
+    }
+    const interests = parseTags(rawInterests.join(','));
+    if (
+      interests.length !== rawInterests.length ||
+      interests.length > MAX_INTERESTS ||
+      interests.some((interest, index) => interest !== rawInterests[index]) ||
+      interests.some((interest) => interest.length > TAG_MAX_LENGTH)
+    ) {
+      throw new Invalid(
+        `“interests” must be at most ${MAX_INTERESTS} different lower-case words of ${TAG_MAX_LENGTH} characters.`
+      );
+    }
+
     const data = {
       courses,
       assignments,
@@ -438,7 +461,8 @@ export function validateBackup(raw: unknown): BackupValidation {
       availability,
       plannedSessions,
       invitations,
-      opportunities
+      opportunities,
+      interests
     };
     return {
       ok: true,
@@ -467,7 +491,7 @@ export function parseBackupText(content: string): BackupValidation {
 
 /**
  * "3 courses, 5 assignments, 12 tasks, 7 days of available time, 4 planned sessions,
- * 2 study invitations, 1 saved opportunity".
+ * 2 study invitations, 1 saved opportunity, 3 interests".
  */
 export function describeSummary(summary: BackupSummary): string {
   const n = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
@@ -478,6 +502,7 @@ export function describeSummary(summary: BackupSummary): string {
     n(summary.availabilityDays, 'day of available time', 'days of available time'),
     n(summary.plannedSessions, 'planned session', 'planned sessions'),
     n(summary.invitations, 'study invitation', 'study invitations'),
-    n(summary.opportunities, 'saved opportunity', 'saved opportunities')
+    n(summary.opportunities, 'saved opportunity', 'saved opportunities'),
+    n(summary.interests, 'interest', 'interests')
   ].join(', ');
 }

@@ -20,6 +20,7 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 - Filter saved opportunities by category, deadline and tag; tags shown on each opportunity; a clear
   message when nothing matches; links open safely in a new tab with the site named (US-16).
 - Download a saved opportunity as a calendar file (`.ics`) on its deadline or a chosen date; no account needed and no reminder promised (US-19).
+- Interests in Connect: each saved opportunity says whether it matches them and names the shared tags, or states why not; migration 11 creates `interests`, which the backup includes (US-20).
 - *Suggested next* on the Overview: one task with the reasons (deadline, remaining estimated work,
   work per day, planned time) and the rules it follows; missing estimates are named, never counted
   as zero; nothing is changed automatically (US-17).

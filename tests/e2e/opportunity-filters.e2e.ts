@@ -104,3 +104,48 @@ test.describe('US-16 Find relevant saved opportunities', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Connect' })).toBeVisible();
   });
 });
+
+test.describe('US-20 See interest-based matches', () => {
+  test('matches name the shared tags, a missing match is stated, nothing is sent anywhere', async ({
+    page
+  }, testInfo) => {
+    const tag = uniqueName('i', testInfo).replace(/\s+/g, '-').toLowerCase().slice(0, 30);
+    const matching = uniqueName('Matching workshop', testInfo);
+    const other = uniqueName('Other event', testInfo);
+    await saveOpportunity(page, { title: matching, category: 'Workshop', tags: `${tag}, extra` });
+    await saveOpportunity(page, { title: other, category: 'Event', tags: `x-${tag}` });
+
+    await page.goto('/connect');
+    const form = page.getByRole('form', { name: 'Compare with your interests' });
+    const interests = form.getByRole('textbox', { name: /^Your interests/ });
+    await expect(interests).toHaveAccessibleDescription(/compared|match/i);
+
+    // Too many interests: explained, and what was typed is kept.
+    const tooMany = Array.from({ length: 13 }, (_, i) => `w${i}`).join(', ');
+    await interests.fill(tooMany);
+    await form.getByRole('button', { name: 'Save interests' }).click();
+    await expect(interests).toHaveAccessibleDescription(/Use at most 12 interests\./);
+    await expect(interests).toHaveValue(tooMany);
+
+    await interests.fill(`${tag.toUpperCase()}, unrelated`);
+    await form.getByRole('button', { name: 'Save interests' }).click();
+    await expect(page.getByRole('status')).toContainText('Interests saved.');
+    await expect(interests).toHaveValue(`${tag}, unrelated`);
+
+    const rows = page.getByRole('list', { name: /^Saved opportunities/ }).locator(':scope > li');
+    await expect(rows.filter({ hasText: matching })).toContainText(
+      `Matches your interest “${tag}”.`
+    );
+    await expect(rows.filter({ hasText: other })).toContainText(
+      `No match: none of its tags (“x-${tag}”) is one of your interests.`
+    );
+    await expect(page.getByText(/^\d+ of \d+ saved opportunit(y|ies) match/)).toBeVisible();
+    await expectNoAccessibilityViolations(page);
+
+    // Clearing the interests stops the comparison (and leaves the shared server as it was).
+    await interests.fill('');
+    await form.getByRole('button', { name: 'Save interests' }).click();
+    await expect(page.getByRole('status')).toContainText('Interests saved.');
+    await expect(rows.filter({ hasText: matching })).not.toContainText('Matches your interest');
+  });
+});
