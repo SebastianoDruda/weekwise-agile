@@ -23,6 +23,7 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
   work per day, planned time) and the rules it follows; missing estimates are named, never counted
   as zero; nothing is changed automatically (US-17).
 - *Undo* in the confirmation after archiving a course (#39).
+- A recovery page when the local database cannot be opened, naming the file and the steps to take (#40).
 - Database migration 8 (`invitations`); backup format version 2 includes invitations and still
   restores version 1 files.
 
