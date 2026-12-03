@@ -4,7 +4,10 @@ Releases are created only after the increment has been accepted. Published so fa
 [`v0.1.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0) (Sprint 1,
 15 November 2026, released after acceptance and before the Sprint Review by the Administrator's
 decision) and [`v0.2.2`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.2.2)
-(Sprint 2, 1 December 2026, after the Sprint Review). Notes live in [docs/releases/](../releases/).
+(Sprint 2, 1 December 2026, after the Sprint Review) and
+[`v1.0.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0) (Sprint 3,
+3 December 2026, before the Sprint Review, see [Exceptions](#exceptions)). Notes live in
+[docs/releases/](../releases/).
 
 ## Releases and milestones
 
@@ -71,6 +74,7 @@ release notes; it is not a deployment to a server.
 |---|---|---|
 | `v0.1.0` (15 Nov 2026) | Published right after acceptance and **before the Sprint Review** (readiness item 6 not met), by the Administrator's decision. The teammate review of the story pull requests followed on 16 November. | The tag stays as published. Review feedback goes into the Sprint 2 backlog. |
 | `v0.2.2` (1 Dec 2026) | Readiness item 6 is met by a Review record written on 2026-12-01 from the Scrum Master's confirmation that the Review was held; its exact date and attendance were not recorded at the time. | Recorded in [reviews-and-retrospectives.md](reviews-and-retrospectives.md#sprint-2-review--held-by-1-december-2026); from Sprint 3 the Review is logged on the day it happens (Retrospective action 2). The release pull request #72 was merged without a teammate approval ([DoD exception](definition-of-done.md#exceptions)). |
+| `v1.0.0` (3 Dec 2026) | Published on the first day of Sprint 3 work, **before the Sprint 3 Review** (readiness item 6 not met), by the decision of the Scrum Master and repository administrator (Sebastiano Druda). All items were approved by Tom Springer in pull request #80 and every hosted check passed. No team decision for this exception is recorded in the meeting log. | The tag stays as published. Feedback from the Sprint 3 Review and the student evaluation goes into `v1.0.1` or the backlog. |
 
 From `v0.2.2` on, a release is tagged only when the readiness checklist is complete, including a dated
 Sprint Review record in [reviews-and-retrospectives.md](reviews-and-retrospectives.md). Any further
