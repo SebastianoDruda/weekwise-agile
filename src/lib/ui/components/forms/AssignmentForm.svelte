@@ -17,9 +17,11 @@
     submitLabel: string;
     /** Already resolved by the caller with resolve(). */
     cancelHref: ResolvedPathname;
+    /** When editing: the saved version the form shows, to notice saves made elsewhere (#41). */
+    version?: string;
   }
 
-  let { courseOptions, values, errors = {}, submitLabel, cancelHref }: Props = $props();
+  let { courseOptions, values, errors = {}, submitLabel, cancelHref, version }: Props = $props();
 
   const fieldOrder: AssignmentFormField[] = [
     'title',
@@ -38,6 +40,7 @@
 <ErrorSummary errors={summary} />
 
 <form method="POST" use:enhance={enhanceWithFocus} novalidate class="assignment-form">
+  {#if version}<input type="hidden" name="version" value={version} />{/if}
   <TextField
     id="assignment-title"
     name="title"

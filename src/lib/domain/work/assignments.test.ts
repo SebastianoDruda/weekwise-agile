@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { NOTES_MAX_LENGTH, TITLE_MAX_LENGTH, validateAssignment } from './assignments.ts';
+import {
+  assignmentDifferences,
+  NOTES_MAX_LENGTH,
+  TITLE_MAX_LENGTH,
+  validateAssignment
+} from './assignments.ts';
 
 const courses = new Set([1, 2]);
 const valid = {
@@ -81,5 +86,29 @@ describe('validateAssignment', () => {
   it('reports an invalid effort', () => {
     const result = validateAssignment({ ...valid, effortHours: '0' }, courses);
     expect(!result.ok && result.errors.effortHours).toMatch(/more than 0 hours/);
+  });
+});
+
+describe('#41 differences between the saved assignment and an unsaved edit', () => {
+  const saved = {
+    title: 'Report',
+    courseId: 1,
+    dueDate: '2026-12-10',
+    effortMinutes: null,
+    notes: ''
+  };
+  const names = (id: number) => (id === 1 ? 'Agile' : 'Databases');
+
+  it('lists only the fields that differ, in form order and in words', () => {
+    const yours = { ...saved, courseId: 2, effortMinutes: 90, notes: 'Ask the tutor' };
+    expect(assignmentDifferences(saved, yours, names)).toEqual([
+      { label: 'Course', saved: 'Agile', yours: 'Databases' },
+      { label: 'Effort', saved: 'Not estimated', yours: '1 h 30 min' },
+      { label: 'Notes', saved: 'No notes', yours: 'Ask the tutor' }
+    ]);
+  });
+
+  it('is empty when both versions are the same', () => {
+    expect(assignmentDifferences(saved, { ...saved }, names)).toEqual([]);
   });
 });

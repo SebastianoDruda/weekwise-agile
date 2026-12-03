@@ -173,6 +173,10 @@ locked file, or data saved by a newer Weekwise), every page names the data file 
 do instead of showing a generic error; a newer database is never changed. The server log records
 the cause without request data or record contents. *(#40)*
 
+**Edits from two tabs.** If an assignment is saved in another tab after its edit form was opened,
+saving does not silently overwrite it: Weekwise lists the fields that differ (saved now and yours)
+and asks whether to save anyway or to discard the change. Nothing is lost while deciding. *(#41)*
+
 ![The Planner for one week: each day is a row on a shared hour scale with its planned tasks, its available time and a status such as “Fits” or “1 h over”, below a week summary that names the overloaded day.](docs/images/planner-desktop.png)
 
 <p align="center">
