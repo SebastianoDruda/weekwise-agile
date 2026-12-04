@@ -57,8 +57,8 @@ Processes* (MSc in Software Engineering, Free University of Bozen-Bolzano, 2026/
 
 Students often follow several courses at once, each with its own assignments and deadlines. Large
 assignments are hard to start, remaining work is easy to underestimate, and study time is limited by
-other commitments. Weekwise aims to make the next step obvious: what is due, what is late, and — in
-later releases — how the work fits into the week.
+other commitments. Weekwise aims to make the next step obvious: what is due, what is late, how the
+work fits into the week, and which task to do next and why.
 
 The product follows a few deliberate principles, taken from the
 [Product Vision](docs/product/product-vision.md):
@@ -211,6 +211,13 @@ and asks whether to save anyway or to discard the change. Nothing is lost while 
 - Available time is entered week by week; there is no recurring weekly template yet.
 - Planned sessions have a day and a duration, not a clock time.
 - Restoring a backup replaces all data; merging two sets of data is not supported.
+- Invitations are never sent by Weekwise: the student copies or shares the text, and nothing confirms
+  that a classmate received it.
+- Interests match a tag only when the words are the same; there are no synonyms.
+- A calendar file has no reminder, and an imported entry does not follow later edits of the
+  opportunity until the file is downloaded and imported again.
+- No external student has evaluated the `v1.0.0` increment yet; this is planned for the rest of
+  Sprint 3.
 
 ## Getting started
 
@@ -231,6 +238,9 @@ npm ci          # installs the exact dependency versions from package-lock.json
 npm run demo    # builds the app and starts it
 ```
 
+To run exactly the latest release instead of the newest `main`, check out its tag first:
+`git checkout v1.0.0`.
+
 Open **<http://localhost:3000>**. Stop the server with <kbd>Ctrl</kbd>+<kbd>C</kbd>; your data stays in
 `data/weekwise.db` and is there again at the next start.
 
@@ -249,8 +259,11 @@ For development with live reload, use `npm run dev` instead and open <http://loc
 3. On the assignment's page, add a few **tasks**.
 4. In the **Planner**, enter your available hours for the week, then plan tasks on its days and watch
    for overload warnings.
-5. Go back to the **Overview** to see your next tasks and your upcoming or overdue deadlines.
-6. Save a backup now and then under **Backup and restore**.
+5. Go back to the **Overview** to see the suggested next task with its reasons, your next tasks and
+   your upcoming or overdue deadlines.
+6. In **Connect**, draft an invitation to study with classmates, save opportunities such as events or
+   internships, and enter a few interests to see which opportunities match them.
+7. Save a backup now and then under **Backup and restore**.
 
 Guided walkthroughs for the Sprint Reviews: [Sprint 1 demo script](docs/sprints/sprint-1/demo-script.md)
 · [Sprint 2 demo script](docs/sprints/sprint-2/demo-script.md).
@@ -272,9 +285,9 @@ Example: `PORT=4000 npm start`.
 first launch in the folder from which the app is started. The `data/` folder is excluded from Git, so
 personal information is never committed. Schema changes are applied automatically as versioned,
 transactional migrations; a database created by a newer version of Weekwise is refused rather than
-modified. The Sprint 2 increment upgrades the database to schema version 7, after which `v0.1.0`
-refuses to open it — try new branches with a separate `WEEKWISE_DB_PATH` (see below) if you want to go
-back to `v0.1.0` with your data.
+modified. Release `v1.0.0` upgrades the database to schema version 11, after which `v0.2.2` and
+`v0.1.0` refuse to open it — try new versions with a separate `WEEKWISE_DB_PATH` (see below) if you
+want to go back to an older release with your data.
 
 **Backups.** *Backup and restore* downloads a JSON file with every record
 ([format: ADR 0004](docs/architecture/adr/0004-backup-format.md)). Keep backups outside the project
@@ -465,9 +478,11 @@ green checks. Bugs, stories and research questions are proposed through the
 ## AI assistance
 
 At the request of Sebastiano Druda, an AI assistant (Claude Code, Anthropic) prepared the repository
-scaffolding and, in Sprints 1 and 2, drafted the Sprint records and implemented the increments — code,
+scaffolding and, in Sprints 1 to 3, drafted the Sprint records and implemented the increments — code,
 tests, refactoring, debugging, continuous integration and technical documentation — under the Scrum
-Master's direction. In Sprint 2, Tom Springer used Google Antigravity (Gemini) for repository QA,
+Master's direction. In Sprint 3 the increment was implemented in a shared Claude Code session with Tom
+Springer and Jacob Wieser, who are co-authors of its commits; Tom Springer reviewed and approved it. In
+Sprint 2, Tom Springer used Google Antigravity (Gemini) for repository QA,
 cross-platform verification and report preparation, and the team used ChatGPT (OpenAI) to structure and
 edit the academic report ([Sprint 2 report, section 10](docs/sprints/sprint-2/report.md#10-acknowledgement-of-ai-use)).
 Product priorities, requirements, UX decisions, acceptance criteria and verification remain human
