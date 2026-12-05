@@ -1,5 +1,5 @@
 # Checks the repository's text and configuration only.
-# These jobs do NOT test the application (none exists yet); see ci.yml and e2e.yml.
+# These jobs do NOT test the application; see ci.yml and e2e.yml.
 name: Repository checks
 
 on:
