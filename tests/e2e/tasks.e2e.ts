@@ -91,6 +91,48 @@ test.describe('US-06 Break down an assignment', () => {
     await expect(page.getByRole('status')).toContainText('Task removed.');
     await expect(taskTitles(page)).toHaveText(['Keep me']);
   });
+
+  test('#85: removing a planned task warns about its planned sessions and clears them', async ({
+    page
+  }, testInfo) => {
+    await addTask(page, 'Planned step', '2');
+    const assignmentUrl = page.url();
+    const isMobileProject = testInfo.project.name === 'mobile';
+    const week = isMobileProject ? '2028-05-08' : '2028-05-01';
+    const expectedDay = isMobileProject ? 'Mon 8 May' : 'Mon 1 May';
+
+    // Plan the task on a dedicated future week (avoiding other tests' weeks).
+    await page.goto(`/planner?week=${week}`);
+    const dayLink = page
+      .getByRole('list', { name: 'Days of the week' })
+      .getByRole('link', { name: /^Monday/ });
+    await dayLink.click();
+    const dialog = page.getByRole('dialog', { name: /^Monday/ });
+    const form = dialog.getByRole('form', { name: 'Plan a task' });
+    const value = await form
+      .getByLabel('Task')
+      .locator('option', { hasText: 'Planned step' })
+      .getAttribute('value');
+    await form.getByLabel('Task').selectOption(value!);
+    await form.getByLabel('Hours').fill('1');
+    await form.getByRole('button', { name: 'Plan task' }).click();
+    await expect(dialog.getByRole('status')).toContainText('Task planned.');
+
+    await page.goto(assignmentUrl);
+    await page.getByRole('link', { name: 'Remove “Planned step”' }).click();
+    await expect(
+      page.getByText(`Also removes 1 planned session (${expectedDay}, 1 h).`)
+    ).toBeVisible();
+    await page.getByRole('button', { name: 'Remove task' }).click();
+    await expect(page.getByRole('status')).toContainText('Task removed.');
+
+    await page.goto(`/planner?week=${week}`);
+    await expect(dayLink).not.toContainText('Planned step');
+    await dayLink.click();
+    await expect(
+      page.getByRole('dialog', { name: /^Monday/ }).getByText('Nothing planned on this day yet.')
+    ).toBeVisible();
+  });
 });
 
 test.describe('US-07 See task progress', () => {

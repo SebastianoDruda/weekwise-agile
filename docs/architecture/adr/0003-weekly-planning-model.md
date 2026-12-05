@@ -24,6 +24,8 @@ restarts, stay correct across time zones and be simple enough to explain on scre
 - **Overload is computed, never stored.** A pure function in `src/lib/domain` compares each day's
   planned minutes with its availability. Planning more than is available is allowed and shown as a
   warning; it is never blocked or changed automatically.
+- **Archived courses.** Deadlines, suggestions and plannable tasks exclude archived courses, while
+  existing planned sessions remain visible in the Planner as an honest record of the plan.
 
 ## Consequences
 
