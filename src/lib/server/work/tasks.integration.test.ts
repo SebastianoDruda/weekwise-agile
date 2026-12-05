@@ -6,7 +6,6 @@ import { openDatabase, type Database } from '#lib/server/shared/database.ts';
 import { loadSampleData, removeSampleData } from './sample-data.ts';
 import {
   addTask,
-  countTasksByAssignment,
   getTask,
   listOpenTasks,
   listTasks,
@@ -68,10 +67,10 @@ describe('US-06 break down an assignment', () => {
     addTask(db, other, { title: 'B' });
     expect(titles(db, assignmentId)).toEqual(['A']);
     expect(titles(db, other)).toEqual(['B']);
-    expect(countTasksByAssignment(db)).toEqual(
+    expect(taskCountsByAssignment(db)).toEqual(
       new Map([
-        [assignmentId, 1],
-        [other, 1]
+        [assignmentId, { total: 1, done: 0 }],
+        [other, { total: 1, done: 0 }]
       ])
     );
   });

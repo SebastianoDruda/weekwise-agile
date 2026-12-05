@@ -292,11 +292,6 @@ a:hover {
   color: var(--ww-success);
 }
 
-.chip--warning {
-  background: var(--ww-warning-tint);
-  color: var(--ww-warning);
-}
-
 /* A list of rows inside one card, separated by hairlines. */
 .rows {
   list-style: none;
