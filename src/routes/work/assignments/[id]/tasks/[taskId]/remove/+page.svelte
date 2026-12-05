@@ -3,6 +3,7 @@
   import Breadcrumbs from '#lib/ui/components/layout/Breadcrumbs.svelte';
   import PageHeader from '#lib/ui/components/layout/PageHeader.svelte';
   import { formatEffort } from '#lib/domain/shared/effort.ts';
+  import { formatDayShort } from '#lib/domain/shared/weeks.ts';
   import type { PageProps } from './$types';
 
   let { data }: PageProps = $props();
@@ -27,6 +28,17 @@
 </p>
 <ul class="consequences">
   <li>Task {data.task.position}; estimated effort: {formatEffort(data.task.effortMinutes)}</li>
+  {#if data.plannedSessions.length > 0}
+    <li>
+      Also removes {data.plannedSessions.length} planned {data.plannedSessions.length === 1
+        ? 'session'
+        : 'sessions'} ({data.plannedSessions
+        .map((session) => `${formatDayShort(session.date)}, ${formatEffort(session.minutes)}`)
+        .join('; ')}).
+    </li>
+  {:else}
+    <li>Not planned in the Planner.</li>
+  {/if}
   <li>The assignment and its other tasks are not changed.</li>
 </ul>
 

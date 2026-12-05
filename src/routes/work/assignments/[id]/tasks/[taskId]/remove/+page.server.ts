@@ -1,4 +1,5 @@
 import { error, redirect } from '@sveltejs/kit';
+import { listSessionsOfAssignment } from '#lib/server/planner/planning.ts';
 import { getAssignment } from '#lib/server/work/assignments.ts';
 import { getDatabase } from '#lib/server/shared/database.ts';
 import { idParam } from '#lib/server/shared/params.ts';
@@ -10,7 +11,10 @@ function load_(params: { id: string; taskId: string }) {
   const assignment = getAssignment(db, idParam(params.id, 'Assignment'));
   const task = getTask(db, idParam(params.taskId, 'Task'));
   if (!assignment || !task || task.assignmentId !== assignment.id) error(404, 'Task not found');
-  return { assignment, task };
+  const plannedSessions = listSessionsOfAssignment(db, assignment.id).filter(
+    (session) => session.taskId === task.id
+  );
+  return { assignment, task, plannedSessions };
 }
 
 export const load: PageServerLoad = ({ params }) => load_(params);
