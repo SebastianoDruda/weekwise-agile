@@ -97,11 +97,6 @@ export function createOpportunity(db: Database, raw: RawOpportunity): Opportunit
   });
 }
 
-/** Inserts already validated sample data (used by the sample data loader only). */
-export function insertSampleOpportunity(db: Database, value: OpportunityInput): number {
-  return insert(db, value, true);
-}
-
 export function updateOpportunity(
   db: Database,
   id: number,
