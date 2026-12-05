@@ -66,6 +66,23 @@ test.describe('Navigation drawer on small screens', () => {
     );
     await expect(page.locator('.content')).not.toHaveAttribute('inert', '');
   });
+
+  test('widening past the desktop breakpoint closes the drawer and clears inert', async ({
+    page,
+    isMobile
+  }) => {
+    test.skip(isMobile, 'Desktop resize check runs in the desktop viewport project.');
+    await page.goto('/work');
+    await page.getByRole('button', { name: 'Menu', exact: true }).click();
+    await expect(page.locator('.content')).toHaveAttribute('inert', '');
+
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect(page.locator('.content')).not.toHaveAttribute('inert', '');
+    await expect(page.getByRole('button', { name: 'Menu', exact: true })).toBeHidden();
+    // Elements inside main are interactive again without pressing Escape.
+    await page.getByRole('button', { name: 'Add course' }).click();
+    await expect(page.getByLabel('Course name', { exact: true })).toBeFocused();
+  });
 });
 
 test.describe('Without JavaScript', () => {
