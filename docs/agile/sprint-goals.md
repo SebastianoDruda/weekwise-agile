@@ -19,7 +19,7 @@ invent dates, capacity or results.
 |---|---|---|---|---|
 | Sprint 1 | `v0.1.0` — Usable Foundation | Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface. | US-01 – US-05 (16 SP), agreed | **Closed 23 Nov 2026.** 16 of 16 SP Done; `v0.1.0` released 15 Nov; Review and Retrospective held |
 | Sprint 2 | `v0.2.2` — Academic Planning | Students can turn assignments into smaller tasks, place work in their week, and recognize when the plan is too full. | US-06 – US-12 (24 SP), selected 23 Nov; #39 – #42 not selected | **Closed.** 24 of 24 SP Done (merged 23 Nov after Tom Springer's approval); Review and Retrospective held; `v0.2.2` released |
-| Sprint 3 | `v1.0.0` — Weekwise MVP | Students can invite classmates to study, keep a simple list of opportunities, and receive explained suggestions for their next task. | US-13 – US-17 (16 SP forecast); US-18 candidate (5 SP) | Forecast (3–16 Dec 2026) |
+| Sprint 3 | `v1.0.0` — Weekwise MVP | Students can invite classmates to study, keep a simple list of opportunities, and receive explained suggestions for their next task. | US-13 – US-20, `#39` – `#42` (33 SP), merged in `#80` | **33 of 33 SP Done (`#80`).** `v1.0.0` released 3 Dec (before Review); Review, evaluation & Retrospective pending by 16 Dec |
 
 ## Sprint 1
 
@@ -102,7 +102,20 @@ To avoid repeating this, the following is prepared **before** the first day of S
 
 ## Sprint 3
 
-**Sprint period:** 3–16 December 2026 (course schedule). Planned after the Sprint 2 Review and
-Retrospective; the Retrospective actions (member-owned feature tracks, Day-1 availability and
-twice-weekly check-ins, LF line endings) apply from Day 1. See
-[release plan v1.0.0](../product/release-plans/v1.0.0-mvp.md).
+Sprint Backlog and task breakdown: [Sprint 3 Sprint Backlog](../sprints/sprint-3/sprint-backlog.md).
+Meetings: [Sprint 3 meeting log](../sprints/sprint-3/meeting-log.md).
+
+- **Sprint period:** 3–16 December 2026 (course schedule; corrected on the GitHub Project on
+  2 December 2026).
+- **Sprint Goal:** Students can invite classmates to study, keep a simple list of opportunities, and
+  receive explained suggestions for their next task. (Unchanged from Delivery 02.)
+- **Delivered scope:** All core (`US-13`–`US-17`, 16 SP), optional (`US-18`–`US-20`, 10 SP) and
+  quality/spike items (`#39`–`#42`, 7 SP) — **33 of 33 SP Done** in
+  [PR #80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) (merged 3 December after
+  reviews by Jacob Wieser and approval by Tom Springer), plus `#70` (LF line endings).
+- **Capacity / availability notes:** Not recorded per member by Day 1 (`#71` remains open).
+- **Outcome (as of 5 December 2026):** `v1.0.0` released on 3 December before the Sprint Review;
+  four completed Epics (`#21`, `#24`, `#25`, `#26`) closed on 5 December; audit follow-ups
+  `#83`–`#86` opened and Sprint 3 Review, external student evaluation and Retrospective scheduled by
+  16 December 2026 ([closure](../sprints/sprint-3/closure.md),
+  [report](../sprints/sprint-3/report.md)).

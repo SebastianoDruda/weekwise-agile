@@ -32,8 +32,8 @@ src/routes  ──►  src/lib/ui  ──►  src/lib/domain
 
 | Layer | Responsibility | May import |
 |---|---|---|
-| `src/lib/domain/` | Pure business rules and domain types: validation of courses, assignments and tasks, calendar dates and weeks, effort, deadline status and ordering, task progress, availability, planning limits, workload (overload), priority ranking and the backup format. No framework, browser or database code. | nothing outside `domain/` |
-| `src/lib/server/` | Persistence and server-side use cases: the SQLite connection, migrations, data access for courses, assignments, tasks, availability, planned sessions, sample data and backup/restore, request helpers. Never sent to the browser (enforced by SvelteKit). | `domain/` |
+| `src/lib/domain/` | Pure business rules and domain types: validation of courses, assignments, tasks, study invitations, saved opportunities and interests, calendar dates and weeks, `.ics` export, effort, deadline status and ordering, task progress, availability, planning limits, workload (overload), priority ranking, explained suggestions and the backup format. No framework, browser or database code. | nothing outside `domain/` |
+| `src/lib/server/` | Persistence and server-side use cases: the SQLite connection, migrations, recovery error taxonomy, data access for courses, assignments, tasks, availability, planned sessions, invitations, opportunities, interests, sample data and backup/restore, request helpers. Never sent to the browser (enforced by SvelteKit). | `domain/` |
 | `src/lib/ui/` | Everything that renders or runs in the browser: components, design tokens and styles, assets, navigation model, confirmation messages, form enhancement. | `domain/` |
 | `src/routes/` | Pages and form actions that connect the layers: load data through `server/`, render it with `ui/`. | all of the above |
 
@@ -50,21 +50,24 @@ rules are unit tested without a browser or a database.
 │   │   ├── +page.*                 Overview (/) with next tasks and deadlines
 │   │   ├── work/                   My Work (/work), assignments and their tasks, sample-data removal
 │   │   ├── planner/                Week timeline, availability, planned sessions (/planner)
+│   │   ├── connect/                Study invitations, saved opportunities and interests (/connect)
 │   │   └── backup/                 Backup download and restore (/backup)
 │   ├── lib/
 │   │   ├── domain/                 Pure rules and types (+ *.test.ts unit tests)
 │   │   │   ├── shared/             Dates, weeks, effort, text and the shared domain types
 │   │   │   ├── work/               Courses, assignments, deadlines, tasks, progress
-│   │   │   ├── planner/            Availability, planned sessions, workload, priorities
+│   │   │   ├── planner/            Availability, planned sessions, workload, priorities, suggestion
+│   │   │   ├── connect/            Invitations, opportunities, calendar (.ics), interests
 │   │   │   └── backup/             Backup file format and validation
 │   │   ├── server/                 SQLite access and server-side use cases (+ *.integration.test.ts)
-│   │   │   ├── shared/             Database, migrations, route parameters, test helpers (testing/)
+│   │   │   ├── shared/             Database, migrations, recovery errors, route parameters, test helpers (testing/)
 │   │   │   ├── work/               Courses, assignments, tasks, sample data
-│   │   │   ├── planner/            Availability and planned sessions
+│   │   │   ├── planner/            Availability, planned sessions, suggestions
+│   │   │   ├── connect/            Invitations, opportunities, interests
 │   │   │   └── backup/             Backup export and restore
 │   │   └── ui/
 │   │       ├── components/
-│   │       │   ├── forms/          Form fields, error summary, assignment form
+│   │       │   ├── forms/          Form fields, error summary, assignment, invitation & opportunity forms
 │   │       │   ├── layout/         Page header, breadcrumbs, empty state, dialog, opening animation
 │   │       │   └── status/         Notices, deadline status, sample badge
 │   │       ├── styles/             Design tokens (tokens.css)
@@ -79,7 +82,7 @@ rules are unit tested without a browser or a database.
 └── .github/                        Workflows, issue forms, pull request template, contributing guide
 ```
 
-The same three section names (`work`, `planner`, `backup`) are used in the routes and inside every
+The same four section names (`work`, `planner`, `connect`, `backup`) are used in the routes and inside every
 layer, so the code for one part of the app is found in the same place at each level; code used by more
 than one section lives in `shared/` ([ADR 0005](adr/0005-feature-folders-inside-layers.md)).
 
@@ -114,14 +117,21 @@ Configuration files that tools only discover in the repository root (`package.js
 |---|---|---|
 | `courses` | `id`, `name`, `archived_at`, `is_sample` | Name not blank; unique among active courses (partial index). |
 | `assignments` | `id`, `course_id`, `title`, `due_date`, `effort_minutes`, `notes`, `is_sample` | Foreign key to `courses` (`ON DELETE RESTRICT`); title 1–120 characters; `due_date` a real `YYYY-MM-DD` date; `effort_minutes` `NULL` (not estimated) or a whole number 1–30000; notes ≤ 1000 characters. |
+| `tasks` | `id`, `assignment_id`, `title`, `position`, `effort_minutes`, `completed_at`, `is_sample` | Foreign key to `assignments` (`ON DELETE CASCADE`); title 1–120 characters; positive integer `position`; `effort_minutes` `NULL` or integer 1–30000. |
+| `availability` | `date`, `minutes` | Primary key `date` (`YYYY-MM-DD`); `minutes` integer `0`–`1440` (missing row = not set, `0` = no study time). |
+| `planned_sessions` | `id`, `task_id`, `date`, `minutes` | Foreign key to `tasks` (`ON DELETE CASCADE`); `date` (`YYYY-MM-DD`); `minutes` integer `1`–`1440`. |
+| `invitations` | `id`, `assignment_id`, `topic`, `date`, `time`, `place`, `message`, `copied_at`, `shared_at` | Optional foreign key to `assignments` (`ON DELETE SET NULL`); topic 1–120 chars; valid `HH:MM` time requires a date. |
+| `opportunities` | `id`, `title`, `category`, `deadline`, `link`, `tags`, `notes`, `is_sample` | Title 1–120 chars; category in allowed set; `link` empty or `http://`/`https://` ≤ 500 chars; tags ≤ 300 chars. |
+| `interests` | `tag`, `position` | Primary key `tag` (1–30 chars, trimmed lowercase); positive integer `position`. |
 
 Deadlines are stored as dates without time or time zone, so they never shift by a day. Effort is
 stored in whole minutes so workload sums are exact; it is entered in hours and always displayed in one
 format (“2 h 30 min”). The application validates the same rules first and gives friendly messages; the
 database constraints are a second line of defence. Schema changes are append-only, numbered
 migrations tracked with `PRAGMA user_version`, each applied in a transaction
-(`src/lib/server/shared/migrations.ts`). Sprint 2 added tasks (with their order and completion), availability
-per date and planned sessions (schema version 7); see
+(`src/lib/server/shared/migrations.ts`). Sprint 2 added tasks, completion timestamps, availability and
+planned sessions (schema version 7); Sprint 3 added study invitations, sharing timestamps, saved
+opportunities and interests (**schema version 11**); see
 [ADR 0003](adr/0003-weekly-planning-model.md) for the planning model and
 [ADR 0004](adr/0004-backup-format.md) for backups.
 

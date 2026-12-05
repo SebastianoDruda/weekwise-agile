@@ -1,6 +1,6 @@
 # 0005 — Section folders inside each layer
 
-- Status: proposed (accepted when the pull request that introduces it is approved)
+- Status: accepted (implemented in PR #68 on 2026-11-24 and extended with `connect/` in PR #80 on 2026-12-03)
 - Date: 2026-11-23
 - Deciders: Sebastiano Druda (Scrum Master), to be reviewed by Tom Springer
 
