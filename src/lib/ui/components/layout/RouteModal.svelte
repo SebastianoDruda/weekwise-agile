@@ -14,12 +14,19 @@
   let dialog: HTMLDialogElement | undefined = $state();
   /** True while the dialog is removed because the page changed, not because of the student. */
   let leaving = false;
+  let dirty = $state(false);
+  let confirmDiscard = $state(false);
+  let cancelButton: HTMLButtonElement | undefined = $state();
 
   $effect(() => {
+    const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     dialog?.showModal();
     return () => {
       leaving = true;
       if (dialog?.open) dialog.close();
+      if (trigger?.isConnected) {
+        queueMicrotask(() => trigger.focus());
+      }
     };
   });
 
@@ -27,9 +34,31 @@
     if (!leaving) onclose();
   }
 
+  function handleCancel(event: Event) {
+    if (!dirty) return;
+    event.preventDefault();
+    confirmDiscard = true;
+    queueMicrotask(() => cancelButton?.focus());
+  }
+
+  function requestClose() {
+    if (!dirty) {
+      dialog?.close();
+      return;
+    }
+    confirmDiscard = true;
+    queueMicrotask(() => cancelButton?.focus());
+  }
+
   function handleClick(event: MouseEvent) {
-    // A click on the backdrop (outside the content box) closes the dialog.
-    if (event.target === dialog) dialog?.close();
+    // A click on the backdrop (outside the content box) closes the dialog unless edits exist.
+    if (event.target === dialog && !dirty) dialog?.close();
+  }
+
+  function discardAndClose() {
+    dirty = false;
+    confirmDiscard = false;
+    dialog?.close();
   }
 </script>
 
@@ -38,14 +67,49 @@
   bind:this={dialog}
   class="route-modal"
   aria-label={label}
+  oncancel={handleCancel}
   onclose={handleClose}
   onclick={handleClick}
 >
-  <div class="route-modal__body">
-    <button type="button" class="route-modal__close" onclick={() => dialog?.close()}>
+  <div
+    class="route-modal__body"
+    oninput={() => {
+      dirty = true;
+      confirmDiscard = false;
+    }}
+    onchange={() => {
+      dirty = true;
+      confirmDiscard = false;
+    }}
+    onsubmit={() => {
+      dirty = false;
+      confirmDiscard = false;
+    }}
+  >
+    <button type="button" class="route-modal__close" onclick={requestClose}>
       <X size={20} aria-hidden="true" />
       <span class="visually-hidden">Close</span>
     </button>
+    {#if confirmDiscard}
+      <div class="route-modal__guard" role="alertdialog" aria-label="Unsaved changes">
+        <p>You have unsaved changes. Close without saving?</p>
+        <div class="button-row">
+          <button
+            bind:this={cancelButton}
+            type="button"
+            class="button-secondary button-sm"
+            onclick={() => {
+              confirmDiscard = false;
+            }}
+          >
+            Keep editing
+          </button>
+          <button type="button" class="button-danger button-sm" onclick={discardAndClose}>
+            Close without saving
+          </button>
+        </div>
+      </div>
+    {/if}
     {@render children()}
   </div>
 </dialog>
@@ -114,5 +178,18 @@
     padding: 0;
     border: 0;
     background: transparent;
+  }
+
+  .route-modal__guard {
+    margin: 0 0 var(--ww-space-4);
+    padding: var(--ww-space-3) var(--ww-space-4);
+    border: 1px solid var(--ww-warning);
+    border-radius: var(--ww-radius-md);
+    background: var(--ww-warning-tint);
+  }
+
+  .route-modal__guard p {
+    margin: 0 0 var(--ww-space-3);
+    font-weight: 600;
   }
 </style>
