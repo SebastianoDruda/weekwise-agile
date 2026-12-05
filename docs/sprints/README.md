@@ -10,4 +10,4 @@ meetings and outcomes. Sprint Goals and Planning outcomes for all Sprints are su
 |---|---|---|---|---|---|---|
 | Sprint 1 (closed 23 Nov) | 11–18 November 2026 | [sprint-backlog.md](sprint-1/sprint-backlog.md) | [meeting-log.md](sprint-1/meeting-log.md) | [demo-script.md](sprint-1/demo-script.md) | [closure.md](sprint-1/closure.md) | [report.md](sprint-1/report.md) |
 | Sprint 2 (closed) | 19 November – 2 December 2026 | [sprint-backlog.md](sprint-2/sprint-backlog.md) | [meeting-log.md](sprint-2/meeting-log.md) | [demo-script.md](sprint-2/demo-script.md) | [closure.md](sprint-2/closure.md) | [report.md](sprint-2/report.md) |
-| Sprint 3 | 3–16 December 2026 | — | — | — | — | — |
+| Sprint 3 | 3–16 December 2026 | [sprint-backlog.md](sprint-3/sprint-backlog.md) | [meeting-log.md](sprint-3/meeting-log.md) | [demo-script.md](sprint-3/demo-script.md) | [closure.md](sprint-3/closure.md) | [report.md](sprint-3/report.md) |
