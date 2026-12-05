@@ -50,15 +50,14 @@ Priority, Area and Iteration are Project fields and are **not** duplicated as la
 ### Current values
 
 - US-01 – US-05 → Sprint 1 / `v0.1.0`: accepted and released on 2026-11-15.
-- US-06 – US-12 → Sprint 2 / `v0.2.2`: selected on 2026-11-23, implemented and merged.
-- Quality items #39 – #42 → Sprint 3 / `v1.0.0` as **candidates**, not committed: not selected for
-  Sprint 2 (P1/P2).
-- US-13 – US-17 → Sprint 3 / `v1.0.0` (forecast); US-18 – US-20 → Sprint 3 / `v1.0.0` as **P2
-  candidates**, not committed.
-- Epics have a priority (the highest of their stories) and the Sprint and milestone in which their
-  last story is planned, so every board cell is filled; an epic is closed when all its stories are
-  Done. Epics have no story points, because their stories already carry them and sums per Sprint would
-  count them twice. Their progress is shown in the *06 Epics* view.
+- US-06 – US-12 → Sprint 2 / `v0.2.2`: selected on 2026-11-23, implemented, reviewed and released
+  after the Sprint 2 Review on 2026-12-01.
+- US-13 – US-20 and quality items `#39` – `#42` → Sprint 3 / `v1.0.0`: 33 of 33 SP implemented,
+  reviewed in `#80` and released early on 2026-12-03; follow-ups `#83` – `#86` and closure `#71`,
+  `#82` remain active for Sprint 3 completion by 2026-12-16.
+- All six Epics (`EP-01` – `EP-06`, `#21` – `#26`) have 100 % of their sub-issues closed and are
+  closed as *Done*. Epics have no story points, because their stories already carry them and sums per
+  Sprint would count them twice. Their progress is shown in the *06 Epics* view.
 - Sprint process chores (planning records, Review, Retrospective) have no story points either, so
   velocity counts only product work; their priority and area follow the matching Sprint 1 chore.
 - Only the current Sprint is agreed at its Planning; later Sprints are forecasts.
@@ -73,7 +72,7 @@ Priority, Area and Iteration are Project fields and are **not** duplicated as la
 | 04 Roadmap | Roadmap | `-work-type:Epic` | — | Sprints and releases on a timeline. |
 | 05 Quality & Release Readiness | Table | `is:open -work-type:Epic label:blocked,type:bug,quality,hci` | Title, Status, Labels, Milestone, Priority, Story Points, Iteration, Work Type | Open bugs, blocked work and quality or usability items. |
 | 06 Epics | Table | `work-type:Epic` | Title, Status, Sub-issues progress, Priority, Area | Progress of each epic across Sprints (an epic reaches 100 % only when the stories of every Sprint are done). |
-| 07 Sprint 1 Results | Table | `iteration:"Sprint 1"` | Title, Status, Work Type, Priority, Story Points, Assignees, Parent issue, Milestone | Fixed record of Sprint 1; unlike the Sprint Board it does not move to the next Sprint. |
+| 07 Sprint 1 Results (planned) | Table | `iteration:"Sprint 1"` | Title, Status, Work Type, Priority, Story Points, Assignees, Parent issue, Milestone | Documented Sprint 1 view (note: only views `01`–`06` exist on the live Project as of 2026-12-05). |
 
 Sprint process chores without story points (for example #37) appear on the Sprint Board, not in the
 estimation views 01 and 02. Filters and columns are set through the GitHub API; grouping, sorting,

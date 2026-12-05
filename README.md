@@ -7,7 +7,7 @@
 **A calm, local study planner that helps university students turn academic commitments into
 manageable work.**
 
-[![Release](https://img.shields.io/badge/release-v0.1.0-b12b38)](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0)
+[![Release](https://img.shields.io/badge/release-v1.0.0-b12b38)](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0)
 [![CI](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/ci.yml/badge.svg)](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/ci.yml)
 [![E2E](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/e2e.yml/badge.svg)](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/e2e.yml)
 [![Repository checks](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/repository-checks.yml/badge.svg)](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/repository-checks.yml)
@@ -17,7 +17,7 @@ manageable work.**
 
 </div>
 
-![The Weekwise Overview on a laptop: a sidebar with Overview, My Work and Planner; counts of overdue assignments, assignments due in the next 7 days and open tasks; and the next tasks in order, each labeled in words such as “Due tomorrow”.](docs/images/overview-desktop.png)
+![The Weekwise Overview on a laptop: a sidebar with Overview, My Work, Planner and Connect; counts of overdue assignments, assignments due in the next 7 days and open tasks; Suggested next with its reasons; and the next tasks in order.](docs/images/overview-desktop.png)
 
 Weekwise is a responsive web application that runs entirely on the student's own computer. It keeps
 courses, assignments and deadlines in one place and shows, at a glance, what is overdue and what comes
@@ -198,10 +198,12 @@ and asks whether to save anyway or to discard the change. Nothing is lost while 
 
 ![The Planner for one week: each day is a row on a shared hour scale with its planned tasks, its available time and a status such as “Fits” or “1 h over”, below a week summary that names the overloaded day.](docs/images/planner-desktop.png)
 
+![The Connect section: local study invitation drafts at the top and saved opportunities with category/deadline/tag filters and interest matches below.](docs/images/connect-desktop.png)
+
 <p align="center">
-  <img src="docs/images/overview-mobile.png" alt="The Overview on a phone, with the counts and the next tasks stacked in a single column." width="260">
+  <img src="docs/images/overview-mobile.png" alt="The Overview on a phone, with the counts, Suggested next and the next tasks stacked in a single column." width="260">
   &nbsp;&nbsp;
-  <img src="docs/images/navigation-mobile.png" alt="The navigation drawer open on a phone, showing Overview, My Work and Planner." width="260">
+  <img src="docs/images/navigation-mobile.png" alt="The navigation drawer open on a phone, showing Overview, My Work, Planner and Connect." width="260">
 </p>
 
 ### Known limitations
@@ -266,7 +268,8 @@ For development with live reload, use `npm run dev` instead and open <http://loc
 7. Save a backup now and then under **Backup and restore**.
 
 Guided walkthroughs for the Sprint Reviews: [Sprint 1 demo script](docs/sprints/sprint-1/demo-script.md)
-· [Sprint 2 demo script](docs/sprints/sprint-2/demo-script.md).
+· [Sprint 2 demo script](docs/sprints/sprint-2/demo-script.md) ·
+[Sprint 3 demo script](docs/sprints/sprint-3/demo-script.md).
 
 ## Configuration and data
 
@@ -322,8 +325,8 @@ pages; the framework's cross-site request forgery protection stays enabled.
 
 The tests follow the layers of the application. **Unit tests** cover the pure domain rules — validation,
 calendar dates, effort, deadline status and ordering, weeks, availability, planning limits, overload,
-priorities and backup validation — including leap years, year ends and daylight-
-saving changes. **Integration tests** run every storage operation against real SQLite files and check
+priorities, explained suggestions, study invitations, saved opportunities, calendar export, interest
+matching and backup validation — including leap years, year ends and daylight-saving changes. **Integration tests** run every storage operation against real SQLite files and check
 constraints, transactions, restarts and the upgrade of older databases. **End-to-end tests** drive the
 production build in Chromium on a desktop and a phone viewport, starting from empty databases (restore
 tests have a server of their own, because restoring replaces all data), and
@@ -337,23 +340,17 @@ part of all accessibility problems; manual keyboard and screen-reader checks com
 Three GitHub Actions workflows run on every pull request and on `main`: **Repository checks**
 (Markdown, links, YAML), **CI** (type checks, lint, unit and integration tests, build) and **E2E**
 (browser journeys and accessibility). A fourth workflow, **Release**, runs when a version tag is pushed:
-it repeats every check on the tagged commit and publishes the GitHub Release from
+it verifies that the tagged commit is on `main`, repeats every check on it and publishes the GitHub Release from
 `docs/releases/<version>.md`. Guard jobs make sure that no workflow can report success for checks that
 do not exist.
-
-> [!IMPORTANT]
-> The account's free GitHub Actions minutes are used up until 1 December 2026. Until then the same
-> commands run locally and their output is attached to each pull request, as recorded in the
-> [Definition of Done](docs/agile/definition-of-done.md); the workflows run again on `main` after the
-> reset.
 
 ### Project structure
 
 ```text
 src/
-├── routes/                 Pages and form actions: Overview, work/, planner/, backup/
+├── routes/                 Pages and form actions: Overview, work/, planner/, connect/, backup/
 ├── lib/
-│   ├── domain/             Pure rules and types, grouped as shared/, work/, planner/, backup/
+│   ├── domain/             Pure rules and types, grouped as shared/, work/, planner/, connect/, backup/
 │   ├── server/             SQLite access and use cases, same groups (never sent to the browser)
 │   └── ui/                 Components (forms/, layout/, status/), design tokens, assets, helpers
 ├── app.css                 Global styles built on the design tokens
@@ -364,7 +361,7 @@ docs/                       Product, way of working, Sprint records, architectur
 .github/                    CI workflows, issue forms, pull request template, contributing guide
 ```
 
-Each layer uses the same section names as the app (My Work, Planner, Backup), so the code for one part
+Each layer uses the same section names as the app (My Work, Planner, Connect, Backup), so the code for one part
 of the app sits in the same place at every level
 ([ADR 0005](docs/architecture/adr/0005-feature-folders-inside-layers.md)).
 Unit tests sit next to the code they test (`*.test.ts`), SQLite integration tests next to the storage
@@ -462,7 +459,8 @@ Weekwise is built by team *5Guys*:
 
 The Product Owner accountability is still to be agreed by the team. What each member contributed in a
 Sprint is recorded in that Sprint's report: [Sprint 1](docs/sprints/sprint-1/report.md#8-individual-contributions) ·
-[Sprint 2](docs/sprints/sprint-2/report.md#8-individual-contributions). Shared product testing (all
+[Sprint 2](docs/sprints/sprint-2/report.md#8-individual-contributions) ·
+[Sprint 3](docs/sprints/sprint-3/report.md#8-individual-contributions). Shared product testing (all
 five members tested the Sprint 2 increment, see the
 [post-merge record](docs/sprints/sprint-2/closure.md#1-post-merge-check-and-team-testing-of-the-increment))
 is recorded separately from code authorship and peer review. The commit
