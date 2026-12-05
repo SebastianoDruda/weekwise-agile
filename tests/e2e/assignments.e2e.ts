@@ -212,4 +212,32 @@ test.describe('US-04 Track assignments', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
     expect((await page.goto('/work/assignments/abc'))?.status()).toBe(404);
   });
+
+  test('#84: unsaved edits in the Add assignment dialog are guarded and focus returns on close', async ({
+    page
+  }, testInfo) => {
+    const course = uniqueName('Modal guard', testInfo);
+    await addCourse(page, course);
+
+    const trigger = page.getByRole('link', { name: 'Add assignment', exact: true });
+    await trigger.click();
+    const dialog = page.getByRole('dialog', { name: 'Add an assignment' });
+    await expect(dialog).toBeVisible();
+
+    await dialog.getByLabel('Title').fill('Draft title');
+    // Clicking the backdrop outside the dialog body keeps unsaved input intact.
+    await page.mouse.click(5, 5);
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByLabel('Title')).toHaveValue('Draft title');
+
+    // Escape asks before discarding unsaved edits; confirming closes and returns focus.
+    await page.keyboard.press('Escape');
+    const guard = dialog.getByRole('alertdialog', { name: 'Unsaved changes' });
+    await expect(guard).toBeVisible();
+    await expectNoAccessibilityViolations(page);
+
+    await guard.getByRole('button', { name: 'Close without saving' }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+  });
 });
