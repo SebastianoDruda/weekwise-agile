@@ -1,13 +1,15 @@
 # Sprint 3 — Closure: Review, team and student validation, and Retrospective
 
 Closure materials and tracking for Sprint 3 (**3 – 16 December 2026**): post-merge verification
-records, the 5 December repository audit, the Review and Retrospective agendas, the prepared
-external student usability protocol for the complete `v1.0.0` MVP, and the final closure checklist.
+records, the 5 December repository audit, the Lab #06 Continuous Experimentation dossier
+([experiment.md](experiment.md), [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88)),
+the Review and Retrospective agendas, the prepared external student usability protocol for the
+complete `v1.0.0` MVP, and the final closure checklist.
 Final event outcomes belong in
 [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) and the
 [meeting log](meeting-log.md) once held; the Sprint 3 academic report is [report.md](report.md).
 
-> **Sprint 3 in progress (verified at 5 December 2026).** All 12 estimated items (**33 of 33 SP**)
+> **Sprint 3 in progress (verified at 6 December 2026).** All 12 estimated items (**33 of 33 SP**)
 > were merged in PR `#80` and released early as `v1.0.0` on 3 December 2026 before the Sprint
 > Review. The formal Sprint 3 Review, external student evaluation and Sprint 3 Retrospective are
 > scheduled for the remainder of the Sprint window (by **16 December 2026**) and are not recorded
@@ -22,9 +24,10 @@ Final event outcomes belong in
 | Hosted CI, E2E and Repository checks on `main` (`#80`, `#81`, `7ce9803`) | Done — all green | GitHub Actions | 3 – 4 December 2026 |
 | Release `v1.0.0` published (before Sprint 3 Review, Scrum Master decision) | Done ([Release `v1.0.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0)) | Sebastiano Druda | 3 December 2026 |
 | Repository & GitHub audit, Epic closures (`#21, #24, #25, #26`), `#82` – `#86` opened & follow-ups fixed on branch | Done (PR review pending) | Tom Springer | 5 December 2026 |
+| Lab #06 Continuous Experimentation plan & `US-17` Test Card ([experiment.md](experiment.md), `#88`) | Prepared — student sessions pending | Tom Springer / Whole team | 6 December / before 16 December 2026 |
 | GitHub Project `#4` UI cleanup (README, View `03`–`06` filters, assignees) | Pending | Repository administrator | Before 16 December 2026 |
 | Sprint 3 coordination check-ins & availability (`#71`) | Pending | Whole team | 5 – 16 December 2026 |
-| External student usability evaluation ([section 4](#4-student-usability-evaluation)) | Pending (scheduled before 16 Dec) | Team + 2–3 students | Before 16 December 2026 |
+| External student usability evaluation & `US-17` experiment ([section 4](#4-student-usability-evaluation), [experiment.md](experiment.md)) | Pending (scheduled before 16 Dec) | Team + 3–5+ students | Before 16 December 2026 |
 | Sprint 3 Review & Sprint 3 Retrospective (`#82`) | Pending (scheduled before 16 Dec) | Whole team | Before 16 December 2026 |
 | Optional patch release `v1.0.1` & Milestone `v1.0.0` closure | Pending (after Review) | Whole team | By 16 December 2026 |
 
@@ -59,8 +62,10 @@ Start the app with a separate demo database before the session:
 2. **Demonstration (15 min).** Walk through steps 1 – 12 of the [demo script](demo-script.md).
 3. **Accepted & open work (3 min).** Review 33 of 33 SP delivered in PR `#80`, the premature
    `v1.0.0` release exception, follow-up fixes `#83` – `#86` and remaining chores (`#71`, `#82`).
-4. **Feedback (7 min).** Discuss external student usability findings (section 4) and stakeholder
-   observations; classify each observation as accept, postpone or reject.
+4. **Feedback & experimentation (7 min).** Discuss external student usability findings
+   (section 4), the `US-17` Learning Card evidence and limitations ([experiment.md](experiment.md),
+   `#88`), and stakeholder observations; classify each observation as accept, postpone, reject, or
+   *Persevere / Tune / Pivot*.
 5. **Next steps / `v1.0.1` decision (3 min).** Decide whether to publish patch release `v1.0.1`
    with `#83`–`#86`, documentation alignment and usability refinements before closing Milestone
    `v1.0.0`.
@@ -73,11 +78,14 @@ Start the app with a separate demo database before the session:
 
 ## 4. Student usability evaluation
 
-Prepared for **two or three external university students** (about 12 minutes each) evaluating the
-complete MVP (`v1.0.0` / `v1.0.1` candidate). Use a fresh demo database
+Prepared for **three to five (or more) external university students** (about 12–15 minutes each)
+evaluating the complete MVP (`v1.0.0` / `v1.0.1` candidate) and running the structured `US-17` Test Card
+experiment detailed in [experiment.md](experiment.md) (`#88`). Use a fresh demo database
 (`WEEKWISE_DB_PATH=data/demo.db npm start`), explain that the software is being tested rather than
-the participant, ask consent for anonymous notes (`P1`, `P2`, `P3`), and avoid coaching unless stuck
-for more than a minute (recording where hesitation occurred).
+the participant, ask consent for anonymous notes (`P1`, `P2`, `P3`, …), and avoid coaching unless
+stuck for more than a minute (recording where hesitation occurred). Task 1 below is paired with the
+baseline-vs-explained decision comparison and *Not estimated* / zero-task overdue probes in
+[experiment.md](experiment.md#5-moderated-session-protocol--observation-log).
 
 | # | Task (read it aloud) | Success when |
 |---:|---|---|
@@ -131,9 +139,10 @@ formal Sprint 3 Retrospective.*
 - [x] Hosted `CI`, `E2E` and `Repository checks` passing on `main`; local Windows & macOS checks verified.
 - [x] All 6 Epics (`#21` – `#26`) closed and *Done* on Project `#4`; stale `needs-refinement` labels removed.
 - [x] Audit follow-ups `#83` (`R-1`), `#84` (`R-4`), `#85` (`R-6`), `#86` (`R-10`), dead-code cleanup, docs alignment and Sprint 3 kit prepared on `chore/sprint-3-audit-cleanup` (awaiting teammate review & merge).
+- [x] Lab #06 assumption audit, `US-17` Test Card and moderated protocol documented in [experiment.md](experiment.md) and tracked in [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88).
 - [ ] GitHub Project `#4` web UI updated (Project README, View `03`–`06` filters, Sprint 3 assignees).
 - [ ] Sprint 3 availability and check-in logs completed (`#71`).
-- [ ] External student usability evaluation held and recorded in `reviews-and-retrospectives.md`.
+- [ ] External student usability evaluation and `US-17` experiment held, Learning Card completed in [experiment.md](experiment.md), and findings recorded in `reviews-and-retrospectives.md`.
 - [ ] Sprint 3 Review and Sprint 3 Retrospective held and recorded in `reviews-and-retrospectives.md`.
 - [ ] Individual contributions (`report.md`, section 8) and open team agreements (`team-agreements.md`: PO name, license) confirmed by all members.
-- [ ] Optional patch release `v1.0.1` tagged and published from `main`, Milestone `v1.0.0` and `#71`/`#82` closed.
+- [ ] Optional patch release `v1.0.1` tagged and published from `main`, Milestone `v1.0.0` and `#71`/`#82`/`#88` closed.

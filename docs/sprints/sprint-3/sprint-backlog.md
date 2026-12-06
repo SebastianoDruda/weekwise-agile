@@ -12,10 +12,11 @@ schedule (`3 – 16 December 2026`) on 2 December 2026.
 > release [`v1.0.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0)
 > (published early before the Sprint Review by the Scrum Master's decision). Sprint-level
 > coordination ([#71](https://github.com/SebastianoDruda/weekwise-agile/issues/71)), closure
-> ([#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82)) and review follow-ups
+> ([#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82)), review follow-ups
 > ([#83](https://github.com/SebastianoDruda/weekwise-agile/issues/83) –
-> [#86](https://github.com/SebastianoDruda/weekwise-agile/issues/86)) remain open on the
-> [Sprint Board](https://github.com/users/SebastianoDruda/projects/4).
+> [#86](https://github.com/SebastianoDruda/weekwise-agile/issues/86)), and the Lab #06 `US-17`
+> experimentation spike ([#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88)) remain
+> open on the [Sprint Board](https://github.com/users/SebastianoDruda/projects/4).
 
 ## Sprint Goal (Delivery 02, unchanged)
 
@@ -44,10 +45,10 @@ candidates** (`US-18` – `US-20`) and **7 SP quality/spike candidates** (`#39` 
 | 12 | [#42](https://github.com/SebastianoDruda/weekwise-agile/issues/42) | Spike: Review the app against best practices 101–300 | P1 | 1 | — | D — Quality & Resilience |
 | | | **Total estimated product & quality scope** | | **33** | | |
 
-**Sprint-level & post-audit chores (no story points):**
+**Sprint-level, audit & experimentation items (no story points):**
 `#70` (LF line endings via `.gitattributes`, closed), `#71` (Day-1 alignment, tracks & check-ins,
-open), `#82` (Sprint 3 Review, Retrospective & report, open), and review follow-ups `#83` (`R-1`),
-`#84` (`R-4`), `#85` (`R-6`), `#86` (`R-10`) opened after the 5 December audit.
+open), `#82` (Sprint 3 Review, Retrospective & report, open), review follow-ups `#83` (`R-1`),
+`#84` (`R-4`), `#85` (`R-6`), `#86` (`R-10`), and Lab #06 spike `#88` (`Validate explained task suggestions (US-17) with student experiment`, `type:spike`, `hci`, open — see [experiment.md](experiment.md)).
 
 ### Capacity
 
@@ -119,6 +120,7 @@ Tasks are engineering steps with no story points of their own:
 | S3 | Log coordination check-ins and events | [meeting-log.md](meeting-log.md) |
 | S4 | Teammate review & green hosted CI before merge | Pull requests (`#80`, audit follow-ups) |
 | S5 | Sprint 3 Review & external student evaluation (`#82`) | [closure.md](closure.md), [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) |
+| S5b | Lab #06 `US-17` student experiment & Learning Card (`#88`) | [experiment.md](experiment.md), [backlog-baseline.md](../../product/backlog-baseline.md#refinement-log) |
 | S6 | Sprint 3 Retrospective & Sprint 4 outlook (`#82`) | [closure.md](closure.md), [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) |
 | S7 | `v1.0.0` release & optional `v1.0.1` patch after Review | [release process](../../agile/release-process.md) |
 
@@ -136,11 +138,16 @@ Tasks are engineering steps with no story points of their own:
   (`v0.2.2`, `v1.0.0`), outdated view filters/README on Project `#4`, missing `docs/sprints/sprint-3/`
   records, stale docs/README sections, small dead-code remnants, and uncreated review follow-ups
   (`#83`–`#86`).
+- **Continuous Experimentation backlog refinement on 6 December (Lab #06).** Reviewing Sprints 1–3
+  showed strong automated test coverage (`295` Vitest + `148` E2E) alongside zero external student
+  evidence on core value hypotheses. The team **added** `#88` (`US-17` *Suggested next* experiment,
+  `0 SP`), **modified** `#82` / [closure.md](closure.md) to review the Learning Card, and
+  **reprioritized** this validation ahead of optional Sprint 4 feature additions ([experiment.md](experiment.md)).
 
 ## Risks and dependencies
 
 | Risk | Mitigation |
 |---|---|
-| `v1.0.0` released before external student validation. | Conduct 2–3 student walkthroughs using `closure.md` before 16 December; feed findings into `v1.0.1` or backlog. |
+| `v1.0.0` released before external student validation. | Conduct 3–5+ student walkthroughs and complete the `US-17` Learning Card using `closure.md` and `experiment.md` (`#88`) before 16 December (continuing after Review if needed); feed findings into `v1.0.1` or backlog. |
 | Schema upgraded to version 11 (`v0.2.2` incompatible). | Migrations 8–11 run in transactions and are tested against `v0.2.2` databases; backup v2 stays backwards-compatible with v1 files. |
 | GitHub Project `#4` views/README drift from repository docs. | Track remaining UI-only board updates in `#82` and this Sprint Backlog until confirmed complete. |
