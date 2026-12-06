@@ -15,6 +15,8 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
   (`#71`, `#82`).
 - Lab #06 Continuous Experimentation dossier for `US-17` (`docs/sprints/sprint-3/experiment.md`,
   `#88`) and Sprint 3 report / backlog refinement updates (`#82`, `Refs #88`).
+- Delivery 05 PDF (Sprint 3 report) in `docs/deliveries/`; the report's AI acknowledgement now lists
+  ChatGPT, matching the PDF (`#82`).
 
 ### Changed
 
