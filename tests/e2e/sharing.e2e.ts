@@ -41,7 +41,10 @@ test.describe('US-14 Share an invitation', () => {
     await expect(feedback).toContainText('Copied.');
     await expect(feedback).toContainText('Weekwise has not sent anything.');
     const clipboard = await page.evaluate(() => navigator.clipboard.readText());
-    expect(clipboard).toBe(await page.locator('.preview__text').innerText());
+    // Windows Chromium's system clipboard normalizes LF line endings to CRLF.
+    expect(clipboard.replaceAll('\r\n', '\n')).toBe(
+      await page.locator('.preview__text').innerText()
+    );
     await expect(statusOf(page)).toContainText('Copied');
     await expect(statusOf(page)).toContainText('Weekwise cannot know whether you sent it.');
 

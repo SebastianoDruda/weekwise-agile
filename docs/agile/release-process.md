@@ -58,9 +58,10 @@ Foundation*) and its notes say what was done.
    git push origin v0.1.0
    ```
 
-3. The [`release.yml`](../../.github/workflows/release.yml) workflow re-runs every check on the tagged
-   commit and publishes the GitHub Release from the notes file. It refuses to publish if a check fails
-   or the notes are missing or still marked as a draft.
+3. The [`release.yml`](../../.github/workflows/release.yml) workflow verifies that the tagged commit
+   is on `main`, re-runs every check on it and publishes the GitHub Release from the notes file
+   (rewriting relative `../` links to tag URLs). It refuses to publish if the tag is off `main`, a
+   check fails, or the notes are missing or still marked as a draft.
 4. Close the milestone and record the release in the Sprint report.
 
 Never move or delete a published tag; fix problems with a new patch version.
@@ -86,8 +87,8 @@ exception needs a team decision recorded in the meeting log.
 |---|---|---|
 | `repository-checks.yml` | Markdown lint, relative links and YAML validity of the repository text and configuration. | Active on pushes and PRs |
 | `ci.yml` | Application type checks, lint and formatting, unit tests, SQLite data integration tests and production build. | Active on pushes to `main` and PRs; a guard job fails if a required npm script is missing |
-| `e2e.yml` | Critical user journeys and automated accessibility checks (axe, WCAG 2.2 A/AA rules) in Chromium, on desktop and narrow mobile viewports. | Active on pushes to `main` and PRs |
-| `release.yml` | Re-verifies a pushed version tag and publishes the GitHub Release from `docs/releases/<tag>.md`. | Active on `v*.*.*` tags only |
+| `e2e.yml` | Static/lint fail-fast checks, critical user journeys and automated accessibility checks (axe, WCAG 2.2 A/AA rules) in Chromium, on desktop and narrow mobile viewports. | Active on pushes to `main` and PRs |
+| `release.yml` | Verifies that a pushed version tag is on `main`, re-runs all checks and publishes the GitHub Release from `docs/releases/<tag>.md` with absolute links. | Active on `v*.*.*` tags only |
 
 A check is added to the workflows only together with real tests (for example, the data integration
 step arrived together with the local database).

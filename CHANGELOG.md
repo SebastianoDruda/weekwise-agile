@@ -7,6 +7,32 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 
 ## [Unreleased]
 
+### Added
+
+- Warn about planned sessions on the task-removal confirmation page and document archived-course
+  planning rules in ADR 0003 (`#85`, R-6).
+- Sprint 3 records, Sprint 3 report, Sprint 1–3 audit alignment and updated `v1.0.0` screenshots
+  (`#71`, `#82`).
+- Lab #06 Continuous Experimentation dossier for `US-17` (`docs/sprints/sprint-3/experiment.md`,
+  `#88`) and Sprint 3 report / backlog refinement updates (`#82`, `Refs #88`).
+
+### Changed
+
+- Verify pushed release tags are ancestors of `main`, rewrite relative `../` links in published
+  GitHub Releases, and run type/lint fail-fast checks before Playwright browser setup in `e2e.yml`
+  (`#86`, R-10).
+- Sync `package.json` version with `1.0.0`, update `README.md`, `docs/architecture/README.md`,
+  `docs/design/README.md`, and mark ADR 0005 as accepted.
+
+### Fixed
+
+- Close the mobile navigation drawer automatically when widening past the 900 px breakpoint (`#83`,
+  R-1).
+- Guard unsaved edits inside `RouteModal` dialogs against accidental backdrop dismissal or silent
+  Escape loss, and return focus to the trigger element on close (`#84`, R-4).
+- Remove dead code (`insertSampleOpportunity`, `countTasksByAssignment`, `.chip--warning`) and apply
+  `--ww-font-mono` on the recovery page.
+
 ## [1.0.0] — 2026-12-03 — Sprint 3: Weekwise MVP
 
 Release notes: [docs/releases/v1.0.0.md](docs/releases/v1.0.0.md). US-13 – US-20 and #39 – #42, 33 of
@@ -34,8 +60,9 @@ Release notes: [docs/releases/v1.0.0.md](docs/releases/v1.0.0.md). US-13 – US-
 - A recovery page when the local database cannot be opened, naming the file and the steps to take (#40).
 - Editing an assignment that was saved meanwhile in another tab asks before overwriting it and lists the differences (#41).
 - Review of best practices 101–300 with evidence per practice and ten proposed follow-ups (spike #42).
-- Database migration 8 (`invitations`); backup format version 2 includes invitations and still
-  restores version 1 files.
+- Database migrations 8 – 11 (`invitations`, sharing timestamps, `opportunities`, `interests`);
+  backup format version 2 includes invitations, opportunities and interests and still restores
+  version 1 files.
 
 ### Changed
 

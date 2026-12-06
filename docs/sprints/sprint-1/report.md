@@ -28,7 +28,7 @@
 | What | Link |
 |---|---|
 | Task board (GitHub Project, view *03 Sprint Board*) | <https://github.com/users/SebastianoDruda/projects/4> |
-| Sprint 1 items and their final status (view *07 Sprint 1 Results*) | <https://github.com/users/SebastianoDruda/projects/4/views/7> |
+| Sprint 1 items and their final status (view *07 Sprint 1 Results*, archived) | <https://github.com/users/SebastianoDruda/projects/4> (note: view `views/7` is not present on the live Project) |
 | Source-code repository | <https://github.com/SebastianoDruda/weekwise-agile> |
 | Sprint Backlog and task breakdown | [sprint-backlog.md](sprint-backlog.md) |
 | Meeting log | [meeting-log.md](meeting-log.md) |

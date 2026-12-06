@@ -84,6 +84,7 @@
   }
 
   code {
+    font-family: var(--ww-font-mono);
     overflow-wrap: anywhere;
   }
 </style>

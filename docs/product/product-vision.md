@@ -88,9 +88,11 @@ small set of practical connection and decision-support features if the core expe
 | Students struggle to decide what to do first across several deadlines. | Short conversations about current planning habits (Sprint 1). | Not yet checked |
 | Students can create and find an assignment without guidance. | Observe a few students using the Sprint 1 increment. | Not yet checked |
 | Comparing planned work with available hours helps students notice overload. | Sprint 2 Review walkthrough and feedback. | Not yet checked |
+| University students understand and trust explained *Suggested next* guidance (`US-17`), including *Not estimated* caveats, and act on it faster/more confidently than on plain deadline lists. | Moderated task-based Single-Feature MVP experiment (`5–8` external students, `#88`, [experiment.md](../sprints/sprint-3/experiment.md)). | Experiment prepared (Sprint 3, ongoing) |
 
 ## Change log
 
 | Date | Change | Reason | Decided in |
 |---|---|---|---|
 | 2026-11-09 | Imported from Delivery 02 without content changes. | Repository setup. | — |
+| 2026-12-06 | Added `US-17` *Suggested next* value hypothesis (`experiment.md`, `#88`) to *Hypotheses to validate*. | Lab #06 Continuous Experimentation review of unvalidated Sprint 1–3 assumptions. | Sprint 3 Lab #06 preparation (pending Review confirmation) |
