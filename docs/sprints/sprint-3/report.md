@@ -29,6 +29,7 @@ section; links point directly to the verifiable repository and GitHub evidence f
 
 | What | Where |
 |---|---|
+| Submitted report (Delivery 05, PDF) | [05-delivery-sprint-3-report.pdf](../../deliveries/05-delivery-sprint-3-report.pdf) |
 | Task board & Product Backlog (GitHub Project) | [GitHub Project](https://github.com/users/SebastianoDruda/projects/4) |
 | Source-code repository | <https://github.com/SebastianoDruda/weekwise-agile> |
 | Sprint Backlog and task breakdown | [sprint-backlog.md](sprint-backlog.md) |
@@ -329,15 +330,16 @@ the `v1.0.0` MVP:
 
 ## 10. Acknowledgement of AI use
 
-- **AI tools used:** **Claude Code (Anthropic)** and **Google Antigravity (Gemini)**. *(Add
-  ChatGPT/OpenAI only if used later by the team during final submission editing.)*
+- **AI tools used:** **Claude Code (Anthropic)**, **Google Antigravity (Gemini)** and **ChatGPT
+  (OpenAI)**.
 - **Purpose of use:** **Claude Code** was used for Sprint 3 feature implementation (`US-13` – `US-20`,
   `#39` – `#41`), database migrations (8–11), backup v2 support, automated tests, and the 200
   best-practices review (`#42`). **Google Antigravity (Gemini)** was used for the full repository
   and GitHub Project audit, implementing follow-up fixes (`#83` `R-1`, `#84` `R-4`, `#85` `R-6`,
   `#86` `R-10`), dead-code removal, documentation/screenshot alignment, designing the Lab #06
   assumption audit & `US-17` experiment plan (`experiment.md`, `#88`), and drafting the Sprint 3
-  records and this report.
+  records and this report. **ChatGPT** was used to edit and format the submitted PDF version of this
+  report (Delivery 05) in LaTeX.
 - **Extent of use:** AI tools contributed substantially to Sprint 3 code, tests, CI hardening, and
   documentation preparation. **Weekwise itself does not use any generative AI model:** invitations,
   filters, interest matching, overload checks and task suggestions run entirely via deterministic,
