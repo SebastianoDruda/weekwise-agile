@@ -17,7 +17,7 @@ Thumbs.db
 *.pem
 *.key
 
-# --- Dependencies & build output (stack not chosen yet; common defaults) ---
+# --- Dependencies & build output ---
 node_modules/
 dist/
 build/

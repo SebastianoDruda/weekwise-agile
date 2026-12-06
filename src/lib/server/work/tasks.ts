@@ -158,14 +158,6 @@ export function removeTask(
   });
 }
 
-/** Number of tasks per assignment id (assignments without tasks are absent). */
-export function countTasksByAssignment(db: Database): Map<number, number> {
-  const rows = db
-    .prepare('SELECT assignment_id, COUNT(*) AS n FROM tasks GROUP BY assignment_id')
-    .all() as { assignment_id: number; n: number }[];
-  return new Map(rows.map((row) => [row.assignment_id, row.n]));
-}
-
 /** Marks a task as done (keeping the first completion time) or reopens it. */
 export function setTaskDone(
   db: Database,

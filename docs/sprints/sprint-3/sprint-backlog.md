@@ -1,0 +1,153 @@
+# Sprint 3 — Sprint Backlog
+
+**Release:** `v1.0.0 — Weekwise MVP` · **Plan:** [v1.0.0-mvp.md](../../product/release-plans/v1.0.0-mvp.md)
+**Sprint period:** 3 – 16 December 2026 (official course schedule). The GitHub Project iteration
+*Sprint 3* first carried placeholder dates (`10 – 23 December 2026`); it was aligned with the course
+schedule (`3 – 16 December 2026`) on 2 December 2026.
+
+> **Status: in progress (feature scope merged, closure pending before 16 December 2026).**
+> All 12 estimated product and quality items (**33 of 33 SP**) were implemented, reviewed by
+> Jacob Wieser and Tom Springer, and merged in pull request
+> [#80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) on 3 December 2026, followed by
+> release [`v1.0.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0)
+> (published early before the Sprint Review by the Scrum Master's decision). Sprint-level
+> coordination ([#71](https://github.com/SebastianoDruda/weekwise-agile/issues/71)), closure
+> ([#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82)), review follow-ups
+> ([#83](https://github.com/SebastianoDruda/weekwise-agile/issues/83) –
+> [#86](https://github.com/SebastianoDruda/weekwise-agile/issues/86)), and the Lab #06 `US-17`
+> experimentation spike ([#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88)) remain
+> open on the [Sprint Board](https://github.com/users/SebastianoDruda/projects/4).
+
+## Sprint Goal (Delivery 02, unchanged)
+
+> Students can invite classmates to study, keep a simple list of opportunities, and receive
+> explained suggestions for their next task.
+
+## Selection
+
+Sprint 3 started with the **16 SP core forecast** (`US-13` – `US-17`) plus **10 SP optional P2
+candidates** (`US-18` – `US-20`) and **7 SP quality/spike candidates** (`#39` – `#42`), totaling
+**33 SP** across product and quality work.
+
+| Order | Issue | Item | Priority | SP | Depends on | Track |
+|---:|---|---|---|---:|---|---|
+| 1 | [#13](https://github.com/SebastianoDruda/weekwise-agile/issues/13) | US-13 Draft a study invitation | P1 | 3 | US-04 | A — Study Invitations |
+| 2 | [#14](https://github.com/SebastianoDruda/weekwise-agile/issues/14) | US-14 Share an invitation | P1 | 2 | US-13 | A — Study Invitations |
+| 3 | [#15](https://github.com/SebastianoDruda/weekwise-agile/issues/15) | US-15 Save useful opportunities | P1 | 3 | US-02 | B — Saved Opportunities |
+| 4 | [#16](https://github.com/SebastianoDruda/weekwise-agile/issues/16) | US-16 Find relevant saved opportunities | P1 | 3 | US-15 | B — Saved Opportunities |
+| 5 | [#17](https://github.com/SebastianoDruda/weekwise-agile/issues/17) | US-17 Get an explained suggestion | P1 | 5 | US-10, US-11 | C — Explained Guidance |
+| 6 | [#39](https://github.com/SebastianoDruda/weekwise-agile/issues/39) | Chore: Offer Undo after archiving a course | P2 | 1 | US-03 | D — Quality & Resilience |
+| 7 | [#40](https://github.com/SebastianoDruda/weekwise-agile/issues/40) | Chore: Friendly recovery page for database failures | P2 | 2 | US-02 | D — Quality & Resilience |
+| 8 | [#41](https://github.com/SebastianoDruda/weekwise-agile/issues/41) | Chore: Detect concurrent edits of the same assignment | P2 | 3 | US-04 | D — Quality & Resilience |
+| 9 | [#19](https://github.com/SebastianoDruda/weekwise-agile/issues/19) | US-19 Save an opportunity to my calendar | P2 | 2 | US-15 | B — Saved Opportunities |
+| 10 | [#20](https://github.com/SebastianoDruda/weekwise-agile/issues/20) | US-20 See interest-based matches | P2 | 3 | US-16, US-17 | B — Saved Opportunities |
+| 11 | [#18](https://github.com/SebastianoDruda/weekwise-agile/issues/18) | US-18 Preview a different plan | P2 | 5 | US-09, US-10 | C — Explained Guidance |
+| 12 | [#42](https://github.com/SebastianoDruda/weekwise-agile/issues/42) | Spike: Review the app against best practices 101–300 | P1 | 1 | — | D — Quality & Resilience |
+| | | **Total estimated product & quality scope** | | **33** | | |
+
+**Sprint-level, audit & experimentation items (no story points):**
+`#70` (LF line endings via `.gitattributes`, closed), `#71` (Day-1 alignment, tracks & check-ins,
+open), `#82` (Sprint 3 Review, Retrospective & report, open), review follow-ups `#83` (`R-1`),
+`#84` (`R-4`), `#85` (`R-6`), `#86` (`R-10`), and Lab #06 spike `#88` (`Validate explained task suggestions (US-17) with student experiment`, `type:spike`, `hci`, open — see [experiment.md](experiment.md)).
+
+### Capacity
+
+Sprint 2 Retrospective Action 2 asked for every member's availability to be recorded by Day 1
+(3 December 2026). As of the 5 December audit, individual hours had still not been entered; they
+are kept openly marked below rather than backfilled, and remaining members should confirm them
+before Sprint closure. Story points are never converted into hours or used to compare members.
+
+| Member | Availability / role for Sprint 3 |
+|---|---|
+| Sebastiano Druda | Not recorded as hours — Scrum Master, repository administrator, integration & shared implementation |
+| Tom Springer | Not recorded as hours — shared implementation co-author, Windows check, PR `#80` approver, 5 Dec audit |
+| Jacob Wieser | Not recorded as hours — shared implementation co-author, commit review in PR `#80` |
+| Prince Kennedy | Not recorded as hours — *to be confirmed by member* |
+| Mikias Eyob Woldetsadik | Not recorded as hours — *to be confirmed by member* |
+
+## Review and merge rule for this Sprint
+
+Every pull request must be approved by at least one teammate other than the author, with green
+`CI`, `E2E` and `Repository checks` before merge ([Definition of Done](../../agile/definition-of-done.md)).
+In Sprint 3:
+
+- PR `#80` (all 12 product/quality items + `#70`) was reviewed by Jacob Wieser (first six commits)
+  and approved on the final commit by Tom Springer before merging on 3 December.
+- PR `#73` (Sprint date correction) and PR `#81` (`v1.0.0` release notes) were merged without
+  approval on 3 December; commit `7ce9803` (README refresh) was pushed directly to `main` on
+  4 December. All are recorded in [Definition of Done exceptions](../../agile/definition-of-done.md#exceptions).
+
+## Refinement decisions
+
+| Item | Question | Decision | Why |
+|---|---|---|---|
+| US-13 / US-14 | Should Weekwise send emails or store classmate contacts? | **No.** Draft locally; copy text, pass to system share menu, or open a `mailto:` draft without recipient; store only `copied_at` and `shared_at`. | Honest local tool: never claims delivery or stores third-party contact details. |
+| US-15 / US-16 | How are links, tags and filters kept safe and progressive? | Only `http:`/`https:` links up to 500 chars (`noopener`, `noreferrer`, host named); tags lowercased comma-separated; filters live in URL query parameters. | Works without JavaScript, bookmarkable, and prevents `javascript:` links. |
+| US-19 | Which calendar format and reminder behaviour? | Standard RFC 5545 `.ics` all-day `VEVENT` on deadline or chosen date, **without** `VALARM` reminders. | Works offline in any calendar app without promising notifications. |
+| US-20 | How are interest matches computed? | Deterministic exact case-insensitive tag overlap between `interests` and opportunity `tags`; reasons name matching tags or explain why none matched. | Transparent, offline, no opaque AI/recommendation service. |
+| US-17 | How are tasks ranked when estimates are missing? | Overdue first, then due within 2 days, then highest remaining estimated effort per day; tasks with unknown estimates follow estimated ones and state *Not estimated*. | Never treats missing estimates as zero and explains every reason in words. |
+| US-18 | Should preview mutate saved data? | Preview computes `previewWeek` in memory on POST/query; saved `availability` changes only on explicit *Apply these hours*. | Reversible and safe against accidental overwrites. |
+
+## Task breakdown
+
+Tasks are engineering steps with no story points of their own:
+
+- **US-13 & US-14 (`3276644`, `7a53451`):** Migrations 8–9 (`invitations`, `copied_at`, `shared_at`);
+  domain rules in `src/lib/domain/connect/invitations.ts`; storage in
+  `src/lib/server/connect/invitations.ts`; routes under `src/routes/connect/invitations/`; E2E
+  coverage in `tests/e2e/invitations.e2e.ts` and `sharing.e2e.ts`.
+- **US-15 & US-16 (`cbedb99`, `a3c4be7`):** Migration 10 (`opportunities`); URL filter and link
+  validation in `src/lib/domain/connect/opportunities.ts`; sample opportunities in `sample-data.ts`;
+  routes under `src/routes/connect/opportunities/`; E2E tests in `opportunities.e2e.ts` and
+  `opportunity-filters.e2e.ts`.
+- **US-19 & US-20 (`fa45510`, `e6c4834`):** RFC 5545 generator in `domain/connect/calendar.ts` and
+  endpoint `routes/connect/opportunities/[id]/calendar/+server.ts`; Migration 11 (`interests`),
+  `domain/connect/interests.ts`, `server/connect/interests.ts`, backup format v2 in `backup.ts`.
+- **US-17 & US-18 (`ca59ba3`, `d5d30e6`):** Suggestion engine in `domain/planner/suggestion.ts` +
+  `server/planner/suggestion.ts` surfaced on Overview; plan preview in `domain/planner/workload.ts`
+  and `routes/planner/+page.svelte`.
+- **Quality & Spike (`747a814`, `5854c7c`, `8d95736`, `dd93fd0`):** Undo banner after archiving a
+  course (`#39`); database error recovery page (`#40`, `errors.ts`, `+error.svelte`); optimistic
+  conflict comparison on assignment edits (`#41`); 200 additional best practices review (`#42`,
+  `docs/architecture/best-practices-review-101-300.md`).
+
+### Sprint-level work (no story points)
+
+| Task | Description | Where |
+|---|---|---|
+| S1 | Sprint 3 Planning, track assignment & availability (`#71`) | This file, [sprint-goals.md](../../agile/sprint-goals.md#sprint-3) |
+| S2 | Keep the Sprint Board, Epics and Milestones current | [GitHub Project](https://github.com/users/SebastianoDruda/projects/4) |
+| S3 | Log coordination check-ins and events | [meeting-log.md](meeting-log.md) |
+| S4 | Teammate review & green hosted CI before merge | Pull requests (`#80`, audit follow-ups) |
+| S5 | Sprint 3 Review & external student evaluation (`#82`) | [closure.md](closure.md), [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) |
+| S5b | Lab #06 `US-17` student experiment & Learning Card (`#88`) | [experiment.md](experiment.md), [backlog-baseline.md](../../product/backlog-baseline.md#refinement-log) |
+| S6 | Sprint 3 Retrospective & Sprint 4 outlook (`#82`) | [closure.md](closure.md), [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) |
+| S7 | `v1.0.0` release & optional `v1.0.1` patch after Review | [release process](../../agile/release-process.md) |
+
+## Impediments and changes
+
+- **Bundled implementation instead of separate feature tracks.** Sprint 2 Retrospective Action 1
+  proposed three independent member-owned tracks paced over two weeks. Instead, PRs `#74`–`#79`
+  were closed and all 12 items were delivered together in one shared implementation session and
+  merged via PR `#80` on 3 December.
+- **Premature `v1.0.0` release before Sprint Review.** `v1.0.0` was tagged on 3 December before the
+  Sprint 3 Review and external student evaluation, leaving Sprint 3 closure (`#82`) and feedback
+  collection for the remainder of the Sprint (`3 – 16 December`).
+- **Repository & GitHub Project drift identified on 5 December.** An audit caught four unclosed
+  Epics (`#21`, `#24`, `#25`, `#26` — closed on 5 December), broken relative links in GitHub Releases
+  (`v0.2.2`, `v1.0.0`), outdated view filters/README on Project `#4`, missing `docs/sprints/sprint-3/`
+  records, stale docs/README sections, small dead-code remnants, and uncreated review follow-ups
+  (`#83`–`#86`).
+- **Continuous Experimentation backlog refinement on 6 December (Lab #06).** Reviewing Sprints 1–3
+  showed strong automated test coverage (`295` Vitest + `148` E2E) alongside zero external student
+  evidence on core value hypotheses. The team **added** `#88` (`US-17` *Suggested next* experiment,
+  `0 SP`), **modified** `#82` / [closure.md](closure.md) to review the Learning Card, and
+  **reprioritized** this validation ahead of optional Sprint 4 feature additions ([experiment.md](experiment.md)).
+
+## Risks and dependencies
+
+| Risk | Mitigation |
+|---|---|
+| `v1.0.0` released before external student validation. | Conduct 3–5+ student walkthroughs and complete the `US-17` Learning Card using `closure.md` and `experiment.md` (`#88`) before 16 December (continuing after Review if needed); feed findings into `v1.0.1` or backlog. |
+| Schema upgraded to version 11 (`v0.2.2` incompatible). | Migrations 8–11 run in transactions and are tested against `v0.2.2` databases; backup v2 stays backwards-compatible with v1 files. |
+| GitHub Project `#4` views/README drift from repository docs. | Track remaining UI-only board updates in `#82` and this Sprint Backlog until confirmed complete. |

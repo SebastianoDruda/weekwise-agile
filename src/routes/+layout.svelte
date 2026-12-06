@@ -80,6 +80,15 @@
       closeMenu();
     }
   }
+
+  $effect(() => {
+    const desktop = window.matchMedia('(min-width: 56.25rem)');
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches && menuOpen) closeMenu(false);
+    };
+    desktop.addEventListener('change', onChange);
+    return () => desktop.removeEventListener('change', onChange);
+  });
 </script>
 
 <svelte:head>
