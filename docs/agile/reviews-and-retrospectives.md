@@ -62,9 +62,11 @@ Record only what actually happened. Empty sections mean the event has not taken 
 
 ### Sprint 3 Review — pending (3–16 December 2026)
 
-*Not yet held as of 5 December 2026.* Release `v1.0.0` was published early on 3 December
-([release exceptions](release-process.md#exceptions)); the Sprint 3 Review agenda and demo walkthrough
-are prepared in [closure.md](../sprints/sprint-3/closure.md#2-sprint-review-agenda-30-minutes) and
+*Not yet held as of 6 December 2026.* Release `v1.0.0` was published early on 3 December
+([release exceptions](release-process.md#exceptions)); the Sprint 3 Review agenda, demo walkthrough,
+and Lab #06 Continuous Experimentation plan (`#88`, Learning Card review) are prepared in
+[closure.md](../sprints/sprint-3/closure.md#2-sprint-review-agenda-30-minutes),
+[experiment.md](../sprints/sprint-3/experiment.md), and
 [demo-script.md](../sprints/sprint-3/demo-script.md).
 
 ## Retrospectives
@@ -124,9 +126,9 @@ are prepared in [closure.md](../sprints/sprint-3/closure.md#2-sprint-review-agen
 
 ### Sprint 3 Retrospective — pending (3–16 December 2026)
 
-*Not yet held as of 5 December 2026.* The Retrospective agenda, Sprint 2 action follow-up checks
-(`#70`, `#71`) and proposed Sprint 4 outlook actions are prepared in
-[closure.md](../sprints/sprint-3/closure.md#5-retrospective-agenda-30-minutes).
+*Not yet held as of 6 December 2026.* The Retrospective agenda, Sprint 2 action follow-up checks
+(`#70`, `#71`), Sprint 3 experimentation reflection (`#88`), and proposed Sprint 4 outlook actions
+are prepared in [closure.md](../sprints/sprint-3/closure.md#5-retrospective-agenda-30-minutes).
 
 ## Research log
 
@@ -151,7 +153,10 @@ evaluation with two or three students is prepared for Sprint 3
 on 2026-11-23). The anonymized observations are added below by the team members who collected them;
 none are reconstructed here.
 
-**Sprint 3 student usability evaluation:** scheduled for the remainder of Sprint 3 (by 16 December
-2026) using the five-task `v1.0.0` MVP protocol in
-[closure.md](../sprints/sprint-3/closure.md#4-student-usability-evaluation); anonymized rows will
-be recorded here once sessions take place.
+**Sprint 3 student usability evaluation & Continuous Experimentation (`#88`):** scheduled for the
+remainder of Sprint 3 (by 16 December 2026) using the five-task `v1.0.0` MVP protocol in
+[closure.md](../sprints/sprint-3/closure.md#4-student-usability-evaluation) paired with the
+structured `US-17` Single-Feature MVP experiment and Test Card in
+[experiment.md](../sprints/sprint-3/experiment.md) (targeting 3–5+ external university students
+first, or continuing after Review if needed). Anonymized rows will be recorded here and in the
+experiment observation log once sessions take place.

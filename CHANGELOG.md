@@ -13,6 +13,8 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
   planning rules in ADR 0003 (`#85`, R-6).
 - Sprint 3 records, Sprint 3 report, Sprint 1–3 audit alignment and updated `v1.0.0` screenshots
   (`#71`, `#82`).
+- Lab #06 Continuous Experimentation dossier for `US-17` (`docs/sprints/sprint-3/experiment.md`,
+  `#88`) and Sprint 3 report / backlog refinement updates (`#82`, `Refs #88`).
 
 ### Changed
 

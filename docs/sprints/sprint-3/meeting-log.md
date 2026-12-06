@@ -17,7 +17,8 @@ attendees or reconstructed decisions. Use the template of the
 | 2026-12-02 – 2026-12-03 | Shared implementation & PR `#80` review | 3 | US-13 – US-20, `#39` – `#42` and `#70` implemented, reviewed by Jacob Wieser and approved by Tom Springer |
 | 2026-12-03 | Early `v1.0.0` release decision (Scrum Master) | 1 | `v1.0.0` published before Review (`#81`); Review/evaluation planned for rest of Sprint 3 |
 | 2026-12-05 | Repository & GitHub Project audit (Tom Springer) | 1 | Closed completed Epics (`#21`, `#24`, `#25`, `#26`), fixed Release notes/milestones/labels, opened `#82`–`#86`, prepared fixes & Sprint 3 docs |
-| *Pending (by 16 Dec)* | Sprint 3 check-ins & external student evaluation | *TBD* | Twice-weekly check-ins (`#71`) and 2–3 student walkthroughs |
+| 2026-12-06 | Lab #06 Continuous Experimentation integration (Tom Springer) | 1 | Reviewed Sprint 1–3 assumptions; added `#88` (`US-17` student experiment), created `experiment.md`, updated `#82` and `report.md` |
+| *Pending (by 16 Dec)* | Sprint 3 check-ins & external student evaluation / experiment | *TBD* | Twice-weekly check-ins (`#71`) and 3–5+ external student sessions (`#82`, `#88`) |
 | *Pending (by 16 Dec)* | Sprint 3 Review & Retrospective | *TBD* | Formal Review, Retrospective and `v1.0.1` / closure decision (`#82`) |
 
 ## Log
@@ -62,11 +63,20 @@ attendees or reconstructed decisions. Use the template of the
     `#84` (`R-4`), `#85` (`R-6`), `#86` (`R-10`), documentation synchronization and Sprint 3 records
     for teammate review before merging into `main`.
 
+### 2026-12-06 — Lab 6 Continuous Experimentation integration
+
+- **Who:** Tom Springer (with Google Antigravity / Gemini for codebase/backlog analysis and doc authoring).
+- **Outcomes:**
+  - Reviewed Sprint 1–3 features and codebase mechanics (`SUGGESTION_RULES` vs. `PRIORITY_RULES` on `/`, `suggestionTasks()` zero-task assignment omission in `sample-data.ts`, `minutesPerDay` vs. `plannedMinutes`) against unvalidated Product Vision hypotheses.
+  - Created Spike [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) (`Validate explained task suggestions (US-17) with student experiment`, `type:spike`, `hci`, `0 SP`, Milestone `v1.0.0 — Weekwise MVP`) and modified [#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82) to include Learning Card inspection at the Sprint 3 Review.
+  - Added [experiment.md](experiment.md) and integrated the Continuous Experimentation plan into `report.md`, `closure.md`, `sprint-backlog.md`, `product-vision.md`, `backlog-baseline.md`, and `reviews-and-retrospectives.md`.
+
 ### Upcoming check-ins, evaluation, Review and Retrospective (3 – 16 December 2026)
 
 *To be logged on the day they take place by the participants (no backdating):*
 
 - Check-ins for week 1 and week 2 of Sprint 3 (`#71`: blockers, availability, decisions).
-- External student usability evaluation (2–3 participants; record in
-  [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#research-log)).
+- External student usability evaluation and `US-17` experiment (`#88`, 3–5+ participants; record in
+  [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#research-log) and
+  [experiment.md](experiment.md#5-moderated-session-protocol--observation-log)).
 - Sprint 3 Review and Sprint 3 Retrospective (`#82`).
