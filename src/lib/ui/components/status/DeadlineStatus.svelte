@@ -38,13 +38,13 @@
 
   /* Overdue is a scheduling state, not an application error: warning (amber), not red. */
   .deadline-status--overdue {
-    border-color: #e8c27a;
+    border-color: var(--ww-warning-border);
     background: var(--ww-warning-tint);
     color: var(--ww-warning);
   }
 
   .deadline-status--due-today {
-    border-color: #b6ccf5;
+    border-color: var(--ww-info-border);
     background: var(--ww-info-tint);
     color: var(--ww-info);
   }
