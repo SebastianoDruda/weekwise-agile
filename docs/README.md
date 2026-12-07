@@ -27,7 +27,8 @@ course deliverables.
 
 **[`architecture/`](architecture/README.md)** — how the software is built. The architecture notes, the
 [Architecture Decision Records](architecture/adr/README.md), the
-[best-practices review](architecture/best-practices-review.md) and, in
+[best-practices review (1–100)](architecture/best-practices-review.md) and its
+[continuation (101–300)](architecture/best-practices-review-101-300.md), and, in
 [`references/`](architecture/references/README.md), the external practice lists kept verbatim.
 
 **[`design/`](design/README.md)** — how the interface looks and behaves. The implemented design and

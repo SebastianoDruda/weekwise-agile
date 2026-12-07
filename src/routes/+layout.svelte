@@ -202,7 +202,7 @@
     align-items: center;
     gap: var(--ww-space-2);
     color: var(--ww-text);
-    font-size: 1.125rem;
+    font-size: var(--ww-text-lg);
     font-weight: 700;
     letter-spacing: -0.015em;
     text-decoration: none;
@@ -248,7 +248,7 @@
     padding: 0 var(--ww-space-3);
     border-radius: var(--ww-radius-md);
     color: var(--ww-text-muted);
-    font-size: 0.875rem;
+    font-size: var(--ww-text-md);
     font-weight: 550;
     text-decoration: none;
   }
@@ -280,7 +280,7 @@
     margin: auto 0 0;
     padding: var(--ww-space-3);
     color: var(--ww-text-muted);
-    font-size: 0.8125rem;
+    font-size: var(--ww-text-sm);
   }
 
   .sidebar__saved {
@@ -356,13 +356,13 @@
   }
 
   .brand--compact {
-    font-size: 1rem;
+    font-size: var(--ww-text-base);
   }
 
   .mobile-header__section {
     margin-left: auto;
     color: var(--ww-text-muted);
-    font-size: 0.875rem;
+    font-size: var(--ww-text-md);
     font-weight: 550;
   }
 

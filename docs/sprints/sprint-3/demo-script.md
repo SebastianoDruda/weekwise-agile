@@ -13,9 +13,10 @@ npm run build
 WEEKWISE_DB_PATH=data/demo.db npm start   # http://localhost:3000, with a separate demo database
 ```
 
-The demo database is upgraded to schema version 11; keep it separate from your own
-`data/weekwise.db`. To start again from an empty app, stop the server and delete `data/demo.db`
-with its `-wal` and `-shm` files.
+In `v1.0.0`, the demo database is upgraded to schema version 11 (backup format version 2); the
+`v1.0.1` candidate (`revisions`, PR `#93`) upgrades it to schema version 12 (`assignments.completed_at`,
+backup format version 3). Keep it separate from your own `data/weekwise.db`. To start again from
+an empty app, stop the server and delete `data/demo.db` with its `-wal` and `-shm` files.
 
 ## Walkthrough
 
@@ -33,6 +34,7 @@ with its `-wal` and `-shm` files.
 | 10 | `#39` | **My Work → Archive** a course → click **Undo** in the confirmation banner. | Archiving is immediately reversible from the notice as well as under *Archived courses*. |
 | 11 | `#41` | Open an assignment's **Edit** page in two tabs, save in Tab B, then submit in Tab A. | Tab A does not overwrite silently; it keeps typed values and shows a field-by-field comparison table. |
 | 12 | `#40` | Show or describe a corrupted/newer `WEEKWISE_DB_PATH` recovery screen (`src/routes/+error.svelte`). | Generic errors are replaced with clear recovery steps naming the file path without losing data or logging personal records. |
+| 13 | `v1.0.1` candidate (`#90`, `#93`, optional) | Mark an assignment as done and reopen it in **My Work**; filter by course; use **Planner → Copy last week**, remove a session and click **Undo**, and download the week `.ics` export; permanently delete an assignment. | Completed assignments move to *Completed* without losing history; destructive deletions warn clearly; `data/backups/` keeps recent automatic copies. |
 
 ## Questions for stakeholders
 

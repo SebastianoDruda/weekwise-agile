@@ -41,6 +41,17 @@
     queueMicrotask(() => cancelButton?.focus());
   }
 
+  /**
+   * Chrome lets a second Escape close a dialog even when the first `cancel` was prevented
+   * (no user activation in between). Stopping the key itself keeps unsaved input safe.
+   */
+  function handleKeydown(event: KeyboardEvent) {
+    if (event.key !== 'Escape' || !dirty) return;
+    event.preventDefault();
+    confirmDiscard = true;
+    queueMicrotask(() => cancelButton?.focus());
+  }
+
   function requestClose() {
     if (!dirty) {
       dialog?.close();
@@ -68,6 +79,7 @@
   class="route-modal"
   aria-label={label}
   oncancel={handleCancel}
+  onkeydown={handleKeydown}
   onclose={handleClose}
   onclick={handleClick}
 >
@@ -169,7 +181,7 @@
   }
 
   .route-modal :global(h1) {
-    font-size: 1.5rem;
+    font-size: var(--ww-text-2xl);
   }
 
   .route-modal :global(.assignment-form),
