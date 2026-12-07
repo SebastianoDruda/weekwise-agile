@@ -11,9 +11,9 @@
 
 US-17 gives students a deterministic, explained *Suggested next* recommendation on the Overview rather than relying on AI or automatic scheduling. Technical verification is already strong across unit, SQLite integration, and Playwright E2E tests, whereas external desirability and comprehension validation for US-17 remains open under [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88).
 
-The goal of [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) is to run moderated sessions with **5–8 external university students** (non-team members), targeting an initial **3–5 sessions** before the Sprint 3 Review on **16 December 2026**. If fewer than five sessions are completed by the Review, findings must be labeled **preliminary** and additional sessions may continue after the Sprint window.
+The goal of [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) is to run moderated sessions with **3–5 external university students** (non-team members) before the Sprint 3 Review on **16 December 2026** (reduced from the original 5–8 target due to Sprint 3 time constraints). If fewer than three sessions are completed by the Review, findings must be labeled **preliminary** and additional sessions may continue after the Sprint window.
 
-This preparation document organizes eight synthetic student feedback examples (`SIM-01`–`SIM-08`), maps them to the known behavioral risks in [experiment.md](experiment.md), proposes candidate refinements pending real evidence, and provides the moderator script, controlled test fixture, blank `P1`–`P8` observation log, and fillable Learning Card template.
+This preparation document organizes eight synthetic student feedback examples (`SIM-01`–`SIM-08`), maps them to the known behavioral risks in [experiment.md](experiment.md), proposes candidate refinements pending real evidence, and provides the moderator script, controlled test fixture, blank `P1`–`P5` observation log for the actual 3–5 participant cohort, and fillable Learning Card template.
 
 ### Verified product behavior
 
@@ -224,9 +224,9 @@ To test Risk 1 cleanly after the baseline and initial `Suggested next` check, pr
 | `6 min` | **Explained choice (`/`)** | Navigate to `/` (*Overview*). Ask: *"Which task does Weekwise suggest next, and why is it suggesting that task?"* Observe unassisted comprehension of `Suggested next` and `Why this one:`, whether they inspect `How this suggestion is made`, and whether they open/plan the task or make a reasoned override. |
 | `4 min` | **Edge-case probes** | 1. **Zero-task overdue/due-today check:** *"Is there any other work you would consider before starting this task?"*<br>2. **Divergence state:** Switch to the controlled fixture. *"What do you think each of these sections is showing?"* and *"Which task would you actually work on, and why?"*<br>3. **Estimates & planned time (as time allows):** Switch to `Requirements document`. *"What does this amount of work tell you, and what does it not tell you?"* After planning `120 min`, ask: *"How would you use these two numbers to decide what to plan next?"* |
 
-## 6. Actual observation log (`P1`–`P8` — pending real sessions)
+## 6. Actual observation log (`P1`–`P5` — pending real sessions)
 
-All rows below remain `*Pending*` until real external student sessions take place. Do not backfill estimated times, inferred comprehension, or synthetic rows. Mirror completed anonymized rows in [experiment.md](experiment.md#53-observation-record-p1p5--pending-execution) and [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#research-log).
+Target cohort for actual sessions is `3–5` external university students (reduced from `5–8` due to Sprint 3 time constraints; additional rows may be appended if extra sessions occur). All rows below remain `*Pending*` until real external student sessions take place. Do not backfill estimated times, inferred comprehension, or synthetic rows. Mirror completed anonymized rows in [experiment.md](experiment.md#53-observation-record-p1p5--pending-execution) and [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#research-log).
 
 | ID | Session date / build | Baseline choice (and time) | Comprehension without coaching | Informed action or override | Ranking confusion | Zero-task awareness | Workload / estimate understanding | Intervention / blocker | Notes |
 |---|---|---|---|---|---|---|---|---|---|
@@ -235,9 +235,6 @@ All rows below remain `*Pending*` until real external student sessions take plac
 | `P3` | *Pending* | — | — | — | — | — | — | — | — |
 | `P4` | *Pending* | — | — | — | — | — | — | — | — |
 | `P5` | *Pending* | — | — | — | — | — | — | — | — |
-| `P6` | *Pending* | — | — | — | — | — | — | — | — |
-| `P7` | *Pending* | — | — | — | — | — | — | — | — |
-| `P8` | *Pending* | — | — | — | — | — | — | — | — |
 
 ### Coding conventions for real sessions
 
@@ -251,11 +248,11 @@ All rows below remain `*Pending*` until real external student sessions take plac
 
 The Test Card thresholds and decision criteria below remain unchanged from [experiment.md](experiment.md#4-test-card-us-17-explained-suggestions). Synthetic entries (`SIM-01`–`SIM-08`) carry **zero** weight in any calculation.
 
-| Test Card measure | Success threshold | Evaluable example (`n = 8`) | Small-cohort rule |
+| Test Card measure | Success threshold | Evaluable examples (`n = 3–5`) | Small-cohort rule |
 |---|---|---|---|
-| **Unassisted rule comprehension** (including missing-estimate caveat when triggered) | `>= 75%` | `>= 6 of 8` | Use actual evaluable denominator (`3/4`, `4/5`, `5/6`, `6/7`, `6/8`); report `N/T` explicitly. `< 5` sessions before 16 Dec = **preliminary**. |
-| **Informed action or reasoned override** (without confusing `Suggested next` and `Next tasks`) | `>= 75%` | `>= 6 of 8` | Same denominator transparency; uninformed overrides do not pass. |
-| **Blocking misunderstanding requiring intervention** | `<= 1` participant | `<= 1 of 8` | Any facilitator rescue after `> 60 s` counts as a blocker. |
+| **Unassisted rule comprehension** (including missing-estimate caveat when triggered) | `>= 75%` | `3/3`, `>= 3/4`, or `>= 4/5` | Use actual evaluable denominator (`3/3`, `3/4`, `4/5`); report `N/T` explicitly. Target reduced from `5–8` to `3–5` due to time constraints; `< 3` sessions before 16 Dec = **preliminary**. |
+| **Informed action or reasoned override** (without confusing `Suggested next` and `Next tasks`) | `>= 75%` | `3/3`, `>= 3/4`, or `>= 4/5` | Same denominator transparency; uninformed overrides do not pass. |
+| **Blocking misunderstanding requiring intervention** | `<= 1` participant | `<= 1 of 3–5` | Any facilitator rescue after `> 60 s` counts as a blocker. |
 
 ### Decision criteria (`Persevere` / `Tune` / `Pivot` / `Inconclusive`)
 
@@ -264,7 +261,7 @@ The Test Card thresholds and decision criteria below remain unchanged from [expe
 | **Persevere** | `>= 75%` unassisted comprehension AND `>= 75%` informed action/override AND `<= 1` blocker, without recurring material confusion | Keep current `SUGGESTION_RULES` as baseline; update Product Vision hypothesis and review routine ergonomics later. |
 | **Tune** | `50–74%` comprehension OR repeated specific confusion around conflicting rankings, zero-task urgent assignments, or planned vs. daily effort | Prioritize targeted refinements (Candidates A–D, as supported by real evidence) for a follow-up patch or Sprint 4. |
 | **Pivot** | `< 50%` comprehension OR consistent preference for plain deadline lists over workload-aware guidance | Simplify *Suggested next* toward deadline/student-pinned focus guidance rather than daily effort ratios. |
-| **Inconclusive / further testing** | Ambiguous boundary case (e.g., `>= 75%` comprehension but `< 75%` informed action or `> 1` blocker) OR insufficient evaluable sessions (`< 5` or incomplete probes) | Mark outcome **preliminary / inconclusive**, document qualitative evidence transparently, and run additional sessions rather than forcing a decision. |
+| **Inconclusive / further testing** | Ambiguous boundary case (e.g., `>= 75%` comprehension but `< 75%` informed action or `> 1` blocker) OR insufficient evaluable sessions (`< 3` or incomplete probes) | Mark outcome **preliminary / inconclusive**, document qualitative evidence transparently, and run additional sessions rather than forcing a decision. |
 
 ### Learning Card — working template
 
@@ -277,11 +274,11 @@ The Test Card thresholds and decision criteria below remain unchanged from [expe
 
 ### Limitations to report at the Sprint 3 Review
 
-- **Small, non-random sample (5–8 students):** Provides directional qualitative and usability evidence rather than statistical generalization.
+- **Small, non-random sample (3–5 students, reduced from 5–8 due to time constraints):** Provides directional qualitative and usability evidence rather than statistical generalization.
 - **Controlled demo data vs. semester-long use:** Short scripted sessions do not test whether students maintain task breakdowns and estimates across an entire term.
 - **Moderator / Hawthorne effect & task ordering:** Think-aloud moderation may encourage closer reading than solo everyday use; fixed baseline-then-explained ordering can introduce learning effects.
 - **Diagnostic timing only:** No speed-improvement threshold is defined; timings are contextual diagnostics, not causal proof.
-- **Sprint boundary transparency:** Report exact build versions, any fixture deviations, and **preliminary** status if fewer than five sessions finish before 16 December 2026.
+- **Sprint boundary transparency:** Report exact build versions, any fixture deviations, and **preliminary** status if fewer than three sessions finish before 16 December 2026.
 
 ## 8. Handover checklist & source references
 
@@ -291,12 +288,12 @@ The Test Card thresholds and decision criteria below remain unchanged from [expe
 
 - [x] Organize synthetic preparation examples (`SIM-01`–`SIM-08`), qualitative coding themes, and candidate backlog proposals (this document).
 - [x] Document the controlled ranking-divergence fixture (`+3 days` / `30 min` vs. `+4 days` / `300 min`) and separate estimate/planned-time probe states.
-- [x] Prepare the blank `P1`–`P8` observation table and fillable Learning Card template.
+- [x] Prepare the blank `P1`–`P5` observation table and fillable Learning Card template.
 - [ ] Confirm the exact release build (`v1.0.0` vs. `v1.0.1` candidate) and preflight the controlled divergence fixture in the running app before recruiting.
 
 **Requires actual external student sessions:**
 
-- [ ] Obtain voluntary consent and run moderated sessions with `5–8` external non-team university students (targeting `3–5` before 16 December 2026) on a fresh disposable `data/demo.db` per participant.
+- [ ] Obtain voluntary consent and run moderated sessions with `3–5` external non-team university students before 16 December 2026 (reduced from `5–8` due to time constraints) on a fresh disposable `data/demo.db` per participant.
 - [ ] Record factual, anonymized observations under `P1`–`Pn` without altering or coaching unassisted scores.
 - [ ] Compute actual Test Card numerators/denominators and complete the empirical Learning Card.
 
