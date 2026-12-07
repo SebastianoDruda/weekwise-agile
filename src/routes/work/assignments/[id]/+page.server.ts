@@ -1,7 +1,7 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { todayIso } from '#lib/domain/shared/dates.ts';
 import { isMoveDirection } from '#lib/domain/work/tasks.ts';
-import { getAssignment, setAssignmentDone } from '#lib/server/work/assignments.ts';
+import { getAssignment } from '#lib/server/work/assignments.ts';
 import { getDatabase } from '#lib/server/shared/database.ts';
 import { idParam } from '#lib/server/shared/params.ts';
 import { listSessionsOfAssignment } from '#lib/server/planner/planning.ts';
@@ -46,17 +46,6 @@ function ownTask(assignmentId: number, taskId: number | null) {
 }
 
 export const actions: Actions = {
-  setDone: async ({ params, request }) => {
-    const assignmentId = idParam(params.id, 'Assignment');
-    const done = (await request.formData()).get('done') === 'true';
-    const change = setAssignmentDone(getDatabase(), assignmentId, done);
-    if (change.status === 'not-found') error(404, 'Assignment not found');
-    redirect(
-      303,
-      `/work/assignments/${assignmentId}?notice=${done ? 'assignment-done' : 'assignment-reopened'}`
-    );
-  },
-
   addTask: async ({ params, request }) => {
     const assignmentId = idParam(params.id, 'Assignment');
     const form = Object.fromEntries(await request.formData());

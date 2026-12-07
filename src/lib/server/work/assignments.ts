@@ -17,13 +17,12 @@ interface AssignmentRow {
   due_date: string;
   effort_minutes: number | null;
   notes: string;
-  completed_at: string | null;
   is_sample: number;
 }
 
 const select = `
   SELECT a.id, a.course_id, c.name AS course_name, c.archived_at IS NOT NULL AS course_archived,
-         a.title, a.due_date, a.effort_minutes, a.notes, a.completed_at, a.is_sample
+         a.title, a.due_date, a.effort_minutes, a.notes, a.is_sample
   FROM assignments a JOIN courses c ON c.id = a.course_id`;
 const now = `strftime('%Y-%m-%dT%H:%M:%fZ', 'now')`;
 
@@ -37,7 +36,6 @@ function toAssignment(row: AssignmentRow): Assignment {
     dueDate: row.due_date,
     effortMinutes: row.effort_minutes,
     notes: row.notes,
-    completedAt: row.completed_at,
     isSample: row.is_sample === 1
   };
 }
@@ -183,22 +181,5 @@ export function removeAssignment(
     if (!assignment) return { status: 'not-found' };
     db.prepare('DELETE FROM assignments WHERE id = ?').run(id);
     return { status: 'removed', assignment };
-  });
-}
-
-/** Marks an assignment as done (keeping the first completion time) or reopens it. */
-export function setAssignmentDone(
-  db: Database,
-  id: number,
-  done: boolean
-): { status: 'saved'; assignment: Assignment } | { status: 'not-found' } {
-  return transaction(db, () => {
-    if (!getAssignment(db, id)) return { status: 'not-found' };
-    db.prepare(
-      done
-        ? `UPDATE assignments SET completed_at = COALESCE(completed_at, ${now}), updated_at = ${now} WHERE id = ?`
-        : `UPDATE assignments SET completed_at = NULL, updated_at = ${now} WHERE id = ?`
-    ).run(id);
-    return { status: 'saved', assignment: getAssignment(db, id)! };
   });
 }

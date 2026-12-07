@@ -15,15 +15,12 @@ export const load: PageServerLoad = () => {
   const today = todayIso();
   const assignments = listAssignments(db);
   // Assignments of archived courses are kept (see My Work) but are not current deadlines.
-  // Done assignments are finished work, not deadlines.
-  const current = assignments.filter(
-    (assignment) => !assignment.courseArchived && assignment.completedAt === null
-  );
+  const current = assignments.filter((assignment) => !assignment.courseArchived);
   const summary = dataSummary(db);
   return {
     today,
     ...groupDeadlines(current, today),
-    hiddenArchived: assignments.filter((assignment) => assignment.courseArchived).length,
+    hiddenArchived: assignments.length - current.length,
     nextTasks: rankTasks(listOpenTasks(db), today),
     // US-17: one explained suggestion. It is only shown; nothing is planned or changed.
     suggestion: suggestNext(suggestionTasks(db, today), today),

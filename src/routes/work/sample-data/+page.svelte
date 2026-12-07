@@ -35,10 +35,10 @@
   </ul>
   {#if summary.ownAssignmentsInSampleCourses > 0}
     <p class="warning">
-      <strong>
-        Including {plural(summary.ownAssignmentsInSampleCourses, 'assignment', 'assignments')}
-        you added yourself to a sample course.
-      </strong>
+      <strong
+        >Including {plural(summary.ownAssignmentsInSampleCourses, 'assignment', 'assignments')}
+        you added yourself to a sample course.</strong
+      >
       Move {summary.ownAssignmentsInSampleCourses === 1 ? 'it' : 'them'} to one of your own courses first
       if you want to keep {summary.ownAssignmentsInSampleCourses === 1 ? 'it' : 'them'}.
     </p>

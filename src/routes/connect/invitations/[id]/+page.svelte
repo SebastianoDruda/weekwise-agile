@@ -99,9 +99,9 @@
 
 <PageHeader title={invitation.topic} description="Study invitation · draft saved on this device">
   {#snippet actions()}
-    <a class="button-secondary" href={resolve('/connect/invitations/[id]/edit', { id })}>
-      Edit invitation
-    </a>
+    <a class="button-secondary" href={resolve('/connect/invitations/[id]/edit', { id })}
+      >Edit invitation</a
+    >
   {/snippet}
 </PageHeader>
 
@@ -110,9 +110,9 @@
     <dt>Assignment</dt>
     <dd>
       {#if invitation.assignment}
-        <a href={resolve('/work/assignments/[id]', { id: String(invitation.assignment.id) })}>
-          {invitation.assignment.title}
-        </a>
+        <a href={resolve('/work/assignments/[id]', { id: String(invitation.assignment.id) })}
+          >{invitation.assignment.title}</a
+        >
         ({invitation.assignment.courseName})
       {:else}
         None — a topic only
@@ -133,9 +133,9 @@
       <span class="chip" class:chip--success={status.label !== 'Draft'}>{status.label}</span>
       <span class="status-detail">{status.detail}</span>
       {#if status.changedSince}
-        <span class="status-detail status-detail--changed">
-          You changed it afterwards: copy or share it again to pass on the current text.
-        </span>
+        <span class="status-detail status-detail--changed"
+          >You changed it afterwards: copy or share it again to pass on the current text.</span
+        >
       {/if}
     </dd>
   </div>
@@ -177,10 +177,8 @@
 <p class="remove">
   <a
     class="button-ghost button-ghost--danger"
-    href={resolve('/connect/invitations/[id]/remove', { id })}
+    href={resolve('/connect/invitations/[id]/remove', { id })}>Delete invitation…</a
   >
-    Delete invitation…
-  </a>
 </p>
 
 <style>

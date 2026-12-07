@@ -142,7 +142,7 @@ a:hover {
 .button-primary {
   background: var(--ww-brand);
   border-color: var(--ww-brand);
-  color: var(--ww-on-brand);
+  color: #ffffff;
 }
 
 .button-primary:hover {
@@ -164,12 +164,12 @@ a:hover {
 .button-danger {
   background: var(--ww-error);
   border-color: var(--ww-error);
-  color: var(--ww-on-brand);
+  color: #ffffff;
 }
 
 .button-danger:hover {
-  background: var(--ww-error-strong);
-  border-color: var(--ww-error-strong);
+  background: #7f1717;
+  border-color: #7f1717;
 }
 
 /* Quiet button for secondary row actions (Change, Remove, move): visible but not loud. */
