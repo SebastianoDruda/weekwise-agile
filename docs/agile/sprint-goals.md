@@ -114,8 +114,10 @@ Meetings: [Sprint 3 meeting log](../sprints/sprint-3/meeting-log.md).
   [PR #80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) (merged 3 December after
   reviews by Jacob Wieser and approval by Tom Springer), plus `#70` (LF line endings).
 - **Capacity / availability notes:** Not recorded per member by Day 1 (`#71` remains open).
-- **Outcome (as of 5 December 2026):** `v1.0.0` released on 3 December before the Sprint Review;
+- **Outcome (as of 7 December 2026):** `v1.0.0` released on 3 December before the Sprint Review;
   four completed Epics (`#21`, `#24`, `#25`, `#26`) closed on 5 December; audit follow-ups
-  `#83`–`#86` opened and Sprint 3 Review, external student evaluation and Retrospective scheduled by
-  16 December 2026 ([closure](../sprints/sprint-3/closure.md),
+  `#83`–`#86` closed in PR `#87` and Project `#4` restored on 6 December; Delivery 05 (`#89`) and
+  lifecycle deletions (`#90`) merged on 7 December; `v1.0.1` hardening (`revisions`, PR `#93`)
+  is open for review; Sprint 3 Review, external student evaluation (`#88`) and Retrospective
+  (`#82`) remain scheduled by 16 December 2026 ([closure](../sprints/sprint-3/closure.md),
   [report](../sprints/sprint-3/report.md)).

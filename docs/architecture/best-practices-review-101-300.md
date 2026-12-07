@@ -348,7 +348,14 @@ in one place). The four ✗ rows are a type scale (116) and performance budgets 
 
 ## Proposed follow-ups
 
-Proposed for the team to consider (not implemented; none adds a feature). Each one can become a
+> [!NOTE]
+> **Follow-up status (2026-12-07):** All ten proposals (`R-1`–`R-10`) listed below from the 2026-12-03
+> review were subsequently implemented on branch `revisions` (open **PR `#93`**): `R-1`, `R-3`–`R-8`
+> and `R-10` by Sebastiano Druda, and `R-2` and `R-9` by Tom Springer, with hosted Ubuntu and Windows
+> CI checks passing. The historical 2026-12-03 table rows below are preserved verbatim for audit
+> traceability.
+
+Proposed for the team to consider (not implemented at the time of the 2026-12-03 review; none adds a feature). Each one can become a
 small issue for the Sprint 3 backlog or a later sprint.
 
 | ID | Practices | Proposal | Reason | Components | Verification |

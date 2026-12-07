@@ -48,8 +48,8 @@ rules are unit tested without a browser or a database.
 │   ├── routes/                     Pages and form actions, one folder per app section
 │   │   ├── +layout.svelte          App shell: skip link, sidebar, menu drawer, <main>
 │   │   ├── +page.*                 Overview (/) with next tasks and deadlines
-│   │   ├── work/                   My Work (/work), assignments and their tasks, sample-data removal
-│   │   ├── planner/                Week timeline, availability, planned sessions (/planner)
+│   │   ├── work/                   My Work (/work), assignments, tasks, course/assignment removal, sample data
+│   │   ├── planner/                Week timeline, availability, planned sessions, week .ics export (/planner)
 │   │   ├── connect/                Study invitations, saved opportunities and interests (/connect)
 │   │   └── backup/                 Backup download and restore (/backup)
 │   ├── lib/
@@ -62,9 +62,9 @@ rules are unit tested without a browser or a database.
 │   │   ├── server/                 SQLite access and server-side use cases (+ *.integration.test.ts)
 │   │   │   ├── shared/             Database, migrations, recovery errors, route parameters, test helpers (testing/)
 │   │   │   ├── work/               Courses, assignments, tasks, sample data
-│   │   │   ├── planner/            Availability, planned sessions, suggestions
+│   │   │   ├── planner/            Availability, planned sessions, suggestions, workload performance test
 │   │   │   ├── connect/            Invitations, opportunities, interests
-│   │   │   └── backup/             Backup export and restore
+│   │   │   └── backup/             Backup export, restore and startup auto-backup (auto-backup.ts)
 │   │   └── ui/
 │   │       ├── components/
 │   │       │   ├── forms/          Form fields, error summary, assignment, invitation & opportunity forms
@@ -74,12 +74,12 @@ rules are unit tested without a browser or a database.
 │   │       ├── assets/             Logo
 │   │       └── *.ts                Navigation model, notices, dialogs, form enhancement
 │   ├── app.css · app.html          Global styles and HTML template
-│   └── hooks.server.ts             Prepares the database before the first request
-├── tests/e2e/                      Playwright journeys, accessibility scans, configuration
+│   └── hooks.server.ts             Prepares DB migrations and startup auto-backup before the first request
+├── tests/e2e/                      Playwright journeys, keyboard journey, accessibility scans, configuration
 │   └── support/                    Shared helpers and the end-to-end test server
 ├── scripts/                        Production server start
 ├── docs/                           Product, way of working, Sprint records, architecture, design, releases
-└── .github/                        Workflows, issue forms, pull request template, contributing guide
+└── .github/                        CI/E2E/Release/repo workflows, dependabot.yml, templates, contributing guide
 ```
 
 The same four section names (`work`, `planner`, `connect`, `backup`) are used in the routes and inside every
@@ -116,7 +116,7 @@ Configuration files that tools only discover in the repository root (`package.js
 | Table | Key columns | Rules enforced by the database |
 |---|---|---|
 | `courses` | `id`, `name`, `archived_at`, `is_sample` | Name not blank; unique among active courses (partial index). |
-| `assignments` | `id`, `course_id`, `title`, `due_date`, `effort_minutes`, `notes`, `is_sample` | Foreign key to `courses` (`ON DELETE RESTRICT`); title 1–120 characters; `due_date` a real `YYYY-MM-DD` date; `effort_minutes` `NULL` (not estimated) or a whole number 1–30000; notes ≤ 1000 characters. |
+| `assignments` | `id`, `course_id`, `title`, `due_date`, `effort_minutes`, `notes`, `completed_at`, `is_sample` | Foreign key to `courses` (`ON DELETE RESTRICT`); title 1–120 characters; `due_date` a real `YYYY-MM-DD` date; `effort_minutes` `NULL` (not estimated) or a whole number 1–30000; notes ≤ 1000 characters. |
 | `tasks` | `id`, `assignment_id`, `title`, `position`, `effort_minutes`, `completed_at`, `is_sample` | Foreign key to `assignments` (`ON DELETE CASCADE`); title 1–120 characters; positive integer `position`; `effort_minutes` `NULL` or integer 1–30000. |
 | `availability` | `date`, `minutes` | Primary key `date` (`YYYY-MM-DD`); `minutes` integer `0`–`1440` (missing row = not set, `0` = no study time). |
 | `planned_sessions` | `id`, `task_id`, `date`, `minutes` | Foreign key to `tasks` (`ON DELETE CASCADE`); `date` (`YYYY-MM-DD`); `minutes` integer `1`–`1440`. |
@@ -131,19 +131,26 @@ database constraints are a second line of defence. Schema changes are append-onl
 migrations tracked with `PRAGMA user_version`, each applied in a transaction
 (`src/lib/server/shared/migrations.ts`). Sprint 2 added tasks, completion timestamps, availability and
 planned sessions (schema version 7); Sprint 3 added study invitations, sharing timestamps, saved
-opportunities and interests (**schema version 11**); see
-[ADR 0003](adr/0003-weekly-planning-model.md) for the planning model and
-[ADR 0004](adr/0004-backup-format.md) for backups.
+opportunities and interests (schema version 11 in `v1.0.0`); the post-`v1.0.0` `revisions` branch
+adds `assignments.completed_at` (**schema version 12**, backup format **version 3**, while still
+accepting version 1 and 2 backup files); see [ADR 0003](adr/0003-weekly-planning-model.md) for the
+planning model and [ADR 0004](adr/0004-backup-format.md) for backups.
 
 ## Runtime and security
 
 - `scripts/start.js` serves the production build on `127.0.0.1:3000`, tells SvelteKit that requests
   arrive over plain HTTP so its CSRF protection works, and rejects requests addressed to foreign host
   names (DNS rebinding).
-- `src/hooks.server.ts` opens the database and applies migrations before the first request; startup
-  never resets or re-seeds data.
+- `vite.config.ts` enables SvelteKit's `auto` Content Security Policy (`script-src 'self'` with the
+  per-request nonce in `src/app.html`, `object-src 'none'`, `frame-ancestors 'none'`, `base-uri 'self'`,
+  `form-action 'self'`, `style-src 'self' 'unsafe-inline'` for Svelte style directives).
+- `src/hooks.server.ts` opens the database, applies migrations and writes an automatic startup JSON
+  backup copy into `data/backups/` (keeping the newest 7 via `src/lib/server/backup/auto-backup.ts`)
+  before the first request; startup never resets or re-seeds data.
 - `tests/e2e/support/server.js` is test-only: it starts the build with a fresh database inside `data/e2e/`
   and refuses any other path.
+- Continuous integration enforces `npm audit`, weekly Dependabot updates (`.github/dependabot.yml`),
+  and cross-platform unit/integration checks on both Ubuntu and Windows (`Tests on Windows`).
 
 ## Principles
 
