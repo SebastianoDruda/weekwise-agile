@@ -71,7 +71,14 @@
   </EmptyState>
 {:else if total === 0}
   <EmptyState title="No deadlines yet">
-    <p>Use <strong>Add assignment</strong> above; assignments with a due date appear here.</p>
+    {#if data.hasActiveCourses}
+      <p>Use <strong>Add assignment</strong> above; assignments with a due date appear here.</p>
+    {:else}
+      <p>
+        Every course is archived. Restore one or add a new course in
+        <a href={resolve('/work')}>My Work</a> to add assignments.
+      </p>
+    {/if}
     {#if data.hiddenArchived > 0}
       <p>
         {data.hiddenArchived}
