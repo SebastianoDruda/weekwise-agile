@@ -1,6 +1,7 @@
 import { todayIso } from '#lib/domain/shared/dates.ts';
 import { groupDeadlines } from '#lib/domain/work/deadlines.ts';
 import { listAssignments } from '#lib/server/work/assignments.ts';
+import { listCourses } from '#lib/server/work/courses.ts';
 import { getDatabase } from '#lib/server/shared/database.ts';
 import { dataSummary } from '#lib/server/work/sample-data.ts';
 import { rankTasks } from '#lib/domain/planner/priorities.ts';
@@ -24,6 +25,8 @@ export const load: PageServerLoad = () => {
     // US-17: one explained suggestion. It is only shown; nothing is planned or changed.
     suggestion: suggestNext(suggestionTasks(db, today), today),
     hasCourses: summary.courses > 0,
+    // Every new assignment needs an active course; archived ones are not offered.
+    hasActiveCourses: listCourses(db).some((course) => course.archivedAt === null),
     hasSampleData: summary.sampleCourses > 0
   };
 };

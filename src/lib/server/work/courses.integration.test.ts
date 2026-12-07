@@ -4,10 +4,12 @@ import {
   archiveCourse,
   getCourse,
   listCourses,
+  removeCourse,
   renameCourse,
   restoreCourse,
   type CourseChange
 } from './courses.ts';
+import { createAssignment } from './assignments.ts';
 import { openDatabase, type Database } from '#lib/server/shared/database.ts';
 import { temporaryDatabasePath } from '#lib/server/shared/testing/temporary-database.ts';
 
@@ -130,5 +132,39 @@ describe('US-03 courses after restart', () => {
     } finally {
       cleanup();
     }
+  });
+});
+
+describe('deleting a course', () => {
+  let db: Database;
+
+  beforeEach(() => {
+    db = openDatabase(':memory:');
+  });
+
+  afterEach(() => {
+    db.close();
+  });
+
+  it('deletes only archived courses without assignments', () => {
+    const empty = savedId(addCourse(db, 'Typo course'));
+    const used = savedId(addCourse(db, 'HCI'));
+    createAssignment(db, {
+      title: 'Report',
+      courseId: String(used),
+      dueDate: '2026-12-20',
+      effortHours: '',
+      notes: ''
+    });
+
+    expect(removeCourse(db, empty)).toEqual({ status: 'active' });
+    archiveCourse(db, empty);
+    archiveCourse(db, used);
+    expect(removeCourse(db, used)).toEqual({ status: 'has-assignments' });
+    expect(getCourse(db, used)).toBeDefined();
+
+    expect(removeCourse(db, empty)).toMatchObject({ status: 'removed' });
+    expect(getCourse(db, empty)).toBeUndefined();
+    expect(removeCourse(db, empty)).toEqual({ status: 'not-found' });
   });
 });

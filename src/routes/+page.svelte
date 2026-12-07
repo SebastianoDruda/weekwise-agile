@@ -49,7 +49,7 @@
 
 <PageHeader title="Overview" description={`Today is ${formatDate(data.today)}.`}>
   {#snippet actions()}
-    {#if data.hasCourses}
+    {#if data.hasActiveCourses}
       <a
         class="button-primary"
         href={resolve('/work/assignments/new')}

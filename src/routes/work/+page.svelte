@@ -243,6 +243,14 @@
                 Restore<span class="visually-hidden"> {course.name}</span>
               </button>
             </form>
+            {#if (data.assignmentCounts[course.id] ?? 0) === 0}
+              <a
+                class="button-ghost"
+                href={resolve('/work/courses/[id]/remove', { id: String(course.id) })}
+              >
+                Delete<span class="visually-hidden"> {course.name}</span>
+              </a>
+            {/if}
           </div>
           {#if restoreFailed}
             <p class="row-error" role="alert">{form?.message}</p>

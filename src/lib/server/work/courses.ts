@@ -114,3 +114,24 @@ export function restoreCourse(db: Database, id: number): CourseChange {
     return { status: 'saved', course: getCourse(db, id)! };
   });
 }
+
+/**
+ * Permanently removes an archived course that has no assignments. Active courses are archived
+ * first; a course with assignments is refused (the database also enforces ON DELETE RESTRICT).
+ */
+export function removeCourse(
+  db: Database,
+  id: number
+): { status: 'removed'; course: Course } | { status: 'not-found' | 'active' | 'has-assignments' } {
+  return transaction(db, () => {
+    const course = getCourse(db, id);
+    if (!course) return { status: 'not-found' };
+    if (course.archivedAt === null) return { status: 'active' };
+    const { n } = db
+      .prepare('SELECT COUNT(*) AS n FROM assignments WHERE course_id = ?')
+      .get(id) as { n: number };
+    if (n > 0) return { status: 'has-assignments' };
+    db.prepare('DELETE FROM courses WHERE id = ?').run(id);
+    return { status: 'removed', course };
+  });
+}
