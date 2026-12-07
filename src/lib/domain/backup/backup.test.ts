@@ -90,7 +90,22 @@ describe('validateBackup', () => {
       ok: true,
       summary: { courses: 1, invitations: 0, opportunities: 0 }
     });
-    expect(result.ok && result.backup.version).toBe(2);
+    expect(result.ok && result.backup.version).toBe(3);
+  });
+
+  it('reads completedAt of assignments from version 3 files and treats older ones as open', () => {
+    const v2 = validateBackup(backup());
+    expect(v2.ok && v2.backup.data.assignments[0].completedAt).toBeNull();
+
+    const v3 = backup({}, { version: 3 });
+    (v3.data.assignments[0] as Record<string, unknown>).completedAt = '2026-12-07T10:00:00.000Z';
+    const result = validateBackup(v3);
+    expect(result.ok && result.backup.data.assignments[0].completedAt).toBe(
+      '2026-12-07T10:00:00.000Z'
+    );
+
+    (v3.data.assignments[0] as Record<string, unknown>).completedAt = 'yesterday';
+    expect(validateBackup(v3)).toMatchObject({ ok: false });
   });
 
   it('checks the invitations of a version 2 file', () => {
@@ -159,7 +174,7 @@ describe('validateBackup', () => {
       ok: false,
       message: 'This is not a Weekwise backup file.'
     });
-    expect(validateBackup(backup({}, { version: 3 }))).toMatchObject({
+    expect(validateBackup(backup({}, { version: 4 }))).toMatchObject({
       ok: false,
       message: expect.stringContaining('newer version of Weekwise')
     });

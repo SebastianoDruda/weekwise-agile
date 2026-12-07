@@ -9,6 +9,12 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 
 ### Added
 
+- Mark an assignment as done and reopen it; done assignments leave deadlines, suggestions and the
+  Planner and are listed under *Completed* in My Work (migration 12, backup format version 3).
+- Planner: copy last week's hours into empty days, Undo after removing a planned session, and a
+  week calendar file (`.ics`) with planned sessions and deadlines.
+- My Work: filter assignments by course.
+- Automatic backup copy at every start in `data/backups/` (newest 7 kept).
 - Delete an assignment (with its tasks and planned sessions) and delete an empty archived course,
   each after a confirmation page.
 - Warn about planned sessions on the task-removal confirmation page and document archived-course
@@ -22,6 +28,10 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 
 ### Changed
 
+- Content Security Policy on every page; `npm audit` and a Windows test job in CI; Dependabot.
+- Semantic colour tokens instead of literal colours (R-3); 44 px small controls on touch screens
+  (R-5); backup export reads all data in one transaction (R-7); load test with 1,000 assignments
+  (R-8).
 - Verify pushed release tags are ancestors of `main`, rewrite relative `../` links in published
   GitHub Releases, and run type/lint fail-fast checks before Playwright browser setup in `e2e.yml`
   (`#86`, R-10).
@@ -30,6 +40,7 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 
 ### Fixed
 
+- A second Escape no longer closes an edit dialog with unsaved input.
 - Overview offers *Add assignment* only when an active course exists.
 - Close the mobile navigation drawer automatically when widening past the 900 px breakpoint (`#83`,
   R-1).
