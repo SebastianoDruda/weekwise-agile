@@ -637,7 +637,7 @@
     align-items: center;
     gap: var(--ww-space-2);
     margin: 0;
-    font-size: 1.25rem;
+    font-size: var(--ww-text-xl);
   }
 
   .week-nav {
@@ -700,7 +700,7 @@
     translate: -50% 0;
     white-space: nowrap;
     color: var(--ww-text-muted);
-    font-size: 0.6875rem;
+    font-size: var(--ww-text-xs);
     font-variant-numeric: tabular-nums;
   }
 
@@ -762,11 +762,11 @@
     align-items: center;
     gap: 0.375rem;
     color: var(--ww-text-muted);
-    font-size: 0.8125rem;
+    font-size: var(--ww-text-sm);
   }
 
   .day__today {
-    font-size: 0.6875rem;
+    font-size: var(--ww-text-sm);
     padding: 0 0.375rem;
   }
 
@@ -810,7 +810,7 @@
     border-radius: 6px;
     background: var(--ww-plan-fill);
     color: var(--ww-text);
-    font-size: 0.75rem;
+    font-size: var(--ww-text-xs);
     font-weight: 650;
   }
 
@@ -864,7 +864,7 @@
     align-self: center;
     padding: 0 var(--ww-space-3);
     color: var(--ww-text-muted);
-    font-size: 0.8125rem;
+    font-size: var(--ww-text-sm);
   }
 
   .day__numbers {
@@ -872,6 +872,7 @@
     justify-items: end;
     line-height: 1.3;
     text-align: right;
+    font-variant-numeric: tabular-nums;
   }
 
   .day__planned {
@@ -880,11 +881,11 @@
 
   .day__available {
     color: var(--ww-text-muted);
-    font-size: 0.8125rem;
+    font-size: var(--ww-text-sm);
   }
 
   .status {
-    font-size: 0.8125rem;
+    font-size: var(--ww-text-md);
     font-weight: 650;
   }
 
@@ -928,7 +929,7 @@
     align-items: center;
     gap: var(--ww-space-2);
     margin: 0 var(--ww-space-10) var(--ww-space-3) 0;
-    font-size: 1.375rem;
+    font-size: var(--ww-text-2xl);
   }
 
   .dialog-section {
@@ -939,7 +940,7 @@
 
   .dialog-section h3 {
     margin: 0 0 var(--ww-space-2);
-    font-size: 1rem;
+    font-size: var(--ww-text-base);
   }
 
   .load {
@@ -1060,7 +1061,7 @@
 
   .preview h3 {
     margin: 0 0 var(--ww-space-2);
-    font-size: 1rem;
+    font-size: var(--ww-text-base);
   }
 
   .preview p {
@@ -1070,7 +1071,8 @@
   .preview__table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.875rem;
+    font-size: var(--ww-text-md);
+    font-variant-numeric: tabular-nums;
   }
 
   .preview__table th,
@@ -1114,14 +1116,14 @@
 
   .hours-row__hint {
     color: var(--ww-text-muted);
-    font-size: 0.8125rem;
+    font-size: var(--ww-text-sm);
   }
 
   .hours-row__error {
     grid-column: 1 / -1;
     margin: 0;
     color: var(--ww-error);
-    font-size: 0.875rem;
+    font-size: var(--ww-text-md);
     font-weight: 600;
   }
 

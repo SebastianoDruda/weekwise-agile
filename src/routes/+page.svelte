@@ -266,7 +266,7 @@
   .sample-note {
     margin: 0 0 var(--ww-space-5);
     color: var(--ww-text-muted);
-    font-size: 0.9375rem;
+    font-size: var(--ww-text-body-sm);
   }
 
   .stats {
@@ -293,7 +293,7 @@
   }
 
   .stat__value {
-    font-size: 1.75rem;
+    font-size: var(--ww-text-3xl);
     font-weight: 700;
     line-height: 1.1;
     font-variant-numeric: tabular-nums;
@@ -301,7 +301,7 @@
 
   .stat__label {
     color: var(--ww-text-muted);
-    font-size: 0.875rem;
+    font-size: var(--ww-text-md);
   }
 
   .suggestion {
@@ -316,7 +316,7 @@
   .suggestion__label {
     margin: 0 0 var(--ww-space-1);
     color: var(--ww-text-muted);
-    font-size: 0.8125rem;
+    font-size: var(--ww-text-sm);
     font-weight: 650;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -324,7 +324,7 @@
 
   .suggestion__task {
     margin: 0;
-    font-size: 1.125rem;
+    font-size: var(--ww-text-lg);
   }
 
   .suggestion__decided {
@@ -344,7 +344,7 @@
   .group-title {
     margin: 0 0 var(--ww-space-2);
     color: var(--ww-text-muted);
-    font-size: 0.8125rem;
+    font-size: var(--ww-text-sm);
     font-weight: 650;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -396,7 +396,7 @@
     border-radius: 999px;
     background: var(--ww-surface-muted);
     color: var(--ww-text-muted);
-    font-size: 0.8125rem;
+    font-size: var(--ww-text-sm);
     font-weight: 650;
     font-variant-numeric: tabular-nums;
   }
@@ -408,7 +408,7 @@
   .rules {
     margin-top: var(--ww-space-3);
     color: var(--ww-text-muted);
-    font-size: 0.875rem;
+    font-size: var(--ww-text-md);
   }
 
   .rules summary {
@@ -446,7 +446,7 @@
     }
 
     .stat__value {
-      font-size: 1.25rem;
+      font-size: var(--ww-text-xl);
     }
 
     .row {

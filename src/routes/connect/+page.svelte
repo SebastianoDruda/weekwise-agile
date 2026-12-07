@@ -295,7 +295,7 @@
   .match {
     margin: var(--ww-space-1) 0 0;
     color: var(--ww-text-muted);
-    font-size: 0.875rem;
+    font-size: var(--ww-text-md);
   }
 
   .match--yes {

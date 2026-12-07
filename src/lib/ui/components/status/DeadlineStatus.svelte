@@ -26,7 +26,7 @@
     padding: 2px var(--ww-space-2);
     border: 1px solid var(--ww-border);
     border-radius: 999px;
-    font-size: 0.8125rem;
+    font-size: var(--ww-text-sm);
     font-weight: 600;
     line-height: 1.4;
     white-space: nowrap;

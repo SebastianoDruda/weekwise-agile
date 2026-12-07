@@ -86,7 +86,7 @@
 
   .conflict h2 {
     margin: 0 0 var(--ww-space-2);
-    font-size: 1.0625rem;
+    font-size: var(--ww-text-lg);
   }
 
   .conflict p {
@@ -96,7 +96,7 @@
   .conflict__table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.9375rem;
+    font-size: var(--ww-text-body-sm);
   }
 
   .conflict__table th,

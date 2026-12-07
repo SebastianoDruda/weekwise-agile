@@ -39,7 +39,7 @@
     margin: 0 0 1rem;
     padding: 0;
     list-style: none;
-    font-size: 0.9375rem;
+    font-size: var(--ww-text-body-sm);
   }
 
   .breadcrumbs li {

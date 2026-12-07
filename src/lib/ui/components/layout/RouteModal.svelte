@@ -181,7 +181,7 @@
   }
 
   .route-modal :global(h1) {
-    font-size: 1.5rem;
+    font-size: var(--ww-text-2xl);
   }
 
   .route-modal :global(.assignment-form),

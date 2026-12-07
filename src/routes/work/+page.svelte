@@ -377,7 +377,7 @@
   .course-count {
     display: block;
     color: var(--ww-text-muted);
-    font-size: 0.875rem;
+    font-size: var(--ww-text-md);
   }
 
   .first-heading {

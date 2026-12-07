@@ -33,7 +33,7 @@
 
   h2 {
     margin: 0 0 var(--ww-space-2);
-    font-size: 1.0625rem;
+    font-size: var(--ww-text-lg);
   }
 
   ul {
