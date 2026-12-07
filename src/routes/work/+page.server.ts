@@ -17,10 +17,16 @@ import type { Actions, PageServerLoad } from './$types';
 export const load: PageServerLoad = ({ url }) => {
   const db = getDatabase();
   const courses = listCourses(db);
+  // ?course=<id> shows only that course's assignments; an unknown id shows everything.
+  const courseFilter =
+    courses.find((c) => c.id === Number(url.searchParams.get('course')))?.id ?? null;
+  const assignments = listAssignments(db);
   return {
+    courseFilter,
     activeCourses: courses.filter((course) => course.archivedAt === null),
     archivedCourses: courses.filter((course) => course.archivedAt !== null),
-    assignments: listAssignments(db),
+    assignments:
+      courseFilter === null ? assignments : assignments.filter((a) => a.courseId === courseFilter),
     assignmentCounts: Object.fromEntries(countAssignmentsByCourse(db)) as Record<number, number>,
     taskCounts: Object.fromEntries(taskCountsByAssignment(db)) as Record<
       number,

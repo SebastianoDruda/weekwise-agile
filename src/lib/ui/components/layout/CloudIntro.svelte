@@ -203,7 +203,7 @@
   .brand p {
     margin: 0;
     color: var(--ww-brand-hover);
-    font-size: 0.8125rem;
+    font-size: var(--ww-text-sm);
     font-weight: 650;
     letter-spacing: 0.06em;
     text-transform: uppercase;

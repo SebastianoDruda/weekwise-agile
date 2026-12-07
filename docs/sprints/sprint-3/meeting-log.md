@@ -17,7 +17,8 @@ attendees or reconstructed decisions. Use the template of the
 | 2026-12-02 – 2026-12-03 | Shared implementation & PR `#80` review | 3 | US-13 – US-20, `#39` – `#42` and `#70` implemented, reviewed by Jacob Wieser and approved by Tom Springer |
 | 2026-12-03 | Early `v1.0.0` release decision (Scrum Master) | 1 | `v1.0.0` published before Review (`#81`); Review/evaluation planned for rest of Sprint 3 |
 | 2026-12-05 | Repository & GitHub Project audit (Tom Springer) | 1 | Closed completed Epics (`#21`, `#24`, `#25`, `#26`), fixed Release notes/milestones/labels, opened `#82`–`#86`, prepared fixes & Sprint 3 docs |
-| 2026-12-06 | Lab #06 Continuous Experimentation integration (Tom Springer) | 1 | Reviewed Sprint 1–3 assumptions; added `#88` (`US-17` student experiment), created `experiment.md`, updated `#82` and `report.md` |
+| 2026-12-06 | Lab #06 Continuous Experimentation integration & PR `#87` merge | 2 | Tom Springer added `#88` (`US-17` experiment), `experiment.md`, and updated `#82`/`report.md`; Sebastiano Druda reviewed/merged PR `#87` (closing `#83`–`#86`), restored Project `#4` views/README/assignees/milestones, and opened PR `#89` |
+| 2026-12-07 | Post-`v1.0.0` PRs `#89`, `#90` & `revisions` (`PR #93`) | 2 | Tom Springer approved PR `#89` (Delivery 05); Sebastiano Druda & Tom Springer completed/merged PR `#90` (`366c701`), restored `revisions` after `#91`/`#92`, verified Windows/CSP/backup v2→v3, added `R-2`/`R-9` + docs sync in open PR `#93` (8/8 checks green) |
 | *Pending (by 16 Dec)* | Sprint 3 check-ins & external student evaluation / experiment | *TBD* | Twice-weekly check-ins (`#71`) and 3–5+ external student sessions (`#82`, `#88`) |
 | *Pending (by 16 Dec)* | Sprint 3 Review & Retrospective | *TBD* | Formal Review, Retrospective and `v1.0.1` / closure decision (`#82`) |
 
@@ -63,13 +64,23 @@ attendees or reconstructed decisions. Use the template of the
     `#84` (`R-4`), `#85` (`R-6`), `#86` (`R-10`), documentation synchronization and Sprint 3 records
     for teammate review before merging into `main`.
 
-### 2026-12-06 — Lab 6 Continuous Experimentation integration
+### 2026-12-06 — Lab 6 Continuous Experimentation, PR `#87` merge and Project `#4` cleanup
 
-- **Who:** Tom Springer (with Google Antigravity / Gemini for codebase/backlog analysis and doc authoring).
+- **Who:** Tom Springer (with Google Antigravity / Gemini for codebase/backlog analysis and doc authoring) and Sebastiano Druda.
 - **Outcomes:**
   - Reviewed Sprint 1–3 features and codebase mechanics (`SUGGESTION_RULES` vs. `PRIORITY_RULES` on `/`, `suggestionTasks()` zero-task assignment omission in `sample-data.ts`, `minutesPerDay` vs. `plannedMinutes`) against unvalidated Product Vision hypotheses.
   - Created Spike [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) (`Validate explained task suggestions (US-17) with student experiment`, `type:spike`, `hci`, `0 SP`, Milestone `v1.0.0 — Weekwise MVP`) and modified [#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82) to include Learning Card inspection at the Sprint 3 Review.
   - Added [experiment.md](experiment.md) and integrated the Continuous Experimentation plan into `report.md`, `closure.md`, `sprint-backlog.md`, `product-vision.md`, `backlog-baseline.md`, and `reviews-and-retrospectives.md`.
+  - Sebastiano Druda reviewed and merged [PR #87](https://github.com/SebastianoDruda/weekwise-agile/pull/87) (`b26df20`), closing `#83` (`R-1`), `#84` (`R-4`), `#85` (`R-6`), and `#86` (`R-10`), restored GitHub Project `#4` README/view `03`–`06` filters/fields/assignees/PR milestones, and opened [PR #89](https://github.com/SebastianoDruda/weekwise-agile/pull/89) (`docs/delivery-05-report`).
+
+### 2026-12-07 — Post-`v1.0.0` lifecycle fixes (`PR #90`) and `revisions` (`PR #93`)
+
+- **Who:** Sebastiano Druda and Tom Springer.
+- **Outcomes:**
+  - Tom Springer reviewed and approved [PR #89](https://github.com/SebastianoDruda/weekwise-agile/pull/89) (Delivery 05 PDF, merged `f740c03`).
+  - Sebastiano Druda authored [PR #90](https://github.com/SebastianoDruda/weekwise-agile/pull/90) (`fix/lifecycle-gaps`: assignment & empty archived course deletion); Tom Springer reviewed it, pushed follow-up commit `366c701` (Overview archived empty state, cascade/invitation integration test, return-value guard), and it merged (`ddf76ca`).
+  - Sebastiano Druda implemented the `revisions` hardening track (assignment completion & reopen, Migration 12 / backup v3, My Work course filter, Planner *Copy last week* / Undo / week `.ics` export, startup auto-backups, strict CSP, `R-3`, `R-5`, `R-7`, `R-8`, Dependabot + `npm audit` + `Tests on Windows` CI).
+  - After premature merge PR `#91` / revert PR `#92`, Tom Springer restored `revisions` cleanly (`8a8ce7d`), verified `v1.0.0` format v2→v3 backup restore and all 23 live routes under CSP on Windows, implemented remaining proposals `R-2` (`d1d88d9`) and `R-9` (`7085d0a`) + full Markdown docs alignment, and kept [PR #93](https://github.com/SebastianoDruda/weekwise-agile/pull/93) open for teammate review with 8/8 hosted checks green.
 
 ### Upcoming check-ins, evaluation, Review and Retrospective (3 – 16 December 2026)
 

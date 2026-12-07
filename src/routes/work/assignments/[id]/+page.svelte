@@ -85,6 +85,12 @@
     {#if assignment.isSample}<SampleBadge />{/if}
   {/snippet}
   {#snippet actions()}
+    <form method="POST" action="?/setDone" use:enhance>
+      <input type="hidden" name="done" value={assignment.completedAt ? 'false' : 'true'} />
+      <button type="submit" class={assignment.completedAt ? 'button-secondary' : 'button-primary'}>
+        {assignment.completedAt ? 'Reopen assignment' : 'Mark as done'}
+      </button>
+    </form>
     <a
       class="button-secondary"
       href={resolve('/work/assignments/[id]/edit', { id: String(assignment.id) })}
@@ -119,7 +125,11 @@
     <dt>Due date</dt>
     <dd>
       <time datetime={assignment.dueDate}>{formatDate(assignment.dueDate)}</time>
-      <DeadlineStatus dueDate={assignment.dueDate} today={data.today} />
+      {#if assignment.completedAt}
+        <span class="chip chip--success">Done</span>
+      {:else}
+        <DeadlineStatus dueDate={assignment.dueDate} today={data.today} />
+      {/if}
     </dd>
   </div>
   <div>
@@ -190,13 +200,14 @@
                 {#if task.isSample}<SampleBadge />{/if}
               </p>
               <p class="meta">
-                <span class="task__effort">{formatEffort(task.effortMinutes)}</span
-                >{#if planned.length > 0}
-                  · <span class="task__planned"
-                    >Planned: {planned
+                <span class="task__effort">
+                  {formatEffort(task.effortMinutes)}
+                </span>{#if planned.length > 0}
+                  · <span class="task__planned">
+                    Planned: {planned
                       .map((s) => `${formatDayShort(s.date)} (${formatEffort(s.minutes)})`)
-                      .join(', ')}</span
-                  >{/if}
+                      .join(', ')}
+                  </span>{/if}
               </p>
             </div>
           </div>
@@ -363,7 +374,7 @@
 
   dt {
     color: var(--ww-text-muted);
-    font-size: 0.8125rem;
+    font-size: var(--ww-text-sm);
     font-weight: 600;
   }
 
@@ -478,9 +489,9 @@
     border: 2px solid var(--ww-border-strong);
     border-radius: 0.375rem;
     background: var(--ww-surface);
-    color: #ffffff;
+    color: var(--ww-on-brand);
     font-weight: 700;
-    font-size: 0.875rem;
+    font-size: var(--ww-text-md);
   }
 
   .check:hover .check__box {

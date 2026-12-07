@@ -10,11 +10,14 @@ schedule (`3 – 16 December 2026`) on 2 December 2026.
 > Jacob Wieser and Tom Springer, and merged in pull request
 > [#80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) on 3 December 2026, followed by
 > release [`v1.0.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0)
-> (published early before the Sprint Review by the Scrum Master's decision). Sprint-level
+> (published early before the Sprint Review by the Scrum Master's decision). Review follow-ups
+> (`#83`–`#86`) closed via PR [#87](https://github.com/SebastianoDruda/weekwise-agile/pull/87) (6 Dec),
+> Delivery 05 merged in PR [#89](https://github.com/SebastianoDruda/weekwise-agile/pull/89) and
+> deletion lifecycle fixes in PR [#90](https://github.com/SebastianoDruda/weekwise-agile/pull/90)
+> (7 Dec), while `v1.0.1` hardening (`revisions`, PR
+> [#93](https://github.com/SebastianoDruda/weekwise-agile/pull/93)) is open for review. Sprint-level
 > coordination ([#71](https://github.com/SebastianoDruda/weekwise-agile/issues/71)), closure
-> ([#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82)), review follow-ups
-> ([#83](https://github.com/SebastianoDruda/weekwise-agile/issues/83) –
-> [#86](https://github.com/SebastianoDruda/weekwise-agile/issues/86)), and the Lab #06 `US-17`
+> ([#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82)), and the Lab #06 `US-17`
 > experimentation spike ([#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88)) remain
 > open on the [Sprint Board](https://github.com/users/SebastianoDruda/projects/4).
 
@@ -48,7 +51,9 @@ candidates** (`US-18` – `US-20`) and **7 SP quality/spike candidates** (`#39` 
 **Sprint-level, audit & experimentation items (no story points):**
 `#70` (LF line endings via `.gitattributes`, closed), `#71` (Day-1 alignment, tracks & check-ins,
 open), `#82` (Sprint 3 Review, Retrospective & report, open), review follow-ups `#83` (`R-1`),
-`#84` (`R-4`), `#85` (`R-6`), `#86` (`R-10`), and Lab #06 spike `#88` (`Validate explained task suggestions (US-17) with student experiment`, `type:spike`, `hci`, open — see [experiment.md](experiment.md)).
+`#84` (`R-4`), `#85` (`R-6`), `#86` (`R-10`) (all closed via PR `#87` on 6 December), and Lab #06
+spike `#88` (`Validate explained task suggestions (US-17) with student experiment`, `type:spike`,
+`hci`, open — see [experiment.md](experiment.md)).
 
 ### Capacity
 
@@ -76,6 +81,10 @@ In Sprint 3:
 - PR `#73` (Sprint date correction) and PR `#81` (`v1.0.0` release notes) were merged without
   approval on 3 December; commit `7ce9803` (README refresh) was pushed directly to `main` on
   4 December. All are recorded in [Definition of Done exceptions](../../agile/definition-of-done.md#exceptions).
+- Subsequent post-`v1.0.0` PRs restored teammate review: PR `#87` (`#83`–`#86` & Sprint 3 kit,
+  reviewed/merged by Sebastiano Druda on 6 Dec), PR `#89` (Delivery 05 PDF, approved by Tom Springer
+  on 7 Dec), PR `#90` (lifecycle deletions, reviewed and extended by Tom Springer with `366c701` before
+  merge on 7 Dec), and PR `#93` (`revisions` `v1.0.1` candidate, open for review with 8/8 checks green).
 
 ## Refinement decisions
 
@@ -149,5 +158,5 @@ Tasks are engineering steps with no story points of their own:
 | Risk | Mitigation |
 |---|---|
 | `v1.0.0` released before external student validation. | Conduct 3–5+ student walkthroughs and complete the `US-17` Learning Card using `closure.md` and `experiment.md` (`#88`) before 16 December (continuing after Review if needed); feed findings into `v1.0.1` or backlog. |
-| Schema upgraded to version 11 (`v0.2.2` incompatible). | Migrations 8–11 run in transactions and are tested against `v0.2.2` databases; backup v2 stays backwards-compatible with v1 files. |
-| GitHub Project `#4` views/README drift from repository docs. | Track remaining UI-only board updates in `#82` and this Sprint Backlog until confirmed complete. |
+| Schema upgraded to version 11 (`v1.0.0`) / version 12 (`revisions` `v1.0.1`). | Migrations run in transactions and are tested against prior release databases (`v0.2.2` / `v1.0.0`); backup v2 and v3 stay backwards-compatible with older backup files. |
+| GitHub Project `#4` views/README drift resolved; Windows CI verified. | Project `#4` views `03`–`06`, README, assignees and milestones restored on 6 December; `Tests on Windows` runs automatically in hosted `ci.yml` on PR `#93`. |

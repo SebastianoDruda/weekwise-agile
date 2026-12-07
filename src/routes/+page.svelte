@@ -53,8 +53,10 @@
       <a
         class="button-primary"
         href={resolve('/work/assignments/new')}
-        onclick={(event) => openInModal(event, 'new-assignment')}>Add assignment</a
+        onclick={(event) => openInModal(event, 'new-assignment')}
       >
+        Add assignment
+      </a>
     {/if}
   {/snippet}
 </PageHeader>
@@ -90,8 +92,10 @@
     <p class="sample-note">
       Items marked “Sample” are fictional. <a
         href={resolve('/work/sample-data')}
-        onclick={(event) => openInModal(event, 'sample-data')}>Remove sample data…</a
+        onclick={(event) => openInModal(event, 'sample-data')}
       >
+        Remove sample data…
+      </a>
     </p>
   {/if}
 
@@ -118,8 +122,9 @@
         <a
           class="row__title"
           href={resolve('/work/assignments/[id]', { id: String(need.assignmentId) })}
-          >{need.nextTask.title}</a
         >
+          {need.nextTask.title}
+        </a>
       </p>
       <p class="meta">{need.assignmentTitle} · task {need.nextTask.position}</p>
       <p class="suggestion__decided">
@@ -145,9 +150,9 @@
     <section aria-labelledby="next-heading">
       <div class="section-head">
         <h2 id="next-heading">
-          Next tasks{#if data.nextTasks.length > 0}<span class="count"
-              >({data.nextTasks.length})</span
-            >{/if}
+          Next tasks{#if data.nextTasks.length > 0}<span class="count">
+              ({data.nextTasks.length})
+            </span>{/if}
         </h2>
       </div>
       {#if data.nextTasks.length === 0}
@@ -261,7 +266,7 @@
   .sample-note {
     margin: 0 0 var(--ww-space-5);
     color: var(--ww-text-muted);
-    font-size: 0.9375rem;
+    font-size: var(--ww-text-body-sm);
   }
 
   .stats {
@@ -288,7 +293,7 @@
   }
 
   .stat__value {
-    font-size: 1.75rem;
+    font-size: var(--ww-text-3xl);
     font-weight: 700;
     line-height: 1.1;
     font-variant-numeric: tabular-nums;
@@ -296,7 +301,7 @@
 
   .stat__label {
     color: var(--ww-text-muted);
-    font-size: 0.875rem;
+    font-size: var(--ww-text-md);
   }
 
   .suggestion {
@@ -311,7 +316,7 @@
   .suggestion__label {
     margin: 0 0 var(--ww-space-1);
     color: var(--ww-text-muted);
-    font-size: 0.8125rem;
+    font-size: var(--ww-text-sm);
     font-weight: 650;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -319,7 +324,7 @@
 
   .suggestion__task {
     margin: 0;
-    font-size: 1.125rem;
+    font-size: var(--ww-text-lg);
   }
 
   .suggestion__decided {
@@ -339,7 +344,7 @@
   .group-title {
     margin: 0 0 var(--ww-space-2);
     color: var(--ww-text-muted);
-    font-size: 0.8125rem;
+    font-size: var(--ww-text-sm);
     font-weight: 650;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -391,7 +396,7 @@
     border-radius: 999px;
     background: var(--ww-surface-muted);
     color: var(--ww-text-muted);
-    font-size: 0.8125rem;
+    font-size: var(--ww-text-sm);
     font-weight: 650;
     font-variant-numeric: tabular-nums;
   }
@@ -403,7 +408,7 @@
   .rules {
     margin-top: var(--ww-space-3);
     color: var(--ww-text-muted);
-    font-size: 0.875rem;
+    font-size: var(--ww-text-md);
   }
 
   .rules summary {
@@ -441,7 +446,7 @@
     }
 
     .stat__value {
-      font-size: 1.25rem;
+      font-size: var(--ww-text-xl);
     }
 
     .row {

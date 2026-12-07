@@ -22,6 +22,8 @@ export interface Assignment {
   dueDate: IsoDate;
   effortMinutes: EffortMinutes;
   notes: string;
+  /** When the student marked the assignment as done, or null while it is open. */
+  completedAt: string | null;
   isSample: boolean;
 }
 

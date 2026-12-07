@@ -6,11 +6,12 @@ import {
   getAssignment,
   listAssignments,
   removeAssignment,
+  setAssignmentDone,
   updateAssignment,
   type AssignmentChange
 } from './assignments.ts';
 import { addCourse, archiveCourse, type CourseChange } from './courses.ts';
-import { addTask, listTasks, type TaskChange } from './tasks.ts';
+import { addTask, listOpenTasks, listTasks, type TaskChange } from './tasks.ts';
 import { openDatabase, type Database } from '#lib/server/shared/database.ts';
 import { temporaryDatabasePath } from '#lib/server/shared/testing/temporary-database.ts';
 
@@ -294,5 +295,44 @@ describe('deleting an assignment', () => {
     expect(
       db.prepare('SELECT assignment_id, topic FROM invitations WHERE id = ?').get(invitationId)
     ).toEqual({ assignment_id: null, topic: 'Study Report' });
+  });
+});
+
+describe('marking an assignment as done', () => {
+  let db: Database;
+
+  beforeEach(() => {
+    db = openDatabase(':memory:');
+  });
+
+  afterEach(() => {
+    db.close();
+  });
+
+  it('keeps the first completion time, hides its open tasks and can be reopened', () => {
+    const courseId = id(addCourse(db, 'HCI'));
+    const assignmentId = id(
+      createAssignment(db, {
+        title: 'Report',
+        courseId: String(courseId),
+        dueDate: '2026-12-20',
+        effortHours: '',
+        notes: ''
+      })
+    );
+    addTask(db, assignmentId, { title: 'Outline' });
+    expect(listOpenTasks(db)).toHaveLength(1);
+
+    const done = setAssignmentDone(db, assignmentId, true);
+    expect(done.status === 'saved' && done.assignment.completedAt).toBeTruthy();
+    const first = getAssignment(db, assignmentId)!.completedAt;
+    setAssignmentDone(db, assignmentId, true);
+    expect(getAssignment(db, assignmentId)!.completedAt).toBe(first);
+    expect(listOpenTasks(db)).toEqual([]);
+
+    setAssignmentDone(db, assignmentId, false);
+    expect(getAssignment(db, assignmentId)!.completedAt).toBeNull();
+    expect(listOpenTasks(db)).toHaveLength(1);
+    expect(setAssignmentDone(db, 999, true)).toEqual({ status: 'not-found' });
   });
 });

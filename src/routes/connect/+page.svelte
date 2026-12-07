@@ -46,9 +46,9 @@
 <section aria-labelledby="invitations-heading">
   <div class="section-head">
     <h2 id="invitations-heading">
-      Study invitations{#if data.invitations.length > 0}<span class="count"
-          >({data.invitations.length})</span
-        >{/if}
+      Study invitations{#if data.invitations.length > 0}<span class="count">
+          ({data.invitations.length})
+        </span>{/if}
     </h2>
   </div>
   {#if data.invitations.length === 0}
@@ -66,8 +66,9 @@
           <a
             class="row-title"
             href={resolve('/connect/invitations/[id]', { id: String(invitation.id) })}
-            >{invitation.topic}</a
           >
+            {invitation.topic}
+          </a>
           <p class="meta">
             {when ?? 'Date not set'}{#if invitation.place}
               · {invitation.place}{/if}{#if invitation.assignment}
@@ -87,13 +88,13 @@
 >
   <div class="section-head">
     <h2 id="opportunities-heading">
-      Saved opportunities{#if data.opportunityCount > 0}<span class="count"
-          >({data.opportunityCount})</span
-        >{/if}
+      Saved opportunities{#if data.opportunityCount > 0}<span class="count">
+          ({data.opportunityCount})
+        </span>{/if}
     </h2>
-    <a class="button-secondary button-sm" href={resolve('/connect/opportunities/new')}
-      >Save an opportunity</a
-    >
+    <a class="button-secondary button-sm" href={resolve('/connect/opportunities/new')}>
+      Save an opportunity
+    </a>
   </div>
   {#if data.opportunityCount === 0}
     <EmptyState title="No saved opportunities yet" level={3}>
@@ -110,9 +111,9 @@
         <select class="field__control" id="filter-category" name="category">
           <option value="" selected={data.filter.category === ''}>All categories</option>
           {#each OPPORTUNITY_CATEGORIES as category (category.value)}
-            <option value={category.value} selected={data.filter.category === category.value}
-              >{category.label}</option
-            >
+            <option value={category.value} selected={data.filter.category === category.value}>
+              {category.label}
+            </option>
           {/each}
         </select>
       </div>
@@ -120,9 +121,9 @@
         <label class="field__label" for="filter-deadline">Deadline</label>
         <select class="field__control" id="filter-deadline" name="deadline">
           {#each DEADLINE_FILTERS as option (option.value)}
-            <option value={option.value} selected={data.filter.deadline === option.value}
-              >{option.label}</option
-            >
+            <option value={option.value} selected={data.filter.deadline === option.value}>
+              {option.label}
+            </option>
           {/each}
         </select>
       </div>
@@ -194,13 +195,14 @@
             <a
               class="row-title"
               href={resolve('/connect/opportunities/[id]', { id: String(opportunity.id) })}
-              >{opportunity.title}</a
-            >{#if opportunity.isSample}<SampleBadge />{/if}
+            >
+              {opportunity.title}
+            </a>{#if opportunity.isSample}<SampleBadge />{/if}
             <p class="meta">
               {categoryLabel(opportunity.category)} ·
-              {#if opportunity.deadline}<time datetime={opportunity.deadline}
-                  >{formatDayShort(opportunity.deadline)}</time
-                > ·&nbsp;{/if}{deadlineText(opportunity.deadline, data.today)}
+              {#if opportunity.deadline}<time datetime={opportunity.deadline}>
+                  {formatDayShort(opportunity.deadline)}
+                </time> ·&nbsp;{/if}{deadlineText(opportunity.deadline, data.today)}
             </p>
             {#if opportunity.match}
               <p class="match" class:match--yes={opportunity.match.shared.length > 0}>
@@ -211,9 +213,9 @@
               <ul class="tags" aria-label={`Tags of ${opportunity.title}`}>
                 {#each opportunity.tags as tag (tag)}
                   <li>
-                    <a class="chip" href={tagHref(tag)}
-                      ><span class="visually-hidden">Show opportunities tagged </span>{tag}</a
-                    >
+                    <a class="chip" href={tagHref(tag)}>
+                      <span class="visually-hidden">Show opportunities tagged </span>{tag}
+                    </a>
                   </li>
                 {/each}
               </ul>
@@ -227,9 +229,10 @@
                 href={opportunity.link}
                 target="_blank"
                 rel="noopener noreferrer external"
-                >Open link<span class="visually-hidden"> for {opportunity.title}</span>
-                <ExternalLink size={14} aria-hidden="true" /></a
               >
+                Open link<span class="visually-hidden"> for {opportunity.title}</span>
+                <ExternalLink size={14} aria-hidden="true" />
+              </a>
               <span class="meta host">{linkHost(opportunity.link)} · opens in a new tab</span>
             {/if}
           </li>
@@ -292,7 +295,7 @@
   .match {
     margin: var(--ww-space-1) 0 0;
     color: var(--ww-text-muted);
-    font-size: 0.875rem;
+    font-size: var(--ww-text-md);
   }
 
   .match--yes {

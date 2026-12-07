@@ -34,8 +34,9 @@ Processes* (MSc in Software Engineering, Free University of Bozen-Bolzano, 2026/
 > [`v1.0.0` *Weekwise MVP*](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0)
 > (Sprint 3, 3 – 16 December 2026, 33 of 33 SP, published on 3 December before the Sprint 3 Review)
 > adds study invitations, saved opportunities with filters, calendar files and interest matches, an
-> explained suggestion and a plan preview ([release notes](docs/releases/v1.0.0.md)). This README
-> describes what works on `main`.
+> explained suggestion and a plan preview ([release notes](docs/releases/v1.0.0.md)). Post-`v1.0.0`
+> hardening (`PR #90` merged and `PR #93` open on branch `revisions`) adds assignment completion,
+> lifecycle deletions, Planner and My Work ergonomics, automatic startup backups, CSP, and Windows CI.
 
 ## Contents
 
@@ -198,20 +199,46 @@ the cause without request data or record contents. *(#40)*
 saving does not silently overwrite it: Weekwise lists the fields that differ (saved now and yours)
 and asks whether to save anyway or to discard the change. Nothing is lost while deciding. *(#41)*
 
-![The Planner for one week: each day is a row on a shared hour scale with its planned tasks, its available time and a status such as “Fits” or “1 h over”, below a week summary that names the overloaded day.](docs/images/planner-desktop.png)
+### New since `v1.0.0` (on `revisions`, prepared for `v1.0.1`)
+
+- **Completing and reopening assignments.** An assignment can be marked as done and reopened at any
+  time; completed assignments move to a collapsible *Completed* section in My Work and drop out of
+  overdue/upcoming counters, *Suggested next*, and planning choices while staying in backups (schema
+  version 12 / backup format version 3).
+- **Deletion lifecycle (`#90`).** Assignments can be permanently deleted after a confirmation naming
+  their tasks, planned sessions and linked invitations, and empty archived courses can be deleted.
+  Overview hides *Add assignment* when every course is archived.
+- **My Work & Planner ergonomics.** My Work can filter assignments by course (`?course=`). The Planner
+  adds *Copy last week* (copying available hours into the shown week), *Undo* after removing a
+  planned session, and downloading the shown week as an `.ics` calendar file.
+- **Automatic startup backups & UX hardening (`R-1`–`R-10`).** Every app start saves a JSON backup
+  copy in `data/backups/` (keeping the newest 7); dialogs guard unsaved edits across backdrop clicks
+  and repeated `Escape` presses; touch controls reach 44 px on coarse pointers; and a formal
+  typography scale (`--ww-text-*`) and semantic color tokens govern all screens.
+
+![My Work: active assignments with course filter, due dates, effort and task progress bars at the top, and the Completed section below.](docs/images/work-desktop.png)
+
+*My Work: course filtering, task progress, and collapsible Completed assignments.*
+
+![The Planner for one week: each day is a row on a shared hour scale with its planned tasks, its available time and a status such as “Fits” or “1 h over”, below a week summary that names the overloaded day and controls for copying hours or exporting the week calendar (.ics).](docs/images/planner-desktop.png)
+
+*Planner: weekly capacity, planned task bars, overload warnings, and `.ics` calendar export.*
 
 ![The Connect section: local study invitation drafts at the top and saved opportunities with category/deadline/tag filters and interest matches below.](docs/images/connect-desktop.png)
 
+*Connect: local study invitation drafts, saved opportunities with URL filters, and exact-tag interest matches.*
+
 <p align="center">
-  <img src="docs/images/overview-mobile.png" alt="The Overview on a phone, with the counts, Suggested next and the next tasks stacked in a single column." width="260">
+  <img src="docs/images/overview-mobile.png" alt="The Overview on a phone, with the counts and Suggested next stacked in a single column." width="280">
   &nbsp;&nbsp;
-  <img src="docs/images/navigation-mobile.png" alt="The navigation drawer open on a phone, showing Overview, My Work, Planner and Connect." width="260">
+  <img src="docs/images/navigation-mobile.png" alt="The navigation drawer open on a phone, showing Overview, My Work, Planner, Connect, and Backup and restore." width="280">
 </p>
 
 ### Known limitations
 
-- Assignments themselves cannot be marked as finished; their tasks can (assignments can be deleted
-  after a confirmation). Overdue assignments stay listed until their due date is changed.
+- An assignment marked as done leaves the deadlines, suggestions and Planner; it stays in My Work
+  under *Completed* and can be reopened. Assignments and empty archived courses can be deleted
+  after a confirmation.
 - Available time is entered week by week; there is no recurring weekly template yet.
 - Planned sessions have a day and a duration, not a clock time.
 - Restoring a backup replaces all data; merging two sets of data is not supported.
@@ -290,13 +317,18 @@ Example: `PORT=4000 npm start`.
 first launch in the folder from which the app is started. The `data/` folder is excluded from Git, so
 personal information is never committed. Schema changes are applied automatically as versioned,
 transactional migrations; a database created by a newer version of Weekwise is refused rather than
-modified. Release `v1.0.0` upgrades the database to schema version 11, after which `v0.2.2` and
-`v0.1.0` refuse to open it — try new versions with a separate `WEEKWISE_DB_PATH` (see below) if you
-want to go back to an older release with your data.
+modified. Release `v1.0.0` uses schema version 11 (backup format version 2); the post-`v1.0.0`
+update on `revisions` upgrades the database to **schema version 12** (`assignments.completed_at`) and
+**backup format version 3** while continuing to restore version 1 and 2 backup files. Earlier
+releases (`v0.1.0`, `v0.2.2`, `v1.0.0`) refuse to open a schema version 12 database, so try new
+versions with a separate `WEEKWISE_DB_PATH` (see below) if you want to keep an older database intact.
 
-**Backups.** *Backup and restore* downloads a JSON file with every record
+**Backups and moving data.** *Backup and restore* downloads a JSON file with every record
 ([format: ADR 0004](docs/architecture/adr/0004-backup-format.md)). Keep backups outside the project
-folder; uploads larger than 5 MB are refused.
+folder; uploads larger than 5 MB are refused. In addition, every start of the app writes an automatic
+copy to `data/backups/` and keeps the newest 7; any of them can be restored the same way. To move
+your data to another machine, either export and restore a backup file, or stop Weekwise completely and
+copy `data/weekwise.db` together with its `-wal` and `-shm` files.
 
 **Starting over.** Stop the app and delete `data/weekwise.db` together with the `-wal` and `-shm` files
 next to it; this removes all your records. Sample data alone can be removed from within the app (My
@@ -305,7 +337,9 @@ it with a separate file instead: `WEEKWISE_DB_PATH=data/demo.db npm start`.
 
 **Security.** While it listens on `127.0.0.1`, the server only accepts requests addressed to
 `localhost`, `127.0.0.1` or `[::1]`, which protects against DNS-rebinding attacks from malicious web
-pages; the framework's cross-site request forgery protection stays enabled.
+pages; SvelteKit's cross-site request forgery protection stays enabled, and `vite.config.ts` applies
+a strict Content Security Policy (`script-src 'self'` with per-request nonce in `src/app.html`,
+`object-src 'none'`, `frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'`).
 
 ## Development
 
@@ -325,26 +359,33 @@ pages; the framework's cross-site request forgery protection stays enabled.
 
 ### Testing strategy
 
-The tests follow the layers of the application. **Unit tests** cover the pure domain rules — validation,
-calendar dates, effort, deadline status and ordering, weeks, availability, planning limits, overload,
-priorities, explained suggestions, study invitations, saved opportunities, calendar export, interest
-matching and backup validation — including leap years, year ends and daylight-saving changes. **Integration tests** run every storage operation against real SQLite files and check
-constraints, transactions, restarts and the upgrade of older databases. **End-to-end tests** drive the
-production build in Chromium on a desktop and a phone viewport, starting from empty databases (restore
-tests have a server of their own, because restoring replaces all data), and
-cover each story's acceptance criteria, keyboard use, the navigation drawer, the behaviour without
-JavaScript and the absence of horizontal scrolling at 320 px. Every page is also scanned with
-[axe](https://github.com/dequelabs/axe-core) against the WCAG 2.2 A/AA rules. Automated checks find only
+The tests follow the layers of the application. **Unit tests** (**193** tests across 20 files) cover
+the pure domain rules — validation, calendar dates, effort, deadline status and ordering, weeks,
+availability, planning limits, overload, priorities, explained suggestions, study invitations, saved
+opportunities, calendar export, interest matching and backup validation — including leap years, year
+ends and daylight-saving changes. **Integration tests** (**112** tests across 15 files) run every
+storage operation against real SQLite files and check constraints, transactions, restarts, automatic
+backups, upgrade migrations and a seeded realistic workload (`100` courses, `1,000` assignments,
+`5,000` tasks) with `EXPLAIN QUERY PLAN` index checks. **End-to-end tests** (**18** Playwright test
+files) drive the production build in Chromium on a desktop and a phone viewport, starting from empty
+databases (restore tests have a server of their own, because restoring replaces all data), and cover
+each story's acceptance criteria, keyboard navigation including a full keyboard-only student journey
+(`tests/e2e/keyboard-journey.e2e.ts`), unsaved-edit modal protection, coarse-pointer tap targets, the
+navigation drawer, behaviour without JavaScript and the absence of horizontal scrolling at 320 px.
+Every page and key dialog state is also scanned with
+[axe](https://github.com/dequelabs/axe-core) against WCAG 2.2 A/AA rules. Automated checks find only
 part of all accessibility problems; manual keyboard and screen-reader checks complement them.
 
 ### Continuous integration
 
 Three GitHub Actions workflows run on every pull request and on `main`: **Repository checks**
-(Markdown, links, YAML), **CI** (type checks, lint, unit and integration tests, build) and **E2E**
-(browser journeys and accessibility). A fourth workflow, **Release**, runs when a version tag is pushed:
-it verifies that the tagged commit is on `main`, repeats every check on it and publishes the GitHub Release from
-`docs/releases/<version>.md`. Guard jobs make sure that no workflow can report success for checks that
-do not exist.
+(Markdown, links, YAML), **CI** (type checks, lint, `npm audit`, unit and integration tests and build
+on Ubuntu plus **`Tests on Windows`**) and **E2E** (fail-fast type/lint gate followed by Playwright
+browser journeys and accessibility). Dependabot checks npm dependencies weekly. A fourth workflow,
+**Release**, runs when a version tag is pushed: it checks out history (`fetch-depth: 0`), verifies
+that the tagged commit is an ancestor of `origin/main`, repeats every check on it and publishes the
+GitHub Release from `docs/releases/<version>.md`. Guard jobs make sure that no workflow can report
+success for checks that do not exist.
 
 ### Project structure
 
@@ -394,10 +435,12 @@ the backup format are recorded in [ADR 0003](docs/architecture/adr/0003-weekly-p
 100 HCI and architecture practices, and its
 [continuation](docs/architecture/best-practices-review-101-300.md) against 200 more.
 
-The interface follows the [Weekwise design system](docs/design/README.md): a light palette in which the
-brand red `#B12B38` is reserved for primary actions and the current navigation item, the Inter Tight
-typeface (bundled with the app, without external requests), a 4 px spacing scale and 44 px controls.
-Deviations from the design system are recorded there.
+The interface follows the [Weekwise design system](docs/design/README.md): a light palette with
+semantic tint/status tokens in which the brand red `#B12B38` is reserved for primary actions and the
+current navigation item, the Inter Tight typeface (bundled with the app, without external requests),
+a token-based type scale (`--ww-text-xs` through `--ww-text-3xl`), a 4 px spacing scale, 44 px
+controls (extended to small controls on coarse pointers), and unsaved-edit confirmation in modal
+dialogs. Deviations from the design system are recorded there.
 
 ## Roadmap
 
@@ -478,14 +521,17 @@ green checks. Bugs, stories and research questions are proposed through the
 ## AI assistance
 
 At the request of Sebastiano Druda, an AI assistant (Claude Code, Anthropic) prepared the repository
-scaffolding and, in Sprints 1 to 3, drafted the Sprint records and implemented the increments — code,
-tests, refactoring, debugging, continuous integration and technical documentation — under the Scrum
-Master's direction. In Sprint 3 the increment was implemented in a shared Claude Code session with Tom
-Springer and Jacob Wieser, who are co-authors of its commits; Tom Springer reviewed and approved it. In
-Sprint 2, Tom Springer used Google Antigravity (Gemini) for repository QA,
-cross-platform verification and report preparation, and the team used ChatGPT (OpenAI) to structure and
-edit the academic report ([Sprint 2 report, section 10](docs/sprints/sprint-2/report.md#10-acknowledgement-of-ai-use)).
-Product priorities, requirements, UX decisions, acceptance criteria and verification remain human
+scaffolding and, in Sprints 1 to 3, drafted Sprint records and implemented increments — code, tests,
+refactoring, debugging, continuous integration, post-`v1.0.0` `revisions` hardening and technical
+documentation — under the Scrum Master's direction. In Sprint 3 the core increment was implemented in
+a shared Claude Code session with Tom Springer and Jacob Wieser, who are co-authors of its commits;
+Tom Springer reviewed and approved it. In Sprints 2 and 3, Tom Springer used Google Antigravity
+(Gemini) for repository QA, cross-platform verification, Sprint 3 closure and Lab #06 documentation,
+PR `#90` lifecycle follow-ups, `R-2`/`R-9` implementation, Windows verification (backup restore and
+live CSP checks) and documentation synchronization; the team also used ChatGPT (OpenAI) for academic
+report structure and Delivery 05 PDF LaTeX formatting
+([Sprint 3 report, section 10](docs/sprints/sprint-3/report.md#10-acknowledgement-of-ai-use)). Product
+priorities, requirements, UX decisions, acceptance criteria and verification remain human
 responsibilities. Weekwise itself does not use a generative AI model: its scheduling, workload and
 priority rules are deterministic. Commits made with AI assistance up to 23 November 2026 carry a
 `Co-Authored-By` trailer; later commits do not, and this section remains the disclosure. AI output
