@@ -166,3 +166,20 @@ export function updateAssignment(
     return { status: 'saved', assignment: getAssignment(db, id)! };
   });
 }
+
+/**
+ * Permanently removes an assignment. Its tasks and planned sessions go with it (ON DELETE
+ * CASCADE); invitations about it are kept and simply lose the link (ON DELETE SET NULL).
+ * The caller asks the student for confirmation first.
+ */
+export function removeAssignment(
+  db: Database,
+  id: number
+): { status: 'removed'; assignment: Assignment } | { status: 'not-found' } {
+  return transaction(db, () => {
+    const assignment = getAssignment(db, id);
+    if (!assignment) return { status: 'not-found' };
+    db.prepare('DELETE FROM assignments WHERE id = ?').run(id);
+    return { status: 'removed', assignment };
+  });
+}
