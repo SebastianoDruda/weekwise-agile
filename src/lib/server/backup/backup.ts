@@ -15,7 +15,8 @@ import { transaction, type Database } from '#lib/server/shared/database.ts';
 /** Every record Weekwise stores, in the backup format. */
 export function exportBackup(db: Database, now: Date = new Date()): BackupFile {
   const all = (sql: string) => db.prepare(sql).all() as Record<string, unknown>[];
-  const data: BackupData = {
+  // One transaction, so all collections come from the same moment (R-7).
+  const data: BackupData = transaction(db, () => ({
     courses: all('SELECT id, name, archived_at, is_sample FROM courses ORDER BY id').map((r) => ({
       id: r.id as number,
       name: r.name as string,
@@ -23,7 +24,7 @@ export function exportBackup(db: Database, now: Date = new Date()): BackupFile {
       isSample: r.is_sample === 1
     })),
     assignments: all(
-      `SELECT id, course_id, title, due_date, effort_minutes, notes, is_sample
+      `SELECT id, course_id, title, due_date, effort_minutes, notes, completed_at, is_sample
        FROM assignments ORDER BY id`
     ).map((r) => ({
       id: r.id as number,
@@ -32,6 +33,7 @@ export function exportBackup(db: Database, now: Date = new Date()): BackupFile {
       dueDate: r.due_date as string,
       effortMinutes: r.effort_minutes as number | null,
       notes: r.notes as string,
+      completedAt: r.completed_at as string | null,
       isSample: r.is_sample === 1
     })),
     tasks: all(
@@ -86,7 +88,7 @@ export function exportBackup(db: Database, now: Date = new Date()): BackupFile {
       isSample: r.is_sample === 1
     })),
     interests: listInterests(db)
-  };
+  }));
   return { format: BACKUP_FORMAT, version: BACKUP_VERSION, exportedAt: now.toISOString(), data };
 }
 
@@ -120,8 +122,9 @@ export function restoreBackup(db: Database, backup: BackupFile): BackupSummary {
     );
     for (const c of data.courses) course.run(c.id, c.name, c.archivedAt, c.isSample ? 1 : 0);
     const assignment = db.prepare(
-      `INSERT INTO assignments (id, course_id, title, due_date, effort_minutes, notes, is_sample)
-       VALUES (?, ?, ?, ?, ?, ?, ?)`
+      `INSERT INTO assignments
+         (id, course_id, title, due_date, effort_minutes, notes, completed_at, is_sample)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
     );
     for (const a of data.assignments) {
       assignment.run(
@@ -131,6 +134,7 @@ export function restoreBackup(db: Database, backup: BackupFile): BackupSummary {
         a.dueDate,
         a.effortMinutes,
         a.notes,
+        a.completedAt,
         a.isSample ? 1 : 0
       );
     }
