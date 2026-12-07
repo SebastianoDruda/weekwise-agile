@@ -68,8 +68,9 @@
   <a
     class="button-ghost button-ghost--danger"
     href={resolve('/connect/opportunities/[id]/remove', { id: String(data.opportunity.id) })}
-    >Delete opportunity…</a
   >
+    Delete opportunity…
+  </a>
 </p>
 
 <style>

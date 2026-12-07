@@ -234,6 +234,10 @@ test.describe('US-04 Track assignments', () => {
     await page.keyboard.press('Escape');
     const guard = dialog.getByRole('alertdialog', { name: 'Unsaved changes' });
     await expect(guard).toBeVisible();
+    // A second Escape right away must not close the dialog either.
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByLabel('Title')).toHaveValue('Draft title');
     await expectNoAccessibilityViolations(page);
 
     await guard.getByRole('button', { name: 'Close without saving' }).click();
@@ -261,5 +265,25 @@ test.describe('US-04 Track assignments', () => {
     await expect(page.getByRole('status')).toContainText('Assignment deleted.');
     await expect(page.getByRole('link', { name: title })).toHaveCount(0);
     expect((await page.goto(url))?.status()).toBe(404);
+  });
+
+  test('My Work can show the assignments of one course, and the filter is in the address', async ({
+    page
+  }, testInfo) => {
+    const first = uniqueName('Filter A', testInfo);
+    const second = uniqueName('Filter B', testInfo);
+    await addCourse(page, first);
+    await addCourse(page, second);
+    const inFirst = uniqueName('Only in A', testInfo);
+    const inSecond = uniqueName('Only in B', testInfo);
+    await addAssignment(page, { title: inFirst, course: first, dueDate: '2030-02-01' });
+    await addAssignment(page, { title: inSecond, course: second, dueDate: '2030-02-02' });
+
+    await page.goto('/work');
+    await page.getByLabel('Filter by course').selectOption({ label: first });
+    await page.getByRole('button', { name: 'Show', exact: true }).click();
+    await expect(page).toHaveURL(/[?&]course=\d+/);
+    await expect(page.getByRole('link', { name: inFirst })).toBeVisible();
+    await expect(page.getByRole('link', { name: inSecond })).toHaveCount(0);
   });
 });

@@ -198,6 +198,16 @@ export const migrations: readonly Migration[] = [
         position INTEGER NOT NULL CHECK (typeof(position) = 'integer' AND position >= 1)
       );
     `
+  },
+  {
+    version: 12,
+    description: 'Add completed_at to assignments',
+    // An assignment the student marked as done; NULL while it is open. Done assignments
+    // leave the Overview deadlines, suggestions and the Planner's task list.
+    sql: `
+      ALTER TABLE assignments ADD COLUMN completed_at TEXT
+        CHECK (completed_at IS NULL OR julianday(completed_at) IS NOT NULL);
+    `
   }
 ];
 
