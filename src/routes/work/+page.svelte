@@ -35,7 +35,43 @@
     const count = data.assignmentCounts[courseId] ?? 0;
     return count === 1 ? '1 assignment' : `${count} assignments`;
   }
+
+  const openAssignments = $derived(data.assignments.filter((a) => a.completedAt === null));
+  const doneAssignments = $derived(data.assignments.filter((a) => a.completedAt !== null));
 </script>
+
+{#snippet assignmentRows(list: typeof data.assignments, labelledby: string)}
+  <ul class="rows" aria-labelledby={labelledby}>
+    {#each list as assignment (assignment.id)}
+      {@const counts = data.taskCounts[assignment.id] ?? { total: 0, done: 0 }}
+      <li class="a-row">
+        <div class="a-row__main">
+          <a
+            class="a-row__title"
+            href={resolve('/work/assignments/[id]', { id: String(assignment.id) })}
+          >
+            {assignment.title}
+          </a>
+          {#if assignment.isSample}<SampleBadge />{/if}
+          <p class="meta">
+            {assignment.courseName}{#if assignment.courseArchived}
+              (archived){/if} · Due
+            <time datetime={assignment.dueDate}>{formatDate(assignment.dueDate)}</time>
+            · Effort: {formatEffort(assignment.effortMinutes)}
+          </p>
+        </div>
+        <div class="a-row__progress">
+          <span class="meta">{formatProgress(counts)}</span>
+          {#if counts.total > 0}
+            <span class="mini-bar" aria-hidden="true">
+              <span style:width={`${Math.floor((counts.done / counts.total) * 100)}%`}></span>
+            </span>
+          {/if}
+        </div>
+      </li>
+    {/each}
+  </ul>
+{/snippet}
 
 <svelte:head>
   <title>My Work · Weekwise</title>
@@ -85,7 +121,9 @@
 <section aria-labelledby="assignments-heading">
   <h2 id="assignments-heading" class="first-heading">Assignments</h2>
 
-  {#if data.assignments.length === 0}
+  {#if openAssignments.length === 0 && doneAssignments.length > 0}
+    <p class="section-hint">Every assignment is done.</p>
+  {:else if openAssignments.length === 0}
     <EmptyState title="No assignments yet" level={3}>
       {#if data.activeCourses.length > 0}
         <p>Add an assignment with its due date to see it here and on the Overview.</p>
@@ -94,38 +132,16 @@
       {/if}
     </EmptyState>
   {:else}
-    <ul class="rows" aria-labelledby="assignments-heading">
-      {#each data.assignments as assignment (assignment.id)}
-        {@const counts = data.taskCounts[assignment.id] ?? { total: 0, done: 0 }}
-        <li class="a-row">
-          <div class="a-row__main">
-            <a
-              class="a-row__title"
-              href={resolve('/work/assignments/[id]', { id: String(assignment.id) })}
-            >
-              {assignment.title}
-            </a>
-            {#if assignment.isSample}<SampleBadge />{/if}
-            <p class="meta">
-              {assignment.courseName}{#if assignment.courseArchived}
-                (archived){/if} · Due
-              <time datetime={assignment.dueDate}>{formatDate(assignment.dueDate)}</time>
-              · Effort: {formatEffort(assignment.effortMinutes)}
-            </p>
-          </div>
-          <div class="a-row__progress">
-            <span class="meta">{formatProgress(counts)}</span>
-            {#if counts.total > 0}
-              <span class="mini-bar" aria-hidden="true">
-                <span style:width={`${Math.floor((counts.done / counts.total) * 100)}%`}></span>
-              </span>
-            {/if}
-          </div>
-        </li>
-      {/each}
-    </ul>
+    {@render assignmentRows(openAssignments, 'assignments-heading')}
   {/if}
 </section>
+
+{#if doneAssignments.length > 0}
+  <section aria-labelledby="completed-heading">
+    <h2 id="completed-heading">Completed</h2>
+    {@render assignmentRows(doneAssignments, 'completed-heading')}
+  </section>
+{/if}
 
 <section aria-labelledby="courses-heading">
   <h2 id="courses-heading">Courses</h2>

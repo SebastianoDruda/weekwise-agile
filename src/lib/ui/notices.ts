@@ -24,6 +24,9 @@ export const notices = {
   'session-saved': 'Plan changed.',
   'session-removed': 'Removed from the plan. The task itself was not changed.',
   'task-removed': 'Task removed. The assignment and its other tasks were not changed.',
+  'assignment-done':
+    'Assignment marked as done. It no longer appears in deadlines, suggestions or the Planner.',
+  'assignment-reopened': 'Assignment reopened.',
   'assignment-removed': 'Assignment deleted. Your courses and other assignments were not changed.',
   'course-removed': 'Course deleted. It had no assignments, so nothing else was changed.',
   'invitation-added': 'Invitation saved as a draft on this device. Nothing has been sent.',

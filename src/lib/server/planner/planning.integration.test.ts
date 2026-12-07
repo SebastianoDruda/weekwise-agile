@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createAssignment } from '#lib/server/work/assignments.ts';
+import { createAssignment, setAssignmentDone } from '#lib/server/work/assignments.ts';
 import { addCourse, archiveCourse } from '#lib/server/work/courses.ts';
 import { openDatabase, type Database } from '#lib/server/shared/database.ts';
 import {
@@ -107,6 +107,13 @@ describe('US-09 plan tasks for the week', () => {
     });
     archiveCourse(db, ids.courseId);
     expect(plannableTasks(db)).toEqual([]);
+  });
+
+  it('does not offer tasks of an assignment marked as done', () => {
+    setAssignmentDone(db, ids.assignmentId, true);
+    expect(plannableTasks(db)).toEqual([]);
+    setAssignmentDone(db, ids.assignmentId, false);
+    expect(plannableTasks(db)).toHaveLength(2);
   });
 
   it('moves a session to another day and changes its duration', () => {
