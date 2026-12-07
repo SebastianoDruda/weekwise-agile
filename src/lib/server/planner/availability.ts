@@ -2,7 +2,7 @@ import {
   parseAvailabilityDays,
   type AvailabilityMinutes
 } from '#lib/domain/planner/availability.ts';
-import type { IsoDate } from '#lib/domain/shared/dates.ts';
+import { addDays, type IsoDate } from '#lib/domain/shared/dates.ts';
 import { transaction, type Database } from '#lib/server/shared/database.ts';
 
 /** Availability for each of the given dates; dates without a saved value map to null. */
@@ -55,4 +55,22 @@ export function saveAvailability(
     }
   });
   return { status: 'saved' };
+}
+
+/**
+ * Copies available time from the same weekday one week earlier into each given day that has
+ * no time set yet. Days the student already set are never changed. Returns how many days
+ * were filled.
+ */
+export function copyPreviousWeek(db: Database, dates: readonly IsoDate[]): number {
+  return transaction(db, () => {
+    const insert = db.prepare(
+      `INSERT INTO availability (date, minutes)
+       SELECT ?, minutes FROM availability WHERE date = ?
+       ON CONFLICT (date) DO NOTHING`
+    );
+    let filled = 0;
+    for (const date of dates) filled += Number(insert.run(date, addDays(date, -7)).changes);
+    return filled;
+  });
 }

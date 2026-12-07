@@ -328,4 +328,27 @@ test.describe('US-18 Preview a different plan', () => {
     await expect(page.getByRole('status')).toContainText('Available study time saved.');
     await expect(status).toContainText('Fits');
   });
+
+  test("last week's hours can be copied into the empty days, and the week downloads as .ics", async ({
+    page
+  }, testInfo) => {
+    const week = weekFor(20, testInfo.project.name);
+    const previous = new Date(`${week}T00:00:00Z`);
+    previous.setUTCDate(previous.getUTCDate() - 7);
+    await page.goto(`/planner?week=${previous.toISOString().slice(0, 10)}`);
+    const monday = await openDay(page, 'Monday');
+    await monday.getByLabel('Hours available').fill('3');
+    await monday.getByRole('button', { name: 'Save hours' }).click();
+    await expect(monday.getByLabel('Hours available')).toHaveAccessibleDescription(/Saved: 3 h/);
+    await closeDialog(page, monday);
+
+    await page.goto(`/planner?week=${week}`);
+    await page.getByRole('button', { name: "Copy last week's hours" }).click();
+    await expect(page.getByRole('status')).toContainText('Available time copied from last week');
+    await expect(dayCard(page, 'Monday')).toContainText('3 h');
+
+    const download = page.waitForEvent('download');
+    await page.getByRole('link', { name: 'Add week to calendar (.ics)' }).click();
+    expect((await download).suggestedFilename()).toBe(`weekwise-week-${week}.ics`);
+  });
 });

@@ -20,6 +20,10 @@ export const notices = {
   'task-saved': 'Task saved.',
   'backup-restored': 'Backup restored. Your data now matches the backup file.',
   'availability-saved': 'Available study time saved.',
+  'availability-copied':
+    'Available time copied from last week into the days that had none. Days you had already set were not changed.',
+  'availability-not-copied':
+    'Nothing was copied: last week has no available time for the days that are still empty.',
   'session-planned': 'Task planned.',
   'session-saved': 'Plan changed.',
   'session-removed': 'Removed from the plan. The task itself was not changed.',
