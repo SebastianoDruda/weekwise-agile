@@ -1,7 +1,7 @@
 # Sprint 3 — Continuous Experimentation (`US-17` Explained Suggestions)
 
 **Spike issue:** [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) · **Target feature:** [US-17 (#17)](https://github.com/SebastianoDruda/weekwise-agile/issues/17) (*Get an explained suggestion*) · **Sprint:** 3 (**3 – 16 December 2026**)
-**Related records:** [Sprint Backlog](sprint-backlog.md) · [Closure & evaluation kit](closure.md) · [Sprint 3 Report](report.md#4-stakeholder-feedback) · [Research log](../../agile/reviews-and-retrospectives.md#research-log)
+**Related records:** [Sprint Backlog](sprint-backlog.md) · [Closure & evaluation kit](closure.md) · [Sprint 3 Report](report.md#4-stakeholder-feedback) · [Research log](../../agile/reviews-and-retrospectives.md#research-log) · [Simulated feedback & moderator prep (synthetic, non-empirical)](simulated-feedback.md)
 
 > **Status (verified 6 December 2026): Experiment prepared and ongoing — zero fabricated results.**
 > All Sprint 3 product stories (`US-13`–`US-20`) and quality items (`#39`–`#42`) are merged and passing automated technical verification, but **no external student usability or experimental evidence exists yet**. Following Lab #06 (*Continuous Experimentation*), the team reviewed Sprint 1–3 assumptions, selected `US-17` as the highest-risk unvalidated value assumption, prepared the Test Card and moderated protocol below, and opened Spike [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) to collect real student observations before Sprint closure on **16 December 2026** (or continue beyond the Sprint clock if fewer than five sessions are completed).
@@ -72,6 +72,8 @@ Inspecting the actual Weekwise `v1.0.0` implementation reveals three concrete be
    - `"SQL exercise sheet 3"` (`dueInDays: 1`, 1 open task: `"Solve exercises 1–4"` — initially picked by `close` deadline rule),
    - `"Requirements document"` (`dueInDays: 5`, 2 estimated tasks totaling 210 min + 1 unestimated task `"Review with the team"` — triggers *Not estimated* partial caveat).
 3. For Step D (Rule 3 divergence probe), complete `"Solve exercises 1–4"` in the session and ask the participant to observe *Suggested next* against `"Requirements document"` vs. any closer lighter-effort task, testing Rule 3 vs. *Next tasks* ordering.
+
+A companion moderator preparation aid—including synthetic risk examples (`SIM-01`–`SIM-08`, non-empirical) and a controlled ranking-divergence fixture—is available in [simulated-feedback.md](simulated-feedback.md).
 
 ### 5.2 15-Minute Session Script
 
