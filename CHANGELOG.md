@@ -29,9 +29,10 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 ### Changed
 
 - Content Security Policy on every page; `npm audit` and a Windows test job in CI; Dependabot.
-- Semantic colour tokens instead of literal colours (R-3); 44 px small controls on touch screens
-  (R-5); backup export reads all data in one transaction (R-7); load test with 1,000 assignments
-  (R-8).
+- Semantic colour tokens instead of literal colours (R-3); typography scale tokens and tabular
+  numbers (R-2); 44 px small controls on touch screens (R-5); backup export reads all data in
+  one transaction (R-7); load test with 1,000 assignments (R-8); keyboard-only end-to-end journey
+  and 409 form-preservation test (R-9).
 - Verify pushed release tags are ancestors of `main`, rewrite relative `../` links in published
   GitHub Releases, and run type/lint fail-fast checks before Playwright browser setup in `e2e.yml`
   (`#86`, R-10).
