@@ -92,11 +92,13 @@ lists exactly what will be deleted. *(US-02)*
 
 **Courses.** Courses can be added, renamed, archived and restored. Names are required, limited to 80
 characters and unique among active courses; problems are explained next to the field. Archiving never
-deletes anything: archived courses keep their assignments and can be restored at any time. *(US-03)*
+deletes anything: archived courses keep their assignments and can be restored at any time. An
+archived course with no assignments can be permanently deleted after a confirmation. *(US-03)*
 
 **Assignments.** Each assignment has a title, a course and a due date; an effort estimate in hours and
-notes are optional. Assignments can be opened and edited, and every error is listed in a summary at the
-top of the form and next to the field concerned, without losing what was typed. *(US-04)*
+notes are optional. Assignments can be opened, edited and permanently deleted after a confirmation
+that lists affected tasks, planned sessions and invitations; every error is listed in a summary at
+the top of the form and next to the field concerned, without losing what was typed. *(US-04)*
 
 **Deadlines.** The Overview lists overdue assignments first and then everything due today or later, in
 date order. Each item states its status in words — “Due today”, “Due tomorrow”, “2 days overdue” — and
@@ -208,8 +210,8 @@ and asks whether to save anyway or to discard the change. Nothing is lost while 
 
 ### Known limitations
 
-- Assignments themselves cannot be marked as finished or deleted; their tasks can. Overdue assignments
-  stay listed until their due date is changed.
+- Assignments themselves cannot be marked as finished; their tasks can (assignments can be deleted
+  after a confirmation). Overdue assignments stay listed until their due date is changed.
 - Available time is entered week by week; there is no recurring weekly template yet.
 - Planned sessions have a day and a duration, not a clock time.
 - Restoring a backup replaces all data; merging two sets of data is not supported.
