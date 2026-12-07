@@ -218,14 +218,20 @@ and asks whether to save anyway or to discard the change. Nothing is lost while 
 
 ![My Work: active assignments with course filter, due dates, effort and task progress bars at the top, and the Completed section below.](docs/images/work-desktop.png)
 
+*My Work: course filtering, task progress, and collapsible Completed assignments.*
+
 ![The Planner for one week: each day is a row on a shared hour scale with its planned tasks, its available time and a status such as “Fits” or “1 h over”, below a week summary that names the overloaded day and controls for copying hours or exporting the week calendar (.ics).](docs/images/planner-desktop.png)
+
+*Planner: weekly capacity, planned task bars, overload warnings, and `.ics` calendar export.*
 
 ![The Connect section: local study invitation drafts at the top and saved opportunities with category/deadline/tag filters and interest matches below.](docs/images/connect-desktop.png)
 
+*Connect: local study invitation drafts, saved opportunities with URL filters, and exact-tag interest matches.*
+
 <p align="center">
-  <img src="docs/images/overview-mobile.png" alt="The Overview on a phone, with the counts and Suggested next stacked in a single column." width="260">
+  <img src="docs/images/overview-mobile.png" alt="The Overview on a phone, with the counts and Suggested next stacked in a single column." width="280">
   &nbsp;&nbsp;
-  <img src="docs/images/navigation-mobile.png" alt="The navigation drawer open on a phone, showing Overview, My Work, Planner, Connect, and Backup and restore." width="260">
+  <img src="docs/images/navigation-mobile.png" alt="The navigation drawer open on a phone, showing Overview, My Work, Planner, Connect, and Backup and restore." width="280">
 </p>
 
 ### Known limitations
