@@ -85,6 +85,12 @@
     {#if assignment.isSample}<SampleBadge />{/if}
   {/snippet}
   {#snippet actions()}
+    <form method="POST" action="?/setDone" use:enhance>
+      <input type="hidden" name="done" value={assignment.completedAt ? 'false' : 'true'} />
+      <button type="submit" class={assignment.completedAt ? 'button-secondary' : 'button-primary'}>
+        {assignment.completedAt ? 'Reopen assignment' : 'Mark as done'}
+      </button>
+    </form>
     <a
       class="button-secondary"
       href={resolve('/work/assignments/[id]/edit', { id: String(assignment.id) })}
@@ -119,7 +125,11 @@
     <dt>Due date</dt>
     <dd>
       <time datetime={assignment.dueDate}>{formatDate(assignment.dueDate)}</time>
-      <DeadlineStatus dueDate={assignment.dueDate} today={data.today} />
+      {#if assignment.completedAt}
+        <span class="chip chip--success">Done</span>
+      {:else}
+        <DeadlineStatus dueDate={assignment.dueDate} today={data.today} />
+      {/if}
     </dd>
   </div>
   <div>

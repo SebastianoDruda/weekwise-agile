@@ -26,12 +26,13 @@ import { MAX_INTERESTS } from '#lib/domain/connect/interests.ts';
  * document; `format` and `version` identify it. Version 2 holds every record Weekwise stores;
  * version 1 files (made before study invitations and saved opportunities existed) are still
  * accepted and restored with empty lists of both. Interests (US-20) were added to version 2
- * before its release; a file without them restores an empty list.
+ * before its release; a file without them restores an empty list. Version 3 adds
+ * `completedAt` to assignments; older files restore every assignment as open.
  */
 export const BACKUP_FORMAT = 'weekwise-backup';
-export const BACKUP_VERSION = 2;
+export const BACKUP_VERSION = 3;
 /** Versions that can still be restored. */
-const READABLE_VERSIONS = new Set([1, 2]);
+const READABLE_VERSIONS = new Set([1, 2, 3]);
 /** Larger files are refused before they are read. A year of a student's data is far smaller. */
 export const MAX_BACKUP_BYTES = 5 * 1024 * 1024;
 
@@ -49,6 +50,7 @@ export interface BackupAssignment {
   dueDate: string;
   effortMinutes: number | null;
   notes: string;
+  completedAt: string | null;
   isSample: boolean;
 }
 
@@ -305,6 +307,7 @@ export function validateBackup(raw: unknown): BackupValidation {
         dueDate: date(item, 'dueDate', at),
         effortMinutes: minutes(item, 'effortMinutes', at, [1, MAX_EFFORT_MINUTES], true),
         notes: text(item, 'notes', at, NOTES_MAX_LENGTH).trim(),
+        completedAt: (raw.version as number) >= 3 ? timestamp(item, 'completedAt', at) : null,
         isSample: bool(item, 'isSample', at)
       };
       if (!courseIds.has(value.courseId)) throw new Invalid(`${at}: its course is missing.`);

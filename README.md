@@ -208,8 +208,8 @@ and asks whether to save anyway or to discard the change. Nothing is lost while 
 
 ### Known limitations
 
-- Assignments themselves cannot be marked as finished or deleted; their tasks can. Overdue assignments
-  stay listed until their due date is changed.
+- An assignment marked as done leaves the deadlines, suggestions and Planner; it stays in My Work
+  under *Completed* and can be reopened. Only archived courses without assignments can be deleted.
 - Available time is entered week by week; there is no recurring weekly template yet.
 - Planned sessions have a day and a duration, not a clock time.
 - Restoring a backup replaces all data; merging two sets of data is not supported.
