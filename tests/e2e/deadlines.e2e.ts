@@ -73,40 +73,4 @@ test.describe('US-05 See approaching deadlines', () => {
     await expect(page.getByRole('link', { name: title })).toHaveCount(0);
     await expect(page.locator('main')).toContainText(/archived course/);
   });
-
-  test('an overdue assignment marked as done leaves the deadlines and can be reopened', async ({
-    page
-  }, testInfo) => {
-    const course = uniqueName('Done course', testInfo);
-    const title = uniqueName('Finished essay', testInfo);
-    await addCourse(page, course);
-    await addAssignment(page, course, title, -2);
-    const assignmentUrl = page.url().split('?')[0];
-
-    await page.goto('/');
-    await expect(
-      list(page, 'Overdue').getByRole('listitem').filter({ hasText: title })
-    ).toHaveCount(1);
-
-    await page.goto(assignmentUrl);
-    await page.getByRole('button', { name: 'Mark as done' }).click();
-    await expect(page.getByRole('status')).toContainText('Assignment marked as done.');
-    await expect(page.getByText('Done', { exact: true })).toBeVisible();
-
-    await page.goto('/');
-    await expect(page.getByText(title)).toHaveCount(0);
-
-    await page.goto('/work');
-    const completed = page.getByRole('list', { name: 'Completed' });
-    await expect(completed.getByRole('link', { name: title })).toBeVisible();
-    await expectNoAccessibilityViolations(page);
-
-    await page.goto(assignmentUrl);
-    await page.getByRole('button', { name: 'Reopen assignment' }).click();
-    await expect(page.getByRole('status')).toContainText('Assignment reopened.');
-    await page.goto('/');
-    await expect(
-      list(page, 'Overdue').getByRole('listitem').filter({ hasText: title })
-    ).toHaveCount(1);
-  });
 });

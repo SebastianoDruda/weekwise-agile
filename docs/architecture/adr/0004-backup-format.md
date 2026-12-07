@@ -50,11 +50,3 @@ Interests (US-20, 2026-12-03) joined version 2 before its release as an `interes
 lower-case words in the student's order (at most 12, each up to 30 characters, no repeats). A file
 without the list, a version 1 file or a version 2 file exported earlier in Sprint 3, restores with
 no interests.
-
-## Update: format version 3 (after v1.0.0, 2026-12-07)
-
-Assignments can be marked as done, so each assignment in `data.assignments` gains `completedAt` (a
-date and time, or `null` while it is open). Version 2 was already released in `v1.0.0`, so the format
-moved to **version 3** instead of adding an optional field. An older Weekwise therefore refuses a
-version 3 file with the "newer version" message instead of silently dropping the done state.
-Version 1 and 2 files are still accepted; their assignments restore as open.

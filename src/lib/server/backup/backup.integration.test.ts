@@ -78,7 +78,7 @@ describe('US-12 protect my saved work', () => {
     const file = exportBackup(db, new Date('2026-11-23T12:00:00Z'));
     expect(file).toMatchObject({
       format: 'weekwise-backup',
-      version: 3,
+      version: 2,
       exportedAt: '2026-11-23T12:00:00.000Z'
     });
     expect(validateBackup(JSON.parse(JSON.stringify(file)))).toMatchObject({

@@ -43,9 +43,8 @@
       <table class="conflict__table">
         <caption class="visually-hidden">Differences between the saved version and yours</caption>
         <thead>
-          <tr>
-            <th scope="col">Field</th><th scope="col">Saved now</th><th scope="col">Yours</th>
-          </tr>
+          <tr><th scope="col">Field</th><th scope="col">Saved now</th><th scope="col">Yours</th></tr
+          >
         </thead>
         <tbody>
           {#each form.conflict.differences as row (row.label)}

@@ -1,7 +1,5 @@
 import type { HandleServerError, ServerInit } from '@sveltejs/kit/hooks';
-import path from 'node:path';
 import { building } from '$app/env';
-import { writeAutoBackup } from '#lib/server/backup/auto-backup.ts';
 import { databasePathFromEnv, getDatabase } from '#lib/server/shared/database.ts';
 import { errorLogLine, toAppError } from '#lib/server/shared/errors.ts';
 
@@ -14,15 +12,8 @@ import { errorLogLine, toAppError } from '#lib/server/shared/errors.ts';
 export const init: ServerInit = () => {
   if (building) return;
   try {
-    const db = getDatabase();
-    const dbPath = databasePathFromEnv();
-    console.log(`Weekwise data is stored locally in ${dbPath}`);
-    // A copy at every start (NFR-1); a failure here never stops Weekwise from starting.
-    try {
-      writeAutoBackup(db, path.join(path.dirname(dbPath), 'backups'));
-    } catch (error) {
-      console.error(errorLogLine(error, 'auto-backup'));
-    }
+    getDatabase();
+    console.log(`Weekwise data is stored locally in ${databasePathFromEnv()}`);
   } catch (error) {
     console.error(errorLogLine(error, 'startup'));
   }

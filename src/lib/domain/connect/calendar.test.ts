@@ -4,8 +4,7 @@ import {
   calendarFileName,
   escapeText,
   foldLine,
-  opportunityCalendar,
-  weekCalendar
+  opportunityCalendar
 } from './calendar.ts';
 
 const opportunity = {
@@ -84,31 +83,5 @@ describe('US-19 save an opportunity to my calendar', () => {
       'career-fair-bolzano-citta-2026-12-18.ics'
     );
     expect(calendarFileName('🎉', '2026-12-18')).toBe('opportunity-2026-12-18.ics');
-  });
-});
-
-describe('weekCalendar', () => {
-  it('lists planned sessions and deadlines as all-day entries without alarms', () => {
-    const text = weekCalendar(
-      [
-        {
-          id: 7,
-          date: '2026-12-15',
-          minutes: 90,
-          taskTitle: 'Read chapter 3',
-          assignmentTitle: 'Essay',
-          courseName: 'HCI'
-        }
-      ],
-      [{ id: 2, title: 'Essay', courseName: 'HCI', dueDate: '2026-12-18' }],
-      new Date('2026-12-07T10:00:00Z')
-    );
-    expect(text).toContain('UID:weekwise-session-7@weekwise.local');
-    expect(text).toContain('SUMMARY:Study: Read chapter 3 (1 h 30 min)');
-    expect(text).toContain('DTSTART;VALUE=DATE:20261215');
-    expect(text).toContain('UID:weekwise-deadline-2@weekwise.local');
-    expect(text).toContain('SUMMARY:Due: Essay');
-    expect(text).not.toContain('VALARM');
-    expect(text.endsWith('END:VCALENDAR\r\n')).toBe(true);
   });
 });
