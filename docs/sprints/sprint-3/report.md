@@ -222,7 +222,7 @@ subtracting already `plannedMinutes`.
   (insufficient user numbers for statistical power, local single-user SQLite architecture with zero
   accounts or telemetry by design, need for qualitative comprehension evidence, and peer spillover
   risk in a university cohort), we prepared a **Moderated Task-Based Single-Feature MVP Validation
-  Experiment** targeting **5–8 external university students** (at least **3–5** before 16 December) on
+  Experiment** targeting **3–5 external university students** before 16 December (reduced from the original 5–8 target due to Sprint 3 time constraints) on
   `WEEKWISE_DB_PATH=data/demo.db npm start`. Each participant selects a next task from plain deadlines
   first, then inspects *Suggested next* on `/`, explains the rule and *Not estimated* caveat in their
   own words, and chooses whether to act on it or make a reasoned override. Success thresholds
@@ -239,10 +239,10 @@ subtracting already `plannedMinutes`.
 - **Current evidence status, Learning Card & limitations (ongoing):** No student sessions have taken
   place yet as of 7 December 2026; the pending **Learning Card** template and **Persevere / Tune / Pivot**
   decision matrix live in [experiment.md](experiment.md). Planned Review discussion explicitly notes
-  four limitations: small non-random sample (qualitative/directional evidence rather than statistical
+  four limitations: small non-random sample (3–5 students, reduced from 5–8 due to time constraints — qualitative/directional evidence rather than statistical
   significance), controlled 15-minute demo dataset vs. multi-week semester habits, potential observer
   effect, and the fact that the Sprint 3 deadline (16 December) does not constrain gathering follow-up
-  evidence if fewer than five sessions complete beforehand. What remains to be investigated by
+  evidence if fewer than three sessions complete beforehand. What remains to be investigated by
   16 December is collecting `P1`–`Pn` observations, completing the Learning Card, and deciding whether
   to retain `SUGGESTION_RULES` (*Persevere*), adjust zero-task overdue / `plannedMinutes` handling
   (*Tune*), or simplify the card (*Pivot*).
