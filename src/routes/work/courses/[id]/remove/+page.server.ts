@@ -20,7 +20,8 @@ export const load: PageServerLoad = ({ params }) => load_(params);
 export const actions: Actions = {
   default: ({ params }) => {
     const { course } = load_(params);
-    removeCourse(getDatabase(), course.id);
+    const result = removeCourse(getDatabase(), course.id);
+    if (result.status !== 'removed') error(404, 'Course not found');
     redirect(303, '/work?notice=course-removed');
   }
 };
