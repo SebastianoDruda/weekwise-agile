@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { copyPreviousWeek, getAvailability, saveAvailability } from './availability.ts';
+import { getAvailability, saveAvailability } from './availability.ts';
 import { openDatabase, type Database } from '#lib/server/shared/database.ts';
 import { temporaryDatabasePath } from '#lib/server/shared/testing/temporary-database.ts';
 
@@ -81,34 +81,5 @@ describe('US-08 set available study time', () => {
     } finally {
       cleanup();
     }
-  });
-});
-
-describe("copy last week's available time", () => {
-  let db: Database;
-  beforeEach(() => (db = openDatabase(':memory:')));
-  afterEach(() => db.close());
-
-  it('fills only days without time, from the same weekday a week earlier', () => {
-    saveAvailability(
-      db,
-      new Map([
-        ['2026-12-07', '3'],
-        ['2026-12-08', '0'],
-        ['2026-12-09', '2']
-      ])
-    );
-    saveAvailability(db, new Map([['2026-12-16', '5']]));
-
-    expect(copyPreviousWeek(db, ['2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17'])).toBe(2);
-    expect(getAvailability(db, ['2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17'])).toEqual(
-      new Map([
-        ['2026-12-14', 180],
-        ['2026-12-15', 0],
-        ['2026-12-16', 300],
-        ['2026-12-17', null]
-      ])
-    );
-    expect(copyPreviousWeek(db, ['2026-12-14'])).toBe(0);
   });
 });

@@ -21,7 +21,7 @@ export function suggestionTasks(db: Database, today: IsoDate): SuggestionTask[] 
        FROM tasks t
        JOIN assignments a ON a.id = t.assignment_id
        JOIN courses c ON c.id = a.course_id
-       WHERE t.completed_at IS NULL AND c.archived_at IS NULL AND a.completed_at IS NULL`
+       WHERE t.completed_at IS NULL AND c.archived_at IS NULL`
     )
     .all(today) as unknown as SuggestionTask[];
   return rows.map((row) => ({ ...row }));

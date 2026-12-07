@@ -196,7 +196,7 @@ export function listOpenTasks(db: Database): OpenTask[] {
                  AND (o.position < t.position OR (o.position = t.position AND o.id <= t.id))) AS position
        FROM tasks t JOIN assignments a ON a.id = t.assignment_id
        JOIN courses c ON c.id = a.course_id
-       WHERE t.completed_at IS NULL AND c.archived_at IS NULL AND a.completed_at IS NULL`
+       WHERE t.completed_at IS NULL AND c.archived_at IS NULL`
     )
     .all() as unknown as OpenTask[];
   return rows.map((row) => ({ ...row }));

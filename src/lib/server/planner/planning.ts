@@ -94,7 +94,7 @@ export function plannableTasks(db: Database): PlannableTask[] {
       `SELECT t.id, t.title, a.title AS assignmentTitle, a.due_date AS dueDate
        FROM tasks t JOIN assignments a ON a.id = t.assignment_id
        JOIN courses c ON c.id = a.course_id
-       WHERE t.completed_at IS NULL AND c.archived_at IS NULL AND a.completed_at IS NULL
+       WHERE t.completed_at IS NULL AND c.archived_at IS NULL
        ORDER BY a.due_date, a.id, t.position, t.id`
     )
     .all() as unknown as PlannableTask[];
