@@ -808,7 +808,7 @@
     padding: 0 0.5rem;
     border-left: 3px solid var(--ww-brand);
     border-radius: 6px;
-    background: #f7d4d8;
+    background: var(--ww-plan-fill);
     color: var(--ww-text);
     font-size: 0.75rem;
     font-weight: 650;
@@ -820,7 +820,7 @@
 
   .block--done {
     border-left-color: var(--ww-success);
-    background: #d9eee2;
+    background: var(--ww-plan-done-fill);
     color: var(--ww-text-muted);
   }
 

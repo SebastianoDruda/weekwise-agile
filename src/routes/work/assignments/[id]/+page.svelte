@@ -489,7 +489,7 @@
     border: 2px solid var(--ww-border-strong);
     border-radius: 0.375rem;
     background: var(--ww-surface);
-    color: #ffffff;
+    color: var(--ww-on-brand);
     font-weight: 700;
     font-size: 0.875rem;
   }

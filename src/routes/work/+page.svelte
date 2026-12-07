@@ -327,7 +327,7 @@
     gap: var(--ww-space-2) var(--ww-space-4);
     margin-bottom: var(--ww-space-6);
     padding: var(--ww-space-3) var(--ww-space-4);
-    border: 1px solid #b6ccf5;
+    border: 1px solid var(--ww-info-border);
     border-radius: var(--ww-radius-md);
     background: var(--ww-info-tint);
   }
