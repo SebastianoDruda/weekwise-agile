@@ -62,10 +62,11 @@ Record only what actually happened. Empty sections mean the event has not taken 
 
 ### Sprint 3 Review — pending (3–16 December 2026)
 
-*Not yet held as of 6 December 2026.* Release `v1.0.0` was published early on 3 December
-([release exceptions](release-process.md#exceptions)); the Sprint 3 Review agenda, demo walkthrough,
-and Lab #06 Continuous Experimentation plan (`#88`, Learning Card review) are prepared in
-[closure.md](../sprints/sprint-3/closure.md#2-sprint-review-agenda-30-minutes),
+*Not yet held as of 7 December 2026.* Release `v1.0.0` was published early on 3 December
+([release exceptions](release-process.md#exceptions)), followed by lifecycle fixes in PR `#90`
+(merged 7 Dec) and `v1.0.1` hardening in PR `#93` (open on `revisions`). The Sprint 3 Review agenda,
+demo walkthrough, and Lab #06 Continuous Experimentation plan (`#88`, Learning Card review) are
+prepared in [closure.md](../sprints/sprint-3/closure.md#2-sprint-review-agenda-30-minutes),
 [experiment.md](../sprints/sprint-3/experiment.md), and
 [demo-script.md](../sprints/sprint-3/demo-script.md).
 
@@ -126,7 +127,7 @@ and Lab #06 Continuous Experimentation plan (`#88`, Learning Card review) are pr
 
 ### Sprint 3 Retrospective — pending (3–16 December 2026)
 
-*Not yet held as of 6 December 2026.* The Retrospective agenda, Sprint 2 action follow-up checks
+*Not yet held as of 7 December 2026.* The Retrospective agenda, Sprint 2 action follow-up checks
 (`#70`, `#71`), Sprint 3 experimentation reflection (`#88`), and proposed Sprint 4 outlook actions
 are prepared in [closure.md](../sprints/sprint-3/closure.md#5-retrospective-agenda-30-minutes).
 

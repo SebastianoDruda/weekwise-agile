@@ -53,8 +53,11 @@ Priority, Area and Iteration are Project fields and are **not** duplicated as la
 - US-06 – US-12 → Sprint 2 / `v0.2.2`: selected on 2026-11-23, implemented, reviewed and released
   after the Sprint 2 Review on 2026-12-01.
 - US-13 – US-20 and quality items `#39` – `#42` → Sprint 3 / `v1.0.0`: 33 of 33 SP implemented,
-  reviewed in `#80` and released early on 2026-12-03; follow-ups `#83` – `#86` and closure `#71`,
-  `#82` remain active for Sprint 3 completion by 2026-12-16.
+  reviewed in `#80` and released early on 2026-12-03; post-audit follow-ups `#83` – `#86` were closed in
+  PR `#87` (6 Dec), GitHub Project `#4` views (`03`–`06`), README and assignees were restored (6 Dec),
+  PR `#89` (Delivery 05) and PR `#90` (lifecycle gaps) merged (7 Dec), and PR `#93` (`revisions`,
+  `R-1`–`R-10`, Windows CI, schema v12) is open for review while closure items `#71`, `#82` and `#88`
+  remain active for Sprint 3 completion by 2026-12-16.
 - All six Epics (`EP-01` – `EP-06`, `#21` – `#26`) have 100 % of their sub-issues closed and are
   closed as *Done*. Epics have no story points, because their stories already carry them and sums per
   Sprint would count them twice. Their progress is shown in the *06 Epics* view.
@@ -110,8 +113,8 @@ following rules are enforced **by team agreement**:
 - No direct pushes to `main` once Sprint 1 starts; every change goes through a pull request.
 - At least one teammate approval before merge.
 - Required checks must be green before merge: `Markdown lint`, `Relative links`, `YAML validity`
-  (Repository checks), `Type check, lint, tests and build` (CI) and `Critical journeys and
-  accessibility` (E2E).
+  (Repository checks), `Type check, lint, tests and build` (CI), `Tests on Windows` (CI) and
+  `Critical journeys and accessibility` (E2E).
 - No force-push to or deletion of `main`.
 
 If the repository owner gets GitHub Pro (for example through the GitHub Student Developer Pack), create a

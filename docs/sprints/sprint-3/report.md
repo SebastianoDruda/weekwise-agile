@@ -9,20 +9,30 @@ This is the repository version of the **Sprint 3 Report** (Deliverable 5). Secti
 course structure (matching the Sprint 2 report), with the Acknowledgement of AI Use as the final
 section; links point directly to the verifiable repository and GitHub evidence for every claim.
 
-> **Verification status (6 December 2026, mid-Sprint cut-off).** All 12 estimated product and
+> **Verification status (7 December 2026, mid-Sprint cut-off).** All 12 estimated product and
 > quality items (**33 of 33 SP**) were merged in pull request
 > [#80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) on 3 December 2026 and tagged early
 > as [`v1.0.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0) before the
-> Sprint Review by the Scrum Master's decision. Following a full repository and GitHub audit on
-> 5 December, completed Epics (`#21`, `#24`, `#25`, `#26`) were closed, broken release links and
-> labels were repaired, Sprint 3 documentation was drafted, and four review follow-up fixes
-> (`#83`–`#86`) were prepared for teammate review. On **6 December 2026**, Lab #06 Continuous
-> Experimentation integrated an assumption audit, Test Card, and moderated evaluation plan for
-> `US-17` ([experiment.md](experiment.md),
-> [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88)) into Sprint 3. Because Sprint 3
-> runs until **16 December 2026**, the formal Sprint 3 Review, external student usability &
-> `US-17` experiment sessions, Sprint 3 Retrospective, member confirmations and final closure
-> (`#71`, `#82`, `#88`) remain open and are reported transparently as pending rather than
+> Sprint Review by the Scrum Master's decision. Following the 5 December audit and Lab #06 Continuous
+> Experimentation integration ([experiment.md](experiment.md),
+> [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88)):
+>
+> - **PR [#87](https://github.com/SebastianoDruda/weekwise-agile/pull/87)** merged on 6 December,
+>   closing `#83` (`R-1`), `#84` (`R-4`), `#85` (`R-6`), and `#86` (`R-10`) and landing the Sprint 3 kit.
+> - **GitHub Project [#4](https://github.com/users/SebastianoDruda/projects/4)** README, View `03`–`06`
+>   filters, item fields, assignees, and PR milestones were restored on 6 December by Sebastiano Druda.
+> - **PR [#89](https://github.com/SebastianoDruda/weekwise-agile/pull/89)** (Delivery 05 PDF) and
+>   **PR [#90](https://github.com/SebastianoDruda/weekwise-agile/pull/90)** (assignment/course
+>   deletion lifecycle and Overview empty-state fix) merged on 7 December.
+> - **PR [#93](https://github.com/SebastianoDruda/weekwise-agile/pull/93)** (`revisions` → `main`,
+>   open for review with 8/8 hosted checks green including `Tests on Windows`) completes all remaining
+>   best-practices proposals (`R-2`, `R-3`, `R-5`, `R-7`, `R-8`, `R-9`), schema v12 / backup v3,
+>   assignment completion, startup auto-backups, Content Security Policy (CSP), Dependabot, and Planner
+>   / My Work ergonomics.
+>
+> Because Sprint 3 runs until **16 December 2026**, the formal Sprint 3 Review, external student
+> usability & `US-17` experiment sessions, Sprint 3 Retrospective, member confirmations and final
+> closure (**`#71`, `#82`, `#88`**) remain open and are reported transparently as pending rather than
 > backfilled.
 
 ## Links
@@ -39,9 +49,10 @@ section; links point directly to the verifiable repository and GitHub evidence f
 | Meeting log | [meeting-log.md](meeting-log.md) |
 | Demo script (15 minutes) | [demo-script.md](demo-script.md) |
 | Sprint 3 implementation pull request | [PR #80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) |
+| Post-`v1.0.0` follow-up pull requests | Merged: [PR #87](https://github.com/SebastianoDruda/weekwise-agile/pull/87) · [PR #89](https://github.com/SebastianoDruda/weekwise-agile/pull/89) · [PR #90](https://github.com/SebastianoDruda/weekwise-agile/pull/90) · Open (`v1.0.1` candidate): [PR #93](https://github.com/SebastianoDruda/weekwise-agile/pull/93) |
 | Release notes & GitHub Release | [docs/releases/v1.0.0.md](../../releases/v1.0.0.md) · [GitHub Release `v1.0.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0) |
 | Hosted CI, E2E & Repository checks (`main`) | [CI](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47316142060) · [E2E](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47316142037) · [Repository checks](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47316142051) |
-| Open Sprint 3 process & follow-up issues | [#71](https://github.com/SebastianoDruda/weekwise-agile/issues/71) · [#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82) · [#83](https://github.com/SebastianoDruda/weekwise-agile/issues/83) · [#84](https://github.com/SebastianoDruda/weekwise-agile/issues/84) · [#85](https://github.com/SebastianoDruda/weekwise-agile/issues/85) · [#86](https://github.com/SebastianoDruda/weekwise-agile/issues/86) · [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) |
+| Open Sprint 3 process & experiment issues | [#71](https://github.com/SebastianoDruda/weekwise-agile/issues/71) · [#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82) · [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) |
 
 ## 1. Sprint Goal and Sprint Backlog
 
@@ -88,19 +99,21 @@ All 12 estimated product and quality items (**33 of 33 story points**) were impl
 | `#42` | Spike: review best practices 101–300 | P1 | 1 | 1 | PR [#80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) (`dd93fd0`) |
 | **Total** | | | **33** | **33** | Merged 3 December 2026 |
 
-**Incomplete non-story / closure work (and why):** While all 33 SP of feature and quality work are
-Done (and Sprint chore `#70` was completed in `0211c1d`), the process and follow-up items below are
-still open as of 6 December 2026 because Sprint 3 runs until 16 December and `v1.0.0` was tagged on
-Day 1:
+**Completed post-audit & hardening follow-ups (6–7 December 2026):** `#83` (`R-1`), `#84` (`R-4`),
+`#85` (`R-6`), and `#86` (`R-10`) plus the Lab #06 kit were reviewed and merged in PR `#87` (6 Dec,
+closing `#83`–`#86`); the Delivery 05 PDF merged in PR `#89` (7 Dec); deletion lifecycle gaps merged
+in PR `#90` (7 Dec); and the remaining best-practices proposals (`R-2`, `R-3`, `R-5`, `R-7`, `R-8`,
+`R-9`) plus `v1.0.1` improvements are open for review in PR `#93`.
 
-- **`#71` (Sprint 3 coordination, 0 SP):** Member availability and twice-weekly check-in logs were not
-  recorded by Day 1, and coding landed in one bundled PR (`#80`) instead of separate track PRs.
+**Incomplete non-story / closure work (and why):** While all 33 SP of feature and quality work are
+Done (and Sprint chore `#70` plus `#83`–`#86` are closed), the process and validation items below are
+still open as of **7 December 2026** because Sprint 3 runs until 16 December:
+
+- **`#71` (Sprint 3 coordination, 0 SP):** Member availability and twice-weekly check-in logs remain to
+  be recorded.
 - **`#82` (Sprint 3 Review, evaluation & Retrospective, 0 SP):** Formal Review, external student
   usability testing, Learning Card review, and the Sprint 3 Retrospective are scheduled for the
-  remaining Sprint window (6–16 December).
-- **`#83` (`R-1`), `#84` (`R-4`), `#85` (`R-6`), `#86` (`R-10`):** Follow-up quality improvements
-  recommended during PR `#80`'s review and opened as issues on 5 December; implemented on
-  `chore/sprint-3-audit-cleanup` and awaiting teammate review/merge.
+  remaining Sprint window (by 16 December), alongside reviewing/merging PR `#93`.
 - **`#88` (Spike: Validate `US-17` explained task suggestions, 0 SP):** Added on 6 December following
   Lab #06 Continuous Experimentation to test Weekwise's core unvalidated value assumption with external
   university students before Sprint closure.
@@ -131,27 +144,43 @@ Sprint 3 delivers the complete local **Weekwise MVP (`v1.0.0`)**:
   (`invitations`, sharing timestamps, `opportunities`, `interests`). Backup format version 2 exports
   all eight collections while continuing to validate and restore version 1 backups from `v0.1.0` –
   `v0.2.2`.
+- **Post-`v1.0.0` hardening & `v1.0.1` candidate ([PR #90](https://github.com/SebastianoDruda/weekwise-agile/pull/90) merged, [PR #93](https://github.com/SebastianoDruda/weekwise-agile/pull/93) open):**
+  Adds permanent assignment and empty-archived-course deletion plus Overview archived empty-state
+  protection (`#90`), assignment completion and reopening (*Completed* section in My Work), My Work
+  course filtering, Planner *Copy last week*, *Undo* on session removal, and week `.ics` export.
+  Migration 12 adds `assignments.completed_at` (**schema version 12**), moving exports to **backup
+  format version 3** while restoring v1 and v2 backup files; startup writes automatic backup copies
+  into `data/backups/` (keeping the newest 7); `vite.config.ts` adds a strict Content Security Policy
+  (`script-src 'self'` nonce, `frame-ancestors 'none'`, `object-src 'none'`); all remaining
+  best-practices proposals (`R-2` type scale & `tabular-nums`, `R-3` semantic color tokens, `R-4`
+  repeated-`Escape` unsaved-edit guard, `R-5` 44 px coarse-pointer touch targets, `R-7` explicit
+  read-transaction export & moving-data docs, `R-8` 100/1,000/5,000 workload `EXPLAIN QUERY PLAN`
+  test, `R-9` zero-click keyboard-only E2E journey + 409 draft test) and Dependabot / `npm audit` /
+  `Tests on Windows` CI are implemented and green.
 
 **Verification evidence:**
 
-- **Local verification** on `d5d30e6` (macOS, 3 Dec) and `7ce9803` (Windows, 5 Dec): **191 unit
-  tests** (20 files) and **104 SQLite integration tests** (13 files, including upgrading `v0.2.2`
-  databases to schema v11) — **295 Vitest tests passing**, plus **143 Playwright E2E and `axe-core`
-  WCAG 2.2 A/AA tests** (expanded on `chore/sprint-3-audit-cleanup` with regression tests for `#83`,
-  `#84`, `#85`).
+- **Local verification** on `v1.0.0` (`d5d30e6` macOS / `7ce9803` Windows: **191 unit tests** + **104
+  SQLite integration tests** + **143 E2E tests**), extended on `revisions` (`7085d0a`, Windows) to
+  **193 unit tests** (20 files), **112 SQLite integration tests** (15 files, including transactional
+  backup exports, auto-backups, Migration 12 and seeded 1,000-assignment query-plan checks), and
+  **18 Playwright E2E test files** (including zero-click desktop `keyboard-journey.e2e.ts` and Pixel 7
+  coarse-pointer assertions). Plus manual Windows verification of restoring a `v1.0.0` format v2
+  backup into format v3 and inspecting all 23 live routes for zero CSP or console errors.
 - **Hosted GitHub Actions** on `main` (`7406dc4` and `7ce9803`):
   [CI](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47316142060),
   [E2E](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47316142037) and
   [Repository checks](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47316142051)
   all green; `Release` workflow passed on tag `v1.0.0`
-  ([run](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47089774825)).
+  ([run](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47089774825)); all 8/8 checks
+  (including `Tests on Windows`) green on open PR `#93`.
 
 Evidence: [demo script](demo-script.md) · [Overview screenshot](../../images/overview-desktop.png) ·
 [Planner screenshot](../../images/planner-desktop.png).
 
 ## 4. Stakeholder feedback
 
-As of **6 December 2026**, **no external student usability evaluation or live experiment has taken place yet**. The
+As of **7 December 2026**, **no external student usability evaluation or live experiment has taken place yet**. The
 structured five-task evaluation protocol for the complete MVP is prepared in
 [closure.md, section 4](closure.md#4-student-usability-evaluation) and paired with the focused
 `US-17` experiment in [experiment.md](experiment.md) (`#88`), scheduled for the remainder of
@@ -208,7 +237,7 @@ subtracting already `plannedMinutes`.
   [backlog-baseline.md](../../product/backlog-baseline.md#refinement-log) and
   [product-vision.md](../../product/product-vision.md#hypotheses-to-validate).
 - **Current evidence status, Learning Card & limitations (ongoing):** No student sessions have taken
-  place yet as of 6 December 2026; the pending **Learning Card** template and **Persevere / Tune / Pivot**
+  place yet as of 7 December 2026; the pending **Learning Card** template and **Persevere / Tune / Pivot**
   decision matrix live in [experiment.md](experiment.md). Planned Review discussion explicitly notes
   four limitations: small non-random sample (qualitative/directional evidence rather than statistical
   significance), controlled 15-minute demo dataset vs. multi-week semester habits, potential observer
@@ -226,12 +255,14 @@ subtracting already `plannedMinutes`.
 - **Early `v1.0.0` release and unreviewed documentation PRs:** `v1.0.0` was tagged on 3 December
   before the Sprint Review, and `#73`, `#81` plus `7ce9803` reached `main` without pre-merge
   approvals ([DoD exceptions](../../agile/definition-of-done.md#exceptions)).
-- **GitHub Project & documentation drift:** Project `#4` views (`03`–`06`) lacked their documented
-  filters, `07 Sprint 1 Results` did not exist on the live board, four completed Epics remained in
-  *Backlog*, and `README.md`, `docs/architecture/README.md` and `docs/design/README.md` lagged
-  behind the new `connect/` section until the 5 December audit.
+- **GitHub Project & documentation drift (resolved 6–7 December):** Project `#4` views (`03`–`06`)
+  initially lacked their documented filters, four completed Epics remained in *Backlog*, and docs lagged
+  behind `connect/` until the 5 December audit; Sebastiano Druda restored the Project `#4` views, README,
+  assignees and milestones on 6 December, and docs were fully synchronized across PR `#87` and PR `#93`.
 - **Cross-platform line endings (`#70`):** Adding `.gitattributes` fixed Windows Prettier checks on
   fresh clones (`#80`), though pre-existing Windows working trees needed a one-time index refresh.
+  Open PR `#93` adds a dedicated **`Tests on Windows`** CI job so Windows regressions are caught
+  automatically on GitHub Actions.
 
 ## 6. Process improvement
 
@@ -258,7 +289,7 @@ Following the Sprint 2 Retrospective, three actions (`#70`, `#71`) were carried 
 
 ## 7. Sprint 3 Retrospective
 
-*(Findings below reflect the factual repository/process state as of 6 December 2026 and remain
+*(Findings below reflect the factual repository/process state as of 7 December 2026 and remain
 to be confirmed and enriched by all members at the formal Sprint 3 Retrospective by 16 December.)*
 
 - **What helped us:** Clean three-layer + feature-folder architecture (`ADR 0005` + ESLint
@@ -290,18 +321,25 @@ to be confirmed and enriched by all members at the formal Sprint 3 Retrospective
 
 Product priorities, scope and design tradeoffs were discussed across the team, while Git history,
 PR reviews and issue activity provide the primary traceable record. Contributions below reflect
-verified evidence through **6 December 2026**; **confirmation by every member (especially Prince
+verified evidence through **7 December 2026**; **confirmation by every member (especially Prince
 Kennedy and Mikias Eyob Woldetsadik) is pending before final submission.**
 
 - **Sebastiano Druda** — Scrum Master and repository administrator: led Sprint 3 implementation in a
   shared Claude Code session (delivering `US-13` – `US-20` and `#39` – `#42` in PR `#80`), updated
-  Sprint dates (`#73`), prepared and published `v1.0.0` (`#81`), and updated `README.md` (`7ce9803`).
+  Sprint dates (`#73`), prepared and published `v1.0.0` (`#81`), updated `README.md` (`7ce9803`),
+  reviewed and merged PR `#87` (6 Dec), restored GitHub Project `#4` README/views/assignees/milestones
+  (6 Dec), prepared Delivery 05 (`PR #89`), authored PR `#90` (lifecycle deletions) and implemented the
+  `revisions` hardening track (`R-3`, `R-5`, `R-7`, `R-8`, assignment completion, CSP, startup
+  auto-backups, Windows CI, Dependabot, Planner & My Work ergonomics).
 - **Tom Springer** — verified Sprint 3 on Windows (`295` Vitest tests, `check`, `lint`), reviewed and
   approved PR `#80` recommending `R-1`/`R-4`/`R-6`/`R-10`, co-authored Sprint 3 commits, conducted
   the full 5 December repository & GitHub Project audit, closed completed Epics (`#21`, `#24`, `#25`,
-  `#26`), fixed Release notes/milestones/labels, implemented `#83`–`#86` + dead-code cleanup, drafted
-  the Sprint 3 documentation kit and report, and designed the Lab #06 Continuous Experimentation
-  dossier (`experiment.md`, `#88`) + report integration using Google Antigravity (Gemini).
+  `#26`), fixed Release notes/milestones/labels, implemented `#83`–`#86` + dead-code cleanup (PR `#87`),
+  drafted the Sprint 3 documentation kit/report and Lab #06 Continuous Experimentation dossier
+  (`experiment.md`, `#88`), reviewed and approved PR `#89`, reviewed PR `#90` and added Overview
+  empty-state/cascade fixes (`366c701`), verified `revisions` on Windows (including `v1.0.0` backup v2→v3
+  restore and 23-route CSP verification), implemented `R-2` and `R-9`, opened PR `#93`, and aligned all
+  repository Markdown docs.
 - **Jacob Wieser** — co-authored Sprint 3 commits in the shared session and reviewed the first six
   commits of PR `#80` (`US-13` – `US-17`, `#70`), validating migrations, link checks and sharing
   timestamps.
@@ -313,43 +351,44 @@ Kennedy and Mikias Eyob Woldetsadik) is pending before final submission.**
 ## 9. Next Sprint direction
 
 If Weekwise continued into a hypothetical **Sprint 4**, three priorities stand out after delivering
-the `v1.0.0` MVP:
+`v1.0.0` and preparing `v1.0.1`:
 
-1. **Stabilization, Learning Card decision & usability feedback (`v1.0.1` patch):** Complete and
-   release the audit follow-ups (`#83`–`#86`) together with findings from the external student
-   usability evaluation and `US-17` Learning Card (`#88` — e.g. surfacing zero-task overdue
-   assignments or subtracting `plannedMinutes` from `minutesPerDay` if students show confusion, or
-   simplifying the card if outcomes demand a pivot).
-2. **Remaining best-practices refinements (`R-2`, `R-3`, `R-5`, `R-7`, `R-8`, `R-9`):** Add a formal
-   typography scale and semantic color tokens, raise touch targets to `44 px` on coarse pointers,
-   wrap backup exports in an explicit read transaction, and add realistic-load query-plan and
-   full-keyboard E2E regression tests.
-3. **Post-MVP planning ergonomics:** Allow recurring weekly availability templates, marking
-   assignments as finished/archived directly, and optional non-blocking calendar sync improvements
+1. **Merge & publish `v1.0.1` + Learning Card decision:** Review and merge open PR `#93` (`R-1`–`R-10`,
+   lifecycle deletions, schema v12, CSP, Windows CI), collect external student usability findings and
+   the `US-17` Learning Card outcome (`#88` — e.g. surfacing zero-task overdue assignments or
+   subtracting `plannedMinutes` from `minutesPerDay` if students show confusion, or simplifying the
+   card if outcomes demand a pivot), and tag `v1.0.1` if appropriate.
+2. **Post-MVP planning ergonomics:** Allow recurring weekly availability templates so students do not
+   re-enter baseline hours every week, and support optional non-blocking calendar sync improvements
    while keeping Weekwise local, private and deterministic.
+3. **Optional design system & accessibility extensions:** Evaluate a dark theme variant using the
+   existing `--ww-*` token architecture, multi-language / localization support, and formal manual
+   screen-reader + 200% zoom testing across all sections.
 
 ## 10. Acknowledgement of AI use
 
 - **AI tools used:** **Claude Code (Anthropic)**, **Google Antigravity (Gemini)** and **ChatGPT
   (OpenAI)**.
 - **Purpose of use:** **Claude Code** was used for Sprint 3 feature implementation (`US-13` – `US-20`,
-  `#39` – `#41`), database migrations (8–11), backup v2 support, automated tests, and the 200
-  best-practices review (`#42`). **Google Antigravity (Gemini)** was used for the full repository
-  and GitHub Project audit, implementing follow-up fixes (`#83` `R-1`, `#84` `R-4`, `#85` `R-6`,
-  `#86` `R-10`), dead-code removal, documentation/screenshot alignment, designing the Lab #06
-  assumption audit & `US-17` experiment plan (`experiment.md`, `#88`), and drafting the Sprint 3
-  records and this report. **ChatGPT** was used to edit and format the submitted PDF version of this
-  report (Delivery 05) in LaTeX.
+  `#39` – `#41`), database migrations (8–12), backup v2/v3 support, automated tests, the 200
+  best-practices review (`#42`), lifecycle deletions (PR `#90`), and the `revisions` hardening work
+  (`R-3`, `R-5`, `R-7`, `R-8`, CSP, startup auto-backups, Windows CI). **Google Antigravity (Gemini)**
+  was used for the full repository and GitHub Project audit, implementing follow-up fixes (`#83` `R-1`,
+  `#84` `R-4`, `#85` `R-6`, `#86` `R-10`), dead-code removal, Lab #06 assumption audit & `US-17`
+  experiment plan (`experiment.md`, `#88`), PR `#90` follow-up fixes (`366c701`), `R-2` typography
+  tokens, `R-9` keyboard-only E2E tests, Windows verification scripts, and documentation
+  synchronization. **ChatGPT** was used to edit and format the submitted PDF version of this report
+  (Delivery 05, PR `#89`) in LaTeX.
 - **Extent of use:** AI tools contributed substantially to Sprint 3 code, tests, CI hardening, and
   documentation preparation. **Weekwise itself does not use any generative AI model:** invitations,
   filters, interest matching, overload checks and task suggestions run entirely via deterministic,
   explainable rules.
 - **Human verification:** **Sebastiano Druda** directed the Sprint 3 implementation, integrated PR
-  `#80`, and ran the full macOS test suite (295 Vitest + 143 E2E tests). **Jacob Wieser** reviewed
-  the first six commits in PR `#80` (`Connect` migrations, validation, sharing and filters). **Tom
-  Springer** verified the local Windows checks, reviewed and approved PR `#80`, audited the entire
-  repository and GitHub Project `#4`, verified the `#83`–`#86` fixes and updated E2E/unit/integration
-  tests, designed and cross-checked the Lab #06 Continuous Experimentation plan (`experiment.md`,
-  `#88`) against the live TypeScript/SQLite code, and reviewed the accuracy of this Sprint 3 report.
-  All team members remain responsible for requirements, acceptance decisions and final report
-  accuracy.
+  `#80`, reviewed/merged PR `#87`, restored Project `#4`, prepared `PR #89` / `PR #90` / `revisions`,
+  and ran full macOS suites. **Jacob Wieser** reviewed the first six commits in PR `#80` (`Connect`
+  migrations, validation, sharing and filters). **Tom Springer** verified local Windows checks,
+  reviewed and approved PR `#80` and PR `#89`, audited the repository and Project `#4`, reviewed PR
+  `#90`, verified `revisions` (`v1.0.0` backup v2→v3 restore, 23-route CSP, `R-2` & `R-9`) on Windows
+  plus hosted 8/8 checks in PR `#93`, designed and cross-checked `experiment.md` (`#88`), and
+  reviewed the accuracy of this report. All team members remain responsible for requirements,
+  acceptance decisions and final report accuracy.

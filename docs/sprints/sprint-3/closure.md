@@ -9,11 +9,13 @@ Final event outcomes belong in
 [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) and the
 [meeting log](meeting-log.md) once held; the Sprint 3 academic report is [report.md](report.md).
 
-> **Sprint 3 in progress (verified at 6 December 2026).** All 12 estimated items (**33 of 33 SP**)
+> **Sprint 3 in progress (verified at 7 December 2026).** All 12 estimated items (**33 of 33 SP**)
 > were merged in PR `#80` and released early as `v1.0.0` on 3 December 2026 before the Sprint
-> Review. The formal Sprint 3 Review, external student evaluation and Sprint 3 Retrospective are
-> scheduled for the remainder of the Sprint window (by **16 December 2026**) and are not recorded
-> as completed until they actually happen.
+> Review. Post-audit PR `#87` (`#83`–`#86` closed), Delivery 05 PR `#89`, lifecycle fixes PR `#90`,
+> and GitHub Project `#4` restoration merged/completed on 6–7 December, while `v1.0.1` hardening in PR
+> `#93` (`revisions`, 8/8 checks green) awaits review. The formal Sprint 3 Review, external student
+> evaluation and Sprint 3 Retrospective are scheduled for the remainder of the Sprint window (by
+> **16 December 2026**) and are not recorded as completed until they actually happen.
 
 ## Status
 
@@ -23,13 +25,15 @@ Final event outcomes belong in
 | Pre-merge commit reviews & PR `#80` approval | Done (6 commits reviewed by Jacob Wieser; PR approved by Tom Springer) | Jacob Wieser, Tom Springer | 3 December 2026 |
 | Hosted CI, E2E and Repository checks on `main` (`#80`, `#81`, `7ce9803`) | Done — all green | GitHub Actions | 3 – 4 December 2026 |
 | Release `v1.0.0` published (before Sprint 3 Review, Scrum Master decision) | Done ([Release `v1.0.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0)) | Sebastiano Druda | 3 December 2026 |
-| Repository & GitHub audit, Epic closures (`#21, #24, #25, #26`), `#82` – `#86` opened & follow-ups fixed on branch | Done (PR review pending) | Tom Springer | 5 December 2026 |
+| Repository & GitHub audit, Epic closures (`#21, #24, #25, #26`), `#82` – `#86` opened & follow-ups fixed (`PR #87`) | Done (`b26df20`, PR `#87` reviewed & merged closing `#83`–`#86`) | Tom Springer, Sebastiano Druda | 5 – 6 December 2026 |
+| GitHub Project `#4` UI cleanup (README, View `03`–`06` filters, `#82`–`#88` fields, assignees, PR milestones) | Done | Sebastiano Druda | 6 December 2026 |
 | Lab #06 Continuous Experimentation plan & `US-17` Test Card ([experiment.md](experiment.md), `#88`) | Prepared — student sessions pending | Tom Springer / Whole team | 6 December / before 16 December 2026 |
-| GitHub Project `#4` UI cleanup (README, View `03`–`06` filters, assignees) | Pending | Repository administrator | Before 16 December 2026 |
+| Delivery 05 PDF ([PR #89](https://github.com/SebastianoDruda/weekwise-agile/pull/89)) & deletion lifecycle fixes ([PR #90](https://github.com/SebastianoDruda/weekwise-agile/pull/90)) | Done (reviewed & merged) | Sebastiano Druda, Tom Springer | 7 December 2026 |
+| `v1.0.1` hardening (`revisions`, [PR #93](https://github.com/SebastianoDruda/weekwise-agile/pull/93): `R-2`, `R-3`, `R-5`, `R-7`–`R-9`, schema v12, CSP, Windows CI, docs sync) | Open — 8/8 hosted checks green, awaiting review/merge | Sebastiano Druda, Tom Springer | 7 December 2026 |
 | Sprint 3 coordination check-ins & availability (`#71`) | Pending | Whole team | 5 – 16 December 2026 |
 | External student usability evaluation & `US-17` experiment ([section 4](#4-student-usability-evaluation), [experiment.md](experiment.md)) | Pending (scheduled before 16 Dec) | Team + 3–5+ students | Before 16 December 2026 |
 | Sprint 3 Review & Sprint 3 Retrospective (`#82`) | Pending (scheduled before 16 Dec) | Whole team | Before 16 December 2026 |
-| Optional patch release `v1.0.1` & Milestone `v1.0.0` closure | Pending (after Review) | Whole team | By 16 December 2026 |
+| Merge PR `#93`, optional patch release `v1.0.1` & Milestone `v1.0.0` closure | Pending (after Review) | Whole team | By 16 December 2026 |
 
 ## 1. Post-merge verification and 5 December repository audit
 
@@ -138,9 +142,11 @@ formal Sprint 3 Retrospective.*
 - [x] All selected and optional Sprint 3 stories and quality items implemented and merged (`33 of 33 SP` in PR `#80`).
 - [x] Hosted `CI`, `E2E` and `Repository checks` passing on `main`; local Windows & macOS checks verified.
 - [x] All 6 Epics (`#21` – `#26`) closed and *Done* on Project `#4`; stale `needs-refinement` labels removed.
-- [x] Audit follow-ups `#83` (`R-1`), `#84` (`R-4`), `#85` (`R-6`), `#86` (`R-10`), dead-code cleanup, docs alignment and Sprint 3 kit prepared on `chore/sprint-3-audit-cleanup` (awaiting teammate review & merge).
+- [x] Audit follow-ups `#83` (`R-1`), `#84` (`R-4`), `#85` (`R-6`), `#86` (`R-10`), dead-code cleanup, and Sprint 3 kit reviewed and merged in PR `#87` (`b26df20`, 6 December).
+- [x] GitHub Project `#4` web UI updated (Project README, View `03`–`06` filters, `#82`–`#88` fields, assignees, PR milestones) by Sebastiano Druda (6 December).
+- [x] Delivery 05 PDF merged in PR `#89`, lifecycle deletions merged in PR `#90`, and `v1.0.1` hardening (`revisions`, `R-2`, `R-3`, `R-5`, `R-7`–`R-9`, schema v12, CSP, Windows CI, docs sync) verified (8/8 checks green) in open PR `#93`.
 - [x] Lab #06 assumption audit, `US-17` Test Card and moderated protocol documented in [experiment.md](experiment.md) and tracked in [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88).
-- [ ] GitHub Project `#4` web UI updated (Project README, View `03`–`06` filters, Sprint 3 assignees).
+- [ ] Review and merge PR `#93` (`revisions` → `main`).
 - [ ] Sprint 3 availability and check-in logs completed (`#71`).
 - [ ] External student usability evaluation and `US-17` experiment held, Learning Card completed in [experiment.md](experiment.md), and findings recorded in `reviews-and-retrospectives.md`.
 - [ ] Sprint 3 Review and Sprint 3 Retrospective held and recorded in `reviews-and-retrospectives.md`.
