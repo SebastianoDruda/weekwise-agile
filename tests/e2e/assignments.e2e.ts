@@ -240,4 +240,26 @@ test.describe('US-04 Track assignments', () => {
     await expect(dialog).toHaveCount(0);
     await expect(trigger).toBeFocused();
   });
+
+  test('an assignment can be deleted after a confirmation that lists what goes with it', async ({
+    page
+  }, testInfo) => {
+    const course = uniqueName('Delete course', testInfo);
+    const title = uniqueName('Duplicate report', testInfo);
+    await addCourse(page, course);
+    const url = await addAssignment(page, { title, course, dueDate: '2030-01-15' });
+
+    await page.goto(url);
+    await page.getByRole('link', { name: 'Delete assignment' }).click();
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Delete this assignment?' })
+    ).toBeVisible();
+    await expect(page.getByText('Also deletes 0 tasks of this assignment.')).toBeVisible();
+    await expectNoAccessibilityViolations(page);
+
+    await page.getByRole('button', { name: 'Delete assignment' }).click();
+    await expect(page.getByRole('status')).toContainText('Assignment deleted.');
+    await expect(page.getByRole('link', { name: title })).toHaveCount(0);
+    expect((await page.goto(url))?.status()).toBe(404);
+  });
 });

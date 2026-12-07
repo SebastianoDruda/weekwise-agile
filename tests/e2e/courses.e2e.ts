@@ -106,6 +106,22 @@ test.describe('US-03 Organize courses', () => {
     await expect(page.getByRole('button', { name: /^Undo archiving/ })).toHaveCount(0);
   });
 
+  test('an archived course without assignments can be deleted', async ({ page }, testInfo) => {
+    const name = uniqueName('Typo course', testInfo);
+    await addCourse(page, name);
+    await page.getByRole('button', { name: `Archive ${name}` }).click();
+    await expect(page.getByRole('status')).toContainText('Course archived.');
+
+    await page.getByRole('link', { name: `Delete ${name}` }).click();
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Delete this course?' })
+    ).toBeVisible();
+    await expectNoAccessibilityViolations(page);
+    await page.getByRole('button', { name: 'Delete course' }).click();
+    await expect(page.getByRole('status')).toContainText('Course deleted.');
+    await expect(courseRow(page, 'Archived courses', name)).toHaveCount(0);
+  });
+
   test('courses can be added with the keyboard only', async ({ page, isMobile }, testInfo) => {
     test.skip(isMobile, 'Keyboard use is checked on the desktop project.');
     const name = uniqueName('Keyboard course', testInfo);

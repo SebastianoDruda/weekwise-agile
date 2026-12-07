@@ -5,10 +5,12 @@ import {
   createAssignment,
   getAssignment,
   listAssignments,
+  removeAssignment,
   updateAssignment,
   type AssignmentChange
 } from './assignments.ts';
 import { addCourse, archiveCourse, type CourseChange } from './courses.ts';
+import { addTask, listTasks } from './tasks.ts';
 import { openDatabase, type Database } from '#lib/server/shared/database.ts';
 import { temporaryDatabasePath } from '#lib/server/shared/testing/temporary-database.ts';
 
@@ -230,5 +232,37 @@ describe('US-04 assignments after restart', () => {
     } finally {
       cleanup();
     }
+  });
+});
+
+describe('deleting an assignment', () => {
+  let db: Database;
+
+  beforeEach(() => {
+    db = openDatabase(':memory:');
+  });
+
+  afterEach(() => {
+    db.close();
+  });
+
+  it('removes the assignment with its tasks and keeps the course', () => {
+    const courseId = id(addCourse(db, 'HCI'));
+    const assignmentId = id(
+      createAssignment(db, {
+        title: 'Report',
+        courseId: String(courseId),
+        dueDate: '2026-12-20',
+        effortHours: '',
+        notes: ''
+      })
+    );
+    addTask(db, assignmentId, { title: 'Outline' });
+
+    expect(removeAssignment(db, assignmentId)).toMatchObject({ status: 'removed' });
+    expect(getAssignment(db, assignmentId)).toBeUndefined();
+    expect(listTasks(db, assignmentId)).toEqual([]);
+    expect(countAssignmentsByCourse(db).has(courseId)).toBe(false);
+    expect(removeAssignment(db, assignmentId)).toEqual({ status: 'not-found' });
   });
 });
