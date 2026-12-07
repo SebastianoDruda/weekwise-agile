@@ -35,43 +35,7 @@
     const count = data.assignmentCounts[courseId] ?? 0;
     return count === 1 ? '1 assignment' : `${count} assignments`;
   }
-
-  const openAssignments = $derived(data.assignments.filter((a) => a.completedAt === null));
-  const doneAssignments = $derived(data.assignments.filter((a) => a.completedAt !== null));
 </script>
-
-{#snippet assignmentRows(list: typeof data.assignments, labelledby: string)}
-  <ul class="rows" aria-labelledby={labelledby}>
-    {#each list as assignment (assignment.id)}
-      {@const counts = data.taskCounts[assignment.id] ?? { total: 0, done: 0 }}
-      <li class="a-row">
-        <div class="a-row__main">
-          <a
-            class="a-row__title"
-            href={resolve('/work/assignments/[id]', { id: String(assignment.id) })}
-          >
-            {assignment.title}
-          </a>
-          {#if assignment.isSample}<SampleBadge />{/if}
-          <p class="meta">
-            {assignment.courseName}{#if assignment.courseArchived}
-              (archived){/if} · Due
-            <time datetime={assignment.dueDate}>{formatDate(assignment.dueDate)}</time>
-            · Effort: {formatEffort(assignment.effortMinutes)}
-          </p>
-        </div>
-        <div class="a-row__progress">
-          <span class="meta">{formatProgress(counts)}</span>
-          {#if counts.total > 0}
-            <span class="mini-bar" aria-hidden="true">
-              <span style:width={`${Math.floor((counts.done / counts.total) * 100)}%`}></span>
-            </span>
-          {/if}
-        </div>
-      </li>
-    {/each}
-  </ul>
-{/snippet}
 
 <svelte:head>
   <title>My Work · Weekwise</title>
@@ -83,10 +47,8 @@
       <a
         class="button-primary"
         href={resolve('/work/assignments/new')}
-        onclick={(event) => openInModal(event, 'new-assignment')}
+        onclick={(event) => openInModal(event, 'new-assignment')}>Add assignment</a
       >
-        Add assignment
-      </a>
     {/if}
   {/snippet}
 </PageHeader>
@@ -112,35 +74,16 @@
       <strong>Sample data is loaded.</strong> Records marked “Sample” are fictional examples for trying
       out Weekwise.
     </p>
-    <a href={resolve('/work/sample-data')} onclick={(event) => openInModal(event, 'sample-data')}>
-      Remove sample data…
-    </a>
+    <a href={resolve('/work/sample-data')} onclick={(event) => openInModal(event, 'sample-data')}
+      >Remove sample data…</a
+    >
   </aside>
 {/if}
 
 <section aria-labelledby="assignments-heading">
   <h2 id="assignments-heading" class="first-heading">Assignments</h2>
 
-  {#if data.activeCourses.length + data.archivedCourses.length > 1}
-    <form method="GET" class="course-filter" data-sveltekit-keepfocus>
-      <label for="course-filter">Filter by course</label>
-      <select id="course-filter" name="course">
-        <option value="">All courses</option>
-        {#each [...data.activeCourses, ...data.archivedCourses] as course (course.id)}
-          <option value={course.id} selected={data.courseFilter === course.id}>
-            {course.name}
-          </option>
-        {/each}
-      </select>
-      <button type="submit" class="button-secondary button-sm">Show</button>
-    </form>
-  {/if}
-
-  {#if openAssignments.length === 0 && doneAssignments.length > 0}
-    <p class="section-hint">Every assignment is done.</p>
-  {:else if openAssignments.length === 0 && data.courseFilter !== null}
-    <p class="section-hint">No assignments in this course yet.</p>
-  {:else if openAssignments.length === 0}
+  {#if data.assignments.length === 0}
     <EmptyState title="No assignments yet" level={3}>
       {#if data.activeCourses.length > 0}
         <p>Add an assignment with its due date to see it here and on the Overview.</p>
@@ -149,16 +92,39 @@
       {/if}
     </EmptyState>
   {:else}
-    {@render assignmentRows(openAssignments, 'assignments-heading')}
+    <ul class="rows" aria-labelledby="assignments-heading">
+      {#each data.assignments as assignment (assignment.id)}
+        {@const counts = data.taskCounts[assignment.id] ?? { total: 0, done: 0 }}
+        <li class="a-row">
+          <div class="a-row__main">
+            <a
+              class="a-row__title"
+              href={resolve('/work/assignments/[id]', { id: String(assignment.id) })}
+            >
+              {assignment.title}
+            </a>
+            {#if assignment.isSample}<SampleBadge />{/if}
+            <p class="meta">
+              {assignment.courseName}{#if assignment.courseArchived}
+                (archived){/if} · Due
+              <time datetime={assignment.dueDate}>{formatDate(assignment.dueDate)}</time>
+              · Effort: {formatEffort(assignment.effortMinutes)}
+            </p>
+          </div>
+          <div class="a-row__progress">
+            <span class="meta">{formatProgress(counts)}</span>
+            {#if counts.total > 0}
+              <span class="mini-bar" aria-hidden="true"
+                ><span style:width={`${Math.floor((counts.done / counts.total) * 100)}%`}
+                ></span></span
+              >
+            {/if}
+          </div>
+        </li>
+      {/each}
+    </ul>
   {/if}
 </section>
-
-{#if doneAssignments.length > 0}
-  <section aria-labelledby="completed-heading">
-    <h2 id="completed-heading">Completed</h2>
-    {@render assignmentRows(doneAssignments, 'completed-heading')}
-  </section>
-{/if}
 
 <section aria-labelledby="courses-heading">
   <h2 id="courses-heading">Courses</h2>
@@ -327,7 +293,7 @@
     gap: var(--ww-space-2) var(--ww-space-4);
     margin-bottom: var(--ww-space-6);
     padding: var(--ww-space-3) var(--ww-space-4);
-    border: 1px solid var(--ww-info-border);
+    border: 1px solid #b6ccf5;
     border-radius: var(--ww-radius-md);
     background: var(--ww-info-tint);
   }
@@ -487,18 +453,5 @@
     padding: 1rem;
     border-radius: var(--ww-radius-lg);
     background: var(--ww-surface-muted);
-  }
-
-  .course-filter select {
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  .course-filter {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--ww-space-2);
-    margin-bottom: var(--ww-space-3);
   }
 </style>
