@@ -210,8 +210,9 @@ and asks whether to save anyway or to discard the change. Nothing is lost while 
 
 ### Known limitations
 
-- Assignments themselves cannot be marked as finished; their tasks can (assignments can be deleted
-  after a confirmation). Overdue assignments stay listed until their due date is changed.
+- An assignment marked as done leaves the deadlines, suggestions and Planner; it stays in My Work
+  under *Completed* and can be reopened. Assignments and empty archived courses can be deleted
+  after a confirmation.
 - Available time is entered week by week; there is no recurring weekly template yet.
 - Planned sessions have a day and a duration, not a clock time.
 - Restoring a backup replaces all data; merging two sets of data is not supported.
@@ -296,7 +297,8 @@ want to go back to an older release with your data.
 
 **Backups.** *Backup and restore* downloads a JSON file with every record
 ([format: ADR 0004](docs/architecture/adr/0004-backup-format.md)). Keep backups outside the project
-folder; uploads larger than 5 MB are refused.
+folder; uploads larger than 5 MB are refused. In addition, every start of the app writes an automatic
+copy to `data/backups/` and keeps the newest 7; any of them can be restored the same way.
 
 **Starting over.** Stop the app and delete `data/weekwise.db` together with the `-wal` and `-shm` files
 next to it; this removes all your records. Sample data alone can be removed from within the app (My

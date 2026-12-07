@@ -41,6 +41,14 @@
   --ww-info: #175cd3;
   --ww-info-tint: #eef4ff;
   --ww-focus: #175cd3;
+  /* Borders and fills that go with the states above (R-3: no literal colours in components) */
+  --ww-on-brand: #ffffff;
+  --ww-error-strong: #7f1717;
+  --ww-success-border: #b7dcc7;
+  --ww-warning-border: #e8c27a;
+  --ww-info-border: #b6ccf5;
+  --ww-plan-fill: #f7d4d8;
+  --ww-plan-done-fill: #d9eee2;
 
   /* Spacing (4 px base) */
   --ww-space-1: 4px;
@@ -71,4 +79,11 @@
   --ww-backdrop-solid: #7e1a25;
   --ww-shell-gap: 8px;
   --ww-radius-shell: 18px;
+}
+
+/* R-5: on touch screens, small controls are as tall as regular ones (44 px). */
+@media (pointer: coarse) {
+  :root {
+    --ww-control-height-sm: 44px;
+  }
 }
