@@ -374,7 +374,7 @@
 
   dt {
     color: var(--ww-text-muted);
-    font-size: 0.8125rem;
+    font-size: var(--ww-text-sm);
     font-weight: 600;
   }
 
@@ -491,7 +491,7 @@
     background: var(--ww-surface);
     color: var(--ww-on-brand);
     font-weight: 700;
-    font-size: 0.875rem;
+    font-size: var(--ww-text-md);
   }
 
   .check:hover .check__box {

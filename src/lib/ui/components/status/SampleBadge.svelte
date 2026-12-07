@@ -11,7 +11,7 @@
     border-radius: 999px;
     background: var(--ww-surface-muted);
     color: var(--ww-text-muted);
-    font-size: 0.75rem;
+    font-size: var(--ww-text-xs);
     font-weight: 600;
     line-height: 1.5;
     vertical-align: middle;

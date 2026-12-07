@@ -193,7 +193,7 @@
 
   .details dt {
     color: var(--ww-text-muted);
-    font-size: 0.875rem;
+    font-size: var(--ww-text-md);
   }
 
   .details dd {
@@ -232,7 +232,7 @@
     display: block;
     margin-top: var(--ww-space-1);
     color: var(--ww-text-muted);
-    font-size: 0.875rem;
+    font-size: var(--ww-text-md);
     font-weight: 400;
   }
 

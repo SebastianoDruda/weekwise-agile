@@ -30,7 +30,7 @@
 
   .empty-state__title {
     margin: 0 0 var(--ww-space-2);
-    font-size: 1rem;
+    font-size: var(--ww-text-base);
     font-weight: 650;
   }
 
