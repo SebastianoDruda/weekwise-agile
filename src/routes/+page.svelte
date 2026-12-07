@@ -53,8 +53,10 @@
       <a
         class="button-primary"
         href={resolve('/work/assignments/new')}
-        onclick={(event) => openInModal(event, 'new-assignment')}>Add assignment</a
+        onclick={(event) => openInModal(event, 'new-assignment')}
       >
+        Add assignment
+      </a>
     {/if}
   {/snippet}
 </PageHeader>
@@ -83,8 +85,10 @@
     <p class="sample-note">
       Items marked “Sample” are fictional. <a
         href={resolve('/work/sample-data')}
-        onclick={(event) => openInModal(event, 'sample-data')}>Remove sample data…</a
+        onclick={(event) => openInModal(event, 'sample-data')}
       >
+        Remove sample data…
+      </a>
     </p>
   {/if}
 
@@ -111,8 +115,9 @@
         <a
           class="row__title"
           href={resolve('/work/assignments/[id]', { id: String(need.assignmentId) })}
-          >{need.nextTask.title}</a
         >
+          {need.nextTask.title}
+        </a>
       </p>
       <p class="meta">{need.assignmentTitle} · task {need.nextTask.position}</p>
       <p class="suggestion__decided">
@@ -138,9 +143,9 @@
     <section aria-labelledby="next-heading">
       <div class="section-head">
         <h2 id="next-heading">
-          Next tasks{#if data.nextTasks.length > 0}<span class="count"
-              >({data.nextTasks.length})</span
-            >{/if}
+          Next tasks{#if data.nextTasks.length > 0}<span class="count">
+              ({data.nextTasks.length})
+            </span>{/if}
         </h2>
       </div>
       {#if data.nextTasks.length === 0}

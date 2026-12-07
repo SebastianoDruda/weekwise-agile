@@ -47,8 +47,10 @@
       <a
         class="button-primary"
         href={resolve('/work/assignments/new')}
-        onclick={(event) => openInModal(event, 'new-assignment')}>Add assignment</a
+        onclick={(event) => openInModal(event, 'new-assignment')}
       >
+        Add assignment
+      </a>
     {/if}
   {/snippet}
 </PageHeader>
@@ -74,9 +76,9 @@
       <strong>Sample data is loaded.</strong> Records marked “Sample” are fictional examples for trying
       out Weekwise.
     </p>
-    <a href={resolve('/work/sample-data')} onclick={(event) => openInModal(event, 'sample-data')}
-      >Remove sample data…</a
-    >
+    <a href={resolve('/work/sample-data')} onclick={(event) => openInModal(event, 'sample-data')}>
+      Remove sample data…
+    </a>
   </aside>
 {/if}
 
@@ -114,10 +116,9 @@
           <div class="a-row__progress">
             <span class="meta">{formatProgress(counts)}</span>
             {#if counts.total > 0}
-              <span class="mini-bar" aria-hidden="true"
-                ><span style:width={`${Math.floor((counts.done / counts.total) * 100)}%`}
-                ></span></span
-              >
+              <span class="mini-bar" aria-hidden="true">
+                <span style:width={`${Math.floor((counts.done / counts.total) * 100)}%`}></span>
+              </span>
             {/if}
           </div>
         </li>

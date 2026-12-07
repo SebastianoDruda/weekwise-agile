@@ -168,7 +168,26 @@
   {/snippet}
 </PageHeader>
 
-{#if !data.panel}<Notice message={data.notice} />{/if}
+{#snippet undoRemoval()}
+  {#if data.undoSession}
+    <form method="POST" action="?/planSession">
+      <input type="hidden" name="taskId" value={data.undoSession.taskId} />
+      <input type="hidden" name="date" value={data.undoSession.date} />
+      <input type="hidden" name="hours" value={data.undoSession.hours} />
+      <input type="hidden" name="week" value={data.week} />
+      {#if data.panel?.kind === 'day'}<input
+          type="hidden"
+          name="returnDay"
+          value={data.panel.date}
+        />{/if}
+      <button type="submit" class="button-secondary button-sm">
+        Undo<span class="visually-hidden"> removing {data.undoSession.title}</span>
+      </button>
+    </form>
+  {/if}
+{/snippet}
+
+{#if !data.panel}<Notice message={data.notice}>{@render undoRemoval()}</Notice>{/if}
 
 <div class="week-bar">
   <h2 class="week-title">
@@ -252,11 +271,13 @@
         >
           <span class="day__name">
             <span class="day__weekday">{weekday(day.date)}</span>
-            <span class="day__date"
-              >{dayAndMonth(day.date)}{#if day.date === data.today}<span
-                  class="chip chip--brand day__today">Today</span
-                >{/if}</span
-            >
+            <span class="day__date">
+              {dayAndMonth(day.date)}{#if day.date === data.today}<span
+                  class="chip chip--brand day__today"
+                >
+                  Today
+                </span>{/if}
+            </span>
           </span>
 
           <span
@@ -272,8 +293,9 @@
                 class="block"
                 class:block--done={session.taskDone}
                 style:width={`${percent(session.minutes)}%`}
-                ><span class="block__label">{session.taskTitle}</span></span
               >
+                <span class="block__label">{session.taskTitle}</span>
+              </span>
             {/each}
             {#if day.load.status === 'over'}
               <span
@@ -297,8 +319,11 @@
             <span class="day__available">{availableText(day.available)}</span>
             {#if day.planned > 0}
               <span class="status status--{day.load.status}" data-testid="day-status">
-                {#if day.load.status === 'over'}<span aria-hidden="true">⚠</span
-                  >{:else if day.load.status === 'within'}<span aria-hidden="true">✓</span>{/if}
+                {#if day.load.status === 'over'}<span aria-hidden="true">
+                    ⚠
+                  </span>{:else if day.load.status === 'within'}<span aria-hidden="true">
+                    ✓
+                  </span>{/if}
                 {shortStatus(day.load)}
               </span>
             {/if}
@@ -316,12 +341,13 @@
       {dayName}
       {#if openDay.date === data.today}<span class="chip chip--brand">Today</span>{/if}
     </h2>
-    <Notice message={data.notice} />
+    <Notice message={data.notice}>{@render undoRemoval()}</Notice>
 
     {#if openDay.load.status !== 'nothing-planned'}
       <p class="load load--{openDay.load.status}" data-testid="day-load">
-        {#if openDay.load.status === 'over'}<span aria-hidden="true">⚠</span
-          >{:else if openDay.load.status === 'within'}<span aria-hidden="true">✓</span>{/if}
+        {#if openDay.load.status === 'over'}<span aria-hidden="true">
+            ⚠
+          </span>{:else if openDay.load.status === 'within'}<span aria-hidden="true">✓</span>{/if}
         {describeDayLoad(openDay.load)}
       </p>
     {/if}
@@ -353,9 +379,9 @@
 
     <section class="dialog-section" aria-labelledby="day-planned-heading">
       <h3 id="day-planned-heading">
-        Planned{#if openDay.sessions.length > 0}<span class="count"
-            >({openDay.sessions.length})</span
-          >{/if}
+        Planned{#if openDay.sessions.length > 0}<span class="count">
+            ({openDay.sessions.length})
+          </span>{/if}
       </h3>
       {#if openDay.sessions.length === 0}
         <p class="meta">Nothing planned on this day yet.</p>
@@ -383,8 +409,8 @@
                   onclick={(event) => openInModal(event, 'session')}
                 >
                   Change<span class="visually-hidden">
-                    plan for “{session.taskTitle}” on {dayName}</span
-                  >
+                    plan for “{session.taskTitle}” on {dayName}
+                  </span>
                 </a>
                 <form method="POST" action={`?/removeSession&week=${data.week}`} use:enhance>
                   <input type="hidden" name="week" value={data.week} />
@@ -405,8 +431,9 @@
       <h3 id="plan-form-heading">Plan a task</h3>
       {#if data.taskOptions.length === 0}
         <p class="meta">
-          No open tasks yet. Break an assignment into tasks in <a href={resolve('/work')}>My Work</a
-          >
+          No open tasks yet. Break an assignment into tasks in <a href={resolve('/work')}>
+            My Work
+          </a>
           first.
         </p>
       {:else}
@@ -469,9 +496,9 @@
           {@const error = weekErrors[date] ?? null}
           {@const id = `availability-${date}`}
           <div class="hours-row" class:hours-row--invalid={Boolean(error)}>
-            <label class="hours-row__label" for={id}
-              >{formatDayLong(date)}{date === data.today ? ' (today)' : ''}</label
-            >
+            <label class="hours-row__label" for={id}>
+              {formatDayLong(date)}{date === data.today ? ' (today)' : ''}
+            </label>
             <input
               class="field__control hours-row__input"
               {id}
@@ -482,9 +509,9 @@
               aria-invalid={error ? 'true' : undefined}
               aria-describedby={error ? `${id}-error ${id}-hint` : `${id}-hint`}
             />
-            <span class="hours-row__hint" id={`${id}-hint`}
-              >Saved: {formatAvailability(data.availability[date] ?? null)}</span
-            >
+            <span class="hours-row__hint" id={`${id}-hint`}>
+              Saved: {formatAvailability(data.availability[date] ?? null)}
+            </span>
             {#if error}
               <p class="hours-row__error" id={`${id}-error`}>
                 <span aria-hidden="true">⚠</span>
@@ -540,15 +567,16 @@
         </section>
       {/if}
       <div class="button-row">
-        <button type="submit" class="button-primary"
-          >{preview ? 'Apply these hours' : 'Save available time'}</button
-        >
+        <button type="submit" class="button-primary">
+          {preview ? 'Apply these hours' : 'Save available time'}
+        </button>
         <button
           type="submit"
           class="button-secondary"
           formaction={`?/previewAvailability&week=${data.week}&panel=hours`}
-          >{preview ? 'Preview again' : 'Preview the effect'}</button
         >
+          {preview ? 'Preview again' : 'Preview the effect'}
+        </button>
         {#if preview}
           <a
             class="button-ghost"
@@ -556,8 +584,10 @@
             onclick={(event) => {
               event.preventDefault();
               closePanel();
-            }}>Cancel</a
+            }}
           >
+            Cancel
+          </a>
         {/if}
       </div>
     </form>

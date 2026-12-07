@@ -42,7 +42,8 @@ export const load: PageServerLoad = ({ url }) => {
       value: String(task.id),
       label: `${task.title} — ${task.assignmentTitle} (due ${formatDayShort(task.dueDate)})`
     })),
-    notice: noticeFrom(url)
+    notice: noticeFrom(url),
+    undoSession: undoSessionFrom(url, plannableTasks(db))
   };
 };
 
@@ -60,8 +61,25 @@ function dayFrom(form: FormData): string | null {
   return typeof value === 'string' && isIsoDate(value) ? value : null;
 }
 
-function back(week: string, notice: string, day: string | null): never {
-  redirect(303, `/planner?week=${week}${day ? `&day=${day}` : ''}&notice=${notice}`);
+function back(week: string, notice: string, day: string | null, extra = ''): never {
+  redirect(303, `/planner?week=${week}${day ? `&day=${day}` : ''}&notice=${notice}${extra}`);
+}
+
+/**
+ * Right after a planned session is removed, the notice offers Undo. The address carries what
+ * is needed to plan it again (task, day, minutes); it is shown only while that task can still
+ * be planned, so an old or edited address never offers something impossible.
+ */
+function undoSessionFrom(
+  url: URL,
+  tasks: { id: number; title: string }[]
+): { taskId: number; date: string; hours: string; title: string } | null {
+  if (url.searchParams.get('notice') !== 'session-removed') return null;
+  const [taskId, date, minutes] = (url.searchParams.get('undo') ?? '').split('_');
+  const task = tasks.find((t) => t.id === Number(taskId));
+  const m = Number(minutes);
+  if (!task || !isIsoDate(date ?? '') || !Number.isInteger(m) || m <= 0) return null;
+  return { taskId: task.id, date: date!, hours: String(m / 60), title: task.title };
 }
 
 export const actions: Actions = {
@@ -148,8 +166,15 @@ export const actions: Actions = {
     const form = await request.formData();
     const week = weekFrom(form) ?? '';
     const id = Number(form.get('sessionId'));
-    if (Number.isInteger(id) && id > 0) removeSession(getDatabase(), id);
+    const result =
+      Number.isInteger(id) && id > 0
+        ? removeSession(getDatabase(), id)
+        : ({ status: 'not-found' } as const);
     // Removing something that is already gone is not an error: the plan is up to date.
-    back(week, 'session-removed', dayFrom(form));
+    const undo =
+      result.status === 'removed'
+        ? `&undo=${result.session.taskId}_${result.session.date}_${result.session.minutes}`
+        : '';
+    back(week, 'session-removed', dayFrom(form), undo);
   }
 };
