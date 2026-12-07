@@ -15,7 +15,8 @@ import { transaction, type Database } from '#lib/server/shared/database.ts';
 /** Every record Weekwise stores, in the backup format. */
 export function exportBackup(db: Database, now: Date = new Date()): BackupFile {
   const all = (sql: string) => db.prepare(sql).all() as Record<string, unknown>[];
-  const data: BackupData = {
+  // One transaction, so all collections come from the same moment (R-7).
+  const data: BackupData = transaction(db, () => ({
     courses: all('SELECT id, name, archived_at, is_sample FROM courses ORDER BY id').map((r) => ({
       id: r.id as number,
       name: r.name as string,
@@ -86,7 +87,7 @@ export function exportBackup(db: Database, now: Date = new Date()): BackupFile {
       isSample: r.is_sample === 1
     })),
     interests: listInterests(db)
-  };
+  }));
   return { format: BACKUP_FORMAT, version: BACKUP_VERSION, exportedAt: now.toISOString(), data };
 }
 

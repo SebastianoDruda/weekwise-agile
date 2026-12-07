@@ -234,6 +234,10 @@ test.describe('US-04 Track assignments', () => {
     await page.keyboard.press('Escape');
     const guard = dialog.getByRole('alertdialog', { name: 'Unsaved changes' });
     await expect(guard).toBeVisible();
+    // A second Escape right away must not close the dialog either.
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByLabel('Title')).toHaveValue('Draft title');
     await expectNoAccessibilityViolations(page);
 
     await guard.getByRole('button', { name: 'Close without saving' }).click();

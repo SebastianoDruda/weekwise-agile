@@ -194,6 +194,12 @@ test.describe('US-09 Plan tasks for the week', () => {
       'The task itself was not changed.'
     );
     await expect(thursdayDialog.getByText('Nothing planned on this day yet.')).toBeVisible();
+
+    // The removal can be undone straight from the confirmation, with the same day and hours.
+    await thursdayDialog.getByRole('button', { name: `Undo removing ${task}` }).click();
+    const restored = page.getByRole('dialog', { name: /^Thursday/ });
+    await expect(restored.getByRole('status')).toContainText('Task planned.');
+    await expect(restored.getByRole('list', { name: /^Planned on Thursday/ })).toContainText('2 h');
   });
 
   test('planning without a task or hours lists every problem', async ({ page }, testInfo) => {

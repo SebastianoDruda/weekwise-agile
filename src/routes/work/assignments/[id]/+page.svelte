@@ -190,13 +190,14 @@
                 {#if task.isSample}<SampleBadge />{/if}
               </p>
               <p class="meta">
-                <span class="task__effort">{formatEffort(task.effortMinutes)}</span
-                >{#if planned.length > 0}
-                  · <span class="task__planned"
-                    >Planned: {planned
+                <span class="task__effort">
+                  {formatEffort(task.effortMinutes)}
+                </span>{#if planned.length > 0}
+                  · <span class="task__planned">
+                    Planned: {planned
                       .map((s) => `${formatDayShort(s.date)} (${formatEffort(s.minutes)})`)
-                      .join(', ')}</span
-                  >{/if}
+                      .join(', ')}
+                  </span>{/if}
               </p>
             </div>
           </div>
