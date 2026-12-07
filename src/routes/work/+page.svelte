@@ -121,8 +121,25 @@
 <section aria-labelledby="assignments-heading">
   <h2 id="assignments-heading" class="first-heading">Assignments</h2>
 
+  {#if data.activeCourses.length + data.archivedCourses.length > 1}
+    <form method="GET" class="course-filter" data-sveltekit-keepfocus>
+      <label for="course-filter">Filter by course</label>
+      <select id="course-filter" name="course">
+        <option value="">All courses</option>
+        {#each [...data.activeCourses, ...data.archivedCourses] as course (course.id)}
+          <option value={course.id} selected={data.courseFilter === course.id}>
+            {course.name}
+          </option>
+        {/each}
+      </select>
+      <button type="submit" class="button-secondary button-sm">Show</button>
+    </form>
+  {/if}
+
   {#if openAssignments.length === 0 && doneAssignments.length > 0}
     <p class="section-hint">Every assignment is done.</p>
+  {:else if openAssignments.length === 0 && data.courseFilter !== null}
+    <p class="section-hint">No assignments in this course yet.</p>
   {:else if openAssignments.length === 0}
     <EmptyState title="No assignments yet" level={3}>
       {#if data.activeCourses.length > 0}
@@ -470,5 +487,18 @@
     padding: 1rem;
     border-radius: var(--ww-radius-lg);
     background: var(--ww-surface-muted);
+  }
+
+  .course-filter select {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .course-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ww-space-2);
+    margin-bottom: var(--ww-space-3);
   }
 </style>

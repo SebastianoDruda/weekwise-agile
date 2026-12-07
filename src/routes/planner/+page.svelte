@@ -165,6 +165,18 @@
     >
       Set hours for the week
     </a>
+    <form method="POST" action="?/copyLastWeek">
+      <input type="hidden" name="week" value={data.week} />
+      <button type="submit" class="button-secondary">Copy last week's hours</button>
+    </form>
+    <a
+      class="button-ghost"
+      href={resolve(`/planner/calendar?week=${data.week}`)}
+      download
+      data-sveltekit-reload
+    >
+      Add week to calendar (.ics)
+    </a>
   {/snippet}
 </PageHeader>
 

@@ -2,7 +2,11 @@ import { fail, redirect } from '@sveltejs/kit';
 import { parseAvailabilityDays } from '#lib/domain/planner/availability.ts';
 import { addDays, isIsoDate, todayIso } from '#lib/domain/shared/dates.ts';
 import { formatDayShort, startOfWeek, weekDates, weekFromParam } from '#lib/domain/shared/weeks.ts';
-import { getAvailability, saveAvailability } from '#lib/server/planner/availability.ts';
+import {
+  copyPreviousWeek,
+  getAvailability,
+  saveAvailability
+} from '#lib/server/planner/availability.ts';
 import { getDatabase } from '#lib/server/shared/database.ts';
 import {
   listSessions,
@@ -83,6 +87,14 @@ function undoSessionFrom(
 }
 
 export const actions: Actions = {
+  /** Fills the empty days of this week from the same weekdays of last week. */
+  copyLastWeek: async ({ request }) => {
+    const week = weekFrom(await request.formData());
+    if (week === null) return fail(400, { action: 'availability', message: 'Unknown week.' });
+    const filled = copyPreviousWeek(getDatabase(), weekDates(week));
+    back(week, filled > 0 ? 'availability-copied' : 'availability-not-copied', null);
+  },
+
   /** All seven days of a week at once ("Set hours for the week"). */
   saveAvailability: async ({ request }) => {
     const form = await request.formData();
