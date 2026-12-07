@@ -216,14 +216,16 @@ and asks whether to save anyway or to discard the change. Nothing is lost while 
   and repeated `Escape` presses; touch controls reach 44 px on coarse pointers; and a formal
   typography scale (`--ww-text-*`) and semantic color tokens govern all screens.
 
-![The Planner for one week: each day is a row on a shared hour scale with its planned tasks, its available time and a status such as “Fits” or “1 h over”, below a week summary that names the overloaded day.](docs/images/planner-desktop.png)
+![My Work: active assignments with course filter, due dates, effort and task progress bars at the top, and the Completed section below.](docs/images/work-desktop.png)
+
+![The Planner for one week: each day is a row on a shared hour scale with its planned tasks, its available time and a status such as “Fits” or “1 h over”, below a week summary that names the overloaded day and controls for copying hours or exporting the week calendar (.ics).](docs/images/planner-desktop.png)
 
 ![The Connect section: local study invitation drafts at the top and saved opportunities with category/deadline/tag filters and interest matches below.](docs/images/connect-desktop.png)
 
 <p align="center">
-  <img src="docs/images/overview-mobile.png" alt="The Overview on a phone, with the counts, Suggested next and the next tasks stacked in a single column." width="260">
+  <img src="docs/images/overview-mobile.png" alt="The Overview on a phone, with the counts and Suggested next stacked in a single column." width="260">
   &nbsp;&nbsp;
-  <img src="docs/images/navigation-mobile.png" alt="The navigation drawer open on a phone, showing Overview, My Work, Planner and Connect." width="260">
+  <img src="docs/images/navigation-mobile.png" alt="The navigation drawer open on a phone, showing Overview, My Work, Planner, Connect, and Backup and restore." width="260">
 </p>
 
 ### Known limitations
