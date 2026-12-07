@@ -5,16 +5,20 @@ import {
   createAssignment,
   getAssignment,
   listAssignments,
+  removeAssignment,
   updateAssignment,
   type AssignmentChange
 } from './assignments.ts';
 import { addCourse, archiveCourse, type CourseChange } from './courses.ts';
+import { addTask, listTasks, type TaskChange } from './tasks.ts';
 import { openDatabase, type Database } from '#lib/server/shared/database.ts';
 import { temporaryDatabasePath } from '#lib/server/shared/testing/temporary-database.ts';
 
-function id(change: AssignmentChange | CourseChange): number {
+function id(change: AssignmentChange | CourseChange | TaskChange): number {
   if (change.status !== 'saved') throw new Error(`Expected saved, got ${change.status}`);
-  return 'assignment' in change ? change.assignment.id : change.course.id;
+  if ('assignment' in change) return change.assignment.id;
+  if ('course' in change) return change.course.id;
+  return change.task.id;
 }
 
 describe('US-04 track assignments', () => {
@@ -230,5 +234,65 @@ describe('US-04 assignments after restart', () => {
     } finally {
       cleanup();
     }
+  });
+});
+
+describe('deleting an assignment', () => {
+  let db: Database;
+
+  beforeEach(() => {
+    db = openDatabase(':memory:');
+  });
+
+  afterEach(() => {
+    db.close();
+  });
+
+  it('removes the assignment with its tasks and keeps the course', () => {
+    const courseId = id(addCourse(db, 'HCI'));
+    const assignmentId = id(
+      createAssignment(db, {
+        title: 'Report',
+        courseId: String(courseId),
+        dueDate: '2026-12-20',
+        effortHours: '',
+        notes: ''
+      })
+    );
+    addTask(db, assignmentId, { title: 'Outline' });
+
+    expect(removeAssignment(db, assignmentId)).toMatchObject({ status: 'removed' });
+    expect(getAssignment(db, assignmentId)).toBeUndefined();
+    expect(listTasks(db, assignmentId)).toEqual([]);
+    expect(countAssignmentsByCourse(db).has(courseId)).toBe(false);
+    expect(removeAssignment(db, assignmentId)).toEqual({ status: 'not-found' });
+  });
+
+  it('cascade-deletes planned sessions and keeps linked invitations without the link', () => {
+    const courseId = id(addCourse(db, 'HCI'));
+    const assignmentId = id(
+      createAssignment(db, {
+        title: 'Report',
+        courseId: String(courseId),
+        dueDate: '2026-12-20',
+        effortHours: '',
+        notes: ''
+      })
+    );
+    const taskId = id(addTask(db, assignmentId, { title: 'Outline' }));
+    db.prepare(
+      `INSERT INTO planned_sessions (task_id, date, minutes) VALUES (?, '2026-12-18', 60)`
+    ).run(taskId);
+    const { lastInsertRowid: invitationId } = db
+      .prepare(`INSERT INTO invitations (assignment_id, topic) VALUES (?, 'Study Report')`)
+      .run(assignmentId);
+
+    expect(removeAssignment(db, assignmentId)).toMatchObject({ status: 'removed' });
+    expect(
+      db.prepare('SELECT COUNT(*) AS n FROM planned_sessions WHERE task_id = ?').get(taskId)
+    ).toEqual({ n: 0 });
+    expect(
+      db.prepare('SELECT assignment_id, topic FROM invitations WHERE id = ?').get(invitationId)
+    ).toEqual({ assignment_id: null, topic: 'Study Report' });
   });
 });

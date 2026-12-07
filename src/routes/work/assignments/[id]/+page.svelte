@@ -98,6 +98,12 @@
     >
       Invite classmates
     </a>
+    <a
+      class="button-ghost"
+      href={resolve('/work/assignments/[id]/remove', { id: String(assignment.id) })}
+    >
+      Delete assignment
+    </a>
   {/snippet}
 </PageHeader>
 

@@ -9,6 +9,8 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 
 ### Added
 
+- Delete an assignment (with its tasks and planned sessions) and delete an empty archived course,
+  each after a confirmation page.
 - Warn about planned sessions on the task-removal confirmation page and document archived-course
   planning rules in ADR 0003 (`#85`, R-6).
 - Sprint 3 records, Sprint 3 report, Sprint 1–3 audit alignment and updated `v1.0.0` screenshots
@@ -28,6 +30,7 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 
 ### Fixed
 
+- Overview offers *Add assignment* only when an active course exists.
 - Close the mobile navigation drawer automatically when widening past the 900 px breakpoint (`#83`,
   R-1).
 - Guard unsaved edits inside `RouteModal` dialogs against accidental backdrop dismissal or silent
