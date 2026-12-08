@@ -122,5 +122,5 @@ Meetings: [Sprint 3 meeting log](../sprints/sprint-3/meeting-log.md).
   `US-17` moderator prep ([simulated-feedback.md](../sprints/sprint-3/simulated-feedback.md),
   `3–5` target cohort) and records three external student sessions (`P1`–`P3`, `3 of 3–5`,
   8 December) with the completed `US-17` Learning Card (decision `Tune`, for inspection at the
-  Review); the Sprint 3 Review and Retrospective (`#82`) remain scheduled by 16 December 2026 ([closure](../sprints/sprint-3/closure.md),
+  Review); the Sprint 3 Retrospective was held on 8 December 2026 with all five members, and the Sprint 3 Review (`#82`) remains scheduled by 16 December 2026 ([closure](../sprints/sprint-3/closure.md),
   [report](../sprints/sprint-3/report.md)).

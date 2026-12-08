@@ -129,9 +129,9 @@ still open as of **8 December 2026** because Sprint 3 runs until 16 December:
 
 - **`#71` (Sprint 3 coordination, 0 SP):** Member availability and twice-weekly check-in logs remain to
   be recorded.
-- **`#82` (Sprint 3 Review, evaluation & Retrospective, 0 SP):** Formal Review, inspection of the
-  `US-17` Learning Card decision, and the Sprint 3 Retrospective are scheduled for the remaining
-  Sprint window (by 16 December).
+- **`#82` (Sprint 3 Review, evaluation & Retrospective, 0 SP):** The Sprint 3 Retrospective was held
+  on 8 December (section 7). The formal Review and the inspection of the `US-17` Learning Card decision
+  are scheduled for the remaining Sprint window (by 16 December).
 - **`#88` (Spike: Validate `US-17` explained task suggestions, 0 SP):** `3 of 3–5` external student
   sessions completed (`P1`–`P3` on 8 December; minimum `n = 3` reached) and the Learning Card is
   complete (decision `Tune`); closed on 8 December after PR `#96` (records) and PR `#97` (refinements)
@@ -391,34 +391,28 @@ Following the Sprint 2 Retrospective, three actions (`#70`, `#71`) were carried 
 
 ## 7. Sprint 3 Retrospective
 
-*(Findings below reflect the factual repository/process state as of 8 December 2026 and remain
-to be confirmed and enriched by all members at the formal Sprint 3 Retrospective by 16 December.)*
+**Held on 8 December 2026, 10:00 – 13:00, with all five members** (Sebastiano Druda, Tom Springer,
+Jacob Wieser, Prince Kennedy, Mikias Eyob Woldetsadik), before the Sprint 3 Review. The full record is
+in [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#sprint-3-retrospective--2026-12-08).
 
-- **What helped us:** Clean three-layer + feature-folder architecture (`ADR 0005` + ESLint
-  boundaries) enabled adding the entire *Connect* section (`US-13`–`US-16`, `US-19`, `US-20`),
-  explanations (`US-17`), plan preview (`US-18`) and schema migrations 8–11 without breaking Sprint
-  1/2 data; Spike `#42` gave concrete, verifiable quality proposals (`R-1`–`R-10`); hosted CI and
-  `.gitattributes` restored smooth cross-platform verification; and Lab #06 introduced explicit Test
-  Cards and Learning Cards (`#88`) so product hypotheses receive the same rigor as technical tests,
-  with three external sessions (`P1`–`P3`) providing the first empirical product feedback.
-- **What slowed us down / process gaps:** Releasing `v1.0.0` on Day 1 compressed review/documentation
-  steps (`#73`, `#81`, `7ce9803`), left Sprint 3 coordination records missing until 5 December, deferred
-  external user validation of core value assumptions (`US-17`) until after `v1.0.0`, and caused
-  board/docs/release-link drift caught only during a dedicated end-of-Sprint audit.
+- **Sprint 2 actions:** `#70` (LF line endings) effective; `#71` member-owned tracks partly effective
+  (one bundled PR `#80`, no recorded implementation PRs by Prince Kennedy and Mikias Eyob Woldetsadik);
+  `#71` dates, availability and check-ins partly effective (dates correct from Day 1, availability and
+  check-ins not recorded, written coordination from 5 December).
+- **What helped us:** the layered architecture (ADR 0005); Spike `#42` turned into ten concrete fixes
+  (`R-1` – `R-10`); restored CI on Linux and Windows, with local macOS checks; the Lab 6 Test Card and
+  Learning Card for `US-17` (`P1` – `P3`, improvements in `#97`); Tom Springer's 5 December audit.
+- **What slowed us down:** releasing `v1.0.0` on Day 1, before the Review; one large PR instead of
+  tracks; merges without prior approval (`#73`, `#81`); student testing after the release; late
+  coordination records.
 
-**Improvement actions (outlook for a hypothetical Sprint 4):**
+**Agreed improvement actions (for any continuation of the project):**
 
-1. **Enforce PR-only workflow & track-owned PRs:** Keep branches small per feature/fix with
-   explicit board assignees and zero direct `main` pushes (`Sebastiano Druda` & whole team; check:
-   zero DoD exceptions and >= 3 distinct PR authors).
-2. **Treat board & documentation updates as part of every PR's DoD:** Update `docs/architecture/`,
-   `docs/design/`, `README.md` and Epics/views in the same PR that adds a section (`Whole team`;
-   check: no stale docs/Epics at Sprint audit, and `release.yml` enforces tags on `main`).
-3. **Run hypothesis-driven external student experiments mid-Sprint before tagging:** Pair 3–5+
-   moderated student walkthroughs with a formal Test Card and Learning Card
-   ([experiment.md](experiment.md), `#88`) before tagging any minor/major release, while keeping
-   experiment duration decoupled from artificial Sprint-clock cut-offs (`Whole team`; check: dated
-   anonymized Learning Card rows exist in the research log before final release tag).
+1. **One PR per member-owned track, with board and docs updated in the same PR** — owners Sebastiano
+   Druda and Tom Springer; check: zero Definition of Done exceptions on `main` and at least 3 distinct
+   PR authors.
+2. **Test with students mid-Sprint, before tagging a release** — owners Tom Springer and Jacob Wieser;
+   check: the Learning Card and the Sprint Review notes are merged to `main` before a release tag.
 
 ## 8. Individual contributions
 
