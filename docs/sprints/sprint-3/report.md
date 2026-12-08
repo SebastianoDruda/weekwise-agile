@@ -455,14 +455,14 @@ Kennedy and Mikias Eyob Woldetsadik) is pending before final submission.**
 If Weekwise continued into a hypothetical **Sprint 4**, three priorities stand out after delivering
 `v1.0.0` and merging the `v1.0.1` hardening track (`PR #93`):
 
-1. **Verify the `US-17` `Tune` refinements & optional `v1.0.1` tag:** The refinements are merged
-   in PR [#97](https://github.com/SebastianoDruda/weekwise-agile/pull/97) (see
-   [`CHANGELOG.md` `[Unreleased]`](../../../CHANGELOG.md#unreleased)): disclosure that only
+1. **Verify the `US-17` `Tune` refinements in `v1.0.1`:** The refinements are merged
+   in PR [#97](https://github.com/SebastianoDruda/weekwise-agile/pull/97) and released in `v1.0.1` (see
+   [`CHANGELOG.md` `[1.0.1]`](../../../CHANGELOG.md#101--2026-12-08--sprint-3-weekwise-mvp-patch)): disclosure that only
    assignments with an open task can be suggested plus a note for urgent zero-task assignments
    (Candidate B, `3/3`), a *not yet planned* effort figure (Candidate C), and the `P2` ergonomics
-   items (clickable *Overview* counts, deadline status in *My Work*, `h:mm` hour input). Next:
-   inspect them at the Sprint 3 Review, check them with optional sessions `P4`–`P5`, evaluate an
-   optional *My Work* → *Planner* link (`P1`), and tag `v1.0.1` if agreed.
+   items (clickable *Overview* counts, deadline status in *My Work*, `h:mm` hour input). They were
+   merged after the Sprint 3 Review, which confirmed `Tune`. Next: check them with optional sessions
+   `P4`–`P5` and evaluate an optional *My Work* → *Planner* link (`P1`).
 2. **Post-MVP planning ergonomics:** Allow recurring weekly availability templates so students do not
    re-enter baseline hours every week (also raised by `P3`), and support optional non-blocking calendar sync improvements
    while keeping Weekwise local, private and deterministic.
