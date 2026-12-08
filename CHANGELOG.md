@@ -23,8 +23,9 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
   (`#71`, `#82`).
 - Lab #06 Continuous Experimentation dossier for `US-17` (`docs/sprints/sprint-3/experiment.md`,
   `#88`), moderator preparation & synthetic risk analysis (`docs/sprints/sprint-3/simulated-feedback.md`,
-  `3–5` external student cohort target), and preliminary `P1`–`P2` (`2 of 3–5`) external student
-  feedback logs across Sprint 3 docs and the research log (`#82`, `Refs #88`).
+  `3–5` external student cohort target), `P1`–`P3` (`3 of 3–5`, `n = 3`) external student feedback
+  logs across Sprint 3 docs and the research log, and the completed `US-17` Learning Card (decision
+  `Tune`) (`#82`, `Refs #88`).
 - Delivery 05 PDF (Sprint 3 report) in `docs/deliveries/`; the report's AI acknowledgement now lists
   ChatGPT, matching the PDF (`#82`).
 

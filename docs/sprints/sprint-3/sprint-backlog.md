@@ -18,7 +18,8 @@ schedule (`3 – 16 December 2026`) on 2 December 2026.
 > [#93](https://github.com/SebastianoDruda/weekwise-agile/pull/93)) merged into `main` on
 > 7 December (`517f937`), and `US-17` moderator prep (PR
 > [#96](https://github.com/SebastianoDruda/weekwise-agile/pull/96)) is open while external sessions
-> `P1`–`P2` (`2 of 3–5`, preliminary; `P3`–`P5` pending) took place on 8 December. Sprint-level
+> `P1`–`P3` (`3 of 3–5`, minimum `n = 3` reached; Learning Card decision `Tune`) took place on
+> 8 December. Sprint-level
 > coordination ([#71](https://github.com/SebastianoDruda/weekwise-agile/issues/71)), closure
 > ([#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82)), and the Lab #06 `US-17`
 > experimentation spike ([#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88)) remain
@@ -162,6 +163,6 @@ Tasks are engineering steps with no story points of their own:
 
 | Risk | Mitigation |
 |---|---|
-| `v1.0.0` released before external student validation. | Conduct `3–5` student walkthroughs and complete the `US-17` Learning Card using `closure.md`, `experiment.md`, and `simulated-feedback.md` (`#88`) before 16 December (`P1`–`P2` completed 8 Dec, preliminary; `P3`–`P5` pending; continue after Review if needed). |
+| `v1.0.0` released before external student validation. | Conduct `3–5` student walkthroughs and complete the `US-17` Learning Card using `closure.md`, `experiment.md`, and `simulated-feedback.md` (`#88`) before 16 December (`P1`–`P3` completed 8 Dec, `n = 3` reached; Learning Card decision `Tune` for inspection at the Review; `P4`–`P5` optional). |
 | Schema upgraded to version 11 (`v1.0.0`) / version 12 (`revisions` `v1.0.1`). | Migrations run in transactions and are tested against prior release databases (`v0.2.2` / `v1.0.0`); backup v2 and v3 stay backwards-compatible with older backup files. |
 | GitHub Project `#4` views/README drift resolved; Windows CI verified. | Project `#4` views `03`–`06`, README, assignees and milestones restored on 6 December; `Tests on Windows` runs automatically in hosted `ci.yml` on PR `#93`. |

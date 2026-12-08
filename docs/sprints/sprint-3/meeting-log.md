@@ -20,7 +20,8 @@ attendees or reconstructed decisions. Use the template of the
 | 2026-12-06 | Lab #06 Continuous Experimentation integration & PR `#87` merge | 2 | Tom Springer added `#88` (`US-17` experiment), `experiment.md`, and updated `#82`/`report.md`; Sebastiano Druda reviewed/merged PR `#87` (closing `#83`–`#86`), restored Project `#4` views/README/assignees/milestones, and opened PR `#89` |
 | 2026-12-07 | Post-`v1.0.0` PRs `#89`, `#90`, `#93` merged & PR `#96` opened | 2 | Tom Springer approved PR `#89` (Delivery 05); PR `#90` (`366c701`) merged; Sebastiano Druda verified/approved PR `#93` on macOS (`160` E2E) and Tom Springer merged into `main` (`517f937`); Tom Springer opened PR `#96` (`simulated-feedback.md`, `3–5` target cohort) |
 | 2026-12-08 | First two external `US-17` & usability sessions (`P1`–`P2` of `3–5`) | 1 (+ `P1`, `P2`) | Moderated 15-min walkthroughs & `US-17` evaluation on `data/demo.db` (`517f937`): `2/2` unassisted comprehension (incl. Probe 2; Probe 3 Part A `1/1` in `P2`, Part B `N/T`), `2/2` reasoned override (`O`), `0/2` blockers, **`2/2` recurring Risk 2 / Candidate B signal** (zero-task omission missing from *How this suggestion is made*), plus `P1`–`P2` UX suggestions (My Work → Planner, My Work overdue highlight, clickable Overview KPIs, `hh:mm` time inputs, dark mode; preliminary; `P3`–`P5` pending) |
-| *Pending (by 16 Dec)* | Sprint 3 check-ins & remaining student sessions (`P3`–`P5`) | *TBD* | Twice-weekly check-ins (`#71`) and remaining `1–3` external student sessions (`#82`, `#88`) |
+| 2026-12-08 | Third external `US-17` & usability session (`P3` of `3–5`) | *Moderator to be confirmed* (+ `P3`) | Moderated walkthrough & `US-17` evaluation on `data/demo.db` (`517f937`): `Yes` comprehension, `O` reasoned override, `No` ranking confusion, `0` blockers, Probe 3 Part A & Part B `Correct`; **third independent Candidate B signal (`3/3`)** and a Candidate C request (*not yet planned* effort). Minimum `n = 3` reached; Learning Card completed with the team decision `Tune` (for inspection at the Sprint 3 Review) |
+| *Pending (by 16 Dec)* | Sprint 3 check-ins & optional student sessions (`P4`–`P5`) | *TBD* | Twice-weekly check-ins (`#71`) and optional further external student sessions (`#82`, `#88`) |
 | *Pending (by 16 Dec)* | Sprint 3 Review & Retrospective | *TBD* | Formal Review, Learning Card decision, Retrospective and `v1.0.1` / closure decision (`#82`) |
 
 ## Log
@@ -93,13 +94,22 @@ attendees or reconstructed decisions. Use the template of the
   - **`P2`:** Rated UI clear and well-organized, clear what to do, and adding assignments sensible (`0` blockers `> 60 s`). Understood task-first ordering, zero-task exclusion, Probe 2 workload splitting (`Yes` comprehension, `No` ranking confusion), and Probe 3 Part A (`Correct`), while still choosing overdue/due-today items first in Probe 1 (`O` reasoned override) and giving a **second independent confirmation (`2/2`)** that *How this suggestion is made* must explicitly state that assignments without tasks are not shown. Suggested highlighting overdue items & making deadlines clearer in *My Work*, making *Overview* `overdue` and `due in next 7 days` stat cards clickable, and supporting `hours:minutes` (`hh:mm`, e.g. `3:30`) alongside `3.5h`.
   - Logged across [experiment.md](experiment.md), [simulated-feedback.md](simulated-feedback.md), [closure.md](closure.md), and [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#research-log).
 
-### Upcoming check-ins, remaining sessions (`P3`–`P5`), Review and Retrospective (by 16 December 2026)
+### 2026-12-08 — Third external student usability & `US-17` experiment session (`P3`)
+
+- **Who:** External non-team university student **`P3`** (anonymized); the moderator is to be confirmed by the team in this entry.
+- **Outcomes (`3 of 3–5` complete; minimum `n = 3` reached):**
+  - Executed the baseline (`/work`), Overview (`/`), Probe 1, Probe 2 (`+3d / 30 min` vs. `+4d / 300 min` divergence) and Probe 3 Part A & Part B (`Requirements document`, `120 min` planned) on `data/demo.db` (`517f937`); decision time `N/T`.
+  - **`P3`:** In the baseline put the overdue `Sprint retrospective notes` first, then the due-today `Normalization quiz` (deadlines first, also weighing the time each activity needs), and found the course/assignment/task grouping clear. Explained without coaching that `Solve exercises 1–4` is suggested because it is an open task due within 2 days and understood task-only eligibility (`Yes` comprehension); read Probe 2's workload-based recommendation and deadline-ordered list as complementary (`No` ranking confusion). Understood the suggestion as advisory, valued manual control and still put the zero-task urgent assignments first (`O` reasoned override; `0` blockers `> 60 s`). Probe 3 Part A `Correct` (lower bound) and Part B `Correct` (35 min/day unchanged after planning; 90 min of known effort not yet planned; unknown effort on top). Gave the **third independent Candidate B signal (`3/3`)** — a small reminder next to the recommendation for urgent assignments not yet broken into tasks — and suggested an explicit *not yet planned* effort figure (Candidate C). Rated the interface clean and organized, the Overview useful and progress indicators visible; valued the Assignments ↔ Planner integration and would use Weekwise in exam periods or weeks with overlapping deadlines. Non-blocking ideas: more visual customization, recurring weekly availability in the Planner.
+  - With `n = 3`, the team completed the `US-17` Learning Card with the decision **`Tune`** (keep the `SUGGESTION_RULES` ranking; Candidates B and C plus `P2` ergonomics), to be inspected at the Sprint 3 Review (`#82`); dark mode, visual customization and recurring weekly availability are logged as future Product Backlog refinements.
+  - Logged across [experiment.md](experiment.md), [simulated-feedback.md](simulated-feedback.md), [closure.md](closure.md), [report.md](report.md), and [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#research-log).
+
+### Upcoming check-ins, optional sessions (`P4`–`P5`), Review and Retrospective (by 16 December 2026)
 
 *To be logged on the day they take place by the participants (no backdating):*
 
 - Check-ins for week 1 and week 2 of Sprint 3 (`#71`: blockers, availability, decisions).
-- Remaining `1–3` external student sessions (`P3`–`P5`, `#88`; record in
+- Optional further external student sessions (`P4`–`P5`, `#88`; record in
   [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#research-log),
   [experiment.md](experiment.md#5-moderated-session-protocol--observation-log), and
-  [simulated-feedback.md](simulated-feedback.md#6-actual-observation-log-p1p5--2-of-35-completed-p3p5-pending)).
+  [simulated-feedback.md](simulated-feedback.md#6-actual-observation-log-p1p3-recorded--3-of-35)).
 - Sprint 3 Review and Sprint 3 Retrospective (`#82`).

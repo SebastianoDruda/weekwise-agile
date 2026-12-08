@@ -35,13 +35,14 @@ section; links point directly to the verifiable repository and GitHub evidence f
 > - **PR [#96](https://github.com/SebastianoDruda/weekwise-agile/pull/96)**
 >   (`docs/88-user-test-experiment`, 8/8 checks green) adds moderator preparation & synthetic risk
 >   examples ([simulated-feedback.md](simulated-feedback.md)) and updates the `US-17` student target
->   to `3–5`. On **8 December 2026**, the **first two external student sessions (`P1`–`P2`, `2 of 3–5`)**
->   were conducted (preliminary results recorded; `P3`–`P5` pending).
+>   to `3–5`. On **8 December 2026**, **three external student sessions (`P1`–`P3`, `3 of 3–5`)**
+>   were conducted, reaching the minimum evaluable cohort (`n = 3`); the `US-17` Learning Card is
+>   complete with the team's decision **`Tune`**, to be inspected at the Sprint 3 Review.
 >
-> Because Sprint 3 runs until **16 December 2026**, the remaining external student sessions (`P3`–`P5`),
-> formal Sprint 3 Review, Sprint 3 Retrospective, member confirmations and final closure
-> (**`#71`, `#82`, `#88`**) remain open and are reported transparently as pending rather than
-> backfilled.
+> Because Sprint 3 runs until **16 December 2026**, the formal Sprint 3 Review, Sprint 3
+> Retrospective, member confirmations and final closure (**`#71`, `#82`**) remain open and are
+> reported transparently as pending rather than backfilled; Spike **`#88`** can be closed once the
+> `US-17` documentation in PR `#96` is merged.
 
 ## Links
 
@@ -120,12 +121,12 @@ still open as of **8 December 2026** because Sprint 3 runs until 16 December:
 
 - **`#71` (Sprint 3 coordination, 0 SP):** Member availability and twice-weekly check-in logs remain to
   be recorded.
-- **`#82` (Sprint 3 Review, evaluation & Retrospective, 0 SP):** Formal Review, remaining external
-  student sessions (`P3`–`P5`), Learning Card review, and the Sprint 3 Retrospective are scheduled for
-  the remaining Sprint window (by 16 December).
-- **`#88` (Spike: Validate `US-17` explained task suggestions, 0 SP):** `2 of 3–5` external student
-  sessions completed (`P1`–`P2` on 8 December, preliminary); `P3`–`P5` and moderator prep PR `#96`
-  remain to finish before Sprint closure.
+- **`#82` (Sprint 3 Review, evaluation & Retrospective, 0 SP):** Formal Review, inspection of the
+  `US-17` Learning Card decision, and the Sprint 3 Retrospective are scheduled for the remaining
+  Sprint window (by 16 December).
+- **`#88` (Spike: Validate `US-17` explained task suggestions, 0 SP):** `3 of 3–5` external student
+  sessions completed (`P1`–`P3` on 8 December; minimum `n = 3` reached) and the Learning Card is
+  complete (decision `Tune`); the spike can be closed once PR `#96` is merged.
 
 ## 3. Product increment
 
@@ -187,13 +188,13 @@ Evidence: [demo script](demo-script.md) · [Overview screenshot](../../images/ov
 
 ## 4. Stakeholder feedback
 
-As of **8 December 2026**, **`2 of 3–5` external student usability & `US-17` experiment sessions (`P1`–`P2`) have been completed** (marked **preliminary** until `P3`–`P5` complete by 16 December so `n >= 3`). The
+As of **8 December 2026**, **`3 of 3–5` external student usability & `US-17` experiment sessions (`P1`–`P3`) have been completed**, which reaches the minimum evaluable cohort (`n = 3`) defined in the Test Card. The
 structured MVP evaluation protocol is in
 [closure.md, section 4](closure.md#4-student-usability-evaluation), paired with the focused
 `US-17` experiment in [experiment.md](experiment.md) and moderator prep in
 [simulated-feedback.md](simulated-feedback.md) (`#88`).
 
-**Preliminary findings from `P1` (`2026-12-08`, build `517f937` on `data/demo.db`):**
+**Findings from `P1` (`2026-12-08`, build `517f937` on `data/demo.db`):**
 
 - **Usability & overall impression:** `P1` rated the interface clear, simple, and well-organized, and
   **100% logical / self-explanatory**, highlighting clear overdue indicators, relative deadline
@@ -214,7 +215,7 @@ structured MVP evaluation protocol is in
   confusion), and explicitly noted that *How this suggestion is made* does **not** state that
   assignments without tasks are ignored. (Probe 3 `Not estimated` / `plannedMinutes` was `N/T`.)
 
-**Preliminary findings from `P2` (`2026-12-08`, build `517f937` on `data/demo.db`):**
+**Findings from `P2` (`2026-12-08`, build `517f937` on `data/demo.db`):**
 
 - **Usability & overall impression:** `P2` rated the interface clear and well-organized, found it
   clear what to do, and confirmed adding assignments makes sense (`0` blockers `> 60 s`).
@@ -233,6 +234,32 @@ structured MVP evaluation protocol is in
   `overdue` and `due in the next 7 days` stat cards clickable to jump directly to matching items;
   and (3) support `hours:minutes` (`hh:mm`, e.g., `3:30`) in addition to decimal hours (`3.5h`) in
   effort/time inputs.
+
+**Findings from `P3` (`2026-12-08`, build `517f937` on `data/demo.db`):**
+
+- **Usability & overall impression:** `P3` found the grouping of courses, assignments and tasks clear,
+  described the interface as clean and organized, considered the *Overview* useful and the progress
+  indicators visible, and valued the integration between assignments and the *Planner*. The
+  participant stated they would use Weekwise in examination periods or weeks with overlapping
+  deadlines (`0` blockers `> 60 s`).
+- **`US-17` baseline & Probes 1 / 2 / 3 (`P3`):** In the baseline, `P3` started with the overdue
+  *Sprint retrospective notes* and then the due-today *Normalization quiz*, using deadlines first
+  while also weighing the time each activity needs (decision time `N/T`). On the *Overview*, `P3`
+  stated without coaching that `Solve exercises 1–4` (`SQL exercise sheet 3`) is suggested because it
+  is an open task due within two days, and in **Probe 1** understood why the two urgent assignments
+  without tasks are not eligible. In **Probe 2** (`+3d / 30 min` vs. `+4d / 300 min`), `P3` described
+  the workload-based recommendation and the deadline-ordered list as complementary and agreed with
+  the heavier pick (`Yes` comprehension, `No` ranking confusion). `P3` understood the suggestion as
+  advisory, valued keeping manual control, and still put the overdue and due-today assignments first
+  (**`O` reasoned override**). **Probe 3 Part A** was `Correct` (`3 h 30 min` is a lower bound because
+  *Review with the team* has no estimate), and **Probe 3 Part B** was `Correct` (after planning
+  `120 min`, the daily effort stays `35 min/day` because planning is not completing; `2 h` planned is
+  shown separately; `90 min` of known estimated effort is not yet covered; unknown effort comes on
+  top).
+- **Improvement suggestions (`P3`):** (1) a small reminder next to the recommendation for urgent
+  assignments that have not yet been broken into tasks — the **third independent Candidate B signal
+  (`3/3`)**; (2) an explicit *not yet planned* effort figure (Candidate C); and, as non-blocking
+  ideas, (3) more visual customization and (4) recurring weekly availability in the *Planner*.
 
 Internal review, quality analysis, and Continuous Experimentation (Lab #06) produced concrete backlog and codebase adaptations:
 
@@ -253,7 +280,7 @@ Internal review, quality analysis, and Continuous Experimentation (Lab #06) prod
 Reviewing all Sprints 1–3 backlog items (`US-01` – `US-20`, `#39` – `#42`) highlighted an imbalance
 between strong **technical feedback** (305 Vitest + 160 Playwright/`axe-core` tests passing) and
 missing **external product feedback** (all hypotheses in [Product Vision](../../product/product-vision.md#hypotheses-to-validate)
-remained unchecked prior to `P1`–`P2`). Prioritizing unvalidated assumptions on an **Importance vs. Evidence** matrix
+remained unchecked prior to `P1`–`P3`). Prioritizing unvalidated assumptions on an **Importance vs. Evidence** matrix
 identified **`US-17` (*Get an explained suggestion* on the *Overview*)** as our highest-risk
 unvalidated assumption, primarily concerning **Desirability** and our core **Value hypothesis**
 (feasibility is proven by automated tests, and operational viability risk is low because Weekwise
@@ -284,24 +311,31 @@ subtracting already `plannedMinutes`.
   validation ahead of hypothetical Sprint 4 enhancements (`R-2`/`R-3`/`R-5`/`R-7`–`R-9`), recorded in
   [backlog-baseline.md](../../product/backlog-baseline.md#refinement-log) and
   [product-vision.md](../../product/product-vision.md#hypotheses-to-validate).
-- **Current evidence status, Learning Card & limitations (ongoing, `2 of 3–5` complete):** **`P1`–`P2` (`2026-12-08`)**
-  provide early directional data (`2/2` unassisted comprehension including Probe 2 `+4d` vs. `+3d`,
-  `1/1` Probe 3 Part A *Not estimated* caveat understood in `P2`, Probe 3 Part B `plannedMinutes`
-  `N/T`, `2/2` reasoned override `O` favoring overdue/due-today work, `0/2` ranking confusion,
-  `0/2` blockers, and a **recurring `2/2` Risk 2 / Candidate B finding** that *How this suggestion
-  is made* omits the zero-task rule, alongside `P1`'s My Work → Planner hesitation / dark-mode
-  note and `P2`'s suggestions for *My Work* deadline/overdue highlighting, clickable *Overview* stat
-  cards, and `hh:mm` time inputs); `P3`–`P5` remain open and findings stay marked **preliminary**
-  until at least 3 sessions complete ([experiment.md](experiment.md),
-  [simulated-feedback.md](simulated-feedback.md)). Planned Review discussion explicitly notes four
-  limitations: small non-random sample (`3–5` students, reduced from `5–8` due to time constraints —
-  qualitative/directional evidence rather than statistical significance), controlled 15-minute demo
-  dataset vs. multi-week semester habits, potential observer effect, and the fact that the Sprint 3
-  deadline (16 December) does not constrain gathering follow-up evidence if fewer than three sessions
-  complete beforehand. What remains to be investigated by 16 December is collecting `P3`–`P5`
-  observations (including Probe 3 Part A & Part B `plannedMinutes`), completing the Learning Card,
-  and deciding whether to retain `SUGGESTION_RULES` (*Persevere*), adjust zero-task overdue /
-  rule-copy / `plannedMinutes` handling (*Tune*), or simplify the card (*Pivot*).
+- **Evidence, Learning Card & limitations (`3 of 3–5` complete, `n = 3`):** **`P1`–`P3`
+  (`2026-12-08`, `517f937`)** meet all Test Card thresholds: `3/3` unassisted comprehension
+  (including Probe 2 `+4d` vs. `+3d` in every session), `3/3` informed action or reasoned override
+  (all `O`, favoring overdue/due-today work), `0/3` ranking confusion and `0/3` blockers; Probe 3
+  Part A was `Correct` in `2/2` tested sessions (`P2`, `P3`) and Part B in `1/1` (`P3`), with
+  `N/T` recorded elsewhere. The recurring finding is a **`3/3` Risk 2 / Candidate B signal**: every
+  participant asked that the suggestion disclose or remind them about urgent assignments without
+  open tasks; `P3` also asked for an explicit *not yet planned* effort figure (Candidate C), while
+  relabelling the two Overview sections (Candidate A) is not supported (`0/3` confusion). Applying
+  the decision table in [experiment.md](experiment.md#7-backlog-impact--decision-rules-persevere--tune--pivot),
+  the team recorded the outcome **`Tune`** ([Learning Card](experiment.md#6-learning-card--known-limitations-n--3-tune)),
+  to be inspected at the Sprint 3 Review: the `SUGGESTION_RULES` ranking stays unchanged; *How this
+  suggestion is made* states that only assignments with an open task can be suggested; an Overview
+  note lists overdue / due-within-2-days assignments without open tasks, each linked to its page; and
+  the remaining known estimated effort not yet planned (`max(0, estimated − planned)`) is shown
+  without changing `minutesPerDay`. Small UX follow-ups from `P2` (clickable *Overview* stat cards,
+  overdue/due status in *My Work*, `h:mm` effort input alongside decimal hours) are included. These
+  refinements are implemented in the follow-up `US-17` refinement PR (see
+  [`CHANGELOG.md` `[Unreleased]`](../../../CHANGELOG.md#unreleased)); dark mode (`P1`), visual
+  customization and recurring weekly availability (`P3`) are logged as future Product Backlog
+  refinements. The Review discussion explicitly notes the limitations: a small non-random sample
+  (`n = 3`, reduced target `3–5` — qualitative, directional evidence rather than statistical
+  significance), a controlled 15-minute demo dataset instead of multi-week semester use, a potential
+  observer effect, a fixed baseline-then-explained ordering, and decision times that were not
+  measured (`N/T`).
 
 ## 5. Impediments and challenges
 
@@ -353,7 +387,8 @@ to be confirmed and enriched by all members at the formal Sprint 3 Retrospective
   explanations (`US-17`), plan preview (`US-18`) and schema migrations 8–11 without breaking Sprint
   1/2 data; Spike `#42` gave concrete, verifiable quality proposals (`R-1`–`R-10`); hosted CI and
   `.gitattributes` restored smooth cross-platform verification; and Lab #06 introduced explicit Test
-  Cards and Learning Cards (`#88`) so product hypotheses receive the same rigor as technical tests.
+  Cards and Learning Cards (`#88`) so product hypotheses receive the same rigor as technical tests,
+  with three external sessions (`P1`–`P3`) providing the first empirical product feedback.
 - **What slowed us down / process gaps:** Releasing `v1.0.0` on Day 1 compressed review/documentation
   steps (`#73`, `#81`, `7ce9803`), left Sprint 3 coordination records missing until 5 December, deferred
   external user validation of core value assumptions (`US-17`) until after `v1.0.0`, and caused
@@ -412,19 +447,21 @@ Kennedy and Mikias Eyob Woldetsadik) is pending before final submission.**
 If Weekwise continued into a hypothetical **Sprint 4**, three priorities stand out after delivering
 `v1.0.0` and merging the `v1.0.1` hardening track (`PR #93`):
 
-1. **Complete `US-17` validation, Learning Card decision & optional `v1.0.1` tag:** Merge PR `#96`,
-   complete remaining external student sessions (`P3`–`P5`) and the `US-17` Learning Card (`#88` —
-   already showing a **recurring `2/2` Candidate B signal** from `P1` and `P2` to disclose zero-task
-   omissions in *How this suggestion is made* and consider surfacing urgent zero-task assignments,
-   alongside UX ergonomics items from `P1`–`P2`: optional *My Work* → *Planner* link, *My Work*
-   deadline/overdue highlighting, clickable *Overview* `overdue` / `due in next 7 days` stat
-   cards, and `hh:mm` time input support), apply minor post-`#93` review cleanups, and tag `v1.0.1`
-   if agreed.
+1. **Ship the `US-17` `Tune` refinements & optional `v1.0.1` tag:** Merge PR `#96`, close Spike
+   `#88` (`n = 3` reached, Learning Card complete), and ship the follow-up `US-17` refinement PR
+   (see [`CHANGELOG.md` `[Unreleased]`](../../../CHANGELOG.md#unreleased)) once the team has
+   inspected the decision at the Sprint 3 Review: disclosure that only assignments with an open
+   task can be suggested plus an Overview note for urgent zero-task assignments (Candidate B,
+   `3/3`), a *not yet planned* effort figure (Candidate C), and the `P2` ergonomics items (clickable
+   *Overview* stat cards, overdue/due status in *My Work*, `h:mm` effort input); evaluate an optional
+   *My Work* → *Planner* link (`P1`), apply minor post-`#93` review cleanups, and tag `v1.0.1` if
+   agreed.
 2. **Post-MVP planning ergonomics:** Allow recurring weekly availability templates so students do not
-   re-enter baseline hours every week, and support optional non-blocking calendar sync improvements
+   re-enter baseline hours every week (also raised by `P3`), and support optional non-blocking calendar sync improvements
    while keeping Weekwise local, private and deterministic.
 3. **Optional design system & accessibility extensions:** Evaluate a dark theme variant using the
-   existing `--ww-*` token architecture (also noted by `P1`), multi-language / localization support,
+   existing `--ww-*` token architecture (also noted by `P1`) and further visual customization
+   (raised by `P3`), multi-language / localization support,
    and formal manual screen-reader + 200% zoom testing across all sections.
 
 ## 10. Acknowledgement of AI use
