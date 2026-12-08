@@ -2,18 +2,18 @@
 
 **Spike issue:** [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) · **Target feature:** [US-17 (#17)](https://github.com/SebastianoDruda/weekwise-agile/issues/17) (*Get an explained suggestion*) · **Sprint:** 3 (**3–16 December 2026**)  
 **Prepared for:** Tom Springer · **Date prepared:** 7 December 2026 · **Experiment effort:** `0 SP` (Sprint 3 product velocity remains `33 SP`)  
-**Status:** Synthetic preparation material — external student validation pending
+**Status:** Synthetic preparation examples (`SIM-01`–`SIM-08`, unchanged) paired with live observation log (**2 of 3–5 external sessions completed: `P1`–`P2` on 8 December 2026, preliminary; `P3`–`P5` pending**)
 
-> **Evidence boundary notice (zero real student data in this file):**
+> **Evidence boundary notice (strict separation between synthetic prep and live log):**
 > The eight `SIM-01`–`SIM-08` entries below are **deliberately simulated** moderator-preparation examples grounded in Weekwise's actual source code. They are **not** real student interviews, participant quotations, usability scores, or empirical evidence, and they must never be counted in any Test Card denominator or cited to close Issue [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88). Real observations belong under `P1`–`Pn` only after external sessions are held.
 
 ## 1. Purpose, verified product context, and evidence status
 
-US-17 gives students a deterministic, explained *Suggested next* recommendation on the Overview rather than relying on AI or automatic scheduling. Technical verification is already strong across unit, SQLite integration, and Playwright E2E tests, whereas external desirability and comprehension validation for US-17 remains open under [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88).
+US-17 gives students a deterministic, explained *Suggested next* recommendation on the Overview rather than relying on AI or automatic scheduling. Technical verification is already strong across unit, SQLite integration, and Playwright E2E tests. External desirability and comprehension validation for US-17 remains open under [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) (2 of 3–5 sessions completed: `P1`–`P2` recorded on 8 December 2026 as preliminary; `P3`–`P5` pending).
 
 The goal of [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) is to run moderated sessions with **3–5 external university students** (non-team members) before the Sprint 3 Review on **16 December 2026** (reduced from the original 5–8 target due to Sprint 3 time constraints). If fewer than three sessions are completed by the Review, findings must be labeled **preliminary** and additional sessions may continue after the Sprint window.
 
-This preparation document organizes eight synthetic student feedback examples (`SIM-01`–`SIM-08`), maps them to the known behavioral risks in [experiment.md](experiment.md), proposes candidate refinements pending real evidence, and provides the moderator script, controlled test fixture, blank `P1`–`P5` observation log for the actual 3–5 participant cohort, and fillable Learning Card template.
+This preparation document organizes eight synthetic student feedback examples (`SIM-01`–`SIM-08`), maps them to the known behavioral risks in [experiment.md](experiment.md), proposes candidate refinements pending real evidence, and provides the moderator script, controlled test fixture, live `P1`–`P5` observation log (`P1`–`P2` populated, `P3`–`P5` pending) for the actual 3–5 participant cohort, and fillable Learning Card template.
 
 ### Verified product behavior
 
@@ -31,8 +31,8 @@ The statements below were verified directly by inspecting the local repository s
 ### Verification notes and flagged assumptions
 
 - **Local inspection vs. live app run:** Product rules, sample data (`sample-data.ts`), and UI copy were verified by static inspection of the repository at commit `517f937`. The controlled divergence fixture in Section 5 must still be preflighted in a running build before student sessions start.
-- **GitHub Issue `#88` inspection:** Verified live via GitHub CLI on 7 December 2026 (`OPEN`, zero comments; acceptance checklist confirms external sessions, anonymized logging, and Sprint 3 Review discussion remain pending).
-- **Minor state and label notes in existing docs:** Commit `517f937` already reflects the merge of PR `#93`, while [closure.md](closure.md) and [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) still note PR `#93` as open from earlier on 7 December 2026. In addition, [experiment.md](experiment.md#52-15-minute-session-script) refers to *"How Weekwise picks a suggestion"*, whereas [`+page.svelte`](../../../src/routes/+page.svelte) renders the expandable summary label as `How this suggestion is made`.
+- **GitHub Issue `#88` inspection:** Initially verified live via GitHub CLI on 7 December 2026 (`OPEN`, zero comments prior to PR `#96`); updated with preliminary `P1`–`P2` observations on 8 December 2026 (`P3`–`P5` and Sprint 3 Review remain pending).
+- **Minor state and label notes in existing docs:** Commit `517f937` already reflects the merge of PR `#93`, and earlier post-`#93` review wording discrepancies in [closure.md](closure.md) and [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) were aligned on 8 December 2026. In addition, [experiment.md](experiment.md#52-15-minute-session-script) aligns with [`+page.svelte`](../../../src/routes/+page.svelte) by using the expandable summary label `How this suggestion is made`.
 
 ## 2. Eight simulated user feedback entries (`SIM-01`–`SIM-08`)
 
@@ -175,13 +175,31 @@ Follow the 15-minute moderated protocol in [experiment.md](experiment.md#5-moder
 1. Agree on the study build before starting (prefer the documented `v1.0.0` baseline unless the team switches explicitly to the `v1.0.1` candidate / `517f937`). Record the exact tag or commit hash on every participant row and never mix build versions silently.
 2. Using Node `24` or newer (`package.json`), prepare and start a dedicated disposable demo database (never a personal or existing database):
 
+   On macOS, Linux, or Git Bash:
+
    ```bash
    npm ci
    npm run build
    WEEKWISE_DB_PATH=data/demo.db npm start
    ```
 
-3. Between participants, stop the server, delete `data/demo.db` (plus `data/demo.db-wal` and `data/demo.db-shm` if present), restart the server, and load **Sample data** from *My Work*.
+   On Windows PowerShell:
+
+   ```powershell
+   npm ci
+   npm run build
+   $env:WEEKWISE_DB_PATH = "data/demo.db"
+   npm start
+   ```
+
+   When you return to your normal database (`data/weekwise.db`) in the same PowerShell session, clear the variable with `Remove-Item Env:WEEKWISE_DB_PATH`.
+
+3. Between participants, stop the server (`Ctrl+C`), delete `data/demo.db` (plus `data/demo.db-wal` and `data/demo.db-shm` if present), restart the server, and load **Sample data** from *My Work*. On Windows PowerShell:
+
+   ```powershell
+   Remove-Item -Force -ErrorAction SilentlyContinue data/demo.db, data/demo.db-wal, data/demo.db-shm
+   $env:WEEKWISE_DB_PATH = "data/demo.db"; npm start
+   ```
 4. Confirm date-relative deadlines immediately after loading (`sample-data.ts` computes due dates relative to the day sample data is loaded):
 
 | Sample assignment (`sample-data.ts`) | Relative due date | Open tasks / known estimates | Initial US-17 behavior |
@@ -222,16 +240,16 @@ To test Risk 1 cleanly after the baseline and initial `Suggested next` check, pr
 | `2 min` | **Briefing & consent** | "We are testing Weekwise's interface, not you. Please think aloud as you look at the screen. With your consent, I will take anonymized notes under a participant ID like P1—no personal data is saved. Tell me if anything feels unclear." |
 | `3 min` | **Baseline (`/work`)** | Open `/work` (*My Work*). Ask: *"Looking at your courses and deadlines here, which task would you work on next and why?"* Record choice, reasoning, and elapsed seconds if timed. |
 | `6 min` | **Explained choice (`/`)** | Navigate to `/` (*Overview*). Ask: *"Which task does Weekwise suggest next, and why is it suggesting that task?"* Observe unassisted comprehension of `Suggested next` and `Why this one:`, whether they inspect `How this suggestion is made`, and whether they open/plan the task or make a reasoned override. |
-| `4 min` | **Edge-case probes** | 1. **Zero-task overdue/due-today check:** *"Is there any other work you would consider before starting this task?"*<br>2. **Divergence state:** Switch to the controlled fixture. *"What do you think each of these sections is showing?"* and *"Which task would you actually work on, and why?"*<br>3. **Estimates & planned time (as time allows):** Switch to `Requirements document`. *"What does this amount of work tell you, and what does it not tell you?"* After planning `120 min`, ask: *"How would you use these two numbers to decide what to plan next?"* |
+| `4 min` | **Edge-case probes** | **Probe 1 (Zero-task overdue/due-today check):** *"Is there any other work you would consider before starting this task?"*<br>**Probe 2 (Divergence state, `+3d / 30 min` vs. `+4d / 300 min`):** Switch to the controlled fixture. *"What do you think each of these sections is showing?"* and *"Which task would you actually work on, and why?"*<br>**Probe 3 (Estimates & planned time, as time allows):** Switch to `Requirements document`. *"What does this amount of work tell you, and what does it not tell you?"* After planning `120 min`, ask: *"How would you use these two numbers to decide what to plan next?"* |
 
-## 6. Actual observation log (`P1`–`P5` — pending real sessions)
+## 6. Actual observation log (`P1`–`P5` — 2 of 3–5 completed; `P3`–`P5` pending)
 
-Target cohort for actual sessions is `3–5` external university students (reduced from `5–8` due to Sprint 3 time constraints; additional rows may be appended if extra sessions occur). All rows below remain `*Pending*` until real external student sessions take place. Do not backfill estimated times, inferred comprehension, or synthetic rows. Mirror completed anonymized rows in [experiment.md](experiment.md#53-observation-record-p1p5--pending-execution) and [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#research-log).
+Target cohort for actual sessions is `3–5` external university students (reduced from `5–8` due to Sprint 3 time constraints; additional rows may be appended if extra sessions occur). **`P1` and `P2` were conducted on 8 December 2026** (`2 of 3–5` — still preliminary / inconclusive because `n < 3`, not yet sufficient to close `#88`); `P3`–`P5` remain `*Pending*` until further external student sessions take place. Do not backfill estimated times or mix synthetic `SIM-01`–`SIM-08` rows with real participant rows. Mirror completed anonymized rows in [experiment.md](experiment.md#53-observation-record-p1p5--2-of-35-completed-p3p5-pending) and [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#research-log).
 
 | ID | Session date / build | Baseline choice (and time) | Comprehension without coaching | Informed action or override | Ranking confusion | Zero-task awareness | Workload / estimate understanding | Intervention / blocker | Notes |
 |---|---|---|---|---|---|---|---|---|---|
-| `P1` | *Pending* | — | — | — | — | — | — | — | — |
-| `P2` | *Pending* | — | — | — | — | — | — | — | — |
+| `P1` | `2026-12-08` / `517f937` (`data/demo.db`) | Overdue (`Sprint retrospective notes`) & due-today (`Normalization quiz`) first, then workload-compare → tomorrow (`SQL exercise sheet 3`); time: `N/T` | `Yes` (understood task-only selection initially + in Probe 2 correctly explained heavier `+4d` / `300 min` assignment is better split across days) | `O` (reasoned override: understood *Suggested next*, still preferred overdue + due-today zero-task assignments first) | `No` (Probe 2 clear) | `Yes` (spotted missing tasks; flagged *How this suggestion is made* does not state zero-task assignments are ignored) | `N/T` (Probe 3 omitted; understood Probe 2 workload splitting) | `No` (0 blockers; brief hesitation finding Planner from My Work) | UI/flow feedback: clear/simple UI, overdue/deadlines/progress bars/filters/Planner/Connect easy to follow; expandable *How this suggestion is made* clear; rated 100% logical & self-explanatory overall (some users may take longer to discover everything; would use professionally if adapted to their use case); noted no dark mode. |
+| `P2` | `2026-12-08` / `517f937` (`data/demo.db`) | Overdue (`Sprint retrospective notes`) & due-today (`Normalization quiz`) first (per Probe 1); time: `N/T` | `Yes` (understood tasks list first and zero-task exclusion; in Probe 2 `+4d / 300 min` vs. `+3d / 30 min` explained higher-effort first makes sense to split workload; understood Probe 3 Part A) | `O` (reasoned override: understood *Suggested next*, would still handle overdue & due-today zero-task assignments first; agreed with Probe 2 heavier-workload pick) | `No` (Probe 2 clear: heavier effort first lets you split workload better) | `Yes` (**2nd independent confirmation `2/2`:** understood zero-task assignments are excluded, but explicitly requested adding to *How this suggestion is made* that assignments without tasks are not shown) | `Correct` (Part A: clearly understood `Requirements document` has 1 unestimated task so real work may take longer) / `N/T` (Part B: `2 h planned` vs. `35 min/day` not recorded) | `No` (0 blockers) | UI/flow feedback: rated UI clear (*übersichtlich*), clear what to do, and adding assignments sensible; suggested (1) better deadline visibility & visual overdue highlighting in *My Work*, (2) making Overview `overdue` and `due in next 7 days` stat cards clickable to jump to matching items, and (3) supporting `hours:minutes` (`hh:mm`, e.g., `3:30`) in addition to decimal hours like `3.5h` in time inputs. |
 | `P3` | *Pending* | — | — | — | — | — | — | — | — |
 | `P4` | *Pending* | — | — | — | — | — | — | — | — |
 | `P5` | *Pending* | — | — | — | — | — | — | — | — |
@@ -263,14 +281,14 @@ The Test Card thresholds and decision criteria below remain unchanged from [expe
 | **Pivot** | `< 50%` comprehension OR consistent preference for plain deadline lists over workload-aware guidance | Simplify *Suggested next* toward deadline/student-pinned focus guidance rather than daily effort ratios. |
 | **Inconclusive / further testing** | Ambiguous boundary case (e.g., `>= 75%` comprehension but `< 75%` informed action or `> 1` blocker) OR insufficient evaluable sessions (`< 3` or incomplete probes) | Mark outcome **preliminary / inconclusive**, document qualitative evidence transparently, and run additional sessions rather than forcing a decision. |
 
-### Learning Card — working template
+### Learning Card — working template (preliminary `n = 2`, `P3`–`P5` pending)
 
 | Learning Card field | Recorded result |
 |---|---|
 | **We believed that...** | External university students would understand and trust Weekwise's deterministic *Suggested next* explanation (`US-17`)—including explicit handling of unestimated tasks—and make an informed action or reasoned override with `>= 75%` comprehension and alignment. |
-| **We observed...** | *Pending real student sessions — record actual participant count (`n`), build tag/commit, numerators/denominators for comprehension, informed action/override, blockers, and anonymized recurring themes.* |
-| **From that we learned...** | *Pending real student sessions — synthesize evidence against the Test Card thresholds, noting unexpected behaviors and contradictory findings.* |
-| **Therefore, we will...** | *Pending real student sessions — choose Persevere, Tune, Pivot, or further validation at the Sprint 3 Review and link only evidence-backed backlog issues.* |
+| **We observed...** | **Interim (`n = 2` of `3–5`, `P1`–`P2` on `2026-12-08` @ `517f937`, preliminary / inconclusive because `n < 3`):** Unassisted comprehension: **`2/2`** (`P1`, `P2` — initial zero-task eligibility + Probe 2 daily workload splitting `+4d / 300 min` vs. `+3d / 30 min`; Probe 3 Part A *Not estimated* lower-bound caveat understood **`1/1`** tested in `P2`, Probe 3 Part B `2 h planned` vs. `35 min/day` `0` tested / `N/T`). Informed action/override: **`2/2` (`O`)** — both `P1` and `P2` deliberately preferred tackling overdue/due-today zero-task assignments first (while agreeing with Probe 2's heavier-workload split). Ranking confusion: **`0/2`**. Interventions/blockers (`> 60 s`): **`0/2`**. Recurring friction & UX feedback: (1) **`2/2`** (`P1`, `P2`) flagged that *How this suggestion is made* does not state that assignments with zero tasks are excluded (Risk 2 / Candidate B); (2) `P1` hesitated briefly reaching *Planner* from *My Work* and noted no dark mode; (3) `P2` rated UI clear (*übersichtlich*), suggested highlighting overdue items & deadlines in *My Work*, making *Overview* `overdue` and `due in next 7 days` stat cards clickable, and supporting `hh:mm` (`hours:minutes`) alongside `3.5h` decimal hours in effort/time inputs. *Pending `P3`–`P5` sessions.* |
+| **From that we learned...** | *Preliminary signal (`n = 2 < 3`, still inconclusive until `P3`–`P5` complete):* Both external students (`2/2`) understood workload-based prioritization (`Probe 2`), and `P2` understood the Probe 3 Part A *Not estimated* caveat without coaching. However, **two independent participants (`2/2`)** noticed zero-task overdue/due-today omissions, explicitly asked for *How this suggestion is made* to state that zero-task assignments are ignored, and chose a reasoned override (`O`) to handle overdue and due-today assignments first — a strong early **Candidate B / Tune** signal. Full threshold evaluation (and Probe 3 Part B `plannedMinutes` vs. `minutesPerDay`) awaits `P3`–`P5`. |
+| **Therefore, we will...** | *Pending `P3`–`P5` sessions (`n >= 3` minimum before decision):* Complete `1–3` remaining external student sessions (including Probe 3 Part A & Part B `plannedMinutes`), then decide `Persevere`, `Tune` (likely including **Candidate B** if `P3`–`P5` confirm), `Pivot`, or further validation at the Sprint 3 Review (`#82`) and open only evidence-backed backlog issues. |
 
 ### Limitations to report at the Sprint 3 Review
 
@@ -289,17 +307,17 @@ The Test Card thresholds and decision criteria below remain unchanged from [expe
 - [x] Organize synthetic preparation examples (`SIM-01`–`SIM-08`), qualitative coding themes, and candidate backlog proposals (this document).
 - [x] Document the controlled ranking-divergence fixture (`+3 days` / `30 min` vs. `+4 days` / `300 min`) and separate estimate/planned-time probe states.
 - [x] Prepare the blank `P1`–`P5` observation table and fillable Learning Card template.
-- [ ] Confirm the exact release build (`v1.0.0` vs. `v1.0.1` candidate) and preflight the controlled divergence fixture in the running app before recruiting.
+- [x] Verify the running build (`517f937` / `data/demo.db`) and controlled ranking-divergence fixture live during `P1`–`P2` (`2026-12-08`).
 
-**Requires actual external student sessions:**
+**Requires actual external student sessions (`2 of 3–5` complete; `P3`–`P5` remaining):**
 
-- [ ] Obtain voluntary consent and run moderated sessions with `3–5` external non-team university students before 16 December 2026 (reduced from `5–8` due to time constraints) on a fresh disposable `data/demo.db` per participant.
-- [ ] Record factual, anonymized observations under `P1`–`Pn` without altering or coaching unassisted scores.
-- [ ] Compute actual Test Card numerators/denominators and complete the empirical Learning Card.
+- [x] Conduct first two moderated external sessions (`P1`–`P2`, `2026-12-08`) with consent, zero blockers, and anonymized logging (`P1`–`P2` rows above; Probe 3 Part A covered in `P2`, Probe 3 Part B `2 h planned` still `N/T`).
+- [ ] Obtain voluntary consent and run remaining moderated sessions (`P3`–`P5`, at least `1–3` more external non-team university students before 16 December 2026) on a fresh disposable `data/demo.db` per participant (including Probe 3 Part A & Part B where time permits).
+- [ ] Compute final Test Card numerators/denominators and complete the empirical Learning Card after `P3`–`P5`.
 
 **Required before closing Issue `#88`:**
 
-- [ ] Update [experiment.md](experiment.md#53-observation-record-p1p5--pending-execution) (Section 5.3) and [Section 6](experiment.md#6-learning-card--known-limitations-to-complete-after-evidence) with factual session outcomes and limitations.
+- [ ] Update [experiment.md](experiment.md#53-observation-record-p1p5--2-of-35-completed-p3p5-pending) (Section 5.3) and [Section 6](experiment.md#6-learning-card--known-limitations-preliminary-n--2-p3p5-pending) with complete `P3`–`P5` session outcomes and limitations (`P1`–`P2` recorded).
 - [ ] Mirror anonymized research entries in [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#research-log).
 - [ ] Update the Sprint 3 [report](report.md#4-stakeholder-feedback) stakeholder-feedback section and [closure.md](closure.md#8-final-release-and-closure-checklist) checklist to reflect only completed validation work and limitations.
 - [ ] Present findings and confirm the `Persevere` / `Tune` / `Pivot` (or continued validation) decision at the [Sprint 3 Review / #82](https://github.com/SebastianoDruda/weekwise-agile/issues/82).
@@ -307,7 +325,7 @@ The Test Card thresholds and decision criteria below remain unchanged from [expe
 
 ### Inspected repository sources
 
-- [Issue #88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) (inspected live on 7 December 2026: open, zero comments) and [US-17 (#17)](https://github.com/SebastianoDruda/weekwise-agile/issues/17)
+- [Issue #88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) (initially inspected live on 7 December 2026; updated with `P1`–`P2` progress on 8 December 2026) and [US-17 (#17)](https://github.com/SebastianoDruda/weekwise-agile/issues/17)
 - [Sprint 3 Experiment Plan (`experiment.md`)](experiment.md)
 - [Sprint 3 Closure Kit (`closure.md`)](closure.md)
 - [Sprint Reviews, Retrospectives & Research Log (`reviews-and-retrospectives.md`)](../../agile/reviews-and-retrospectives.md#research-log)

@@ -19,7 +19,7 @@ invent dates, capacity or results.
 |---|---|---|---|---|
 | Sprint 1 | `v0.1.0` — Usable Foundation | Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface. | US-01 – US-05 (16 SP), agreed | **Closed 23 Nov 2026.** 16 of 16 SP Done; `v0.1.0` released 15 Nov; Review and Retrospective held |
 | Sprint 2 | `v0.2.2` — Academic Planning | Students can turn assignments into smaller tasks, place work in their week, and recognize when the plan is too full. | US-06 – US-12 (24 SP), selected 23 Nov; #39 – #42 not selected | **Closed.** 24 of 24 SP Done (merged 23 Nov after Tom Springer's approval); Review and Retrospective held; `v0.2.2` released |
-| Sprint 3 | `v1.0.0` — Weekwise MVP | Students can invite classmates to study, keep a simple list of opportunities, and receive explained suggestions for their next task. | US-13 – US-20, `#39` – `#42` (33 SP), merged in `#80` | **33 of 33 SP Done (`#80`).** `v1.0.0` released 3 Dec (before Review); Review, evaluation & Retrospective pending by 16 Dec |
+| Sprint 3 | `v1.0.0` — Weekwise MVP | Students can invite classmates to study, keep a simple list of opportunities, and receive explained suggestions for their next task. | US-13 – US-20, `#39` – `#42` (33 SP), merged in `#80` | **33 of 33 SP Done (`#80`).** `v1.0.0` released 3 Dec (before Review); external evaluation in progress (`2 of 3–5`: `P1`–`P2`, preliminary); Review & Retrospective pending by 16 Dec |
 
 ## Sprint 1
 
@@ -114,10 +114,13 @@ Meetings: [Sprint 3 meeting log](../sprints/sprint-3/meeting-log.md).
   [PR #80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) (merged 3 December after
   reviews by Jacob Wieser and approval by Tom Springer), plus `#70` (LF line endings).
 - **Capacity / availability notes:** Not recorded per member by Day 1 (`#71` remains open).
-- **Outcome (as of 7 December 2026):** `v1.0.0` released on 3 December before the Sprint Review;
+- **Outcome (as of 8 December 2026):** `v1.0.0` released on 3 December before the Sprint Review;
   four completed Epics (`#21`, `#24`, `#25`, `#26`) closed on 5 December; audit follow-ups
-  `#83`–`#86` closed in PR `#87` and Project `#4` restored on 6 December; Delivery 05 (`#89`) and
-  lifecycle deletions (`#90`) merged on 7 December; `v1.0.1` hardening (`revisions`, PR `#93`)
-  is open for review; Sprint 3 Review, external student evaluation (`#88`) and Retrospective
-  (`#82`) remain scheduled by 16 December 2026 ([closure](../sprints/sprint-3/closure.md),
+  `#83`–`#86` closed in PR `#87` and Project `#4` restored on 6 December; Delivery 05 (`#89`),
+  lifecycle deletions (`#90`), and `v1.0.1` hardening (`revisions`, PR `#93`, `517f937`) were
+  approved and merged into `main` on 7 December; PR `#96` (`docs/88-user-test-experiment`) adds
+  `US-17` moderator prep ([simulated-feedback.md](../sprints/sprint-3/simulated-feedback.md),
+  `3–5` target cohort) and records the first two external student sessions (`P1`–`P2`, `2 of 3–5`,
+  preliminary, 8 December); `P3`–`P5`, Sprint 3 Review, and Retrospective (`#82`, `#88`) remain
+  scheduled by 16 December 2026 ([closure](../sprints/sprint-3/closure.md),
   [report](../sprints/sprint-3/report.md)).

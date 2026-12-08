@@ -22,17 +22,20 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 - Sprint 3 records, Sprint 3 report, Sprint 1–3 audit alignment and updated `v1.0.0` screenshots
   (`#71`, `#82`).
 - Lab #06 Continuous Experimentation dossier for `US-17` (`docs/sprints/sprint-3/experiment.md`,
-  `#88`) and Sprint 3 report / backlog refinement updates (`#82`, `Refs #88`).
+  `#88`), moderator preparation & synthetic risk analysis (`docs/sprints/sprint-3/simulated-feedback.md`,
+  `3–5` external student cohort target), and preliminary `P1`–`P2` (`2 of 3–5`) external student
+  feedback logs across Sprint 3 docs and the research log (`#82`, `Refs #88`).
 - Delivery 05 PDF (Sprint 3 report) in `docs/deliveries/`; the report's AI acknowledgement now lists
   ChatGPT, matching the PDF (`#82`).
 
 ### Changed
 
 - Content Security Policy on every page; `npm audit` and a Windows test job in CI; Dependabot.
-- Semantic colour tokens instead of literal colours (R-3); typography scale tokens and tabular
-  numbers (R-2); 44 px small controls on touch screens (R-5); backup export reads all data in
-  one transaction (R-7); load test with 1,000 assignments (R-8); keyboard-only end-to-end journey
-  and 409 form-preservation test (R-9).
+- Semantic colour tokens instead of literal colours (R-3); typography scale tokens (`--ww-text-*` with
+  1–2 px step rounding on secondary headings/controls) and tabular numbers (R-2); 44 px small
+  controls on touch screens (R-5); backup export reads all data in one transaction (R-7); load test
+  with 1,000 assignments (R-8); keyboard-only end-to-end journey and 409 form-preservation test
+  (R-9).
 - Verify pushed release tags are ancestors of `main`, rewrite relative `../` links in published
   GitHub Releases, and run type/lint fail-fast checks before Playwright browser setup in `e2e.yml`
   (`#86`, R-10).

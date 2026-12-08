@@ -9,13 +9,14 @@ Final event outcomes belong in
 [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) and the
 [meeting log](meeting-log.md) once held; the Sprint 3 academic report is [report.md](report.md).
 
-> **Sprint 3 in progress (verified at 7 December 2026).** All 12 estimated items (**33 of 33 SP**)
+> **Sprint 3 in progress (verified at 8 December 2026).** All 12 estimated items (**33 of 33 SP**)
 > were merged in PR `#80` and released early as `v1.0.0` on 3 December 2026 before the Sprint
-> Review. Post-audit PR `#87` (`#83`–`#86` closed), Delivery 05 PR `#89`, lifecycle fixes PR `#90`,
-> and GitHub Project `#4` restoration merged/completed on 6–7 December, while `v1.0.1` hardening in PR
-> `#93` (`revisions`, 8/8 checks green) awaits review. The formal Sprint 3 Review, external student
-> evaluation and Sprint 3 Retrospective are scheduled for the remainder of the Sprint window (by
-> **16 December 2026**) and are not recorded as completed until they actually happen.
+> Review. Post-audit PR `#87`, Project `#4` restoration, Delivery 05 PR `#89`, lifecycle fixes PR `#90`,
+> and `v1.0.1` hardening in PR `#93` (`revisions`, approved by Sebastiano Druda at `bdec9d5` and merged
+> into `main` at `517f937` on 7 December) are all complete, while PR `#96` (`US-17` moderator prep +
+> `3–5` student cohort target) is open for review. The first two external student sessions (**`P1`–`P2`**)
+> took place on **8 December 2026** (preliminary); `P3`–`P5`, Sprint 3 Review and Retrospective are
+> scheduled for the remainder of the Sprint window (by **16 December 2026**).
 
 ## Status
 
@@ -27,13 +28,13 @@ Final event outcomes belong in
 | Release `v1.0.0` published (before Sprint 3 Review, Scrum Master decision) | Done ([Release `v1.0.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0)) | Sebastiano Druda | 3 December 2026 |
 | Repository & GitHub audit, Epic closures (`#21, #24, #25, #26`), `#82` – `#86` opened & follow-ups fixed (`PR #87`) | Done (`b26df20`, PR `#87` reviewed & merged closing `#83`–`#86`) | Tom Springer, Sebastiano Druda | 5 – 6 December 2026 |
 | GitHub Project `#4` UI cleanup (README, View `03`–`06` filters, `#82`–`#88` fields, assignees, PR milestones) | Done | Sebastiano Druda | 6 December 2026 |
-| Lab #06 Continuous Experimentation plan & `US-17` Test Card ([experiment.md](experiment.md), `#88`) | Prepared — student sessions pending | Tom Springer / Whole team | 6 December / before 16 December 2026 |
+| Lab #06 Continuous Experimentation plan & `US-17` Test Card ([experiment.md](experiment.md), [simulated-feedback.md](simulated-feedback.md), `#88`) | Prepared (`PR #96` open, 8/8 green) — `2 of 3–5` sessions complete (`P1`–`P2`) | Tom Springer / Whole team | 6 – 8 December 2026 |
 | Delivery 05 PDF ([PR #89](https://github.com/SebastianoDruda/weekwise-agile/pull/89)) & deletion lifecycle fixes ([PR #90](https://github.com/SebastianoDruda/weekwise-agile/pull/90)) | Done (reviewed & merged) | Sebastiano Druda, Tom Springer | 7 December 2026 |
-| `v1.0.1` hardening (`revisions`, [PR #93](https://github.com/SebastianoDruda/weekwise-agile/pull/93): `R-2`, `R-3`, `R-5`, `R-7`–`R-9`, schema v12, CSP, Windows CI, docs sync) | Open — 8/8 hosted checks green, awaiting review/merge | Sebastiano Druda, Tom Springer | 7 December 2026 |
+| `v1.0.1` hardening (`revisions`, [PR #93](https://github.com/SebastianoDruda/weekwise-agile/pull/93): `R-2`, `R-3`, `R-5`, `R-7`–`R-9`, schema v12, CSP, Windows CI, docs & 6 screenshots) | Done — approved by Sebastiano Druda (`bdec9d5`) & merged into `main` (`517f937`) | Sebastiano Druda, Tom Springer | 7 December 2026 |
 | Sprint 3 coordination check-ins & availability (`#71`) | Pending | Whole team | 5 – 16 December 2026 |
-| External student usability evaluation & `US-17` experiment ([section 4](#4-student-usability-evaluation), [experiment.md](experiment.md)) | Pending (scheduled before 16 Dec) | Team + 3–5+ students | Before 16 December 2026 |
+| External student usability evaluation & `US-17` experiment ([section 4](#4-student-usability-evaluation), [experiment.md](experiment.md)) | In progress (`2 of 3–5`: `P1`–`P2` done 8 Dec, preliminary; `P3`–`P5` pending) | Team + `3–5` students | Before 16 December 2026 |
 | Sprint 3 Review & Sprint 3 Retrospective (`#82`) | Pending (scheduled before 16 Dec) | Whole team | Before 16 December 2026 |
-| Merge PR `#93`, optional patch release `v1.0.1` & Milestone `v1.0.0` closure | Pending (after Review) | Whole team | By 16 December 2026 |
+| Merge PR `#96` (`US-17` prep, `P1`–`P2` logs & post-`#93` doc sync), optional `v1.0.1` & Milestone `v1.0.0` closure | Pending (PR `#96` + after Review) | Whole team | By 16 December 2026 |
 
 ## 1. Post-merge verification and 5 December repository audit
 
@@ -104,9 +105,11 @@ baseline-vs-explained decision comparison and *Not estimated* / zero-task overdu
 
 | Participant | Date | Task | Observation | Problem or suggestion | Proposed backlog action | Decision (accept / postpone / reject) |
 |---|---|---|---|---|---|---|
-| P1 | | | | | | |
-| P2 | | | | | | |
+| P1 | 2026-12-08 | Overall UI & `US-17` (`Overview`, `My Work`, `Planner`, `Connect`) + Divergence Probe 2 (`+3d` vs. `+4d`) | Found UI clear, simple, and 100% logical/self-explanatory (overdue, deadlines, progress bars, filters, Planner, Connect, and expandable `How this suggestion is made`). In baseline & `Suggested next`, understood why `Solve exercises 1–4` was suggested over zero-task items and why the heavier `+4d` task beat `+3d` in Probe 2 (*more work, better to split*), yet still chose overdue (`Sprint retrospective notes`) and due-today items first (`O` reasoned override; Probe 3 `N/T`; 0 blockers). | 1. *How this suggestion is made* does not state that assignments without tasks are ignored, yet student still prioritizes overdue/due-today work.<br>2. Brief hesitation reaching *Planner* from *My Work* when wanting to schedule a task.<br>3. Noted missing dark mode; first-time users may need a moment to discover features (would use professionally if adapted to their use case). | 1. **Candidate B** (`experiment.md` / `simulated-feedback.md`): explicit zero-task disclosure or overdue/due-today callout.<br>2. Quick *"Plan in Planner"* shortcut from *My Work* / task view.<br>3. Optional dark theme via `--ww-*` tokens. | Pending `P3`–`P5` & Sprint 3 Review (dark theme already postponed as optional Sprint 4 extension) |
+| P2 | 2026-12-08 | Overall UI & `US-17` (`Overview`, `My Work`) + Probes 1, 2 (`+3d` vs. `+4d`), & 3 Part A (`Requirements document`) | Rated UI clear (*übersichtlich*), clear what to do, and *Add assignment* sensible. Understood tasks list first and zero-task assignments are excluded from *Next tasks* / *Suggested next*; correctly explained Probe 2 (`+4d` vs. `+3d`: suggesting higher effort first makes sense to split workload better) and Probe 3 Part A (*Not estimated*: understood one task lacks a time estimate so work may take longer; Part B `2 h planned` `N/T`). In Probe 1 still chose overdue & due-today items first (`O` reasoned override; `0` blockers). | 1. **2nd independent confirmation (`2/2`):** *How this suggestion is made* should explicitly state that assignments without tasks are not shown.<br>2. In *My Work*, deadlines should be easier to spot and overdue items visually highlighted.<br>3. *Overview* `overdue` and `due in the next 7 days` stat cards are not clickable to jump directly to matching items.<br>4. Decimal hour inputs (`3.5h`) felt awkward; preferred supporting `hours:minutes` (`hh:mm`, e.g., `3:30`). | 1. **Candidate B** (`2/2` signal with `P1`): disclose zero-task exclusion in *How this suggestion is made* and consider overdue/due-today callout.<br>2. Enhance *My Work* deadline/overdue highlighting.<br>3. Make *Overview* `overdue` & `due in next 7 days` KPI cards clickable filters/links.<br>4. Support `hh:mm` alongside decimal hours in effort/time inputs. | Pending `P3`–`P5` & Sprint 3 Review |
 | P3 | | | | | | |
+| P4 | | | | | | |
+| P5 | | | | | | |
 
 ## 5. Retrospective agenda (30 minutes)
 
@@ -144,11 +147,11 @@ formal Sprint 3 Retrospective.*
 - [x] All 6 Epics (`#21` – `#26`) closed and *Done* on Project `#4`; stale `needs-refinement` labels removed.
 - [x] Audit follow-ups `#83` (`R-1`), `#84` (`R-4`), `#85` (`R-6`), `#86` (`R-10`), dead-code cleanup, and Sprint 3 kit reviewed and merged in PR `#87` (`b26df20`, 6 December).
 - [x] GitHub Project `#4` web UI updated (Project README, View `03`–`06` filters, `#82`–`#88` fields, assignees, PR milestones) by Sebastiano Druda (6 December).
-- [x] Delivery 05 PDF merged in PR `#89`, lifecycle deletions merged in PR `#90`, and `v1.0.1` hardening (`revisions`, `R-2`, `R-3`, `R-5`, `R-7`–`R-9`, schema v12, CSP, Windows CI, docs sync) verified (8/8 checks green) in open PR `#93`.
-- [x] Lab #06 assumption audit, `US-17` Test Card and moderated protocol documented in [experiment.md](experiment.md) and tracked in [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88).
-- [ ] Review and merge PR `#93` (`revisions` → `main`).
+- [x] Delivery 05 PDF merged in PR `#89`, lifecycle deletions merged in PR `#90`, and `v1.0.1` hardening (`revisions`, `R-2`, `R-3`, `R-5`, `R-7`–`R-9`, schema v12, CSP, Windows CI, docs sync & 6 screenshots) approved by Sebastiano Druda (`bdec9d5`) and merged into `main` in PR `#93` (`517f937`, 7 December).
+- [x] Lab #06 assumption audit, `US-17` Test Card and moderated protocol documented in [experiment.md](experiment.md) (`#88`), with moderator prep in [simulated-feedback.md](simulated-feedback.md) (`PR #96`) and first two external student sessions (**`P1`–`P2`**, `2026-12-08`, preliminary) recorded.
+- [ ] Review and merge PR `#96` (`docs/88-user-test-experiment` → `main`; includes `US-17` prep, `P1`–`P2` logs, and post-`#93` doc sync).
 - [ ] Sprint 3 availability and check-in logs completed (`#71`).
-- [ ] External student usability evaluation and `US-17` experiment held, Learning Card completed in [experiment.md](experiment.md), and findings recorded in `reviews-and-retrospectives.md`.
+- [ ] Complete remaining external student sessions (`P3`–`P5`, at least `1–3` more for `3–5` total, including Probe 3 Part B), finish the empirical Learning Card in [experiment.md](experiment.md), and mirror rows in `reviews-and-retrospectives.md`.
 - [ ] Sprint 3 Review and Sprint 3 Retrospective held and recorded in `reviews-and-retrospectives.md`.
 - [ ] Individual contributions (`report.md`, section 8) and open team agreements (`team-agreements.md`: PO name, license) confirmed by all members.
 - [ ] Optional patch release `v1.0.1` tagged and published from `main`, Milestone `v1.0.0` and `#71`/`#82`/`#88` closed.
