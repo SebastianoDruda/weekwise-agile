@@ -79,7 +79,22 @@ test.describe('First launch', () => {
     ]);
     await card.getByText('How this suggestion is made').click();
     await expect(card).toContainText('Overdue assignments come first');
+    await expect(card).toContainText(
+      'Only assignments with at least one open task can be suggested'
+    );
     await expect(card).toContainText('It is only a suggestion');
+
+    // Urgent assignments without open tasks cannot be suggested, so they are named (Candidate B).
+    await expect(card).toContainText('Not included:');
+    const notIncluded = card
+      .getByRole('list', { name: 'Due soon without open tasks' })
+      .getByRole('listitem');
+    await expect(notIncluded).toHaveCount(2);
+    await expect(notIncluded.nth(0)).toContainText('Sprint retrospective notes');
+    await expect(notIncluded.nth(0)).toContainText('2 days overdue');
+    await expect(notIncluded.nth(1)).toContainText('Normalization quiz');
+    await expect(notIncluded.nth(1)).toContainText('Due today');
+    await expect(notIncluded.nth(1)).toContainText('No tasks yet');
     await expectNoAccessibilityViolations(page);
 
     // With that task done, the most work per day decides; the missing estimate is named.
@@ -99,6 +114,28 @@ test.describe('First launch', () => {
     await page.getByRole('link', { name: 'SQL exercise sheet 3' }).first().click();
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  test('the Overview figures jump to the lists they count', async ({ page }) => {
+    await page.goto('/');
+    const glance = page.getByRole('list', { name: 'At a glance' });
+    await glance.getByRole('link', { name: /^1\s*overdue$/ }).click();
+    await expect(page).toHaveURL(/#overdue-heading$/);
+    await glance.getByRole('link', { name: /due in the next 7 days/ }).click();
+    await expect(page).toHaveURL(/#upcoming-heading$/);
+    await glance.getByRole('link', { name: /open tasks/ }).click();
+    await expect(page).toHaveURL(/#next-heading$/);
+    await expect(page.getByRole('heading', { name: /^Next tasks/ })).toBeInViewport();
+  });
+
+  test('My Work shows how close each open deadline is', async ({ page }) => {
+    await page.goto('/work');
+    const rows = page.getByRole('list', { name: /^Assignments/ }).getByRole('listitem');
+    await expect(rows.filter({ hasText: 'Sprint retrospective notes' })).toContainText(
+      '2 days overdue'
+    );
+    await expect(rows.filter({ hasText: 'Normalization quiz' })).toContainText('Due today');
+    await expectNoAccessibilityViolations(page);
   });
 
   test('US-02: saved records are still there after reopening the app', async ({ browser }) => {

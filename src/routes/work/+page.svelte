@@ -11,6 +11,8 @@
   import Notice from '#lib/ui/components/status/Notice.svelte';
   import PageHeader from '#lib/ui/components/layout/PageHeader.svelte';
   import SampleBadge from '#lib/ui/components/status/SampleBadge.svelte';
+  import DeadlineStatus from '#lib/ui/components/status/DeadlineStatus.svelte';
+  import { deadlineStatus } from '#lib/domain/work/deadlines.ts';
   import TextField from '#lib/ui/components/forms/TextField.svelte';
   import { COURSE_NAME_MAX_LENGTH } from '#lib/domain/work/courses.ts';
   import { formatDate } from '#lib/domain/shared/dates.ts';
@@ -44,7 +46,13 @@
   <ul class="rows" aria-labelledby={labelledby}>
     {#each list as assignment (assignment.id)}
       {@const counts = data.taskCounts[assignment.id] ?? { total: 0, done: 0 }}
-      <li class="a-row">
+      <!-- Open assignments of active courses show how close their deadline is (student feedback P2). -->
+      {@const current = assignment.completedAt === null && !assignment.courseArchived}
+      <li
+        class="a-row"
+        class:a-row--overdue={current &&
+          deadlineStatus(assignment.dueDate, data.today) === 'overdue'}
+      >
         <div class="a-row__main">
           <a
             class="a-row__title"
@@ -61,6 +69,7 @@
           </p>
         </div>
         <div class="a-row__progress">
+          {#if current}<DeadlineStatus dueDate={assignment.dueDate} today={data.today} />{/if}
           <span class="meta">{formatProgress(counts)}</span>
           {#if counts.total > 0}
             <span class="mini-bar" aria-hidden="true">
@@ -414,6 +423,10 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--ww-space-1) var(--ww-space-4);
+  }
+
+  .a-row--overdue {
+    box-shadow: inset 3px 0 0 var(--ww-warning);
   }
 
   .a-row__main {

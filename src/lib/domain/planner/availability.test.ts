@@ -17,6 +17,7 @@ describe('parseAvailability', () => {
     expect(parseAvailability('2')).toEqual({ ok: true, minutes: 120 });
     expect(parseAvailability('1,5')).toEqual({ ok: true, minutes: 90 });
     expect(parseAvailability('24')).toEqual({ ok: true, minutes: 1440 });
+    expect(parseAvailability('1:30')).toEqual({ ok: true, minutes: 90 });
   });
 
   it('rejects negative values, text and more than 24 hours with an explanation', () => {

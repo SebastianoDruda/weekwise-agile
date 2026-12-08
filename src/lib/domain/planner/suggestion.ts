@@ -26,7 +26,8 @@ export const SUGGESTION_RULES = [
   `Then assignments due within ${CLOSE_DEADLINE_DAYS} days, the earliest first.`,
   'Then the assignment that needs the most estimated work per day until its deadline.',
   'Assignments whose open tasks are all unestimated come after those with estimates, by due date: their work is unknown, not zero.',
-  'Within the chosen assignment, the first open task in your order is suggested.'
+  'Within the chosen assignment, the first open task in your order is suggested.',
+  'Only assignments with at least one open task can be suggested. Overdue or soon-due assignments without open tasks are listed below the suggestion so they are not missed.'
 ] as const;
 
 export type SuggestionRule = 'overdue' | 'close' | 'workload' | 'unestimated';
@@ -166,7 +167,19 @@ export function explainNeed(need: AssignmentNeed, today: IsoDate): string[] {
     );
   }
 
-  if (need.plannedMinutes > 0) {
+  if (need.plannedMinutes > 0 && need.estimatedMinutes > 0) {
+    // Planning is not doing: the daily amount above stays the same, but the student sees how
+    // much known work still has no time set aside (US-17 experiment, Candidate C).
+    const unplanned = Math.max(0, need.estimatedMinutes - need.plannedMinutes);
+    const rest =
+      unplanned > 0
+        ? `about ${formatEffort(unplanned)} of the estimated work is not planned yet`
+        : 'all of the estimated work has time planned';
+    const unknown = need.unestimatedTasks > 0 ? ', plus the tasks without an estimate' : '';
+    reasons.push(
+      `${formatEffort(need.plannedMinutes)} of it is planned in the Planner before the deadline; ${rest}${unknown}.`
+    );
+  } else if (need.plannedMinutes > 0) {
     reasons.push(
       `${formatEffort(need.plannedMinutes)} of it is planned in the Planner before the deadline.`
     );
@@ -191,4 +204,32 @@ export function suggestNext(tasks: readonly SuggestionTask[], today: IsoDate): S
   const [first] = rankNeeds(assignmentNeeds(tasks, today));
   if (!first) return null;
   return { need: first, reasons: explainNeed(first, today), decidedBy: decidedBy[first.rule] };
+}
+
+/** An unfinished assignment that has no open task, so it can never be suggested. */
+export interface AssignmentWithoutOpenTasks {
+  assignmentId: number;
+  assignmentTitle: string;
+  dueDate: IsoDate;
+  /** All of its tasks, done ones included (0 when it was never broken into tasks). */
+  totalTasks: number;
+}
+
+/**
+ * The assignments the suggestion cannot see but the student should not miss: overdue or due
+ * within CLOSE_DEADLINE_DAYS, without an open task. Earliest due date first, then by title.
+ * (US-17 experiment, Candidate B: 3 of 3 students asked for this to be stated.)
+ */
+export function urgentWithoutOpenTasks(
+  assignments: readonly AssignmentWithoutOpenTasks[],
+  today: IsoDate
+): AssignmentWithoutOpenTasks[] {
+  return assignments
+    .filter((assignment) => daysBetween(today, assignment.dueDate) <= CLOSE_DEADLINE_DAYS)
+    .sort(
+      (a, b) =>
+        (a.dueDate < b.dueDate ? -1 : a.dueDate > b.dueDate ? 1 : 0) ||
+        a.assignmentTitle.localeCompare(b.assignmentTitle, 'en', { sensitivity: 'base' }) ||
+        a.assignmentId - b.assignmentId
+    );
 }

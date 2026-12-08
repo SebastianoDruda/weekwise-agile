@@ -6,8 +6,8 @@ import { getDatabase } from '#lib/server/shared/database.ts';
 import { dataSummary } from '#lib/server/work/sample-data.ts';
 import { rankTasks } from '#lib/domain/planner/priorities.ts';
 import { listOpenTasks } from '#lib/server/work/tasks.ts';
-import { suggestNext } from '#lib/domain/planner/suggestion.ts';
-import { suggestionTasks } from '#lib/server/planner/suggestion.ts';
+import { suggestNext, urgentWithoutOpenTasks } from '#lib/domain/planner/suggestion.ts';
+import { assignmentsWithoutOpenTasks, suggestionTasks } from '#lib/server/planner/suggestion.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = () => {
@@ -27,6 +27,8 @@ export const load: PageServerLoad = () => {
     nextTasks: rankTasks(listOpenTasks(db), today),
     // US-17: one explained suggestion. It is only shown; nothing is planned or changed.
     suggestion: suggestNext(suggestionTasks(db, today), today),
+    // Urgent assignments the suggestion cannot see because they have no open task.
+    notSuggested: urgentWithoutOpenTasks(assignmentsWithoutOpenTasks(db), today),
     hasCourses: summary.courses > 0,
     // Every new assignment needs an active course; archived ones are not offered.
     hasActiveCourses: listCourses(db).some((course) => course.archivedAt === null),

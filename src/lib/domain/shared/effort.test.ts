@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { effortToInput, formatEffort, MAX_EFFORT_MINUTES, parseEffort } from './effort.ts';
+import {
+  effortToInput,
+  formatEffort,
+  hoursTextToMinutes,
+  MAX_EFFORT_MINUTES,
+  parseEffort
+} from './effort.ts';
 
 describe('parseEffort', () => {
   it('treats an empty field as unknown, not as zero', () => {
@@ -14,12 +20,15 @@ describe('parseEffort', () => {
     ['2,5', 150],
     ['0.25', 15],
     ['1.33', 80],
-    ['500', MAX_EFFORT_MINUTES]
+    ['500', MAX_EFFORT_MINUTES],
+    ['2:30', 150],
+    ['0:45', 45],
+    ['10:05', 605]
   ])('converts %s hours to %i minutes', (input, minutes) => {
     expect(parseEffort(input)).toEqual({ ok: true, minutes });
   });
 
-  it.each(['0', '0.00', '0,0'])(
+  it.each(['0', '0.00', '0,0', '0:00'])(
     'rejects zero effort (%s) and suggests leaving it empty',
     (input) => {
       const result = parseEffort(input);
@@ -28,12 +37,24 @@ describe('parseEffort', () => {
     }
   );
 
-  it.each(['-1', 'two', '2h', '1.234', '1e3', '.5'])('rejects %s', (input) => {
-    expect(parseEffort(input).ok).toBe(false);
-  });
+  it.each(['-1', 'two', '2h', '1.234', '1e3', '.5', '2:60', '2:5', ':30', '1:30:00'])(
+    'rejects %s',
+    (input) => {
+      expect(parseEffort(input).ok).toBe(false);
+    }
+  );
 
   it('rejects more than 500 hours', () => {
     expect(parseEffort('500.01').ok).toBe(false);
+    expect(parseEffort('500:01').ok).toBe(false);
+  });
+});
+
+describe('hoursTextToMinutes', () => {
+  it('reads decimal hours and hours:minutes the same way', () => {
+    expect(hoursTextToMinutes('3.5')).toBe(210);
+    expect(hoursTextToMinutes('3:30')).toBe(210);
+    expect(hoursTextToMinutes('3h30')).toBeNull();
   });
 });
 
