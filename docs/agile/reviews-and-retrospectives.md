@@ -60,18 +60,22 @@ Record only what actually happened. Empty sections mean the event has not taken 
   [E2E](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/46743495909),
   [Repository checks](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/46743495932)).
 
-### Sprint 3 Review — pending (3–16 December 2026)
+### Sprint 3 Review — 2026-12-08
 
-*Not yet held as of 8 December 2026.* Release `v1.0.0` was published early on 3 December
-([release exceptions](release-process.md#exceptions)), followed by lifecycle fixes in PR `#90`
-and `v1.0.1` hardening in PR `#93` (merged 7 December, `517f937`). Three external student
-evaluation sessions (`P1`–`P3`, minimum `n = 3` of `3–5`) took place on 8 December; the `US-17`
-Learning Card decision `Tune` is recorded for inspection at the Review. The Sprint 3 Review agenda,
-demo walkthrough, and Lab #06 Continuous Experimentation plan (`#88`, Learning Card review) are
-prepared in [closure.md](../sprints/sprint-3/closure.md#2-sprint-review-agenda-30-minutes),
-[experiment.md](../sprints/sprint-3/experiment.md),
-[simulated-feedback.md](../sprints/sprint-3/simulated-feedback.md), and
-[demo-script.md](../sprints/sprint-3/demo-script.md).
+- **Date and time:** Tuesday 8 December 2026, 14:00 – 15:00 (after the Sprint 3 Retrospective of the
+  same morning).
+- **Attendees:** Sebastiano Druda, Tom Springer, Jacob Wieser, Prince Kennedy, Mikias Eyob Woldetsadik
+  (5 of 5). No external stakeholder is recorded.
+- **Related issue:** [#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82).
+- **Increment available for inspection:** `main` at `517f937`, that is `v1.0.0` (US-13 – US-20,
+  #39 – #42, 33 of 33 SP in #80, released 3 December) plus #87, #89, #90 and #93.
+- **Learning Card (`US-17`, #88):** the decision **`Tune`** was **confirmed** by the team.
+- **Sprint Goal result, feedback and backlog changes:** not recorded at the meeting beyond the `Tune`
+  confirmation. All 33 of 33 SP had met the Definition of Done in #80.
+- **Note on the record:** written up on the evening of 8 December. Everything merged or published that
+  evening came after the meeting and was not part of what was inspected: the written `P3` record and
+  Learning Card (#96, 21:18), the `Tune` refinements (#97, 21:29), dark mode (#98, 22:04), release
+  `v1.0.1` (22:18) and the license (#100, 22:20).
 
 ## Retrospectives
 
@@ -219,8 +223,8 @@ structured `US-17` Single-Feature MVP experiment and Test Card in
 [experiment.md](../sprints/sprint-3/experiment.md) and moderator prep in
 [simulated-feedback.md](../sprints/sprint-3/simulated-feedback.md). The `P1`–`P2` rows were
 logged as preliminary (`n = 2`); with `P3` the evaluable cohort is `n = 3`, and the team recorded the
-Learning Card decision **`Tune`** ([experiment.md, section 6](../sprints/sprint-3/experiment.md#6-learning-card--known-limitations-n--3-tune))
-for inspection at the Sprint 3 Review.
+Learning Card decision **`Tune`** ([experiment.md, section 6](../sprints/sprint-3/experiment.md#6-learning-card--known-limitations-n--3-tune)),
+confirmed at the Sprint 3 Review on 8 December.
 
 | Date | Method | Participants | Observation (anonymized) | Decision (accept / postpone / reject) | Reason | Issue | Owner |
 |---|---|---|---|---|---|---|---|
