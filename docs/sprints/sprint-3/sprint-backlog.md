@@ -14,8 +14,12 @@ schedule (`3 – 16 December 2026`) on 2 December 2026.
 > (`#83`–`#86`) closed via PR [#87](https://github.com/SebastianoDruda/weekwise-agile/pull/87) (6 Dec),
 > Delivery 05 merged in PR [#89](https://github.com/SebastianoDruda/weekwise-agile/pull/89) and
 > deletion lifecycle fixes in PR [#90](https://github.com/SebastianoDruda/weekwise-agile/pull/90)
-> (7 Dec), while `v1.0.1` hardening (`revisions`, PR
-> [#93](https://github.com/SebastianoDruda/weekwise-agile/pull/93)) is open for review. Sprint-level
+> (7 Dec), `v1.0.1` hardening (`revisions`, PR
+> [#93](https://github.com/SebastianoDruda/weekwise-agile/pull/93)) merged into `main` on
+> 7 December (`517f937`), and `US-17` moderator prep (PR
+> [#96](https://github.com/SebastianoDruda/weekwise-agile/pull/96)) is open while external sessions
+> `P1`–`P3` (`3 of 3–5`, minimum `n = 3` reached; Learning Card decision `Tune`) took place on
+> 8 December. Sprint-level
 > coordination ([#71](https://github.com/SebastianoDruda/weekwise-agile/issues/71)), closure
 > ([#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82)), and the Lab #06 `US-17`
 > experimentation spike ([#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88)) remain
@@ -84,7 +88,9 @@ In Sprint 3:
 - Subsequent post-`v1.0.0` PRs restored teammate review: PR `#87` (`#83`–`#86` & Sprint 3 kit,
   reviewed/merged by Sebastiano Druda on 6 Dec), PR `#89` (Delivery 05 PDF, approved by Tom Springer
   on 7 Dec), PR `#90` (lifecycle deletions, reviewed and extended by Tom Springer with `366c701` before
-  merge on 7 Dec), and PR `#93` (`revisions` `v1.0.1` candidate, open for review with 8/8 checks green).
+  merge on 7 Dec), PR `#93` (`revisions` `v1.0.1` candidate, verified & approved by Sebastiano
+  Druda at `bdec9d5` and merged into `main` at `517f937` on 7 Dec), and PR `#96` (`US-17` moderator
+  prep, open with 8/8 checks green).
 
 ## Refinement decisions
 
@@ -157,6 +163,6 @@ Tasks are engineering steps with no story points of their own:
 
 | Risk | Mitigation |
 |---|---|
-| `v1.0.0` released before external student validation. | Conduct 3–5+ student walkthroughs and complete the `US-17` Learning Card using `closure.md` and `experiment.md` (`#88`) before 16 December (continuing after Review if needed); feed findings into `v1.0.1` or backlog. |
+| `v1.0.0` released before external student validation. | Conduct `3–5` student walkthroughs and complete the `US-17` Learning Card using `closure.md`, `experiment.md`, and `simulated-feedback.md` (`#88`) before 16 December (`P1`–`P3` completed 8 Dec, `n = 3` reached; Learning Card decision `Tune` for inspection at the Review; `P4`–`P5` optional). |
 | Schema upgraded to version 11 (`v1.0.0`) / version 12 (`revisions` `v1.0.1`). | Migrations run in transactions and are tested against prior release databases (`v0.2.2` / `v1.0.0`); backup v2 and v3 stay backwards-compatible with older backup files. |
 | GitHub Project `#4` views/README drift resolved; Windows CI verified. | Project `#4` views `03`–`06`, README, assignees and milestones restored on 6 December; `Tests on Windows` runs automatically in hosted `ci.yml` on PR `#93`. |
