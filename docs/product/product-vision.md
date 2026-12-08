@@ -28,7 +28,7 @@ observe whether they can create and find an assignment in Weekwise without guida
 recorded in [reviews and retrospectives](../agile/reviews-and-retrospectives.md#research-log) with
 date, method, anonymized feedback and the backlog change they motivated.
 
-**External student testing reached its minimum cohort (`3 of 3–5` sessions completed on 8 December 2026: `P1`–`P3`); the `US-17` Learning Card decision `Tune` is recorded for inspection at the Sprint 3 Review.**
+**External student testing reached its minimum cohort (`3 of 3–5` sessions completed on 8 December 2026: `P1`–`P3`); the `US-17` Learning Card decision `Tune` was confirmed at the Sprint 3 Review on 8 December 2026.**
 
 ## Intended users and stakeholders
 

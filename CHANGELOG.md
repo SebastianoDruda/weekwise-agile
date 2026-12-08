@@ -14,7 +14,7 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 
 ## [1.0.1] — 2026-12-08 — Sprint 3: Weekwise MVP patch
 
-Released before the Sprint 3 Review ([release notes](docs/releases/v1.0.1.md)).
+Released on the evening of the Sprint 3 Review ([release notes](docs/releases/v1.0.1.md)).
 
 ### Added
 

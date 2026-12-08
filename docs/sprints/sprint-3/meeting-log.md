@@ -20,11 +20,11 @@ attendees or reconstructed decisions. Use the template of the
 | 2026-12-06 | Lab #06 Continuous Experimentation integration & PR `#87` merge | 2 | Tom Springer added `#88` (`US-17` experiment), `experiment.md`, and updated `#82`/`report.md`; Sebastiano Druda reviewed/merged PR `#87` (closing `#83`–`#86`), restored Project `#4` views/README/assignees/milestones, and opened PR `#89` |
 | 2026-12-07 | Post-`v1.0.0` PRs `#89`, `#90`, `#93` merged & PR `#96` opened | 2 | Tom Springer approved PR `#89` (Delivery 05); PR `#90` (`366c701`) merged; Sebastiano Druda verified/approved PR `#93` on macOS (`160` E2E) and Tom Springer merged into `main` (`517f937`); Tom Springer opened PR `#96` (`simulated-feedback.md`, `3–5` target cohort) |
 | 2026-12-08, 10:00 – 13:00 | Sprint 3 Retrospective | 5 | Sprint 2 actions reviewed (`#70` effective; `#71` partly effective on both points); what helped and what slowed us down; two actions agreed: one PR per member-owned track with board and docs in the same PR (Sebastiano Druda, Tom Springer) and mid-Sprint student testing before tagging (Tom Springer, Jacob Wieser). [Record](../../agile/reviews-and-retrospectives.md#sprint-3-retrospective--2026-12-08) |
+| 2026-12-08, 14:00 – 15:00 | Sprint 3 Review | 5 | Increment on `main` (`517f937`: `v1.0.0` plus `#87`, `#89`, `#90`, `#93`) inspected; `US-17` Learning Card decision `Tune` confirmed. [Record](../../agile/reviews-and-retrospectives.md#sprint-3-review--2026-12-08) |
 | 2026-12-08 | First two external `US-17` & usability sessions (`P1`–`P2` of `3–5`) | 1 (+ `P1`, `P2`) | Moderated 15-min walkthroughs & `US-17` evaluation on `data/demo.db` (`517f937`): `2/2` unassisted comprehension (incl. Probe 2; Probe 3 Part A `1/1` in `P2`, Part B `N/T`), `2/2` reasoned override (`O`), `0/2` blockers, **`2/2` recurring Risk 2 / Candidate B signal** (zero-task omission missing from *How this suggestion is made*), plus `P1`–`P2` UX suggestions (My Work → Planner, My Work overdue highlight, clickable Overview KPIs, `hh:mm` time inputs, dark mode; preliminary; `P3`–`P5` pending) |
 | 2026-12-08 | Third external `US-17` & usability session (`P3` of `3–5`) | *Moderator to be confirmed* (+ `P3`) | Moderated walkthrough & `US-17` evaluation on `data/demo.db` (`517f937`): `Yes` comprehension, `O` reasoned override, `No` ranking confusion, `0` blockers, Probe 3 Part A & Part B `Correct`; **third independent Candidate B signal (`3/3`)** and a Candidate C request (*not yet planned* effort). Minimum `n = 3` reached; Learning Card completed with the team decision `Tune` (for inspection at the Sprint 3 Review) |
 | 2026-12-08 | `US-17` `Tune` refinements & merges (Sebastiano Druda) | 1 | Merged PR `#96` (`P1`–`P3` records, Learning Card) and PR `#97` (Candidates B and C, `P2` ergonomics, Dependabot major-update policy) without a teammate approval (recorded in the DoD exceptions); closed Dependabot PRs `#94`/`#95` and Spike `#88` |
 | *Pending (by 16 Dec)* | Sprint 3 check-ins & optional student sessions (`P4`–`P5`) | *TBD* | Twice-weekly check-ins (`#71`) and optional further external student sessions (`#82`, `#88`) |
-| *Pending (by 16 Dec)* | Sprint 3 Review | *TBD* | Formal Review, inspection of the Learning Card decision `Tune` and of `v1.0.1`, closure (`#82`) |
 
 ## Log
 
@@ -105,7 +105,7 @@ attendees or reconstructed decisions. Use the template of the
   - With `n = 3`, the team completed the `US-17` Learning Card with the decision **`Tune`** (keep the `SUGGESTION_RULES` ranking; Candidates B and C plus `P2` ergonomics), to be inspected at the Sprint 3 Review (`#82`); dark mode, visual customization and recurring weekly availability are logged as future Product Backlog refinements.
   - Logged across [experiment.md](experiment.md), [simulated-feedback.md](simulated-feedback.md), [closure.md](closure.md), [report.md](report.md), and [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#research-log).
 
-### Upcoming check-ins, optional sessions (`P4`–`P5`) and Review (by 16 December 2026)
+### Upcoming check-ins and optional sessions (`P4`–`P5`) (by 16 December 2026)
 
 *To be logged on the day they take place by the participants (no backdating):*
 
@@ -114,4 +114,4 @@ attendees or reconstructed decisions. Use the template of the
   [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#research-log),
   [experiment.md](experiment.md#5-moderated-session-protocol--observation-log), and
   [simulated-feedback.md](simulated-feedback.md#6-actual-observation-log-p1p3-recorded--3-of-35)).
-- Sprint 3 Review (`#82`). The Retrospective was held on 8 December (see the table above).
+- The Sprint 3 Retrospective and Review were held on 8 December (see the table above).
