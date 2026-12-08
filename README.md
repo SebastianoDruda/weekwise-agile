@@ -247,8 +247,9 @@ and asks whether to save anyway or to discard the change. Nothing is lost while 
 - Interests match a tag only when the words are the same; there are no synonyms.
 - A calendar file has no reminder, and an imported entry does not follow later edits of the
   opportunity until the file is downloaded and imported again.
-- External student evaluation (`US-17` & full MVP) is in progress (`2 of 3–5` sessions completed:
-  `P1`–`P2` on 8 December 2026, preliminary; `P3`–`P5` scheduled for the rest of Sprint 3).
+- External student evaluation (`US-17` & full MVP) is a small qualitative sample (`3 of 3–5`
+  sessions completed: `P1`–`P3` on 8 December 2026, `n = 3`); the `US-17` Learning Card decision
+  `Tune` is recorded for inspection at the Sprint 3 Review.
 
 ## Getting started
 
