@@ -79,7 +79,9 @@ test.describe('First launch', () => {
     ]);
     await card.getByText('How this suggestion is made').click();
     await expect(card).toContainText('Overdue assignments come first');
-    await expect(card).toContainText('Only assignments with at least one open task can be suggested');
+    await expect(card).toContainText(
+      'Only assignments with at least one open task can be suggested'
+    );
     await expect(card).toContainText('It is only a suggestion');
 
     // Urgent assignments without open tasks cannot be suggested, so they are named (Candidate B).
