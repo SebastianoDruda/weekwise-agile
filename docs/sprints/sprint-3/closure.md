@@ -29,7 +29,7 @@ Final event outcomes belong in
 | Release `v1.0.0` published (before Sprint 3 Review, Scrum Master decision) | Done ([Release `v1.0.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0)) | Sebastiano Druda | 3 December 2026 |
 | Repository & GitHub audit, Epic closures (`#21, #24, #25, #26`), `#82` – `#86` opened & follow-ups fixed (`PR #87`) | Done (`b26df20`, PR `#87` reviewed & merged closing `#83`–`#86`) | Tom Springer, Sebastiano Druda | 5 – 6 December 2026 |
 | GitHub Project `#4` UI cleanup (README, View `03`–`06` filters, `#82`–`#88` fields, assignees, PR milestones) | Done | Sebastiano Druda | 6 December 2026 |
-| Lab #06 Continuous Experimentation plan & `US-17` Test Card ([experiment.md](experiment.md), [simulated-feedback.md](simulated-feedback.md), `#88`) | Prepared (`PR #96` open, 8/8 green) — `3 of 3–5` sessions complete (`P1`–`P3`); Learning Card complete (`Tune`) | Tom Springer / Whole team | 6 – 8 December 2026 |
+| Lab #06 Continuous Experimentation plan & `US-17` Test Card ([experiment.md](experiment.md), [simulated-feedback.md](simulated-feedback.md), `#88`) | Done (`PR #96` merged, refinements in `PR #97`) — `3 of 3–5` sessions complete (`P1`–`P3`); Learning Card complete (`Tune`) | Tom Springer / Whole team | 6 – 8 December 2026 |
 | Delivery 05 PDF ([PR #89](https://github.com/SebastianoDruda/weekwise-agile/pull/89)) & deletion lifecycle fixes ([PR #90](https://github.com/SebastianoDruda/weekwise-agile/pull/90)) | Done (reviewed & merged) | Sebastiano Druda, Tom Springer | 7 December 2026 |
 | `v1.0.1` hardening (`revisions`, [PR #93](https://github.com/SebastianoDruda/weekwise-agile/pull/93): `R-2`, `R-3`, `R-5`, `R-7`–`R-9`, schema v12, CSP, Windows CI, docs & 6 screenshots) | Done — approved by Sebastiano Druda (`bdec9d5`) & merged into `main` (`517f937`) | Sebastiano Druda, Tom Springer | 7 December 2026 |
 | Sprint 3 coordination check-ins & availability (`#71`) | Pending | Whole team | 5 – 16 December 2026 |
@@ -153,7 +153,8 @@ formal Sprint 3 Retrospective.*
 - [ ] Review and merge PR `#96` (`docs/88-user-test-experiment` → `main`; includes `US-17` prep, `P1`–`P3` logs, the completed Learning Card, and post-`#93` doc sync).
 - [ ] Sprint 3 availability and check-in logs completed (`#71`).
 - [x] Complete the minimum external student cohort (`P1`–`P3`, `n = 3` of `3–5`, including Probe 3 Part B in `P3`), finish the empirical Learning Card in [experiment.md](experiment.md) (decision `Tune`), and mirror rows in `reviews-and-retrospectives.md`.
-- [ ] Inspect the `US-17` Learning Card decision (`Tune`) at the Sprint 3 Review and close Spike `#88` after PR `#96` is merged.
+- [x] Spike `#88` closed on 8 December after PR `#96` (records) and PR `#97` (`Tune` refinements) were merged.
+- [ ] Inspect the `US-17` Learning Card decision (`Tune`) and the PR `#97` refinements at the Sprint 3 Review.
 - [ ] Sprint 3 Review and Sprint 3 Retrospective held and recorded in `reviews-and-retrospectives.md`.
 - [ ] Individual contributions (`report.md`, section 8) and open team agreements (`team-agreements.md`: PO name, license) confirmed by all members.
-- [ ] Optional patch release `v1.0.1` tagged and published from `main`, Milestone `v1.0.0` and `#71`/`#82`/`#88` closed.
+- [ ] Optional patch release `v1.0.1` tagged and published from `main`, Milestone `v1.0.0` and `#71`/`#82` closed.
