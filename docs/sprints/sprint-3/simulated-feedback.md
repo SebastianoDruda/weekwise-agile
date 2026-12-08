@@ -200,6 +200,7 @@ Follow the 15-minute moderated protocol in [experiment.md](experiment.md#5-moder
    Remove-Item -Force -ErrorAction SilentlyContinue data/demo.db, data/demo.db-wal, data/demo.db-shm
    $env:WEEKWISE_DB_PATH = "data/demo.db"; npm start
    ```
+
 4. Confirm date-relative deadlines immediately after loading (`sample-data.ts` computes due dates relative to the day sample data is loaded):
 
 | Sample assignment (`sample-data.ts`) | Relative due date | Open tasks / known estimates | Initial US-17 behavior |
