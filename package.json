@@ -2,6 +2,7 @@
   "name": "weekwise",
   "version": "1.0.1",
   "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
   "description": "Local, single-user planner that helps university students turn academic commitments into manageable work.",
   "type": "module",
   "engines": {
