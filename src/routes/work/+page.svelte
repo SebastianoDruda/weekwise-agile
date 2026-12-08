@@ -442,7 +442,7 @@
   }
 
   .a-row__title:hover {
-    color: var(--ww-brand-hover);
+    color: var(--ww-brand-text);
     text-decoration: underline;
   }
 

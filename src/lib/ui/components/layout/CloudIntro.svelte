@@ -155,6 +155,15 @@
     animation: clear 2800ms linear forwards;
   }
 
+  /* The same sky at night, so a dark page does not open on a bright flash. */
+  :global(:root[data-theme='dark']) .intro {
+    --ww-intro-sky: #1d0f13;
+    --ww-intro-cloud-top: #3a2329;
+    --ww-intro-cloud-mid: #2e1b20;
+    --ww-intro-cloud-bottom: #211317;
+    --ww-intro-mist: 24 14 18;
+  }
+
   .mist {
     position: absolute;
     translate: -50% -50%;
@@ -202,7 +211,7 @@
 
   .brand p {
     margin: 0;
-    color: var(--ww-brand-hover);
+    color: var(--ww-brand-text);
     font-size: var(--ww-text-sm);
     font-weight: 650;
     letter-spacing: 0.06em;
