@@ -7,7 +7,7 @@
 **A calm, local study planner that helps university students turn academic commitments into
 manageable work.**
 
-[![Release](https://img.shields.io/badge/release-v1.0.0-b12b38)](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0)
+[![Release](https://img.shields.io/badge/release-v1.0.1-b12b38)](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.1)
 [![CI](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/ci.yml/badge.svg)](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/ci.yml)
 [![E2E](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/e2e.yml/badge.svg)](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/e2e.yml)
 [![Repository checks](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/repository-checks.yml/badge.svg)](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/repository-checks.yml)
@@ -17,7 +17,7 @@ manageable work.**
 
 </div>
 
-![The Weekwise Overview on a laptop: a sidebar with Overview, My Work, Planner and Connect; counts of overdue assignments, assignments due in the next 7 days and open tasks; Suggested next with its reasons; and the next tasks in order.](docs/images/overview-desktop.png)
+![The Weekwise Overview on a laptop: a sidebar with Overview, My Work, Planner and Connect; counts of overdue assignments, assignments due in the next 7 days and open tasks; Suggested next with its reasons and, below it, the overdue or soon-due assignments that have no open task; and the next tasks in order.](docs/images/overview-desktop.png)
 
 Weekwise is a responsive web application that runs entirely on the student's own computer. It keeps
 courses, assignments and deadlines in one place and shows, at a glance, what is overdue and what comes
@@ -25,7 +25,7 @@ next. It is developed by a five-person team in three Scrum Sprints for the cours
 Processes* (MSc in Software Engineering, Free University of Bozen-Bolzano, 2026/2027).
 
 > [!NOTE]
-> **Current state — Sprint 3 of 3, `v1.0.0` released.** Release [`v0.1.0` *Usable Foundation*](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0)
+> **Current state — Sprint 3 of 3, `v1.0.1` released.** Release [`v0.1.0` *Usable Foundation*](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0)
 > (15 November 2026) contains navigation, local storage, courses, assignments and the deadline
 > overview. Release [`v0.2.2` *Academic Planning*](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.2.2)
 > (Sprint 2, 19 November – 2 December 2026, 24 of 24 SP) adds tasks and progress, weekly planning
@@ -34,9 +34,11 @@ Processes* (MSc in Software Engineering, Free University of Bozen-Bolzano, 2026/
 > [`v1.0.0` *Weekwise MVP*](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0)
 > (Sprint 3, 3 – 16 December 2026, 33 of 33 SP, published on 3 December before the Sprint 3 Review)
 > adds study invitations, saved opportunities with filters, calendar files and interest matches, an
-> explained suggestion and a plan preview ([release notes](docs/releases/v1.0.0.md)). Post-`v1.0.0`
-> hardening (`PR #90` and `PR #93` merged on `main` @ `517f937`) adds assignment completion,
-> lifecycle deletions, Planner and My Work ergonomics, automatic startup backups, CSP, and Windows CI.
+> explained suggestion and a plan preview ([release notes](docs/releases/v1.0.0.md)). Patch release
+> [`v1.0.1`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.1) (8 December 2026,
+> also before the Sprint 3 Review) adds assignment completion, lifecycle deletions, Planner and My Work
+> ergonomics, the student-tested US-17 refinements, automatic startup backups, CSP, Windows CI and an
+> optional dark mode ([release notes](docs/releases/v1.0.1.md)).
 
 ## Contents
 
@@ -199,7 +201,7 @@ the cause without request data or record contents. *(#40)*
 saving does not silently overwrite it: Weekwise lists the fields that differ (saved now and yours)
 and asks whether to save anyway or to discard the change. Nothing is lost while deciding. *(#41)*
 
-### New since `v1.0.0` (on `main`, prepared for `v1.0.1`)
+### New in `v1.0.1` (Sprint 3 patch)
 
 - **Completing and reopening assignments.** An assignment can be marked as done and reopened at any
   time; completed assignments move to a collapsible *Completed* section in My Work and drop out of
@@ -222,8 +224,10 @@ and asks whether to save anyway or to discard the change. Nothing is lost while 
   copy in `data/backups/` (keeping the newest 7); dialogs guard unsaved edits across backdrop clicks
   and repeated `Escape` presses; touch controls reach 44 px on coarse pointers; and a formal
   typography scale (`--ww-text-*`) and semantic color tokens govern all screens.
+- **Optional dark mode.** A *Dark mode* switch at the bottom of the sidebar (inside the menu on a
+  phone); light stays the default and the choice is kept in this browser.
 
-![My Work: active assignments with course filter, due dates, effort and task progress bars at the top, and the Completed section below.](docs/images/work-desktop.png)
+![My Work: active assignments with a course filter, due dates, effort, task progress and a deadline status for each (“2 days overdue”, “Due today”, “Due in 5 days”), the overdue one marked with a bar.](docs/images/work-desktop.png)
 
 *My Work: course filtering, task progress, and collapsible Completed assignments.*
 
@@ -238,7 +242,7 @@ and asks whether to save anyway or to discard the change. Nothing is lost while 
 <p align="center">
   <img src="docs/images/overview-mobile.png" alt="The Overview on a phone, with the counts and Suggested next stacked in a single column." width="280">
   &nbsp;&nbsp;
-  <img src="docs/images/navigation-mobile.png" alt="The navigation drawer open on a phone, showing Overview, My Work, Planner, Connect, and Backup and restore." width="280">
+  <img src="docs/images/navigation-mobile.png" alt="The navigation drawer open on a phone, showing Overview, My Work, Planner, Connect, the Dark mode switch, and Backup and restore." width="280">
 </p>
 
 ### Known limitations
@@ -325,8 +329,8 @@ Example: `PORT=4000 npm start`.
 first launch in the folder from which the app is started. The `data/` folder is excluded from Git, so
 personal information is never committed. Schema changes are applied automatically as versioned,
 transactional migrations; a database created by a newer version of Weekwise is refused rather than
-modified. Release `v1.0.0` uses schema version 11 (backup format version 2); the post-`v1.0.0`
-update on `main` (PR `#93`) upgrades the database to **schema version 12** (`assignments.completed_at`) and
+modified. Release `v1.0.0` uses schema version 11 (backup format version 2); release `v1.0.1`
+(PR `#93`) upgrades the database to **schema version 12** (`assignments.completed_at`) and
 **backup format version 3** while continuing to restore version 1 and 2 backup files. Earlier
 releases (`v0.1.0`, `v0.2.2`, `v1.0.0`) refuse to open a schema version 12 database, so try new
 versions with a separate `WEEKWISE_DB_PATH` (see below) if you want to keep an older database intact.
@@ -457,6 +461,7 @@ dialogs. Deviations from the design system are recorded there.
 | [`v0.1.0` Usable Foundation](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0) | Sprint 1, 11–18 Nov 2026 | Navigation, storage, courses, assignments, deadlines (US-01 – US-05, 16 SP) | Released 15 Nov 2026; Sprint 1 closed 23 Nov 2026 |
 | [`v0.2.2` Academic Planning](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.2.2) | Sprint 2, 19 Nov – 2 Dec 2026 | Task breakdown and progress, weekly availability and planning, overload warnings, priorities, backup (US-06 – US-12, 24 SP) | 24 of 24 SP Done (#58 – #64); released after the Sprint 2 Review; Sprint 2 closed |
 | [`v1.0.0` Weekwise MVP](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0) | Sprint 3, 3–16 Dec 2026 | Study invitations, saved opportunities, explained suggestions, plan preview, calendar files, interest matches (US-13 – US-20, #39 – #42, 33 SP) | 33 of 33 SP Done (#80); released 3 Dec 2026 before the Sprint 3 Review |
+| [`v1.0.1` Weekwise MVP patch](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.1) | Sprint 3, 3–16 Dec 2026 | Assignment completion, deletions, Planner and My Work ergonomics, US-17 refinements from the student experiment, startup backups, CSP, dark mode (#87, #89, #90, #93, #96 – #98) | Released 8 Dec 2026 before the Sprint 3 Review |
 
 Only the current Sprint is agreed at its Planning; later Sprints are forecasts and change with what the
 team learns. The [roadmap timeline](docs/product/roadmap.md) shows the dates, and the detailed scope of

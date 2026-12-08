@@ -7,6 +7,10 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 
 ## [Unreleased]
 
+## [1.0.1] — 2026-12-08 — Sprint 3: Weekwise MVP patch
+
+Released before the Sprint 3 Review ([release notes](docs/releases/v1.0.1.md)).
+
 ### Added
 
 - Mark an assignment as done and reopen it; done assignments leave deadlines, suggestions and the
@@ -34,6 +38,8 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 - Overview counts link to the lists they count; My Work shows each open assignment's deadline
   status and marks overdue ones; effort, planned hours and availability accept `h:mm` (for example
   `2:30`) as well as decimal hours (student feedback `P2`).
+- Optional dark mode with a switch at the bottom of the sidebar; light stays the default and the
+  choice is kept in this browser.
 - Delivery 05 PDF (Sprint 3 report) in `docs/deliveries/`; the report's AI acknowledgement now lists
   ChatGPT, matching the PDF (`#82`).
 
@@ -145,7 +151,8 @@ Release notes: [docs/releases/v0.1.0.md](docs/releases/v0.1.0.md).
 - `npm run demo`; CI with type checks, lint, unit, integration, end-to-end and accessibility tests;
   tag-triggered release workflow.
 
-[Unreleased]: https://github.com/SebastianoDruda/weekwise-agile/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/SebastianoDruda/weekwise-agile/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/SebastianoDruda/weekwise-agile/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/SebastianoDruda/weekwise-agile/compare/v0.2.2...v1.0.0
 [0.2.2]: https://github.com/SebastianoDruda/weekwise-agile/compare/v0.1.0...v0.2.2
 [0.1.0]: https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0
