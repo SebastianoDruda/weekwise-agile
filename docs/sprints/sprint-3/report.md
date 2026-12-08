@@ -33,16 +33,24 @@ section; links point directly to the verifiable repository and GitHub evidence f
 >   (CSP), Dependabot, `Tests on Windows`, Planner/My Work ergonomics, docs sync, and 6 refreshed
 >   README screenshots (adding `work-desktop.png`).
 > - **PR [#96](https://github.com/SebastianoDruda/weekwise-agile/pull/96)**
->   (`docs/88-user-test-experiment`, 8/8 checks green) adds moderator preparation & synthetic risk
+>   (`docs/88-user-test-experiment`, 8/8 checks green, merged on 8 December as `fcf8add`) adds moderator preparation & synthetic risk
 >   examples ([simulated-feedback.md](simulated-feedback.md)) and updates the `US-17` student target
 >   to `3–5`. On **8 December 2026**, **three external student sessions (`P1`–`P3`, `3 of 3–5`)**
 >   were conducted, reaching the minimum evaluable cohort (`n = 3`); the `US-17` Learning Card is
 >   complete with the team's decision **`Tune`**, to be inspected at the Sprint 3 Review.
+> - **PR [#97](https://github.com/SebastianoDruda/weekwise-agile/pull/97)** (`feat/us-17-refinements`,
+>   merged on 8 December) implements the `Tune` refinements: the suggestion now discloses that only
+>   assignments with an open task can be suggested and names urgent assignments without open tasks
+>   (Candidate B), shows the estimated work not yet planned (Candidate C), and adds the `P2` ergonomics
+>   items (clickable Overview counts, deadline status in My Work, `h:mm` hour input). Dependabot now
+>   skips major `@types/node` / `typescript` updates; Dependabot PRs `#94` (failing `npm ci`) and
+>   `#95` were closed. PRs `#96` and `#97` were merged without a teammate approval and are recorded in
+>   the [DoD exceptions](../../agile/definition-of-done.md#exceptions).
 >
 > Because Sprint 3 runs until **16 December 2026**, the formal Sprint 3 Review, Sprint 3
 > Retrospective, member confirmations and final closure (**`#71`, `#82`**) remain open and are
-> reported transparently as pending rather than backfilled; Spike **`#88`** can be closed once the
-> `US-17` documentation in PR `#96` is merged.
+> reported transparently as pending rather than backfilled. Spike **`#88`** was closed on 8 December
+> after PRs `#96` and `#97` were merged (minimum `n = 3` reached, Learning Card complete).
 
 ## Links
 
@@ -58,10 +66,10 @@ section; links point directly to the verifiable repository and GitHub evidence f
 | Meeting log | [meeting-log.md](meeting-log.md) |
 | Demo script (15 minutes) | [demo-script.md](demo-script.md) |
 | Sprint 3 implementation pull request | [PR #80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) |
-| Post-`v1.0.0` follow-up pull requests | Merged: [PR #87](https://github.com/SebastianoDruda/weekwise-agile/pull/87) · [PR #89](https://github.com/SebastianoDruda/weekwise-agile/pull/89) · [PR #90](https://github.com/SebastianoDruda/weekwise-agile/pull/90) · [PR #93](https://github.com/SebastianoDruda/weekwise-agile/pull/93) · Open (`US-17` prep): [PR #96](https://github.com/SebastianoDruda/weekwise-agile/pull/96) |
+| Post-`v1.0.0` follow-up pull requests | Merged: [PR #87](https://github.com/SebastianoDruda/weekwise-agile/pull/87) · [PR #89](https://github.com/SebastianoDruda/weekwise-agile/pull/89) · [PR #90](https://github.com/SebastianoDruda/weekwise-agile/pull/90) · [PR #93](https://github.com/SebastianoDruda/weekwise-agile/pull/93) · [PR #96](https://github.com/SebastianoDruda/weekwise-agile/pull/96) (`US-17` experiment records) · [PR #97](https://github.com/SebastianoDruda/weekwise-agile/pull/97) (`US-17` refinements) |
 | Release notes & GitHub Release | [docs/releases/v1.0.0.md](../../releases/v1.0.0.md) · [GitHub Release `v1.0.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0) |
 | Hosted CI, E2E & Repository checks (`main`) | [CI](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47316142060) · [E2E](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47316142037) · [Repository checks](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47316142051) |
-| Open Sprint 3 process & experiment issues | [#71](https://github.com/SebastianoDruda/weekwise-agile/issues/71) · [#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82) · [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) |
+| Open Sprint 3 process issues (experiment spike `#88` closed) | [#71](https://github.com/SebastianoDruda/weekwise-agile/issues/71) · [#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82) · [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) (closed) |
 
 ## 1. Sprint Goal and Sprint Backlog
 
@@ -126,7 +134,8 @@ still open as of **8 December 2026** because Sprint 3 runs until 16 December:
   Sprint window (by 16 December).
 - **`#88` (Spike: Validate `US-17` explained task suggestions, 0 SP):** `3 of 3–5` external student
   sessions completed (`P1`–`P3` on 8 December; minimum `n = 3` reached) and the Learning Card is
-  complete (decision `Tune`); the spike can be closed once PR `#96` is merged.
+  complete (decision `Tune`); closed on 8 December after PR `#96` (records) and PR `#97` (refinements)
+  were merged.
 
 ## 3. Product increment
 
@@ -181,7 +190,10 @@ Sprint 3 delivers the complete local **Weekwise MVP (`v1.0.0`)**:
 - **Hosted GitHub Actions** on `main` (`517f937`): `CI` (including `Tests on Windows`), `E2E`,
   `Repository checks`, and `Dependabot Updates` all green; `Release` workflow passed on tag `v1.0.0`
   ([run](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47089774825)); 8/8 checks green
-  on open PR `#96` (`26e849d`).
+  on PR `#96` and PR `#97` before merging.
+- **After the `US-17` refinements (PR `#97`, 8 December):** **206 unit tests**, **113 integration
+  tests** and **162 Playwright E2E tests** (including two new journeys: Overview counts and My Work
+  deadline status) pass locally on macOS; `npm run check` and `npm run lint` are clean.
 
 Evidence: [demo script](demo-script.md) · [Overview screenshot](../../images/overview-desktop.png) ·
 [My Work screenshot](../../images/work-desktop.png) · [Planner screenshot](../../images/planner-desktop.png).
@@ -447,15 +459,14 @@ Kennedy and Mikias Eyob Woldetsadik) is pending before final submission.**
 If Weekwise continued into a hypothetical **Sprint 4**, three priorities stand out after delivering
 `v1.0.0` and merging the `v1.0.1` hardening track (`PR #93`):
 
-1. **Ship the `US-17` `Tune` refinements & optional `v1.0.1` tag:** Merge PR `#96`, close Spike
-   `#88` (`n = 3` reached, Learning Card complete), and ship the follow-up `US-17` refinement PR [#97](https://github.com/SebastianoDruda/weekwise-agile/pull/97)
-   (see [`CHANGELOG.md` `[Unreleased]`](../../../CHANGELOG.md#unreleased)) once the team has
-   inspected the decision at the Sprint 3 Review: disclosure that only assignments with an open
-   task can be suggested plus an Overview note for urgent zero-task assignments (Candidate B,
-   `3/3`), a *not yet planned* effort figure (Candidate C), and the `P2` ergonomics items (clickable
-   *Overview* stat cards, overdue/due status in *My Work*, `h:mm` effort input); evaluate an optional
-   *My Work* → *Planner* link (`P1`), apply minor post-`#93` review cleanups, and tag `v1.0.1` if
-   agreed.
+1. **Verify the `US-17` `Tune` refinements & optional `v1.0.1` tag:** The refinements are merged
+   in PR [#97](https://github.com/SebastianoDruda/weekwise-agile/pull/97) (see
+   [`CHANGELOG.md` `[Unreleased]`](../../../CHANGELOG.md#unreleased)): disclosure that only
+   assignments with an open task can be suggested plus a note for urgent zero-task assignments
+   (Candidate B, `3/3`), a *not yet planned* effort figure (Candidate C), and the `P2` ergonomics
+   items (clickable *Overview* counts, deadline status in *My Work*, `h:mm` hour input). Next:
+   inspect them at the Sprint 3 Review, check them with optional sessions `P4`–`P5`, evaluate an
+   optional *My Work* → *Planner* link (`P1`), and tag `v1.0.1` if agreed.
 2. **Post-MVP planning ergonomics:** Allow recurring weekly availability templates so students do not
    re-enter baseline hours every week (also raised by `P3`), and support optional non-blocking calendar sync improvements
    while keeping Weekwise local, private and deterministic.
