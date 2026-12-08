@@ -62,12 +62,14 @@ Record only what actually happened. Empty sections mean the event has not taken 
 
 ### Sprint 3 Review — pending (3–16 December 2026)
 
-*Not yet held as of 7 December 2026.* Release `v1.0.0` was published early on 3 December
+*Not yet held as of 8 December 2026.* Release `v1.0.0` was published early on 3 December
 ([release exceptions](release-process.md#exceptions)), followed by lifecycle fixes in PR `#90`
-(merged 7 Dec) and `v1.0.1` hardening in PR `#93` (open on `revisions`). The Sprint 3 Review agenda,
+and `v1.0.1` hardening in PR `#93` (merged 7 December, `517f937`). First two external student
+evaluation sessions (`P1`–`P2`, preliminary) took place on 8 December (`P3`–`P5` pending). The Sprint 3 Review agenda,
 demo walkthrough, and Lab #06 Continuous Experimentation plan (`#88`, Learning Card review) are
 prepared in [closure.md](../sprints/sprint-3/closure.md#2-sprint-review-agenda-30-minutes),
-[experiment.md](../sprints/sprint-3/experiment.md), and
+[experiment.md](../sprints/sprint-3/experiment.md),
+[simulated-feedback.md](../sprints/sprint-3/simulated-feedback.md), and
 [demo-script.md](../sprints/sprint-3/demo-script.md).
 
 ## Retrospectives
@@ -127,7 +129,7 @@ prepared in [closure.md](../sprints/sprint-3/closure.md#2-sprint-review-agenda-3
 
 ### Sprint 3 Retrospective — pending (3–16 December 2026)
 
-*Not yet held as of 7 December 2026.* The Retrospective agenda, Sprint 2 action follow-up checks
+*Not yet held as of 8 December 2026.* The Retrospective agenda, Sprint 2 action follow-up checks
 (`#70`, `#71`), Sprint 3 experimentation reflection (`#88`), and proposed Sprint 4 outlook actions
 are prepared in [closure.md](../sprints/sprint-3/closure.md#5-retrospective-agenda-30-minutes).
 
@@ -154,10 +156,18 @@ evaluation with two or three students is prepared for Sprint 3
 on 2026-11-23). The anonymized observations are added below by the team members who collected them;
 none are reconstructed here.
 
-**Sprint 3 student usability evaluation & Continuous Experimentation (`#88`):** scheduled for the
-remainder of Sprint 3 (by 16 December 2026) using the five-task `v1.0.0` MVP protocol in
+**Sprint 3 student usability evaluation & Continuous Experimentation (`#88`):** in progress
+(`2 of 3–5` external university student sessions completed as of **8 December 2026**: `P1`–`P2`;
+`P3`–`P5` pending before 16 December) using the MVP protocol in
 [closure.md](../sprints/sprint-3/closure.md#4-student-usability-evaluation) paired with the
 structured `US-17` Single-Feature MVP experiment and Test Card in
-[experiment.md](../sprints/sprint-3/experiment.md) (targeting 3–5+ external university students
-first, or continuing after Review if needed). Anonymized rows will be recorded here and in the
-experiment observation log once sessions take place.
+[experiment.md](../sprints/sprint-3/experiment.md) and moderator prep in
+[simulated-feedback.md](../sprints/sprint-3/simulated-feedback.md). Findings below (`n = 2`) are
+marked **preliminary** until at least 3–5 sessions complete.
+
+| Date | Method | Participants | Observation (anonymized) | Decision (accept / postpone / reject) | Reason | Issue | Owner |
+|---|---|---|---|---|---|---|---|
+| 2026-12-08 | Moderated 15-min usability + `US-17` Test Card (`data/demo.db` @ `517f937`) | P1 (`1 of 3–5`, external) | **Overview & `US-17`:** Understood why `Solve exercises 1–4` was suggested (other assignments had no tasks) and in Probe 2 (`+3d / 30 min` vs. `+4d / 300 min`) correctly explained the heavier `+4d` assignment is suggested because it needs more work and should be split across days (`Yes` comprehension, `No` ranking confusion). Still preferred tackling overdue (`Sprint retrospective notes`) and due-today (`Normalization quiz`) items first (`O` reasoned override). Flagged that *How this suggestion is made* does not explain that zero-task assignments are ignored; rated logic 100% self-explanatory overall (Probe 3 `N/T`). | Pending `P3`–`P5` & Sprint 3 Review (`Candidate B` signal) | Wait for `P3`–`P5` (`n >= 3`) before deciding `Persevere` / `Tune` (`Candidate B`) / `Pivot`. | [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) | Tom Springer |
+| 2026-12-08 | Moderated walkthrough (`data/demo.db` @ `517f937`) | P1 (`1 of 3–5`, external) | **My Work → Planner flow & UI:** Rated UI simple, clear (*übersichtlich*), progress bars, course filters, deadlines, Planner and Connect very clear; briefly hesitated on how to reach *Planner* from *My Work* when wanting to plan a task (0 blockers `> 60 s`). Noted absence of a dark mode; remarked some users may need a moment to discover features and would use the app professionally if adapted to their use case. | Pending `P3`–`P5` & Sprint 3 Review (dark theme already postponed as optional Sprint 4 extension) | Collect `P3`–`P5` first; evaluate a quick My Work → Planner planning link if hesitation recurs. | [#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82) · [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) | Tom Springer |
+| 2026-12-08 | Moderated 15-min usability + `US-17` Test Card (`data/demo.db` @ `517f937`) | P2 (`2 of 3–5`, external) | **Overview, `US-17` & Probes 1/2/3A:** Understood tasks list first and zero-task exclusion from *Next tasks* / *Suggested next*; in Probe 2 (`+3d / 30 min` vs. `+4d / 300 min`) correctly explained suggesting heavier effort first lets you split workload (`Yes` comprehension, `No` ranking confusion); in Probe 3 Part A (`Requirements document`) correctly understood one task lacks a time estimate so work may take longer (Part B `2 h planned` `N/T`). Still chose overdue & due-today assignments first in Probe 1 (`O` reasoned override) and gave a **2nd independent confirmation (`2/2`)** that *How this suggestion is made* must state zero-task assignments are not shown (`0` blockers). | Pending `P3`–`P5` & Sprint 3 Review (**`2/2` `Candidate B` signal**) | `n = 2 < 3` remains preliminary; await `P3`–`P5` (and Probe 3 Part B) before deciding `Persevere` / `Tune` (`Candidate B`) / `Pivot`. | [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) | Tom Springer |
+| 2026-12-08 | Moderated walkthrough (`data/demo.db` @ `517f937`) | P2 (`2 of 3–5`, external) | **UI clarity & UX suggestions (*My Work*, *Overview*, time inputs):** Rated UI clear (*übersichtlich*), clear what to do, and adding assignments sensible; suggested (1) highlighting overdue assignments & making deadlines easier to spot in *My Work*, (2) making *Overview* `overdue` and `due in the next 7 days` stat cards clickable to jump directly to matching items, and (3) supporting `hours:minutes` (`hh:mm`, e.g., `3:30`) in addition to decimal hours (`3.5h`) in time inputs. | Pending `P3`–`P5` & Sprint 3 Review | Log concrete UX candidates and review priority together with `P3`–`P5` feedback at Sprint 3 Review. | [#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82) · [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) | Tom Springer |

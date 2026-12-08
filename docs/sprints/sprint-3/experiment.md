@@ -3,26 +3,26 @@
 **Spike issue:** [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) · **Target feature:** [US-17 (#17)](https://github.com/SebastianoDruda/weekwise-agile/issues/17) (*Get an explained suggestion*) · **Sprint:** 3 (**3 – 16 December 2026**)
 **Related records:** [Sprint Backlog](sprint-backlog.md) · [Closure & evaluation kit](closure.md) · [Sprint 3 Report](report.md#4-stakeholder-feedback) · [Research log](../../agile/reviews-and-retrospectives.md#research-log) · [Simulated feedback & moderator prep (synthetic, non-empirical)](simulated-feedback.md)
 
-> **Status (verified 6 December 2026): Experiment prepared and ongoing — zero fabricated results.**
-> All Sprint 3 product stories (`US-13`–`US-20`) and quality items (`#39`–`#42`) are merged and passing automated technical verification, but **no external student usability or experimental evidence exists yet**. Following Lab #06 (*Continuous Experimentation*), the team reviewed Sprint 1–3 assumptions, selected `US-17` as the highest-risk unvalidated value assumption, prepared the Test Card and moderated protocol below, and opened Spike [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) to collect real student observations before Sprint closure on **16 December 2026** (or continue beyond the Sprint clock if fewer than three sessions are completed; target reduced from 5–8 to 3–5 due to time constraints).
+> **Status (verified 8 December 2026): Experiment in progress (`2 of 3–5` sessions completed — `P1`–`P2` recorded, preliminary; `P3`–`P5` pending).**
+> All Sprint 3 product stories (`US-13`–`US-20`) and quality items (`#39`–`#42`, plus `R-1`–`R-10` across PRs `#87` and `#93`) are merged and passing automated technical verification. Following Lab #06 (*Continuous Experimentation*), the team selected `US-17` as the highest-risk unvalidated value assumption, prepared the Test Card and moderated protocol below (with synthetic non-empirical prep in [simulated-feedback.md](simulated-feedback.md)), and opened Spike [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) targeting `3–5` external university students (reduced from `5–8` due to Sprint 3 time constraints). **The first two sessions (`P1` and `P2`) were completed on 8 December 2026** (preliminary results logged below; `P2` covered Probe 3 Part A *Not estimated*, while Probe 3 Part B `2 h planned` remains `N/T`); **`P3`–`P5` remain open** before Sprint closure on **16 December 2026** (or beyond if fewer than three sessions are completed).
 
 ## 1. Sprint 1–3 Assumption Review (Two Levels of Feedback)
 
 A full review of Sprint 1 (`US-01`–`US-05`), Sprint 2 (`US-06`–`US-12`), and Sprint 3 (`US-13`–`US-20`, `#39`–`#42`) reveals a strong asymmetry between Weekwise's two levels of feedback:
 
-- **Technical feedback (strong):** As of 6 December 2026, Weekwise passes `191` unit tests (`20` files), `104` SQLite integration tests (`13` files), and `148` Playwright E2E + `axe-core` accessibility tests, enforcing clean three-layer architectural boundaries (`eslint.config.js`). **Technical feasibility** is therefore well established.
-- **Product feedback (weak / missing):** Every product hypothesis in [Product Vision](../../product/product-vision.md#hypotheses-to-validate) remains marked *Not yet checked*, Sprint 1's student check left no written rows in [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#research-log), Sprint 2 tested only internally across the five student-developers, and `v1.0.0` was tagged on Day 1 of Sprint 3 without external student testing.
+- **Technical feedback (strong):** Weekwise passes `193` unit tests (`20` files), `112` SQLite integration tests (`15` files), and `160` Playwright E2E + `axe-core` accessibility tests (`18` E2E files) on `main` (`517f937`), enforcing clean three-layer architectural boundaries (`eslint.config.js`). **Technical feasibility** is therefore well established.
+- **Product feedback (early / preliminary `n = 2`):** Product hypotheses in [Product Vision](../../product/product-vision.md#hypotheses-to-validate) had zero external evidence until `P1`–`P2` (`2026-12-08`, preliminary); `P3`–`P5` remain open. Sprint 1's student check left no written rows in [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#research-log), Sprint 2 tested only internally across the five student-developers, and `v1.0.0` was tagged on Day 1 of Sprint 3 without external student testing.
 
 Using the **Importance vs. Evidence** prioritization matrix across Sprints 1–3 highlights which assumptions carry the highest risk:
 
 | Area & Stories | Core Unvalidated Assumption | Primary Risk | Importance | Current Evidence | Experiment Priority |
 |---|---|---|---|---|---|
-| **`US-17` Explained *Suggested next* (`src/routes/+page.svelte`)** | **Students understand and trust deterministic, explained *Suggested next* guidance (including unestimated tasks) and act on it instead of relying only on raw deadline lists.** | **Desirability** (and Value hypothesis) | **High** (top of Landing screen, core MVP promise) | **None** (only automated unit/E2E tests + developer review) | **Test First** (Focal Lab 6 experiment — `#88`) |
+| **`US-17` Explained *Suggested next* (`src/routes/+page.svelte`)** | **Students understand and trust deterministic, explained *Suggested next* guidance (including unestimated tasks) and act on it instead of relying only on raw deadline lists.** | **Desirability** (and Value hypothesis) | **High** (top of Landing screen, core MVP promise) | **Preliminary** (`2 of 3–5`: `P1`–`P2` on 8 Dec 2026; `P3`–`P5` pending; automated unit/E2E tests green) | **Test First** (Focal Lab 6 experiment — `#88`) |
 | `US-08`, `US-10`, `US-18` Weekly availability, overload & *Preview the effect* | Students will enter week-by-week availability manually without recurring templates and use *Preview* before adjusting hours. | Desirability / Habit Viability | High | Internal developer testing only (Sprint 2) | Test Second (covered in Task 2 of `closure.md` walkthrough) |
 | `US-13`, `US-14` Local study invitations | Students are willing to draft invitations inside Weekwise and copy/share externally rather than writing directly in WhatsApp or Telegram. | Desirability | Medium–High | None (brand-new Sprint 3 Connect section) | Test Second (Task 3 of `closure.md`) |
 | `US-15`, `US-16`, `US-19`, `US-20` Opportunities & interest matching | Students curate opportunities manually and use exact case-insensitive tag overlap to discover relevant items. | Desirability | Medium | None (brand-new Sprint 3 Connect section) | Test Second (Tasks 4–5 of `closure.md`) |
 | `US-01`–`US-05` Core courses, assignments & deadlines | Students can create courses/assignments and spot deadlines without guidance. | Desirability / Usability | High (MVP foundation) | Unrecorded Sprint 1 student check + internal testing | Baseline established; observe any friction during onboarding |
-| `US-06`, `US-07`, `US-12`, `#39`–`#41` Tasks, backup, undo, conflict & DB recovery | Local SQLite persistence, schema v11 migrations, v1→v2 backups, and conflict dialogs protect student work reliably. | Feasibility | High | **Strong** (`295` Vitest + `148` E2E tests) | Verified technically; no standalone discovery experiment needed |
+| `US-06`, `US-07`, `US-12`, `#39`–`#41` Tasks, backup, undo, conflict & DB recovery | Local SQLite persistence, schema v11 migrations, v1→v2 backups, and conflict dialogs protect student work reliably. | Feasibility | High | **Strong** (`305` Vitest + `160` E2E tests) | Verified technically; no standalone discovery experiment needed |
 
 ## 2. Focal Assumption, Codebase Evidence & Hypothesis (`US-17`)
 
@@ -65,7 +65,10 @@ Inspecting the actual Weekwise `v1.0.0` implementation reveals three concrete be
 
 ### 5.1 Standardized Environment Setup
 
-1. Launch a clean demo instance before each participant: `WEEKWISE_DB_PATH=data/demo.db npm start` (delete `data/demo.db` between participants so every session starts identically).
+1. Launch a clean demo instance before each participant:
+   - macOS, Linux, or Git Bash: `WEEKWISE_DB_PATH=data/demo.db npm start`
+   - Windows PowerShell: `$env:WEEKWISE_DB_PATH = "data/demo.db"; npm start` (clear afterwards with `Remove-Item Env:WEEKWISE_DB_PATH` when switching back to `data/weekwise.db`)
+   - Between participants, stop the server and delete `data/demo.db`, `data/demo.db-wal`, and `data/demo.db-shm` (PowerShell: `Remove-Item -Force -ErrorAction SilentlyContinue data/demo.db, data/demo.db-wal, data/demo.db-shm`) so every session starts identically.
 2. In *My Work* / onboarding, load **Sample data** (`src/lib/server/work/sample-data.ts`), which populates:
    - `"Sprint retrospective notes"` (`dueInDays: -2`, `tasks: []` — tests whether students notice zero-task overdue work omitted from *Suggested next*),
    - `"Normalization quiz"` (`dueInDays: 0`, `tasks: []`),
@@ -79,31 +82,32 @@ A companion moderator preparation aid—including synthetic risk examples (`SIM-
 
 1. **Briefing & consent (2 min):** Explain that we are evaluating Weekwise's interface (not testing the student), ask consent for anonymized written notes (`P1`–`Pn`), and instruct them to think aloud. Do not intervene unless stuck for > 60 seconds.
 2. **Baseline comparison (3 min):** Start on `/work` (*Assignments & courses*). Ask: *"Looking at your courses and deadlines here, which task would you work on next and why?"* Note choice, reasoning, and decision time.
-3. **Explained *Suggested next* on Overview `/` (6 min):** Navigate to `/`. Ask Task 1 from [closure.md](closure.md#4-student-usability-evaluation): *"Which task does Weekwise suggest next, and why is it suggesting that task?"* Observe whether they open *How Weekwise picks a suggestion*, understand the reasons, and decide to open/plan it or override it.
+3. **Explained *Suggested next* on Overview `/` (6 min):** Navigate to `/`. Ask Task 1 from [closure.md](closure.md#4-student-usability-evaluation): *"Which task does Weekwise suggest next, and why is it suggesting that task?"* Observe whether they open *How this suggestion is made*, understand the reasons, and decide to open/plan it or override it.
 4. **Edge-case comprehension probes (4 min):**
-   - Ask how Weekwise handled `"Requirements document"`'s unestimated task (`Not estimated` wording).
-   - Complete `"Solve exercises 1–4"` and compare *Suggested next* with *Next tasks* right below it, plus ask whether anything overdue (*"Sprint retrospective notes"*) appears in *Suggested next* and why/why not.
+   - **Probe 1 (Zero-task overdue / due-today coverage):** Ask whether overdue (*"Sprint retrospective notes"*) or due-today (*"Normalization quiz"*) work appears in *Suggested next* and why/why not.
+   - **Probe 2 (Ranking divergence — controlled fixture):** Complete `"Solve exercises 1–4"` and compare *Suggested next* (heavy `+4 days` / `300 min` assignment, `60 min/day`) against Rank `1` of *Next tasks* (light `+3 days` / `30 min` assignment) right below it; ask what each section shows and which task they would choose.
+   - **Probe 3 (Estimates & planned time, as time allows):** Show `"Requirements document"` (`Not estimated` partial-estimate caveat), ask what the stated workload tells them and does not tell them, then schedule `120 min` before its deadline in Planner and ask how `minutesPerDay` and `plannedMinutes` relate.
 
-### 5.3 Observation Record (`P1`–`P5` — Pending Execution)
+### 5.3 Observation Record (`P1`–`P5` — `2 of 3–5` completed; `P3`–`P5` pending)
 
-Recorded rows must be mirrored (anonymized) in [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#research-log).
+Recorded rows must be mirrored (anonymized) in [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#research-log). Detailed coding definitions and Probe 3 (`Workload / estimate understanding`) live in [simulated-feedback.md](simulated-feedback.md#6-actual-observation-log-p1p5--2-of-35-completed-p3p5-pending).
 
 | ID | Date | Baseline Choice | Explained Comprehension | Informed Action / Override | Confused vs. *Next tasks*? | Noticed Zero-Task Overdue? | Notes & Follow-Up Signal |
 |---|---|---|---|---|---|---|---|
-| `P1` | *Pending* | | | | | | |
-| `P2` | *Pending* | | | | | | |
+| `P1` | `2026-12-08` (`517f937`) | Overdue (`Sprint retrospective notes`) & due-today (`Normalization quiz`) first, then workload-compare → tomorrow (`SQL exercise sheet 3`) | `Yes` (understood missing-task eligibility + Probe 2 heavier `+4d` / `300 min` daily split) | `O` (reasoned override: understood *Suggested next*, still preferred overdue/due-today first) | `No` (Probe 2 clear) | `Yes` (spotted missing tasks; noted *How this suggestion is made* does not disclose zero-task omission) | Zero blockers; Probe 3 `N/T`; UI/Planner/Connect/progress bars/filters rated clear & 100% logical (would use professionally if adapted); brief hesitation getting from *My Work* to *Planner*; noted no dark mode. |
+| `P2` | `2026-12-08` (`517f937`) | Overdue (`Sprint retrospective notes`) & due-today (`Normalization quiz`) first (per Probe 1); timing `N/T` | `Yes` (understood task-first order, zero-task exclusion, Probe 2 `+4d / 300 min` vs. `+3d / 30 min` workload split, and Probe 3 Part A *Not estimated* caveat) | `O` (reasoned override: understood *Suggested next*, would still tackle overdue/due-today first; agreed with Probe 2 heavier-effort pick) | `No` (Probe 2 clear: heavier effort first lets you split workload better) | `Yes` (**2nd confirmation `2/2`:** understood zero-task assignments are excluded, explicitly requested stating this in *How this suggestion is made*) | Zero blockers; Probe 3 Part A `Correct` / Part B `N/T`; rated UI clear (*übersichtlich*) & adding assignments intuitive; suggested highlighting overdue items & deadlines in *My Work*, clickable Overview `overdue` / `due in next 7 days` stat cards, and `hh:mm` (`hours:minutes`) alongside `3.5h` decimal hours in time inputs. |
 | `P3` | *Pending* | | | | | | |
 | `P4` | *Pending* | | | | | | |
 | `P5` | *Pending* | | | | | | |
 
-## 6. Learning Card & Known Limitations (To Complete After Evidence)
+## 6. Learning Card & Known Limitations (Preliminary `n = 2`; `P3`–`P5` Pending)
 
 | Learning Card | Recorded Result |
 |---|---|
 | **We believed that...** | University students will understand and trust Weekwise's deterministic *Suggested next* rules (`US-17`), including its explicit handling of unestimated tasks, and act on (or rationally override) recommendations with ≥ 75% comprehension and behavioral alignment. |
-| **We observed...** | *Pending — to be filled with factual counts and anonymized observations once external student sessions (`P1`–`Pn`) are conducted before 16 December 2026.* |
-| **From that we learned...** | *Pending — to be synthesized after reviewing session evidence against the Test Card success thresholds (`Persevere` / `Tune` / `Pivot`).* |
-| **Therefore, we will...** | *Pending — concrete backlog decision linked to [Sprint 3 Review](#7-backlog-impact--decision-rules-persevere--tune--pivot).* |
+| **We observed...** | **Interim (`n = 2` of `3–5`, `P1`–`P2` on `2026-12-08`, preliminary / inconclusive because `n < 3`):** `2/2` unassisted comprehension (including Probe 2 `+4d / 300 min` vs. `+3d / 30 min`; Probe 3 Part A *Not estimated* caveat `1/1` tested [`P2`], Part B `plannedMinutes` `0` tested / `N/T`), `2/2` reasoned override (`O` — both would still handle overdue/due-today zero-task items first), `0/2` ranking confusion, `0/2` blockers. **Both `2/2` (`P1` & `P2`)** independently flagged that *How this suggestion is made* does not disclose that assignments without tasks are excluded (**Candidate B**). Additionally, `P1` hesitated briefly finding *Planner* from *My Work* and noted no dark mode; `P2` rated UI clear (*übersichtlich*) and suggested *My Work* overdue/deadline highlighting, clickable *Overview* `overdue` / `due in next 7 days` cards, and `hh:mm` time inputs alongside `3.5h`. *Remaining `P3`–`P5` sessions pending.* |
+| **From that we learned...** | *Preliminary signal (`n = 2 < 3`, still inconclusive):* Daily workload logic (`Probe 2`) and Probe 3 Part A's *Not estimated* lower-bound caveat (`P2`) were both understood without coaching. However, omitting overdue/due-today zero-task assignments without explicit disclosure in *How this suggestion is made* consistently caused a reasoned override (`2/2`) toward overdue/due-today items — a strong emerging **Candidate B / Tune** signal. Threshold evaluation and Probe 3 Part B require `P3`–`P5`. |
+| **Therefore, we will...** | *Pending `P3`–`P5` (`n >= 3` before closing `#88`):* Complete `1–3` remaining sessions (including Probe 3 Part A & Part B `plannedMinutes`) and decide `Persevere` / `Tune` / `Pivot` at the [Sprint 3 Review](#7-backlog-impact--decision-rules-persevere--tune--pivot). |
 
 ### Explicit Limitations to Present at the Sprint 3 Review
 

@@ -28,7 +28,7 @@ observe whether they can create and find an assignment in Weekwise without guida
 recorded in [reviews and retrospectives](../agile/reviews-and-retrospectives.md#research-log) with
 date, method, anonymized feedback and the backlog change they motivated.
 
-**No interviews or user-testing results exist yet.**
+**External student testing is in progress (`2 of 3–5` preliminary sessions completed on 8 December 2026: `P1`–`P2`; `P3`–`P5` pending before the Sprint 3 Review).**
 
 ## Intended users and stakeholders
 
@@ -88,7 +88,7 @@ small set of practical connection and decision-support features if the core expe
 | Students struggle to decide what to do first across several deadlines. | Short conversations about current planning habits (Sprint 1). | Not yet checked |
 | Students can create and find an assignment without guidance. | Observe a few students using the Sprint 1 increment. | Not yet checked |
 | Comparing planned work with available hours helps students notice overload. | Sprint 2 Review walkthrough and feedback. | Not yet checked |
-| University students understand and trust explained *Suggested next* guidance (`US-17`), including *Not estimated* caveats, and act on it faster/more confidently than on plain deadline lists. | Moderated task-based Single-Feature MVP experiment (`3–5` external students, reduced from `5–8` due to Sprint 3 time constraints, `#88`, [experiment.md](../sprints/sprint-3/experiment.md)). | Experiment prepared (Sprint 3, ongoing) |
+| University students understand and trust explained *Suggested next* guidance (`US-17`), including *Not estimated* caveats, and act on it faster/more confidently than on plain deadline lists. | Moderated task-based Single-Feature MVP experiment (`3–5` external students, reduced from `5–8` due to Sprint 3 time constraints, `#88`, [experiment.md](../sprints/sprint-3/experiment.md)). | In progress — `2 of 3–5` sessions completed (`P1`–`P2`, 2026-12-08, preliminary; `P3`–`P5` pending) |
 
 ## Change log
 
@@ -97,3 +97,4 @@ small set of practical connection and decision-support features if the core expe
 | 2026-11-09 | Imported from Delivery 02 without content changes. | Repository setup. | — |
 | 2026-12-06 | Added `US-17` *Suggested next* value hypothesis (`experiment.md`, `#88`) to *Hypotheses to validate*. | Lab #06 Continuous Experimentation review of unvalidated Sprint 1–3 assumptions. | Sprint 3 Lab #06 preparation (pending Review confirmation) |
 | 2026-12-07 | Reduced target sample for `US-17` experiment (`#88`) from `5–8` to `3–5` external students. | Sprint 3 time constraints before 16 December Review; aligned across `experiment.md`, `report.md`, and `simulated-feedback.md`. | Sprint 3 experiment preparation (PR #96) |
+| 2026-12-08 | Updated `US-17` hypothesis status to `In progress (2 of 3–5: P1–P2 completed, preliminary)`. | First two external moderated student sessions (`P1`–`P2`) held on 2026-12-08; `P3`–`P5` pending before validation decision (`n >= 3`). | Sprint 3 Lab #06 execution (`#88`) |

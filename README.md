@@ -35,7 +35,7 @@ Processes* (MSc in Software Engineering, Free University of Bozen-Bolzano, 2026/
 > (Sprint 3, 3 – 16 December 2026, 33 of 33 SP, published on 3 December before the Sprint 3 Review)
 > adds study invitations, saved opportunities with filters, calendar files and interest matches, an
 > explained suggestion and a plan preview ([release notes](docs/releases/v1.0.0.md)). Post-`v1.0.0`
-> hardening (`PR #90` merged and `PR #93` open on branch `revisions`) adds assignment completion,
+> hardening (`PR #90` and `PR #93` merged on `main` @ `517f937`) adds assignment completion,
 > lifecycle deletions, Planner and My Work ergonomics, automatic startup backups, CSP, and Windows CI.
 
 ## Contents
@@ -199,7 +199,7 @@ the cause without request data or record contents. *(#40)*
 saving does not silently overwrite it: Weekwise lists the fields that differ (saved now and yours)
 and asks whether to save anyway or to discard the change. Nothing is lost while deciding. *(#41)*
 
-### New since `v1.0.0` (on `revisions`, prepared for `v1.0.1`)
+### New since `v1.0.0` (on `main`, prepared for `v1.0.1`)
 
 - **Completing and reopening assignments.** An assignment can be marked as done and reopened at any
   time; completed assignments move to a collapsible *Completed* section in My Work and drop out of
@@ -247,8 +247,8 @@ and asks whether to save anyway or to discard the change. Nothing is lost while 
 - Interests match a tag only when the words are the same; there are no synonyms.
 - A calendar file has no reminder, and an imported entry does not follow later edits of the
   opportunity until the file is downloaded and imported again.
-- No external student has evaluated the `v1.0.0` increment yet; this is planned for the rest of
-  Sprint 3.
+- External student evaluation (`US-17` & full MVP) is in progress (`2 of 3–5` sessions completed:
+  `P1`–`P2` on 8 December 2026, preliminary; `P3`–`P5` scheduled for the rest of Sprint 3).
 
 ## Getting started
 
@@ -318,7 +318,7 @@ first launch in the folder from which the app is started. The `data/` folder is 
 personal information is never committed. Schema changes are applied automatically as versioned,
 transactional migrations; a database created by a newer version of Weekwise is refused rather than
 modified. Release `v1.0.0` uses schema version 11 (backup format version 2); the post-`v1.0.0`
-update on `revisions` upgrades the database to **schema version 12** (`assignments.completed_at`) and
+update on `main` (PR `#93`) upgrades the database to **schema version 12** (`assignments.completed_at`) and
 **backup format version 3** while continuing to restore version 1 and 2 backup files. Earlier
 releases (`v0.1.0`, `v0.2.2`, `v1.0.0`) refuse to open a schema version 12 database, so try new
 versions with a separate `WEEKWISE_DB_PATH` (see below) if you want to keep an older database intact.

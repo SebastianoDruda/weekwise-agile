@@ -55,9 +55,11 @@ Priority, Area and Iteration are Project fields and are **not** duplicated as la
 - US-13 – US-20 and quality items `#39` – `#42` → Sprint 3 / `v1.0.0`: 33 of 33 SP implemented,
   reviewed in `#80` and released early on 2026-12-03; post-audit follow-ups `#83` – `#86` were closed in
   PR `#87` (6 Dec), GitHub Project `#4` views (`03`–`06`), README and assignees were restored (6 Dec),
-  PR `#89` (Delivery 05) and PR `#90` (lifecycle gaps) merged (7 Dec), and PR `#93` (`revisions`,
-  `R-1`–`R-10`, Windows CI, schema v12) is open for review while closure items `#71`, `#82` and `#88`
-  remain active for Sprint 3 completion by 2026-12-16.
+  PR `#89` (Delivery 05), PR `#90` (lifecycle gaps), and PR `#93` (`revisions`, `R-1`–`R-10`, Windows CI,
+  schema v12, `517f937`) were approved and merged into `main` (7 Dec), and PR `#96`
+  (`docs/88-user-test-experiment`) tracks `US-17` moderator prep and preliminary external student
+  sessions `P1`–`P2` (`2 of 3–5`, 8 Dec) while closure items `#71`, `#82` and `#88` remain active
+  for Sprint 3 completion by 2026-12-16.
 - All six Epics (`EP-01` – `EP-06`, `#21` – `#26`) have 100 % of their sub-issues closed and are
   closed as *Done*. Epics have no story points, because their stories already carry them and sums per
   Sprint would count them twice. Their progress is shown in the *06 Epics* view.
