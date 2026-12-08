@@ -195,7 +195,7 @@ structured MVP evaluation protocol is in
 
 **Preliminary findings from `P1` (`2026-12-08`, build `517f937` on `data/demo.db`):**
 
-- **Usability & overall impression:** `P1` rated the interface clear, simple (*übersichtlich*), and
+- **Usability & overall impression:** `P1` rated the interface clear, simple, and well-organized, and
   **100% logical / self-explanatory**, highlighting clear overdue indicators, relative deadline
   badges (`due in 5 days`), duration visibility, course filtering, task progress bars, *Add
   assignment* placement, Planner clarity, Connect familiarity, and the discoverable *How this
@@ -216,7 +216,7 @@ structured MVP evaluation protocol is in
 
 **Preliminary findings from `P2` (`2026-12-08`, build `517f937` on `data/demo.db`):**
 
-- **Usability & overall impression:** `P2` rated the interface clear (*übersichtlich*), found it
+- **Usability & overall impression:** `P2` rated the interface clear and well-organized, found it
   clear what to do, and confirmed adding assignments makes sense (`0` blockers `> 60 s`).
 - **`US-17` baseline & Probes 1 / 2 / 3A (`P2`):** `P2` understood that tasks are listed first and
   that assignments without tasks are omitted from *Next tasks* / *Suggested next*, while providing a
