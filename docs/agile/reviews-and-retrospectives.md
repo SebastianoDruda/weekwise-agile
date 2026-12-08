@@ -128,11 +128,65 @@ prepared in [closure.md](../sprints/sprint-3/closure.md#2-sprint-review-agenda-3
   | Official Sprint 3 dates (3–16 December 2026) on the board from Day 1, availability per member, two short check-ins per week with blockers and decisions — [#71](https://github.com/SebastianoDruda/weekwise-agile/issues/71) | Sebastiano Druda (Scrum Master), whole team | Two recorded check-ins per week in the Sprint 3 meeting log; availability rows recorded |
   | `.gitattributes` for stable LF line endings; lint clean on Windows and macOS; hosted checks required before merge — [#70](https://github.com/SebastianoDruda/weekwise-agile/issues/70) | Tom Springer, Sebastiano Druda | `npm run lint` exits `0` on fresh Windows and macOS clones; `CI`, `E2E`, `Repository checks` green |
 
-### Sprint 3 Retrospective — pending (3–16 December 2026)
+### Sprint 3 Retrospective — 2026-12-08
 
-*Not yet held as of 8 December 2026.* The Retrospective agenda, Sprint 2 action follow-up checks
-(`#70`, `#71`), Sprint 3 experimentation reflection (`#88`), and proposed Sprint 4 outlook actions
-are prepared in [closure.md](../sprints/sprint-3/closure.md#5-retrospective-agenda-30-minutes).
+- **Date and time:** Tuesday 8 December 2026, 10:00 – 13:00.
+- **Attendees:** Sebastiano Druda, Tom Springer, Jacob Wieser, Prince Kennedy, Mikias Eyob Woldetsadik
+  (5 of 5).
+- **Related issue:** [#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82).
+- **Scope reviewed:** 33 of 33 SP delivered in Sprint 3 (`v1.0.0` released on 3 December).
+- **Note on the record:** the Retrospective was held before the Sprint 3 Review. This record was
+  written up later on 8 December from the meeting outcome. Facts that happened after 13:00 were added
+  during the write-up and were not part of the discussion: the merges of #96 – #100, release `v1.0.1`,
+  and the current test counts.
+
+**Follow-up on the Sprint 2 actions:**
+
+| Action | Status | What happened in Sprint 3 |
+|---|---|---|
+| [#70](https://github.com/SebastianoDruda/weekwise-agile/issues/70) Stable LF line endings, clean lint on Windows and macOS | Effective | Line endings stayed clean on Windows and macOS; a dedicated `Tests on Windows` CI job was added in #93. |
+| [#71](https://github.com/SebastianoDruda/weekwise-agile/issues/71) Member-owned feature tracks, pull requests spread across the Sprint | Partly effective | Sebastiano Druda, Tom Springer and Jacob Wieser authored or reviewed PR #80, but shipping all 33 SP in one pull request on 3 December led to closing the track pull requests #74 – #79. Prince Kennedy and Mikias Eyob Woldetsadik have no recorded implementation pull requests. |
+| [#71](https://github.com/SebastianoDruda/weekwise-agile/issues/71) Correct dates from Day 1, availability recorded, two check-ins per week | Partly effective | The board iteration dates were correct from Day 1 (corrected on 2 December). Member availability and twice-weekly check-ins were not recorded, and written daily coordination records started on 5 December. |
+
+**What helped us:**
+
+- **Layered architecture ([ADR 0005](../architecture/adr/0005-feature-folders-inside-layers.md)):**
+  separate domain, server and UI layers, enforced by ESLint, let the team add *Connect* and
+  *Suggested next* (migrations 8 – 11) and later assignment completion (schema version 12, backup
+  format 3) without breaking existing data.
+- **Concrete spike output:** Spike #42 turned quality work into ten specific fixes (R-1 – R-10).
+- **Restored CI:** GitHub Actions back online, with type check, lint, unit and integration tests
+  (Vitest) and end-to-end tests with axe accessibility scans (Playwright) on Linux, the Vitest suites
+  also on Windows, and local verification on macOS, kept regressions out of `main`.
+- **Structured product testing (Lab 6):** the Test Card and Learning Card made US-17 testable with
+  three external students (P1 – P3) and directly guided the improvements in #97.
+- **Mid-Sprint audit:** Tom Springer's repository and board audit on 5 December (#82 – #86, fixed in
+  #87) caught drifting Epics, broken board views, stale release notes and UI/CI issues in time.
+
+**What slowed us down:**
+
+- **Day-1 release pressure:** tagging `v1.0.0` on 3 December squeezed peer review and documentation,
+  and the release went out before the Sprint Review.
+- **One large pull request instead of tracks:** combining all 33 SP into PR #80 replaced the
+  member-owned tracks (#74 – #79) and left Prince Kennedy's and Mikias Eyob Woldetsadik's Sprint 3
+  contributions absent from the repository records.
+- **Unapproved merges:** #80 had two reviews (Jacob Wieser reviewed, Tom Springer approved), but #73
+  and #81 were merged without a prior teammate approval and logged as Definition of Done exceptions
+  (later also #96 – #100, see the [exceptions](definition-of-done.md#exceptions)).
+- **Student testing after the release:** the external walkthroughs ran after `v1.0.0` was released,
+  so their findings need a patch release instead of being part of the MVP tag.
+- **Late coordination records:** member availability and check-ins were not logged up front, and
+  written coordination records were missing until 5 December.
+
+**Improvement actions (agreed):**
+
+| Action | Owner | Check |
+|---|---|---|
+| **One pull request per member-owned track, with board and docs updated in the same pull request.** Pull requests only, one per track, each with a named assignee and a pre-merge reviewer; board status and `docs/` are updated in the same pull request as the code. | Sebastiano Druda, Tom Springer | Zero Definition of Done exceptions on `main`, and at least 3 distinct pull request authors. |
+| **Test with students mid-Sprint, before tagging a release.** Run external student walkthroughs in the first half of the Sprint, so Learning Card decisions and fixes land before the Sprint Review and the release tag. | Tom Springer, Jacob Wieser | The Learning Card and the Sprint Review notes are merged to `main` before a release tag is created. |
+
+Sprint 3 is the last Sprint of the course, so the actions apply to any continuation of the project
+(a hypothetical Sprint 4).
 
 ## Research log
 
