@@ -7,6 +7,11 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 
 ## [Unreleased]
 
+### Added
+
+- `LICENSE`: PolyForm Noncommercial License 1.0.0, copyright of the five team members; noncommercial
+  use only (`package.json` `license` field and README section updated).
+
 ## [1.0.1] — 2026-12-08 — Sprint 3: Weekwise MVP patch
 
 Released before the Sprint 3 Review ([release notes](docs/releases/v1.0.1.md)).
