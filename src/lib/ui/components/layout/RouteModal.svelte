@@ -140,7 +140,7 @@
   }
 
   .route-modal::backdrop {
-    background: rgba(24, 27, 36, 0.45);
+    background: var(--ww-scrim);
   }
 
   .route-modal__body {

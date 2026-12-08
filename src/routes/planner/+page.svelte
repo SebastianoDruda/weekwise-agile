@@ -619,7 +619,7 @@
 <style>
   .chip--brand {
     background: var(--ww-brand-tint);
-    color: var(--ww-brand-hover);
+    color: var(--ww-brand-text);
   }
 
   .week-bar {
@@ -781,8 +781,8 @@
       to right,
       transparent 0,
       transparent calc(100% / var(--ticks, 8) - 1px),
-      rgba(24, 27, 36, 0.06) calc(100% / var(--ticks, 8) - 1px),
-      rgba(24, 27, 36, 0.06) calc(100% / var(--ticks, 8))
+      var(--ww-grid-line) calc(100% / var(--ticks, 8) - 1px),
+      var(--ww-grid-line) calc(100% / var(--ticks, 8))
     );
     overflow: hidden;
   }
@@ -1039,7 +1039,7 @@
   }
 
   .session__task:hover {
-    color: var(--ww-brand-hover);
+    color: var(--ww-brand-text);
     text-decoration: underline;
   }
 

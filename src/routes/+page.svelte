@@ -377,7 +377,7 @@
   }
 
   a.stat__body:hover .stat__label {
-    color: var(--ww-brand-hover);
+    color: var(--ww-brand-text);
     text-decoration: underline;
   }
 
@@ -498,7 +498,7 @@
   }
 
   .row__title:hover {
-    color: var(--ww-brand-hover);
+    color: var(--ww-brand-text);
     text-decoration: underline;
   }
 
@@ -532,7 +532,7 @@
     display: inline-block;
     min-height: 24px;
     padding: 2px 0;
-    color: var(--ww-brand-hover);
+    color: var(--ww-brand-text);
     font-weight: 600;
     cursor: pointer;
   }

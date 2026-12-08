@@ -13,6 +13,7 @@
   import X from '@lucide/svelte/icons/x';
   import favicon from '#lib/ui/assets/favicon.svg';
   import CloudIntro from '#lib/ui/components/layout/CloudIntro.svelte';
+  import ThemeSwitch from '#lib/ui/components/layout/ThemeSwitch.svelte';
   import { isCurrentSection, mainSections } from '#lib/ui/navigation.ts';
   import type { LayoutProps } from './$types';
 
@@ -158,6 +159,7 @@
     </nav>
 
     <div class="sidebar__footer">
+      <ThemeSwitch />
       <p class="sidebar__saved">
         <HardDrive size={16} aria-hidden="true" />
         Saved on this device
@@ -261,7 +263,7 @@
   /* Current section: light brand tint, red edge indicator and semibold label (not color alone). */
   .nav-link[aria-current='page'] {
     background: var(--ww-brand-tint);
-    color: var(--ww-brand-hover);
+    color: var(--ww-brand-text);
     font-weight: 650;
   }
 
@@ -370,7 +372,7 @@
     position: fixed;
     inset: 0;
     z-index: 20;
-    background: rgba(24, 27, 36, 0.4);
+    background: var(--ww-scrim);
   }
 
   @media (max-width: 56.1875rem) {
