@@ -552,7 +552,23 @@ never replaces the teammate review required by the Definition of Done.
 
 ## License and acknowledgements
 
-No license has been chosen yet; until the team decides, all rights are reserved by the authors.
+Copyright © 2026 Sebastiano Druda, Jacob Wieser, Tom Springer, Prince Kennedy and Mikias Eyob
+Woldetsadik (team 5Guys).
+
+Weekwise is **source-available for noncommercial use** under the
+[PolyForm Noncommercial License 1.0.0](LICENSE)
+([official text](https://polyformproject.org/licenses/noncommercial/1.0.0)). In short, and without
+replacing the license text:
+
+| You may | You may not |
+|---|---|
+| Use, study, run and change Weekwise for personal study, teaching, research and other noncommercial purposes | Use it, or software based on it, for a commercial purpose: selling it, offering it as a paid service, or using it in a business for profit |
+| Share copies and changed versions, if they keep the license and the `Required Notice` lines in [LICENSE](LICENSE) | Remove the copyright notice or present the work as your own |
+| Use it in schools, universities, public research bodies, charities and other noncommercial organizations | Hold the authors liable: the software is provided as is, without any warranty |
+
+For any commercial use, contact the authors for a separate license. Because commercial use is
+excluded, this is a *source-available* license, not an open-source license in the sense of the Open
+Source Initiative; the team chose it instead of MIT, which would allow commercial use.
 
 Weekwise uses the [Inter Tight](https://github.com/rsms/inter) typeface (SIL Open Font License 1.1) and
 icons from [Lucide](https://lucide.dev) (ISC License). It was created for the course *Agile Practices and
