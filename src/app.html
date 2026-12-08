@@ -8,6 +8,14 @@
     <script nonce="%sveltekit.nonce%">
       // Progressive enhancement: the layout shows the navigation inline when JavaScript is off.
       document.documentElement.classList.remove('no-js');
+      // The saved colour theme (src/lib/ui/theme.ts) is applied before the first paint.
+      try {
+        if (localStorage.getItem('weekwise-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch {
+        // Storage blocked: the light theme stays.
+      }
     </script>
     %sveltekit.head%
   </head>
