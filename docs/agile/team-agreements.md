@@ -67,6 +67,8 @@ These are proposals from repository setup, to be confirmed or changed at the fir
 - [x] Sprint dates (course schedule): Sprint 1 11–18 November, Sprint 2 19 November – 2 December,
   Sprint 3 3–16 December 2026 (confirmed 2026-12-02; Sprint 1 was first recorded as 11–25 November).
 - [x] Technology stack: [ADR 0001](../architecture/adr/0001-technology-stack.md), accepted 2026-11-15.
-- [ ] License for the repository.
+- [x] License for the repository: [PolyForm Noncommercial License 1.0.0](../../LICENSE), copyright of all five
+  members, noncommercial use only (decided by Sebastiano Druda on 2026-12-08; teammates can raise
+  objections at the Sprint 3 Review).
 - [ ] Whether a `CODE_OF_CONDUCT.md` adds value beyond these agreements.
 - [ ] Event times and review response expectations.
