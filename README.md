@@ -36,7 +36,7 @@ Processes* (MSc in Software Engineering, Free University of Bozen-Bolzano, 2026/
 > adds study invitations, saved opportunities with filters, calendar files and interest matches, an
 > explained suggestion and a plan preview ([release notes](docs/releases/v1.0.0.md)). Patch release
 > [`v1.0.1`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.1) (8 December 2026,
-> also before the Sprint 3 Review) adds assignment completion, lifecycle deletions, Planner and My Work
+> the evening after the Sprint 3 Review) adds assignment completion, lifecycle deletions, Planner and My Work
 > ergonomics, the student-tested US-17 refinements, automatic startup backups, CSP, Windows CI and an
 > optional dark mode ([release notes](docs/releases/v1.0.1.md)).
 
@@ -260,7 +260,7 @@ and asks whether to save anyway or to discard the change. Nothing is lost while 
   opportunity until the file is downloaded and imported again.
 - External student evaluation (`US-17` & full MVP) is a small qualitative sample (`3 of 3–5`
   sessions completed: `P1`–`P3` on 8 December 2026, `n = 3`); the `US-17` Learning Card decision
-  `Tune` is recorded for inspection at the Sprint 3 Review.
+  `Tune` was confirmed at the Sprint 3 Review on 8 December.
 
 ## Getting started
 
@@ -461,7 +461,7 @@ dialogs. Deviations from the design system are recorded there.
 | [`v0.1.0` Usable Foundation](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.1.0) | Sprint 1, 11–18 Nov 2026 | Navigation, storage, courses, assignments, deadlines (US-01 – US-05, 16 SP) | Released 15 Nov 2026; Sprint 1 closed 23 Nov 2026 |
 | [`v0.2.2` Academic Planning](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v0.2.2) | Sprint 2, 19 Nov – 2 Dec 2026 | Task breakdown and progress, weekly availability and planning, overload warnings, priorities, backup (US-06 – US-12, 24 SP) | 24 of 24 SP Done (#58 – #64); released after the Sprint 2 Review; Sprint 2 closed |
 | [`v1.0.0` Weekwise MVP](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0) | Sprint 3, 3–16 Dec 2026 | Study invitations, saved opportunities, explained suggestions, plan preview, calendar files, interest matches (US-13 – US-20, #39 – #42, 33 SP) | 33 of 33 SP Done (#80); released 3 Dec 2026 before the Sprint 3 Review |
-| [`v1.0.1` Weekwise MVP patch](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.1) | Sprint 3, 3–16 Dec 2026 | Assignment completion, deletions, Planner and My Work ergonomics, US-17 refinements from the student experiment, startup backups, CSP, dark mode (#87, #89, #90, #93, #96 – #98) | Released 8 Dec 2026 before the Sprint 3 Review |
+| [`v1.0.1` Weekwise MVP patch](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.1) | Sprint 3, 3–16 Dec 2026 | Assignment completion, deletions, Planner and My Work ergonomics, US-17 refinements from the student experiment, startup backups, CSP, dark mode (#87, #89, #90, #93, #96 – #98) | Released 8 Dec 2026, after the Sprint 3 Review the same day |
 
 Only the current Sprint is agreed at its Planning; later Sprints are forecasts and change with what the
 team learns. The [roadmap timeline](docs/product/roadmap.md) shows the dates, and the detailed scope of

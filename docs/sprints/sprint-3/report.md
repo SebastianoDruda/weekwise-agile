@@ -37,7 +37,7 @@ section; links point directly to the verifiable repository and GitHub evidence f
 >   examples ([simulated-feedback.md](simulated-feedback.md)) and updates the `US-17` student target
 >   to `3–5`. On **8 December 2026**, **three external student sessions (`P1`–`P3`, `3 of 3–5`)**
 >   were conducted, reaching the minimum evaluable cohort (`n = 3`); the `US-17` Learning Card is
->   complete with the team's decision **`Tune`**, to be inspected at the Sprint 3 Review.
+>   complete with the team's decision **`Tune`**, confirmed at the Sprint 3 Review on 8 December.
 > - **PR [#97](https://github.com/SebastianoDruda/weekwise-agile/pull/97)** (`feat/us-17-refinements`,
 >   merged on 8 December) implements the `Tune` refinements: the suggestion now discloses that only
 >   assignments with an open task can be suggested and names urgent assignments without open tasks
@@ -129,9 +129,11 @@ still open as of **8 December 2026** because Sprint 3 runs until 16 December:
 
 - **`#71` (Sprint 3 coordination, 0 SP):** Member availability and twice-weekly check-in logs remain to
   be recorded.
-- **`#82` (Sprint 3 Review, evaluation & Retrospective, 0 SP):** The Sprint 3 Retrospective was held
-  on 8 December (section 7). The formal Review and the inspection of the `US-17` Learning Card decision
-  are scheduled for the remaining Sprint window (by 16 December).
+- **`#82` (Sprint 3 Review, evaluation & Retrospective, 0 SP):** The Sprint 3 Retrospective
+  (10:00 – 13:00, section 7) and the Sprint 3 Review (14:00 – 15:00) were both held on 8 December with
+  all five members; the Review confirmed the `US-17` Learning Card decision `Tune`
+  ([record](../../agile/reviews-and-retrospectives.md#sprint-3-review--2026-12-08)). Member confirmations
+  of section 8 and the Product Owner name remain open.
 - **`#88` (Spike: Validate `US-17` explained task suggestions, 0 SP):** `3 of 3–5` external student
   sessions completed (`P1`–`P3` on 8 December; minimum `n = 3` reached) and the Learning Card is
   complete (decision `Tune`); closed on 8 December after PR `#96` (records) and PR `#97` (refinements)
@@ -334,7 +336,7 @@ subtracting already `plannedMinutes`.
   relabelling the two Overview sections (Candidate A) is not supported (`0/3` confusion). Applying
   the decision table in [experiment.md](experiment.md#7-backlog-impact--decision-rules-persevere--tune--pivot),
   the team recorded the outcome **`Tune`** ([Learning Card](experiment.md#6-learning-card--known-limitations-n--3-tune)),
-  to be inspected at the Sprint 3 Review: the `SUGGESTION_RULES` ranking stays unchanged; *How this
+  confirmed at the Sprint 3 Review on 8 December: the `SUGGESTION_RULES` ranking stays unchanged; *How this
   suggestion is made* states that only assignments with an open task can be suggested; an Overview
   note lists overdue / due-within-2-days assignments without open tasks, each linked to its page; and
   the remaining known estimated effort not yet planned (`max(0, estimated − planned)`) is shown
@@ -453,14 +455,14 @@ Kennedy and Mikias Eyob Woldetsadik) is pending before final submission.**
 If Weekwise continued into a hypothetical **Sprint 4**, three priorities stand out after delivering
 `v1.0.0` and merging the `v1.0.1` hardening track (`PR #93`):
 
-1. **Verify the `US-17` `Tune` refinements & optional `v1.0.1` tag:** The refinements are merged
-   in PR [#97](https://github.com/SebastianoDruda/weekwise-agile/pull/97) (see
-   [`CHANGELOG.md` `[Unreleased]`](../../../CHANGELOG.md#unreleased)): disclosure that only
+1. **Verify the `US-17` `Tune` refinements in `v1.0.1`:** The refinements are merged
+   in PR [#97](https://github.com/SebastianoDruda/weekwise-agile/pull/97) and released in `v1.0.1` (see
+   [`CHANGELOG.md` `[1.0.1]`](../../../CHANGELOG.md#101--2026-12-08--sprint-3-weekwise-mvp-patch)): disclosure that only
    assignments with an open task can be suggested plus a note for urgent zero-task assignments
    (Candidate B, `3/3`), a *not yet planned* effort figure (Candidate C), and the `P2` ergonomics
-   items (clickable *Overview* counts, deadline status in *My Work*, `h:mm` hour input). Next:
-   inspect them at the Sprint 3 Review, check them with optional sessions `P4`–`P5`, evaluate an
-   optional *My Work* → *Planner* link (`P1`), and tag `v1.0.1` if agreed.
+   items (clickable *Overview* counts, deadline status in *My Work*, `h:mm` hour input). They were
+   merged after the Sprint 3 Review, which confirmed `Tune`. Next: check them with optional sessions
+   `P4`–`P5` and evaluate an optional *My Work* → *Planner* link (`P1`).
 2. **Post-MVP planning ergonomics:** Allow recurring weekly availability templates so students do not
    re-enter baseline hours every week (also raised by `P3`), and support optional non-blocking calendar sync improvements
    while keeping Weekwise local, private and deterministic.
