@@ -17,7 +17,7 @@ Final event outcomes belong in
 > `3–5` student cohort target) is open for review. Three external student sessions (**`P1`–`P3`**)
 > took place on **8 December 2026**, reaching the minimum `US-17` cohort (`n = 3`); the Learning Card
 > is complete with the team's decision **`Tune`**, to be inspected at the Sprint 3 Review. The Sprint 3
-> Review and Retrospective are scheduled for the remainder of the Sprint window (by **16 December 2026**).
+> The Retrospective was held on 8 December (section 7); the Review is scheduled for the remainder of the Sprint window (by **16 December 2026**).
 
 ## Status
 
@@ -34,7 +34,8 @@ Final event outcomes belong in
 | `v1.0.1` hardening (`revisions`, [PR #93](https://github.com/SebastianoDruda/weekwise-agile/pull/93): `R-2`, `R-3`, `R-5`, `R-7`–`R-9`, schema v12, CSP, Windows CI, docs & 6 screenshots) | Done — approved by Sebastiano Druda (`bdec9d5`) & merged into `main` (`517f937`) | Sebastiano Druda, Tom Springer | 7 December 2026 |
 | Sprint 3 coordination check-ins & availability (`#71`) | Pending | Whole team | 5 – 16 December 2026 |
 | External student usability evaluation & `US-17` experiment ([section 4](#4-student-usability-evaluation), [experiment.md](experiment.md)) | Minimum reached (`3 of 3–5`: `P1`–`P3` done 8 Dec, `n = 3`; `P4`–`P5` optional) | Team + `3–5` students | Before 16 December 2026 |
-| Sprint 3 Review & Sprint 3 Retrospective (`#82`) | Pending (scheduled before 16 Dec) | Whole team | Before 16 December 2026 |
+| Sprint 3 Retrospective (`#82`) | Done (8 Dec, 10:00 – 13:00, 5 of 5 members) | Whole team | 8 December 2026 |
+| Sprint 3 Review (`#82`) | Pending (scheduled before 16 Dec) | Whole team | Before 16 December 2026 |
 | Merge PR `#96` (`US-17` prep, `P1`–`P3` logs, Learning Card & post-`#93` doc sync), optional `v1.0.1` & Milestone `v1.0.0` closure | Pending (PR `#96` + after Review) | Whole team | By 16 December 2026 |
 
 ## 1. Post-merge verification and 5 December repository audit
@@ -137,9 +138,10 @@ baseline-vs-explained decision comparison and *Not estimated* / zero-task overdu
 
 ## 7. Retrospective record
 
-*Pending — to be confirmed and recorded in
-[reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#retrospectives) after the
-formal Sprint 3 Retrospective.*
+Held on 8 December 2026, 10:00 – 13:00, with all five members. Two actions were agreed: one PR per
+member-owned track with board and docs in the same PR (Sebastiano Druda, Tom Springer), and student
+testing mid-Sprint before tagging a release (Tom Springer, Jacob Wieser). Full record:
+[reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#sprint-3-retrospective--2026-12-08).
 
 ## 8. Final release and closure checklist
 
@@ -156,6 +158,8 @@ formal Sprint 3 Retrospective.*
 - [x] Complete the minimum external student cohort (`P1`–`P3`, `n = 3` of `3–5`, including Probe 3 Part B in `P3`), finish the empirical Learning Card in [experiment.md](experiment.md) (decision `Tune`), and mirror rows in `reviews-and-retrospectives.md`.
 - [x] Spike `#88` closed on 8 December after PR `#96` (records) and PR `#97` (`Tune` refinements) were merged.
 - [ ] Inspect the `US-17` Learning Card decision (`Tune`) and the PR `#97` refinements at the Sprint 3 Review.
-- [ ] Sprint 3 Review and Sprint 3 Retrospective held and recorded in `reviews-and-retrospectives.md`.
+- [x] Sprint 3 Retrospective held (8 December, 10:00 – 13:00, all five members) and recorded in `reviews-and-retrospectives.md`.
+- [ ] Sprint 3 Review held and recorded in `reviews-and-retrospectives.md`.
 - [ ] Individual contributions (`report.md`, section 8) and open team agreements (`team-agreements.md`: PO name, license) confirmed by all members.
-- [ ] Optional patch release `v1.0.1` tagged and published from `main`, Milestone `v1.0.0` and `#71`/`#82` closed.
+- [x] Patch release `v1.0.1` tagged and published from `main` (8 December, before the Review; PR `#99`, recorded as a release exception).
+- [ ] Milestone `v1.0.0` and `#71`/`#82` closed.
