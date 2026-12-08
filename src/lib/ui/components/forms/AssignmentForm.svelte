@@ -75,7 +75,7 @@
     name="effortHours"
     label="Estimated effort in hours"
     optional
-    hint="For example 3 or 2.5. Leave empty if you do not know yet — it will show as “Not estimated”, not as zero."
+    hint="For example 3, 2.5 or 2:30. Leave empty if you do not know yet — it will show as “Not estimated”, not as zero."
     value={values.effortHours}
     error={errors.effortHours}
     inputmode="decimal"

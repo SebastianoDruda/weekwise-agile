@@ -315,7 +315,7 @@
           name="effortHours"
           label="Estimated effort in hours"
           optional
-          hint="Leave empty if unknown."
+          hint="For example 1.5 or 1:30. Leave empty if unknown."
           inputmode="decimal"
           value={fieldValue('effortHours', 'add', null) ?? ''}
           error={fieldError('effortHours', 'add', null)}

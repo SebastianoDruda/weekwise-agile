@@ -1,6 +1,6 @@
 import { MAX_DAY_MINUTES } from './availability.ts';
 import { isIsoDate, MAX_YEAR, MIN_YEAR, type IsoDate } from '#lib/domain/shared/dates.ts';
-import { formatEffort } from '#lib/domain/shared/effort.ts';
+import { formatEffort, hoursTextToMinutes } from '#lib/domain/shared/effort.ts';
 
 // A day has 24 hours: planned work on one day can never add up to more (MAX_DAY_MINUTES).
 
@@ -24,14 +24,20 @@ export type SessionValidation =
 
 export type DurationResult = { ok: true; minutes: number } | { ok: false; message: string };
 
-/** Parses a required duration in hours: more than 0, at most 24, up to two decimals. */
+/**
+ * Parses a required duration in hours ("1.5", up to two decimals, or "1:30"): more than 0,
+ * at most 24.
+ */
 export function parseDuration(raw: unknown): DurationResult {
   const text = typeof raw === 'string' ? raw.trim() : '';
   if (text === '') return { ok: false, message: 'Enter how many hours you plan, for example 1.5.' };
-  if (!/^\d+([.,]\d{1,2})?$/.test(text)) {
-    return { ok: false, message: 'Enter the hours as a positive number, for example 2 or 1.5.' };
+  const minutes = hoursTextToMinutes(text);
+  if (minutes === null) {
+    return {
+      ok: false,
+      message: 'Enter the hours as a positive number, for example 2, 1.5 or 1:30.'
+    };
   }
-  const minutes = Math.round(Number(text.replace(',', '.')) * 60);
   if (minutes <= 0) return { ok: false, message: 'Plan more than 0 hours.' };
   if (minutes > MAX_DAY_MINUTES) return { ok: false, message: 'A day has at most 24 hours.' };
   return { ok: true, minutes };
