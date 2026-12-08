@@ -328,7 +328,7 @@ subtracting already `plannedMinutes`.
   the remaining known estimated effort not yet planned (`max(0, estimated − planned)`) is shown
   without changing `minutesPerDay`. Small UX follow-ups from `P2` (clickable *Overview* stat cards,
   overdue/due status in *My Work*, `h:mm` effort input alongside decimal hours) are included. These
-  refinements are implemented in the follow-up `US-17` refinement PR (see
+  refinements are implemented in the follow-up `US-17` refinement PR [#97](https://github.com/SebastianoDruda/weekwise-agile/pull/97) (see
   [`CHANGELOG.md` `[Unreleased]`](../../../CHANGELOG.md#unreleased)); dark mode (`P1`), visual
   customization and recurring weekly availability (`P3`) are logged as future Product Backlog
   refinements. The Review discussion explicitly notes the limitations: a small non-random sample
@@ -448,7 +448,7 @@ If Weekwise continued into a hypothetical **Sprint 4**, three priorities stand o
 `v1.0.0` and merging the `v1.0.1` hardening track (`PR #93`):
 
 1. **Ship the `US-17` `Tune` refinements & optional `v1.0.1` tag:** Merge PR `#96`, close Spike
-   `#88` (`n = 3` reached, Learning Card complete), and ship the follow-up `US-17` refinement PR
+   `#88` (`n = 3` reached, Learning Card complete), and ship the follow-up `US-17` refinement PR [#97](https://github.com/SebastianoDruda/weekwise-agile/pull/97)
    (see [`CHANGELOG.md` `[Unreleased]`](../../../CHANGELOG.md#unreleased)) once the team has
    inspected the decision at the Sprint 3 Review: disclosure that only assignments with an open
    task can be suggested plus an Overview note for urgent zero-task assignments (Candidate B,
