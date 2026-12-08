@@ -5,7 +5,8 @@
  *
  * Deviations from the proposed token file, recorded in docs/design/README.md:
  * - Tint tokens (*-tint) were added for status backgrounds.
- * - The optional dark theme is not included: Weekwise offers no theme choice yet.
+ * - The optional dark theme overrides only the colour tokens below, on
+ *   <html data-theme="dark">; the switch at the bottom of the sidebar sets it.
  */
 :root {
   color-scheme: light;
@@ -28,6 +29,8 @@
   /* Brand: navigation selection, primary actions and selected states only */
   --ww-brand: #b12b38;
   --ww-brand-hover: #8d1f2b;
+  /* Brand-coloured text and links (same value as the hover fill in the light theme). */
+  --ww-brand-text: #8d1f2b;
   --ww-brand-tint: #fff1f2;
   --ww-brand-border: #e9b7bd;
 
@@ -58,6 +61,9 @@
   --ww-info-border: #b6ccf5;
   --ww-plan-fill: #f7d4d8;
   --ww-plan-done-fill: #d9eee2;
+  /* On/off switch: the "off" track keeps 3:1 against the sidebar; the thumb is always light. */
+  --ww-switch-off: #8b93a1;
+  --ww-switch-thumb: #ffffff;
 
   /* Spacing (4 px base) */
   --ww-space-1: 4px;
@@ -82,12 +88,65 @@
   --ww-content-max: 1040px;
   --ww-control-height-sm: 36px;
   --ww-shadow-overlay: 0 10px 34px rgba(24, 27, 36, 0.11);
+  /* Dimmed page behind dialogs and the mobile drawer; faint grid lines in the Planner. */
+  --ww-scrim: rgba(24, 27, 36, 0.45);
+  --ww-grid-line: rgba(24, 27, 36, 0.06);
 
   /* App frame: the app is one rounded card on a deep brand backdrop. */
   --ww-backdrop: radial-gradient(120% 90% at 15% 0%, #c8404c 0%, #9a2430 45%, #5e1119 100%);
   --ww-backdrop-solid: #7e1a25;
   --ww-shell-gap: 8px;
   --ww-radius-shell: 18px;
+}
+
+/*
+ * Dark theme: same roles, same pairings with words, contrast checked for WCAG AA (normal text
+ * at least 4.5:1 on --ww-surface and --ww-bg). Only colours change; type, spacing and shape stay.
+ */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Brand: the same Weekwise red for fills (white text), a light rose for text and links. */
+  --ww-brand: #c43c49;
+  --ww-brand-hover: #a92f3b;
+  --ww-brand-text: #f2a3ab;
+  --ww-brand-tint: #3b1d23;
+  --ww-brand-border: #7a3540;
+  --ww-on-brand: #ffffff;
+
+  /* Neutrals: warm charcoal that sits well on the burgundy frame. */
+  --ww-bg: #141316;
+  --ww-surface: #1b1a1e;
+  --ww-surface-muted: #242227;
+  --ww-text: #ecebef;
+  --ww-text-muted: #aca8b3;
+  --ww-border: #302d34;
+  --ww-border-strong: #4a4650;
+
+  --ww-success: #6fd39d;
+  --ww-success-tint: #13291e;
+  --ww-warning: #f2b957;
+  --ww-warning-tint: #2d2312;
+  --ww-error: #ff8f8f;
+  --ww-error-tint: #331718;
+  --ww-info: #86adff;
+  --ww-info-tint: #152038;
+  --ww-focus: #86adff;
+  --ww-error-strong: #ffc2c2;
+  --ww-success-border: #2c5c42;
+  --ww-warning-border: #6e521f;
+  --ww-info-border: #2f4c84;
+  --ww-plan-fill: #5b2831;
+  --ww-plan-done-fill: #1f4231;
+  --ww-switch-off: #726d7a;
+  --ww-switch-thumb: #f4f2f6;
+
+  --ww-shadow-overlay: 0 10px 34px rgba(0, 0, 0, 0.45);
+  --ww-scrim: rgba(0, 0, 0, 0.6);
+  --ww-grid-line: rgba(236, 235, 239, 0.07);
+
+  --ww-backdrop: radial-gradient(120% 90% at 15% 0%, #4d1a22 0%, #2b0e14 45%, #12060a 100%);
+  --ww-backdrop-solid: #1f0b10;
 }
 
 /* R-5: on touch screens, small controls are as tall as regular ones (44 px). */

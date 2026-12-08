@@ -77,7 +77,7 @@ p {
 }
 
 a {
-  color: var(--ww-brand-hover);
+  color: var(--ww-brand-text);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
 }

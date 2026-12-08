@@ -26,7 +26,7 @@ intentional deviation, as the design system asks. Issue: [#38](https://github.co
 |---|---|---|
 | Tint tokens (`--ww-*-tint`) | Added | Status chips and messages need light backgrounds; not in the proposed token file. |
 | Framed `.app-shell` shadow & radial `--ww-backdrop` | Added (Sprint 2 UI polish) | Frames the single-user desktop workspace clearly while keeping data panels flat and high-contrast. |
-| Dark theme tokens | Not included | Weekwise offers no theme choice yet; a dark theme is optional in the design system. |
+| Dark theme tokens | Implemented (optional) | Light stays the default. The *Dark mode* switch at the bottom of the sidebar sets `data-theme="dark"` on `<html>`; `tokens.css` maps every colour token explicitly (WCAG AA contrast, checked by axe in `tests/e2e/theme.e2e.ts`). The choice is kept in this browser (`localStorage`) and applied before the first paint by `src/app.html`; without JavaScript the switch is hidden. |
 | Settings at the bottom of the sidebar | Not shown | There is no Settings page yet; the design system forbids inert items. |
 | Compact 72 px icon rail | Not implemented | Optional; the expanded sidebar is simpler and fully labelled. |
 | Mobile breakpoint | 900 px (56.25rem) | Value suggested by the design system; checked at 320, 390, 412, 1280 and 1440 px. |
