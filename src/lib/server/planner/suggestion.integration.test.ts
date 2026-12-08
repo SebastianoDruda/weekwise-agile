@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { suggestNext } from '#lib/domain/planner/suggestion.ts';
 import { openDatabase, type Database } from '#lib/server/shared/database.ts';
-import { suggestionTasks } from './suggestion.ts';
+import { assignmentsWithoutOpenTasks, suggestionTasks } from './suggestion.ts';
 
 const today = '2026-12-02';
 
@@ -50,5 +50,22 @@ describe('US-17 suggestion data', () => {
       'At least 3 h of work is left in 2 open tasks; 1 task is not estimated, so the real amount may be more.'
     );
     expect(db.prepare('SELECT * FROM tasks ORDER BY id').all()).toEqual(before);
+  });
+
+  it('finds unfinished assignments of active courses that have no open task', () => {
+    db.exec(`
+      INSERT INTO assignments (id, course_id, title, due_date, completed_at) VALUES
+        (13, 1, 'Quiz', '2026-12-02', NULL),
+        (14, 1, 'Notes', '2026-11-30', NULL),
+        (15, 1, 'Handed in', '2026-11-29', '2026-11-29T10:00:00.000Z'),
+        (16, 2, 'Archived quiz', '2026-12-02', NULL);
+      INSERT INTO tasks (id, assignment_id, title, position, effort_minutes, completed_at) VALUES
+        (105, 14, 'Write', 1, 30, '2026-12-01T10:00:00.000Z');
+    `);
+    const found = assignmentsWithoutOpenTasks(db).sort((a, b) => a.assignmentId - b.assignmentId);
+    expect(found).toEqual([
+      { assignmentId: 13, assignmentTitle: 'Quiz', dueDate: '2026-12-02', totalTasks: 0 },
+      { assignmentId: 14, assignmentTitle: 'Notes', dueDate: '2026-11-30', totalTasks: 1 }
+    ]);
   });
 });

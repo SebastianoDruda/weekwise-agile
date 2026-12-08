@@ -20,7 +20,7 @@ describe('validateTask', () => {
       values: { title: '   ', effortHours: '-1' },
       errors: {
         title: 'Enter a task.',
-        effortHours: 'Enter the effort in hours, for example 3 or 2.5, or leave it empty.'
+        effortHours: 'Enter the effort in hours, for example 3, 2.5 or 2:30, or leave it empty.'
       }
     });
   });

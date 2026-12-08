@@ -27,7 +27,8 @@ test.describe('US-06 Break down an assignment', () => {
     const item = list.getByRole('listitem').nth(1);
     await item.locator('summary').click();
     await item.getByLabel('Task', { exact: true }).fill('Write the introduction and goals');
-    await item.getByLabel(/Estimated effort/).fill('2');
+    // Hours and minutes are accepted as well as decimal hours (student feedback P2).
+    await item.getByLabel(/Estimated effort/).fill('2:15');
     await item.getByRole('button', { name: 'Save task' }).click();
     await expect(page.getByRole('status')).toContainText('Task saved.');
 
@@ -36,7 +37,7 @@ test.describe('US-06 Break down an assignment', () => {
       'Outline the chapters',
       'Write the introduction and goals'
     ]);
-    await expect(list.getByRole('listitem').nth(1)).toContainText('2 h');
+    await expect(list.getByRole('listitem').nth(1)).toContainText('2 h 15 min');
   });
 
   test('an empty task is explained next to the field and keeps the effort typed', async ({

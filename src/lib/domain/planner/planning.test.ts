@@ -11,6 +11,12 @@ describe('parseDuration', () => {
     expect(parseDuration('24')).toEqual({ ok: true, minutes: 1440 });
   });
 
+  it('accepts hours and minutes such as 1:30', () => {
+    expect(parseDuration('1:30')).toEqual({ ok: true, minutes: 90 });
+    expect(parseDuration('0:00')).toEqual({ ok: false, message: 'Plan more than 0 hours.' });
+    expect(parseDuration('24:01')).toEqual({ ok: false, message: 'A day has at most 24 hours.' });
+  });
+
   it('requires a value above 0 and at most 24 hours', () => {
     expect(parseDuration('')).toMatchObject({ ok: false });
     expect(parseDuration('0')).toEqual({ ok: false, message: 'Plan more than 0 hours.' });

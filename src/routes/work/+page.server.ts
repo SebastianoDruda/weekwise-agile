@@ -1,6 +1,7 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { countAssignmentsByCourse, listAssignments } from '#lib/server/work/assignments.ts';
 import { getDatabase } from '#lib/server/shared/database.ts';
+import { todayIso } from '#lib/domain/shared/dates.ts';
 import {
   addCourse,
   archiveCourse,
@@ -22,6 +23,7 @@ export const load: PageServerLoad = ({ url }) => {
     courses.find((c) => c.id === Number(url.searchParams.get('course')))?.id ?? null;
   const assignments = listAssignments(db);
   return {
+    today: todayIso(),
     courseFilter,
     activeCourses: courses.filter((course) => course.archivedAt === null),
     archivedCourses: courses.filter((course) => course.archivedAt !== null),

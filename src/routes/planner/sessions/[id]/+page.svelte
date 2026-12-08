@@ -53,7 +53,7 @@
     id="session-hours"
     name="hours"
     label="Hours"
-    hint="For example 1.5"
+    hint="For example 1.5 or 1:30"
     inputmode="decimal"
     autocomplete="off"
     value={form?.values?.hours ?? availabilityToInput(session.minutes)}

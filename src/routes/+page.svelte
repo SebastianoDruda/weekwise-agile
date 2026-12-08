@@ -14,7 +14,7 @@
   import { formatEffort } from '#lib/domain/shared/effort.ts';
   import { formatDayShort } from '#lib/domain/shared/weeks.ts';
   import { PRIORITY_RULES } from '#lib/domain/planner/priorities.ts';
-  import { SUGGESTION_RULES } from '#lib/domain/planner/suggestion.ts';
+  import { CLOSE_DEADLINE_DAYS, SUGGESTION_RULES } from '#lib/domain/planner/suggestion.ts';
 
   /** The Overview shows the first few; the full order is the same everywhere. */
   const NEXT_TASKS_SHOWN = 5;
@@ -41,7 +41,59 @@
     data.upcoming.filter((item) => daysBetween(data.today, item.dueDate) <= 7).length
   );
   const shownTasks = $derived(data.nextTasks.slice(0, NEXT_TASKS_SHOWN));
+  /** Each figure at the top jumps to the list it counts, when that list is shown. */
+  const stats = $derived([
+    {
+      value: data.overdue.length,
+      label: 'overdue',
+      target: data.overdue.length > 0 ? 'overdue-heading' : null,
+      warning: data.overdue.length > 0
+    },
+    {
+      value: dueThisWeek,
+      label: 'due in the next 7 days',
+      target: dueThisWeek > 0 ? 'upcoming-heading' : null,
+      warning: false
+    },
+    {
+      value: data.nextTasks.length,
+      label: `open ${data.nextTasks.length === 1 ? 'task' : 'tasks'}`,
+      target: data.nextTasks.length > 0 ? 'next-heading' : null,
+      warning: false
+    }
+  ]);
 </script>
+
+<!-- US-17 experiment, Candidate B: urgent assignments the suggestion cannot see are named. -->
+{#snippet notSuggestedList()}
+  {@const one = data.notSuggested.length === 1}
+  <div class="not-suggested">
+    <p class="not-suggested__intro">
+      <strong>Not included:</strong>
+      {one ? 'this assignment is' : 'these assignments are'} overdue or due within {CLOSE_DEADLINE_DAYS}
+      days but {one ? 'has' : 'have'} no open task. Add a task to include {one ? 'it' : 'them'}, or
+      mark {one ? 'it' : 'them'} done when finished.
+    </p>
+    <ul class="not-suggested__list" aria-label="Due soon without open tasks">
+      {#each data.notSuggested as assignment (assignment.assignmentId)}
+        <li class="row">
+          <div class="row__main">
+            <a
+              class="row__title"
+              href={resolve('/work/assignments/[id]', { id: String(assignment.assignmentId) })}
+            >
+              {assignment.assignmentTitle}
+            </a>
+            <span class="meta">
+              · {assignment.totalTasks === 0 ? 'No tasks yet' : 'All tasks done'}
+            </span>
+          </div>
+          <DeadlineStatus dueDate={assignment.dueDate} today={data.today} />
+        </li>
+      {/each}
+    </ul>
+  </div>
+{/snippet}
 
 <svelte:head>
   <title>Overview · Weekwise</title>
@@ -100,18 +152,21 @@
   {/if}
 
   <ul class="stats" aria-label="At a glance">
-    <li class="stat" class:stat--warning={data.overdue.length > 0}>
-      <span class="stat__value">{data.overdue.length}</span>
-      <span class="stat__label">overdue</span>
-    </li>
-    <li class="stat">
-      <span class="stat__value">{dueThisWeek}</span>
-      <span class="stat__label">due in the next 7 days</span>
-    </li>
-    <li class="stat">
-      <span class="stat__value">{data.nextTasks.length}</span>
-      <span class="stat__label">open {data.nextTasks.length === 1 ? 'task' : 'tasks'}</span>
-    </li>
+    {#each stats as stat (stat.label)}
+      <li class="stat" class:stat--warning={stat.warning}>
+        {#if stat.target}
+          <a class="stat__body" href={`#${stat.target}`}>
+            <span class="stat__value">{stat.value}</span>
+            <span class="stat__label">{stat.label}</span>
+          </a>
+        {:else}
+          <span class="stat__body">
+            <span class="stat__value">{stat.value}</span>
+            <span class="stat__label">{stat.label}</span>
+          </span>
+        {/if}
+      </li>
+    {/each}
   </ul>
 
   {#if data.suggestion}
@@ -143,6 +198,13 @@
           It is only a suggestion: you decide what to do. Weekwise does not plan or move anything.
         </p>
       </details>
+      {#if data.notSuggested.length > 0}{@render notSuggestedList()}{/if}
+    </section>
+  {:else if data.notSuggested.length > 0}
+    <section class="suggestion" aria-labelledby="suggestion-heading">
+      <h2 id="suggestion-heading" class="suggestion__label">Suggested next</h2>
+      <p class="suggestion__none">No task can be suggested: no assignment has an open task.</p>
+      {@render notSuggestedList()}
     </section>
   {/if}
 
@@ -279,12 +341,44 @@
   }
 
   .stat {
-    display: grid;
-    gap: 0.125rem;
+    position: relative;
     padding: var(--ww-space-4);
     border: 1px solid var(--ww-border);
     border-radius: var(--ww-radius-lg);
     background: var(--ww-surface);
+  }
+
+  .stat__body {
+    display: grid;
+    gap: 0.125rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* The whole card is the link target; the focus ring goes around the card. */
+  a.stat__body::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  a.stat__body:focus-visible {
+    outline: none;
+  }
+
+  .stat:has(a.stat__body:focus-visible) {
+    outline: 3px solid var(--ww-focus);
+    outline-offset: 2px;
+  }
+
+  .stat:has(a.stat__body:hover) {
+    border-color: var(--ww-brand);
+  }
+
+  a.stat__body:hover .stat__label {
+    color: var(--ww-brand-hover);
+    text-decoration: underline;
   }
 
   .stat--warning {
@@ -334,6 +428,29 @@
   .suggestion__reasons {
     margin: 0;
     padding-left: var(--ww-space-5);
+  }
+
+  .suggestion__none {
+    margin: 0;
+  }
+
+  .not-suggested {
+    margin-top: var(--ww-space-4);
+    padding-top: var(--ww-space-3);
+    border-top: 1px solid var(--ww-border);
+  }
+
+  .not-suggested__intro {
+    margin: 0 0 var(--ww-space-2);
+    font-size: var(--ww-text-md);
+  }
+
+  .not-suggested__list {
+    display: grid;
+    gap: var(--ww-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   .columns {
@@ -439,10 +556,13 @@
     }
 
     .stat {
+      padding: var(--ww-space-3) var(--ww-space-4);
+    }
+
+    .stat__body {
       grid-template-columns: auto 1fr;
       align-items: baseline;
       gap: var(--ww-space-2);
-      padding: var(--ww-space-3) var(--ww-space-4);
     }
 
     .stat__value {

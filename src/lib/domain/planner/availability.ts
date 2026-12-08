@@ -1,4 +1,4 @@
-import { formatEffort } from '#lib/domain/shared/effort.ts';
+import { formatEffort, hoursTextToMinutes } from '#lib/domain/shared/effort.ts';
 
 /** Minutes available for studying on one day; null means "not set", which is not the same as 0. */
 export type AvailabilityMinutes = number | null;
@@ -10,7 +10,8 @@ export type AvailabilityResult =
 
 /**
  * Parses the hours a student has for studying on one day. Empty means "not set"; 0 means
- * "no study time"; decimals with a point or a comma ("1.5", "1,5"); at most 24 hours.
+ * "no study time"; decimals with a point or a comma ("1.5", "1,5") or hours and minutes
+ * ("1:30"); at most 24 hours.
  */
 export function parseAvailability(raw: unknown): AvailabilityResult {
   const text = typeof raw === 'string' ? raw.trim() : '';
@@ -18,10 +19,10 @@ export function parseAvailability(raw: unknown): AvailabilityResult {
   if (/^-/.test(text)) {
     return { ok: false, message: 'Hours cannot be negative. Enter 0 if you have no time.' };
   }
-  if (!/^\d+([.,]\d{1,2})?$/.test(text)) {
-    return { ok: false, message: 'Enter hours as a number, for example 2 or 1.5.' };
+  const minutes = hoursTextToMinutes(text);
+  if (minutes === null) {
+    return { ok: false, message: 'Enter hours as a number, for example 2, 1.5 or 1:30.' };
   }
-  const minutes = Math.round(Number(text.replace(',', '.')) * 60);
   if (minutes > MAX_DAY_MINUTES) return { ok: false, message: 'A day has at most 24 hours.' };
   return { ok: true, minutes };
 }
