@@ -13,8 +13,10 @@ npm run build
 WEEKWISE_DB_PATH=data/demo.db npm start   # http://localhost:3000, with a separate demo database
 ```
 
+On Windows PowerShell: `$env:WEEKWISE_DB_PATH = "data/demo.db"; npm start` (clear afterwards with `Remove-Item Env:WEEKWISE_DB_PATH`).
+
 In `v1.0.0`, the demo database is upgraded to schema version 11 (backup format version 2); the
-`v1.0.1` candidate (`revisions`, PR `#93`) upgrades it to schema version 12 (`assignments.completed_at`,
+merged post-`v1.0.0` hardening on `main` (PR `#93`, `517f937`) upgrades it to schema version 12 (`assignments.completed_at`,
 backup format version 3). Keep it separate from your own `data/weekwise.db`. To start again from
 an empty app, stop the server and delete `data/demo.db` with its `-wal` and `-shm` files.
 

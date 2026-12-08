@@ -131,7 +131,7 @@ database constraints are a second line of defence. Schema changes are append-onl
 migrations tracked with `PRAGMA user_version`, each applied in a transaction
 (`src/lib/server/shared/migrations.ts`). Sprint 2 added tasks, completion timestamps, availability and
 planned sessions (schema version 7); Sprint 3 added study invitations, sharing timestamps, saved
-opportunities and interests (schema version 11 in `v1.0.0`); the post-`v1.0.0` `revisions` branch
+opportunities and interests (schema version 11 in `v1.0.0`); the merged post-`v1.0.0` hardening on `main` (PR `#93`)
 adds `assignments.completed_at` (**schema version 12**, backup format **version 3**, while still
 accepting version 1 and 2 backup files); see [ADR 0003](adr/0003-weekly-planning-model.md) for the
 planning model and [ADR 0004](adr/0004-backup-format.md) for backups.
