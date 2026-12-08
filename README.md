@@ -205,6 +205,13 @@ and asks whether to save anyway or to discard the change. Nothing is lost while 
   time; completed assignments move to a collapsible *Completed* section in My Work and drop out of
   overdue/upcoming counters, *Suggested next*, and planning choices while staying in backups (schema
   version 12 / backup format version 3).
+- **Student-tested suggestion refinements (`US-17`, `#88`).** After three external student
+  sessions (`P1`–`P3`, see [experiment.md](docs/sprints/sprint-3/experiment.md)), *How this
+  suggestion is made* states that only assignments with an open task can be suggested, and the
+  card names overdue or soon-due assignments without open tasks, each linked to its page. When time
+  is planned, the reasons also say how much estimated work is not planned yet (the ranking and the
+  daily amount are unchanged). The Overview counts jump to the lists they count, My Work shows how
+  close each open deadline is, and hours can be typed as `2:30` as well as `2.5`.
 - **Deletion lifecycle (`#90`).** Assignments can be permanently deleted after a confirmation naming
   their tasks, planned sessions and linked invitations, and empty archived courses can be deleted.
   Overview hides *Add assignment* when every course is archived.

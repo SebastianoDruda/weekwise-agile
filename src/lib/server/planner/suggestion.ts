@@ -1,4 +1,4 @@
-import type { SuggestionTask } from '#lib/domain/planner/suggestion.ts';
+import type { AssignmentWithoutOpenTasks, SuggestionTask } from '#lib/domain/planner/suggestion.ts';
 import type { IsoDate } from '#lib/domain/shared/dates.ts';
 import type { Database } from '#lib/server/shared/database.ts';
 
@@ -24,5 +24,24 @@ export function suggestionTasks(db: Database, today: IsoDate): SuggestionTask[] 
        WHERE t.completed_at IS NULL AND c.archived_at IS NULL AND a.completed_at IS NULL`
     )
     .all(today) as unknown as SuggestionTask[];
+  return rows.map((row) => ({ ...row }));
+}
+
+/**
+ * Unfinished assignments of active courses without any open task: they cannot be suggested
+ * (US-17), so the Overview names the urgent ones next to the suggestion.
+ */
+export function assignmentsWithoutOpenTasks(db: Database): AssignmentWithoutOpenTasks[] {
+  const rows = db
+    .prepare(
+      `SELECT a.id AS assignmentId, a.title AS assignmentTitle, a.due_date AS dueDate,
+              (SELECT COUNT(*) FROM tasks t WHERE t.assignment_id = a.id) AS totalTasks
+       FROM assignments a
+       JOIN courses c ON c.id = a.course_id
+       WHERE c.archived_at IS NULL AND a.completed_at IS NULL
+         AND NOT EXISTS (SELECT 1 FROM tasks t
+                         WHERE t.assignment_id = a.id AND t.completed_at IS NULL)`
+    )
+    .all() as unknown as AssignmentWithoutOpenTasks[];
   return rows.map((row) => ({ ...row }));
 }

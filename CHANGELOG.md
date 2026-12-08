@@ -26,12 +26,22 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
   `3–5` external student cohort target), `P1`–`P3` (`3 of 3–5`, `n = 3`) external student feedback
   logs across Sprint 3 docs and the research log, and the completed `US-17` Learning Card (decision
   `Tune`) (`#82`, `Refs #88`).
+- US-17 refinements from the student experiment (`#88`, Learning Card decision *Tune*): *How
+  this suggestion is made* states that only assignments with an open task can be suggested, and the
+  *Suggested next* card lists overdue or soon-due assignments without open tasks with a link to each
+  (Candidate B); the reasons say how much estimated work is not planned yet when time is planned,
+  without changing the ranking or the daily amount (Candidate C).
+- Overview counts link to the lists they count; My Work shows each open assignment's deadline
+  status and marks overdue ones; effort, planned hours and availability accept `h:mm` (for example
+  `2:30`) as well as decimal hours (student feedback `P2`).
 - Delivery 05 PDF (Sprint 3 report) in `docs/deliveries/`; the report's AI acknowledgement now lists
   ChatGPT, matching the PDF (`#82`).
 
 ### Changed
 
 - Content Security Policy on every page; `npm audit` and a Windows test job in CI; Dependabot.
+- Dependabot no longer proposes major updates of `@types/node` (kept in line with the Node 24
+  runtime) and `typescript` (kept to what `svelte-check` supports); superseded PRs `#94` and `#95`.
 - Semantic colour tokens instead of literal colours (R-3); typography scale tokens (`--ww-text-*` with
   1–2 px step rounding on secondary headings/controls) and tabular numbers (R-2); 44 px small
   controls on touch screens (R-5); backup export reads all data in one transaction (R-7); load test

@@ -5,6 +5,7 @@ import {
   rankNeeds,
   suggestNext,
   SUGGESTION_RULES,
+  urgentWithoutOpenTasks,
   type SuggestionTask
 } from './suggestion.ts';
 
@@ -116,8 +117,26 @@ describe('US-17 explained suggestion: reasons', () => {
       '“Sprint report” is due in 4 days.',
       'About 5 h of estimated work is left in 2 open tasks.',
       'That is about 1 h per day over the 5 days left, today included.',
-      '1 h of it is planned in the Planner before the deadline.'
+      '1 h of it is planned in the Planner before the deadline; about 4 h of the estimated work is not planned yet.'
     ]);
+  });
+
+  it('separates planned time from work that is not planned yet, without changing the daily amount', () => {
+    // US-17 experiment, Probe 3 Part B: 210 min known, 120 min planned, 6 days left.
+    const tasks = [
+      task(1, '2026-12-07', 120, { plannedMinutes: 120 }),
+      task(1, '2026-12-07', 90, { position: 2 }),
+      task(1, '2026-12-07', null, { position: 3 })
+    ];
+    const suggestion = suggestNext(tasks, today)!;
+    expect(suggestion.need.minutesPerDay).toBe(35);
+    expect(suggestion.reasons).toContain(
+      '2 h of it is planned in the Planner before the deadline; about 1 h 30 min of the estimated work is not planned yet, plus the tasks without an estimate.'
+    );
+    const fullyPlanned = suggestNext([task(2, '2026-12-07', 60, { plannedMinutes: 90 })], today)!;
+    expect(fullyPlanned.reasons).toContain(
+      '1 h 30 min of it is planned in the Planner before the deadline; all of the estimated work has time planned.'
+    );
   });
 
   it('says when nothing is planned yet, and keeps overdue reasons short', () => {
@@ -133,7 +152,40 @@ describe('US-17 explained suggestion: reasons', () => {
   });
 
   it('states every rule in words', () => {
-    expect(SUGGESTION_RULES).toHaveLength(5);
+    expect(SUGGESTION_RULES).toHaveLength(6);
     expect(SUGGESTION_RULES.join(' ')).toContain('unknown, not zero');
+    expect(SUGGESTION_RULES.join(' ')).toContain('at least one open task');
+  });
+});
+
+describe('US-17 explained suggestion: assignments without open tasks', () => {
+  const assignment = (assignmentId: number, dueDate: string, assignmentTitle = 'A') => ({
+    assignmentId,
+    assignmentTitle,
+    dueDate,
+    totalTasks: 0
+  });
+
+  it('names the overdue and soon-due ones, earliest first, and leaves later ones out', () => {
+    const listed = urgentWithoutOpenTasks(
+      [
+        assignment(1, '2026-12-04', 'Due in 2 days'),
+        assignment(2, '2026-12-05', 'Due in 3 days'),
+        assignment(3, '2026-11-30', 'Overdue'),
+        assignment(4, '2026-12-02', 'Quiz'),
+        assignment(5, '2026-12-02', 'Due today')
+      ],
+      today
+    );
+    expect(listed.map((a) => a.assignmentTitle)).toEqual([
+      'Overdue',
+      'Due today',
+      'Quiz',
+      'Due in 2 days'
+    ]);
+  });
+
+  it('lists nothing when every urgent assignment has an open task', () => {
+    expect(urgentWithoutOpenTasks([], today)).toEqual([]);
   });
 });
