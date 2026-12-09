@@ -21,7 +21,7 @@ administration and the contact for the course. It is **not** an official Scrum a
 
 | Accountability | Who | Status |
 |---|---|---|
-| Product Owner (orders the Product Backlog, owns the Product Goal) | *name to be recorded* | Agreed by the team before 23 November 2026 (confirmed by the Scrum Master) |
+| Product Owner (orders the Product Backlog, owns the Product Goal) | Usman Rafiq, course professor (not one of the five developers) | Agreed by the team before 23 November 2026 (confirmed by the Scrum Master); name recorded 2026-12-09 |
 | Approving reviewer, Sprint 2 | Tom Springer (`tom-spri`) | Decided 2026-11-23 |
 | Scrum Master (facilitates events, removes impediments, coaches the process) | Sebastiano Druda | Agreed at Sprint 1 Planning (2026-11-15) |
 | Developers (build the increment, own the Sprint Backlog) | All team members | Default |
@@ -63,7 +63,8 @@ These are proposals from repository setup, to be confirmed or changed at the fir
 
 ## Open decisions
 
-- [ ] Product Owner accountability (Scrum Master: Sebastiano Druda, agreed 2026-11-15).
+- [x] Product Owner accountability: Usman Rafiq, course professor (name recorded 2026-12-09); Scrum Master:
+  Sebastiano Druda (agreed 2026-11-15).
 - [x] Sprint dates (course schedule): Sprint 1 11–18 November, Sprint 2 19 November – 2 December,
   Sprint 3 3–16 December 2026 (confirmed 2026-12-02; Sprint 1 was first recorded as 11–25 November).
 - [x] Technology stack: [ADR 0001](../architecture/adr/0001-technology-stack.md), accepted 2026-11-15.

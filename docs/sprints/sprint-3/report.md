@@ -132,8 +132,9 @@ still open as of **8 December 2026** because Sprint 3 runs until 16 December:
 - **`#82` (Sprint 3 Review, evaluation & Retrospective, 0 SP):** The Sprint 3 Retrospective
   (10:00 – 13:00, section 7) and the Sprint 3 Review (14:00 – 15:00) were both held on 8 December with
   all five members; the Review confirmed the `US-17` Learning Card decision `Tune`
-  ([record](../../agile/reviews-and-retrospectives.md#sprint-3-review--2026-12-08)). Member confirmations
-  of section 8 and the Product Owner name remain open.
+  ([record](../../agile/reviews-and-retrospectives.md#sprint-3-review--2026-12-08)). The Product Owner
+  name (Usman Rafiq, course professor) was recorded on 9 December; member confirmations of section 8
+  remain open.
 - **`#88` (Spike: Validate `US-17` explained task suggestions, 0 SP):** `3 of 3–5` external student
   sessions completed (`P1`–`P3` on 8 December; minimum `n = 3` reached) and the Learning Card is
   complete (decision `Tune`); closed on 8 December after PR `#96` (records) and PR `#97` (refinements)
@@ -441,7 +442,7 @@ Kennedy and Mikias Eyob Woldetsadik) is pending before final submission.**
   restore and 23-route CSP verification), implemented `R-2` and `R-9`, aligned repository Markdown docs,
   refreshed 6 README screenshots (adding `work-desktop.png`), merged PR `#93` (`517f937`), authored
   `US-17` moderator prep (`simulated-feedback.md`, `PR #96`), and facilitated the first two external
-  student sessions (`P1`–`P2`, 8 Dec).
+  student sessions (`P1`–`P3`, 8 Dec).
 - **Jacob Wieser** — co-authored Sprint 3 commits in the shared session and reviewed the first six
   commits of PR `#80` (`US-13` – `US-17`, `#70`), validating migrations, link checks and sharing
   timestamps.
