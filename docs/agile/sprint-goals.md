@@ -19,7 +19,7 @@ invent dates, capacity or results.
 |---|---|---|---|---|
 | Sprint 1 | `v0.1.0` — Usable Foundation | Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface. | US-01 – US-05 (16 SP), agreed | **Closed 23 Nov 2026.** 16 of 16 SP Done; `v0.1.0` released 15 Nov; Review and Retrospective held |
 | Sprint 2 | `v0.2.2` — Academic Planning | Students can turn assignments into smaller tasks, place work in their week, and recognize when the plan is too full. | US-06 – US-12 (24 SP), selected 23 Nov; #39 – #42 not selected | **Closed.** 24 of 24 SP Done (merged 23 Nov after Tom Springer's approval); Review and Retrospective held; `v0.2.2` released |
-| Sprint 3 | `v1.0.0` — Weekwise MVP | Students can invite classmates to study, keep a simple list of opportunities, and receive explained suggestions for their next task. | US-13 – US-20, `#39` – `#42` (33 SP), merged in `#80` | **33 of 33 SP Done (`#80`).** `v1.0.0` released 3 Dec (before Review); external evaluation reached `n = 3` (`3 of 3–5`: `P1`–`P3`; `US-17` Learning Card decision `Tune`); Review & Retrospective pending by 16 Dec |
+| Sprint 3 | `v1.0.0` — Weekwise MVP | Students can invite classmates to study, keep a simple list of opportunities, and receive explained suggestions for their next task. | US-13 – US-20, `#39` – `#42` (33 SP), merged in `#80` | **33 of 33 SP Done (`#80`).** `v1.0.0` released 3 Dec (before Review); external evaluation reached `n = 3` (`3 of 3–5`: `P1`–`P3`; `US-17` Learning Card decision `Tune`); Review & Retrospective held 8 Dec; `v1.0.1` released 8 Dec (after Review); milestone `v1.0.0` closed 9 Dec; member confirmations of report section 8 open until 16 Dec |
 
 ## Sprint 1
 
