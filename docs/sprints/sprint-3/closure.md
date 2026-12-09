@@ -9,14 +9,14 @@ Final event outcomes belong in
 [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) and the
 [meeting log](meeting-log.md) once held; the Sprint 3 academic report is [report.md](report.md).
 
-> **Sprint 3 in progress (verified at 8 December 2026).** All 12 estimated items (**33 of 33 SP**)
+> **Sprint 3 events held; Sprint ends 16 December 2026 (verified at 9 December 2026).** All 12 estimated items (**33 of 33 SP**)
 > were merged in PR `#80` and released early as `v1.0.0` on 3 December 2026 before the Sprint
 > Review. Post-audit PR `#87`, Project `#4` restoration, Delivery 05 PR `#89`, lifecycle fixes PR `#90`,
 > and `v1.0.1` hardening in PR `#93` (`revisions`, approved by Sebastiano Druda at `bdec9d5` and merged
-> into `main` at `517f937` on 7 December) are all complete, while PR `#96` (`US-17` moderator prep +
-> `3–5` student cohort target) is open for review. Three external student sessions (**`P1`–`P3`**)
+> into `main` at `517f937` on 7 December) are all complete; PR `#96` (`US-17` moderator prep +
+> `3–5` student cohort target) was merged on 8 December. Three external student sessions (**`P1`–`P3`**)
 > took place on **8 December 2026**, reaching the minimum `US-17` cohort (`n = 3`); the Learning Card
-> is complete with the team's decision **`Tune`**, confirmed at the Sprint 3 Review on 8 December. The Sprint 3
+> is complete with the team's decision **`Tune`**, confirmed at the Sprint 3 Review on 8 December.
 > The Retrospective (10:00 – 13:00, section 7) and the Review (14:00 – 15:00) were both held on 8 December with all five members.
 
 ## Status
@@ -32,12 +32,13 @@ Final event outcomes belong in
 | Lab #06 Continuous Experimentation plan & `US-17` Test Card ([experiment.md](experiment.md), [simulated-feedback.md](simulated-feedback.md), `#88`) | Done (`PR #96` merged, refinements in `PR #97`) — `3 of 3–5` sessions complete (`P1`–`P3`); Learning Card complete (`Tune`) | Tom Springer / Whole team | 6 – 8 December 2026 |
 | Delivery 05 PDF ([PR #89](https://github.com/SebastianoDruda/weekwise-agile/pull/89)) & deletion lifecycle fixes ([PR #90](https://github.com/SebastianoDruda/weekwise-agile/pull/90)) | Done (reviewed & merged) | Sebastiano Druda, Tom Springer | 7 December 2026 |
 | `v1.0.1` hardening (`revisions`, [PR #93](https://github.com/SebastianoDruda/weekwise-agile/pull/93): `R-2`, `R-3`, `R-5`, `R-7`–`R-9`, schema v12, CSP, Windows CI, docs & 6 screenshots) | Done — approved by Sebastiano Druda (`bdec9d5`) & merged into `main` (`517f937`) | Sebastiano Druda, Tom Springer | 7 December 2026 |
-| Sprint 3 coordination check-ins & availability (`#71`) | Pending | Whole team | 5 – 16 December 2026 |
+| Sprint 3 coordination check-ins & availability (`#71`) | Closed 8 December after the Retrospective: partly effective; member availability and twice-weekly check-ins were not recorded | Whole team | 3 – 8 December 2026 |
 | External student usability evaluation & `US-17` experiment ([section 4](#4-student-usability-evaluation), [experiment.md](experiment.md)) | Minimum reached (`3 of 3–5`: `P1`–`P3` done 8 Dec, `n = 3`; `P4`–`P5` optional) | Team + `3–5` students | Before 16 December 2026 |
 | Sprint 3 Retrospective (`#82`) | Done (8 Dec, 10:00 – 13:00, 5 of 5 members) | Whole team | 8 December 2026 |
 | Sprint 3 Review (`#82`) | Done (8 Dec, 14:00 – 15:00, 5 of 5 members; `Tune` confirmed) | Whole team | 8 December 2026 |
 | Merge PR `#96` (`US-17` prep, `P1`–`P3` logs, Learning Card), PR `#97`, release `v1.0.1` | Done (8 December evening, after the Review; `v1.0.1` published 22:18) | Sebastiano Druda | 8 December 2026 |
-| Milestone `v1.0.0` closure (`#82`) | Pending (member confirmations of `report.md` section 8; Product Owner name recorded 9 December) | Whole team | By 16 December 2026 |
+| Milestone `v1.0.0` closure (`#82`) | Done (`#82` closed 8 December; milestone closed 9 December; Product Owner name recorded 9 December) | Sebastiano Druda | 8 – 9 December 2026 |
+| Member confirmations of `report.md` section 8 (Prince Kennedy, Mikias Eyob Woldetsadik) | Pending | Each member | By 16 December 2026 |
 
 ## 1. Post-merge verification and 5 December repository audit
 
@@ -156,7 +157,7 @@ testing mid-Sprint before tagging a release (Tom Springer, Jacob Wieser). Full r
 - [x] Lab #06 assumption audit, `US-17` Test Card and moderated protocol documented in [experiment.md](experiment.md) (`#88`), with moderator prep in [simulated-feedback.md](simulated-feedback.md) (`PR #96`) and three external student sessions (**`P1`–`P3`**, `2026-12-08`, `n = 3`) recorded.
 - [x] PR `#96` (`docs/88-user-test-experiment` → `main`; `US-17` prep, `P1`–`P3` logs, the completed Learning Card, and post-`#93` doc sync) merged on 8 December (`fcf8add`; no teammate approval, recorded in the DoD exceptions).
 - [x] PR `#97` (`US-17` `Tune` refinements, Dependabot major-update policy) merged on 8 December; Dependabot PRs `#94` and `#95` closed.
-- [ ] Sprint 3 availability and check-in logs completed (`#71`).
+- [ ] Sprint 3 availability and check-in logs completed (`#71`) — not recorded; `#71` closed 8 December after the Retrospective rated it partly effective.
 - [x] Complete the minimum external student cohort (`P1`–`P3`, `n = 3` of `3–5`, including Probe 3 Part B in `P3`), finish the empirical Learning Card in [experiment.md](experiment.md) (decision `Tune`), and mirror rows in `reviews-and-retrospectives.md`.
 - [x] Spike `#88` closed on 8 December after PR `#96` (records) and PR `#97` (`Tune` refinements) were merged.
 - [x] Inspect the `US-17` Learning Card decision (`Tune`) at the Sprint 3 Review: confirmed on 8 December (the PR `#97` refinements were merged after the Review).
@@ -164,4 +165,4 @@ testing mid-Sprint before tagging a release (Tom Springer, Jacob Wieser). Full r
 - [x] Sprint 3 Review held (8 December, 14:00 – 15:00, all five members) and recorded in `reviews-and-retrospectives.md`.
 - [ ] Individual contributions (`report.md`, section 8) confirmed by all members (team agreements: Product Owner name recorded 9 December, license chosen 8 December).
 - [x] Patch release `v1.0.1` tagged and published from `main` (8 December, the evening after the Review; PR `#99`, recorded as a release exception).
-- [ ] Milestone `v1.0.0` and `#71`/`#82` closed.
+- [x] Milestone `v1.0.0` (9 December) and `#71`/`#82` (8 December) closed.
