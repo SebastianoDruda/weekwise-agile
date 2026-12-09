@@ -59,6 +59,7 @@ past work look compliant.
 | 2026-12-08 | Pull request #98 (optional dark mode) and the `v1.0.1` release pull request | **Merged without a teammate approval** at Sebastiano Druda's decision, after the Sprint 3 Review of the same day; all hosted checks green. | Recorded here and in the [release process exceptions](release-process.md#exceptions). |
 | 2026-12-08 | Pull request #100 (repository license, PolyForm Noncommercial 1.0.0) and pull request #101 (Sprint 3 Retrospective record), documentation only | **Merged without a teammate approval** at Sebastiano Druda's decision; all hosted checks green. | Recorded here; the license was chosen after the Sprint 3 Review, so the team can still object to it. The Retrospective's first action (zero exceptions on `main`) addresses this pattern. |
 | 2026-12-08 | Pull request #102 (these exception rows) and pull request #103 (Sprint 3 Review record and `v1.0.1` timing correction), documentation only | **Merged without a teammate approval** at Sebastiano Druda's decision (23:23 and 23:51 CET); all hosted checks green. | Recorded here; Tom Springer can review after the fact. |
+| 2026-12-09 | Pull request #104 (Product Owner name, `P3` moderator, wording after the Review), documentation only | **Merged without a teammate approval** at Sebastiano Druda's decision; all hosted checks green. | Recorded here; Tom Springer can review after the fact. |
 
 ## Pre-merge review gate (from Sprint 2)
 
