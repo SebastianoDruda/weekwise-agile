@@ -157,7 +157,7 @@ testing mid-Sprint before tagging a release (Tom Springer, Jacob Wieser). Full r
 - [x] Lab #06 assumption audit, `US-17` Test Card and moderated protocol documented in [experiment.md](experiment.md) (`#88`), with moderator prep in [simulated-feedback.md](simulated-feedback.md) (`PR #96`) and three external student sessions (**`P1`–`P3`**, `2026-12-08`, `n = 3`) recorded.
 - [x] PR `#96` (`docs/88-user-test-experiment` → `main`; `US-17` prep, `P1`–`P3` logs, the completed Learning Card, and post-`#93` doc sync) merged on 8 December (`fcf8add`; no teammate approval, recorded in the DoD exceptions).
 - [x] PR `#97` (`US-17` `Tune` refinements, Dependabot major-update policy) merged on 8 December; Dependabot PRs `#94` and `#95` closed.
-- [ ] Sprint 3 availability and check-in logs completed (`#71`).
+- [ ] Sprint 3 availability and check-in logs completed (`#71`) — not recorded; `#71` closed 8 December after the Retrospective rated it partly effective.
 - [x] Complete the minimum external student cohort (`P1`–`P3`, `n = 3` of `3–5`, including Probe 3 Part B in `P3`), finish the empirical Learning Card in [experiment.md](experiment.md) (decision `Tune`), and mirror rows in `reviews-and-retrospectives.md`.
 - [x] Spike `#88` closed on 8 December after PR `#96` (records) and PR `#97` (`Tune` refinements) were merged.
 - [x] Inspect the `US-17` Learning Card decision (`Tune`) at the Sprint 3 Review: confirmed on 8 December (the PR `#97` refinements were merged after the Review).
@@ -165,4 +165,4 @@ testing mid-Sprint before tagging a release (Tom Springer, Jacob Wieser). Full r
 - [x] Sprint 3 Review held (8 December, 14:00 – 15:00, all five members) and recorded in `reviews-and-retrospectives.md`.
 - [ ] Individual contributions (`report.md`, section 8) confirmed by all members (team agreements: Product Owner name recorded 9 December, license chosen 8 December).
 - [x] Patch release `v1.0.1` tagged and published from `main` (8 December, the evening after the Review; PR `#99`, recorded as a release exception).
-- [ ] Milestone `v1.0.0` and `#71`/`#82` closed.
+- [x] Milestone `v1.0.0` (9 December) and `#71`/`#82` (8 December) closed.

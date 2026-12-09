@@ -57,11 +57,12 @@ candidates** (`US-18` – `US-20`) and **7 SP quality/spike candidates** (`#39` 
 | | | **Total estimated product & quality scope** | | **33** | | |
 
 **Sprint-level, audit & experimentation items (no story points):**
-`#70` (LF line endings via `.gitattributes`, closed), `#71` (Day-1 alignment, tracks & check-ins,
-open), `#82` (Sprint 3 Review, Retrospective & report, open), review follow-ups `#83` (`R-1`),
+`#70` (LF line endings via `.gitattributes`, closed 3 December), `#71` (Day-1 alignment, tracks &
+check-ins, closed 8 December as partly effective; availability and check-ins not recorded), `#82`
+(Sprint 3 Review, Retrospective & report, closed 8 December), review follow-ups `#83` (`R-1`),
 `#84` (`R-4`), `#85` (`R-6`), `#86` (`R-10`) (all closed via PR `#87` on 6 December), and Lab #06
 spike `#88` (`Validate explained task suggestions (US-17) with student experiment`, `type:spike`,
-`hci`, open — see [experiment.md](experiment.md)).
+`hci`, closed 8 December after PRs `#96` and `#97` — see [experiment.md](experiment.md)).
 
 ### Capacity
 
@@ -92,9 +93,11 @@ In Sprint 3:
 - Subsequent post-`v1.0.0` PRs restored teammate review: PR `#87` (`#83`–`#86` & Sprint 3 kit,
   reviewed/merged by Sebastiano Druda on 6 Dec), PR `#89` (Delivery 05 PDF, approved by Tom Springer
   on 7 Dec), PR `#90` (lifecycle deletions, reviewed and extended by Tom Springer with `366c701` before
-  merge on 7 Dec), PR `#93` (`revisions` `v1.0.1` candidate, verified & approved by Sebastiano
-  Druda at `bdec9d5` and merged into `main` at `517f937` on 7 Dec), and PR `#96` (`US-17` moderator
-  prep, open with 8/8 checks green).
+  merge on 7 Dec), and PR `#93` (`revisions` `v1.0.1` candidate, verified & approved by Sebastiano
+  Druda at `bdec9d5` and merged into `main` at `517f937` on 7 Dec). On 8–9 December, PR `#96`
+  (`US-17` records & Learning Card), PR `#97` (`US-17` `Tune` refinements) and follow-up PRs
+  `#98`–`#104` were merged without prior teammate approval and logged in
+  [Definition of Done exceptions](../../agile/definition-of-done.md#exceptions).
 
 ## Refinement decisions
 
