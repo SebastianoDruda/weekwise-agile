@@ -70,7 +70,7 @@ section; links point directly to the verifiable repository and GitHub evidence f
 | Post-`v1.0.0` follow-up pull requests | Merged: [PR #87](https://github.com/SebastianoDruda/weekwise-agile/pull/87) · [PR #89](https://github.com/SebastianoDruda/weekwise-agile/pull/89) · [PR #90](https://github.com/SebastianoDruda/weekwise-agile/pull/90) · [PR #93](https://github.com/SebastianoDruda/weekwise-agile/pull/93) · [PR #96](https://github.com/SebastianoDruda/weekwise-agile/pull/96) (`US-17` experiment records) · [PR #97](https://github.com/SebastianoDruda/weekwise-agile/pull/97) (`US-17` refinements) |
 | Release notes & GitHub Release | [docs/releases/v1.0.0.md](../../releases/v1.0.0.md) · [GitHub Release `v1.0.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0) |
 | Hosted CI, E2E & Repository checks (`main`) | [CI](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47316142060) · [E2E](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47316142037) · [Repository checks](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47316142051) |
-| Open Sprint 3 process issues (experiment spike `#88` closed) | [#71](https://github.com/SebastianoDruda/weekwise-agile/issues/71) · [#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82) · [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) (closed) |
+| Sprint 3 process & experimentation issues (all closed 8 December) | [#71](https://github.com/SebastianoDruda/weekwise-agile/issues/71) · [#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82) · [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) |
 
 ## 1. Sprint Goal and Sprint Backlog
 
@@ -444,7 +444,7 @@ Kennedy and Mikias Eyob Woldetsadik) is pending before final submission.**
   empty-state/cascade fixes (`366c701`), verified `revisions` on Windows (including `v1.0.0` backup v2→v3
   restore and 23-route CSP verification), implemented `R-2` and `R-9`, aligned repository Markdown docs,
   refreshed 6 README screenshots (adding `work-desktop.png`), merged PR `#93` (`517f937`), authored
-  `US-17` moderator prep (`simulated-feedback.md`, `PR #96`), and facilitated the first two external
+  `US-17` moderator prep (`simulated-feedback.md`, `PR #96`), and facilitated the three external
   student sessions (`P1`–`P3`, 8 Dec).
 - **Jacob Wieser** — co-authored Sprint 3 commits in the shared session and reviewed the first six
   commits of PR `#80` (`US-13` – `US-17`, `#70`), validating migrations, link checks and sharing
@@ -502,6 +502,6 @@ If Weekwise continued into a hypothetical **Sprint 4**, three priorities stand o
   Springer** verified local Windows checks, reviewed and approved PR `#80` and PR `#89`, audited the
   repository and Project `#4`, reviewed PR `#90`, verified `revisions` (`v1.0.0` backup v2→v3
   restore, 23-route CSP, `R-2` & `R-9`, screenshots) on Windows and merged PR `#93`, cross-checked
-  `experiment.md` / `simulated-feedback.md`, moderated external participants `P1`–`P2` (`2026-12-08`), and
+  `experiment.md` / `simulated-feedback.md`, moderated external participants `P1`–`P3` (`2026-12-08`), and
   reviewed the accuracy of this report. All team members remain responsible for requirements,
   acceptance decisions and final report accuracy.

@@ -113,13 +113,18 @@ Meetings: [Sprint 3 meeting log](../sprints/sprint-3/meeting-log.md).
   quality/spike items (`#39`–`#42`, 7 SP) — **33 of 33 SP Done** in
   [PR #80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) (merged 3 December after
   reviews by Jacob Wieser and approval by Tom Springer), plus `#70` (LF line endings).
-- **Capacity / availability notes:** Not recorded per member by Day 1 (`#71` remains open).
-- **Outcome (as of 8 December 2026):** `v1.0.0` released on 3 December before the Sprint Review;
+- **Capacity / availability notes:** Not recorded per member and twice-weekly check-ins were not
+  logged; `#71` was closed on 8 December after the Retrospective rated it partly effective.
+- **Outcome (as of 9 December 2026):** `v1.0.0` released on 3 December before the Sprint Review;
   four completed Epics (`#21`, `#24`, `#25`, `#26`) closed on 5 December; audit follow-ups
   `#83`–`#86` closed in PR `#87` and Project `#4` restored on 6 December; Delivery 05 (`#89`),
   lifecycle deletions (`#90`), and `v1.0.1` hardening (`revisions`, PR `#93`, `517f937`) were
-  approved and merged into `main` on 7 December; PR `#96` (`docs/88-user-test-experiment`) adds
-  `US-17` moderator prep ([simulated-feedback.md](../sprints/sprint-3/simulated-feedback.md),
-  `3–5` target cohort) and records three external student sessions (`P1`–`P3`, `3 of 3–5`,
-  8 December) with the completed `US-17` Learning Card (decision `Tune`); the Sprint 3 Retrospective (10:00 – 13:00) and the Sprint 3 Review (14:00 – 15:00, `Tune` confirmed) were both held on 8 December 2026 with all five members ([closure](../sprints/sprint-3/closure.md),
-  [report](../sprints/sprint-3/report.md)).
+  approved and merged into `main` on 7 December; three external student sessions (`P1`–`P3`,
+  `3 of 3–5`, 8 December) reached the minimum cohort and completed the `US-17` Learning Card
+  (decision `Tune`), confirmed at the Sprint 3 Review (14:00 – 15:00, after the 10:00 – 13:00
+  Retrospective, both held on 8 December 2026 with all five members). PR `#96` (experiment
+  records, [simulated-feedback.md](../sprints/sprint-3/simulated-feedback.md)) and PR `#97`
+  (`Tune` refinements) merged that evening and shipped in `v1.0.1` (8 December); `#71`, `#82`
+  and `#88` closed on 8 December, milestone `v1.0.0` closed on 9 December, and only member
+  confirmations of `report.md` section 8 remain open until 16 December
+  ([closure](../sprints/sprint-3/closure.md), [report](../sprints/sprint-3/report.md)).

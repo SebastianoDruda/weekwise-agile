@@ -106,13 +106,15 @@ attendees or reconstructed decisions. Use the template of the
   - With `n = 3`, the team completed the `US-17` Learning Card with the decision **`Tune`** (keep the `SUGGESTION_RULES` ranking; Candidates B and C plus `P2` ergonomics), confirmed at the Sprint 3 Review the same day (`#82`); dark mode, visual customization and recurring weekly availability are logged as future Product Backlog refinements.
   - Logged across [experiment.md](experiment.md), [simulated-feedback.md](simulated-feedback.md), [closure.md](closure.md), [report.md](report.md), and [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#research-log).
 
-### Upcoming check-ins and optional sessions (`P4`–`P5`) (by 16 December 2026)
+### Optional follow-up sessions (`P4`–`P5`) (by 16 December 2026)
 
 *To be logged on the day they take place by the participants (no backdating):*
 
-- Check-ins for week 1 and week 2 of Sprint 3 (`#71`: blockers, availability, decisions).
-- Optional further external student sessions (`P4`–`P5`, `#88`; record in
+- Optional further external student sessions (`P4`–`P5`, not required because the minimum `n = 3`
+  was reached with `P1`–`P3` and `#88` closed on 8 December; if held, record in
   [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#research-log),
   [experiment.md](experiment.md#5-moderated-session-protocol--observation-log), and
   [simulated-feedback.md](simulated-feedback.md#6-actual-observation-log-p1p3-recorded--3-of-35)).
+- Twice-weekly check-ins and availability (`#71`) were not recorded; `#71` was closed on 8 December
+  after the Retrospective rated it partly effective (not backfilled).
 - The Sprint 3 Retrospective and Review were held on 8 December (see the table above).
