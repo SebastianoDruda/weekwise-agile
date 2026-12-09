@@ -9,7 +9,7 @@ This is the repository version of the **Sprint 3 Report** (Deliverable 5). Secti
 course structure (matching the Sprint 2 report), with the Acknowledgement of AI Use as the final
 section; links point directly to the verifiable repository and GitHub evidence for every claim.
 
-> **Verification status (8 December 2026, mid-Sprint cut-off).** This repository version has
+> **Verification status (9 December 2026, mid-Sprint cut-off).** This repository version has
 > been updated past the submitted Delivery 05 PDF snapshot (6 December; the submitted PDF is preserved in
 > `docs/deliveries/05-delivery-sprint-3-report.pdf`). All 12 estimated product and quality items
 > (**33 of 33 SP**) were merged in pull request
@@ -47,10 +47,11 @@ section; links point directly to the verifiable repository and GitHub evidence f
 >   `#95` were closed. PRs `#96` and `#97` were merged without a teammate approval and are recorded in
 >   the [DoD exceptions](../../agile/definition-of-done.md#exceptions).
 >
-> Because Sprint 3 runs until **16 December 2026**, the formal Sprint 3 Review, Sprint 3
-> Retrospective, member confirmations and final closure (**`#71`, `#82`**) remain open and are
-> reported transparently as pending rather than backfilled. Spike **`#88`** was closed on 8 December
-> after PRs `#96` and `#97` were merged (minimum `n = 3` reached, Learning Card complete).
+> The Sprint 3 Retrospective and Review were held on **8 December 2026** with all five members, and
+> **`#71`**, **`#82`** and Spike **`#88`** were closed the same day (`#88` after PRs `#96` and `#97`
+> were merged; minimum `n = 3` reached, Learning Card complete). Milestone `v1.0.0` was closed on
+> 9 December. Because Sprint 3 runs until **16 December 2026**, the member confirmations of
+> section 8 remain open and are reported transparently as pending rather than backfilled.
 
 ## Links
 
@@ -69,7 +70,7 @@ section; links point directly to the verifiable repository and GitHub evidence f
 | Post-`v1.0.0` follow-up pull requests | Merged: [PR #87](https://github.com/SebastianoDruda/weekwise-agile/pull/87) · [PR #89](https://github.com/SebastianoDruda/weekwise-agile/pull/89) · [PR #90](https://github.com/SebastianoDruda/weekwise-agile/pull/90) · [PR #93](https://github.com/SebastianoDruda/weekwise-agile/pull/93) · [PR #96](https://github.com/SebastianoDruda/weekwise-agile/pull/96) (`US-17` experiment records) · [PR #97](https://github.com/SebastianoDruda/weekwise-agile/pull/97) (`US-17` refinements) |
 | Release notes & GitHub Release | [docs/releases/v1.0.0.md](../../releases/v1.0.0.md) · [GitHub Release `v1.0.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0) |
 | Hosted CI, E2E & Repository checks (`main`) | [CI](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47316142060) · [E2E](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47316142037) · [Repository checks](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47316142051) |
-| Open Sprint 3 process issues (experiment spike `#88` closed) | [#71](https://github.com/SebastianoDruda/weekwise-agile/issues/71) · [#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82) · [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) (closed) |
+| Sprint 3 process & experimentation issues (all closed 8 December) | [#71](https://github.com/SebastianoDruda/weekwise-agile/issues/71) · [#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82) · [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) |
 
 ## 1. Sprint Goal and Sprint Backlog
 
@@ -123,18 +124,20 @@ in PR `#90` (7 Dec); and the remaining best-practices proposals (`R-2`, `R-3`, `
 `R-9`) plus `v1.0.1` improvements, docs alignment and refreshed screenshots were approved by
 Sebastiano Druda (`bdec9d5`) and merged into `main` in PR `#93` (`517f937`, 7 Dec).
 
-**Incomplete non-story / closure work (and why):** While all 33 SP of feature and quality work are
-Done (and Sprint chore `#70` plus `#83`–`#86` are closed), the process and validation items below are
-still open as of **8 December 2026** because Sprint 3 runs until 16 December:
+**Non-story / closure work (status at 9 December 2026):** All 33 SP of feature and quality work are
+Done (and Sprint chore `#70` plus `#83`–`#86` are closed). The process and validation items below
+were closed on 8 December; only the member confirmations of section 8 stay open until the Sprint ends
+on 16 December:
 
-- **`#71` (Sprint 3 coordination, 0 SP):** Member availability and twice-weekly check-in logs remain to
-  be recorded.
+- **`#71` (Sprint 3 coordination, 0 SP):** Closed on 8 December after the Retrospective rated it
+  partly effective. Member availability and twice-weekly check-ins were not recorded, and this is
+  left as it is rather than backfilled.
 - **`#82` (Sprint 3 Review, evaluation & Retrospective, 0 SP):** The Sprint 3 Retrospective
   (10:00 – 13:00, section 7) and the Sprint 3 Review (14:00 – 15:00) were both held on 8 December with
   all five members; the Review confirmed the `US-17` Learning Card decision `Tune`
   ([record](../../agile/reviews-and-retrospectives.md#sprint-3-review--2026-12-08)). The Product Owner
-  name (Usman Rafiq, course professor) was recorded on 9 December; member confirmations of section 8
-  remain open.
+  name (Usman Rafiq, course professor) was recorded on 9 December. `#82` was closed on 8 December and
+  milestone `v1.0.0` on 9 December; member confirmations of section 8 remain open.
 - **`#88` (Spike: Validate `US-17` explained task suggestions, 0 SP):** `3 of 3–5` external student
   sessions completed (`P1`–`P3` on 8 December; minimum `n = 3` reached) and the Learning Card is
   complete (decision `Tune`); closed on 8 December after PR `#96` (records) and PR `#97` (refinements)
@@ -441,7 +444,7 @@ Kennedy and Mikias Eyob Woldetsadik) is pending before final submission.**
   empty-state/cascade fixes (`366c701`), verified `revisions` on Windows (including `v1.0.0` backup v2→v3
   restore and 23-route CSP verification), implemented `R-2` and `R-9`, aligned repository Markdown docs,
   refreshed 6 README screenshots (adding `work-desktop.png`), merged PR `#93` (`517f937`), authored
-  `US-17` moderator prep (`simulated-feedback.md`, `PR #96`), and facilitated the first two external
+  `US-17` moderator prep (`simulated-feedback.md`, `PR #96`), and facilitated the three external
   student sessions (`P1`–`P3`, 8 Dec).
 - **Jacob Wieser** — co-authored Sprint 3 commits in the shared session and reviewed the first six
   commits of PR `#80` (`US-13` – `US-17`, `#70`), validating migrations, link checks and sharing
@@ -499,6 +502,6 @@ If Weekwise continued into a hypothetical **Sprint 4**, three priorities stand o
   Springer** verified local Windows checks, reviewed and approved PR `#80` and PR `#89`, audited the
   repository and Project `#4`, reviewed PR `#90`, verified `revisions` (`v1.0.0` backup v2→v3
   restore, 23-route CSP, `R-2` & `R-9`, screenshots) on Windows and merged PR `#93`, cross-checked
-  `experiment.md` / `simulated-feedback.md`, moderated external participants `P1`–`P2` (`2026-12-08`), and
+  `experiment.md` / `simulated-feedback.md`, moderated external participants `P1`–`P3` (`2026-12-08`), and
   reviewed the accuracy of this report. All team members remain responsible for requirements,
   acceptance decisions and final report accuracy.
