@@ -485,7 +485,7 @@ If Weekwise continued into a hypothetical **Sprint 4**, three priorities stand o
   experiment plan (`experiment.md`, `#88`) + moderator prep ([simulated-feedback.md](simulated-feedback.md)),
   PR `#90` follow-up fixes (`366c701`), `R-2` typography tokens, `R-9` keyboard/409 tests, local-only
   Windows verification and screenshot capture scripts, documentation synchronization, and structuring
-  participants `P1`–`P2`'s moderator notes into the logs. **ChatGPT** was used to edit and
+  participants `P1`–`P3`'s moderator notes into the logs. **ChatGPT** was used to edit and
   format the submitted PDF version of this report (Delivery 05, PR `#89`) in LaTeX.
 - **Extent of use:** AI tools contributed substantially to Sprint 3 code, tests, CI hardening, and
   documentation preparation (including non-empirical synthetic prep `SIM-01`–`SIM-08`, strictly
