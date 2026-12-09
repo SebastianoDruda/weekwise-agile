@@ -5,7 +5,8 @@
 *Sprint 3* first carried placeholder dates (`10 – 23 December 2026`); it was aligned with the course
 schedule (`3 – 16 December 2026`) on 2 December 2026.
 
-> **Status: in progress (feature scope merged, closure pending before 16 December 2026).**
+> **Status: Review and Retrospective held on 8 December 2026; only member confirmations remain
+> open until the Sprint ends on 16 December 2026.**
 > All 12 estimated product and quality items (**33 of 33 SP**) were implemented, reviewed by
 > Jacob Wieser and Tom Springer, and merged in pull request
 > [#80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) on 3 December 2026, followed by
@@ -16,14 +17,17 @@ schedule (`3 – 16 December 2026`) on 2 December 2026.
 > deletion lifecycle fixes in PR [#90](https://github.com/SebastianoDruda/weekwise-agile/pull/90)
 > (7 Dec), `v1.0.1` hardening (`revisions`, PR
 > [#93](https://github.com/SebastianoDruda/weekwise-agile/pull/93)) merged into `main` on
-> 7 December (`517f937`), and `US-17` moderator prep (PR
-> [#96](https://github.com/SebastianoDruda/weekwise-agile/pull/96)) is open while external sessions
-> `P1`–`P3` (`3 of 3–5`, minimum `n = 3` reached; Learning Card decision `Tune`) took place on
-> 8 December. Sprint-level
-> coordination ([#71](https://github.com/SebastianoDruda/weekwise-agile/issues/71)), closure
-> ([#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82)), and the Lab #06 `US-17`
-> experimentation spike ([#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88)) remain
-> open on the [Sprint Board](https://github.com/users/SebastianoDruda/projects/4).
+> 7 December (`517f937`). External sessions `P1`–`P3` (`3 of 3–5`, minimum `n = 3` reached;
+> Learning Card decision `Tune`) took place on 8 December; `US-17` records (PR
+> [#96](https://github.com/SebastianoDruda/weekwise-agile/pull/96)) and refinements (PR
+> [#97](https://github.com/SebastianoDruda/weekwise-agile/pull/97)) were merged that evening and
+> released in [`v1.0.1`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.1).
+> Sprint-level coordination ([#71](https://github.com/SebastianoDruda/weekwise-agile/issues/71),
+> evaluated at the Retrospective as partly effective: availability and check-ins were not recorded),
+> closure ([#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82)) and the Lab #06
+> `US-17` spike ([#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88)) were closed on
+> 8 December, and milestone `v1.0.0` was closed on 9 December. Member confirmations of
+> [report.md section 8](report.md#8-individual-contributions) and the hours below remain open.
 
 ## Sprint Goal (Delivery 02, unchanged)
 

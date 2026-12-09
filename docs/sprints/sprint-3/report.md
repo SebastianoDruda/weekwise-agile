@@ -9,7 +9,7 @@ This is the repository version of the **Sprint 3 Report** (Deliverable 5). Secti
 course structure (matching the Sprint 2 report), with the Acknowledgement of AI Use as the final
 section; links point directly to the verifiable repository and GitHub evidence for every claim.
 
-> **Verification status (8 December 2026, mid-Sprint cut-off).** This repository version has
+> **Verification status (9 December 2026, mid-Sprint cut-off).** This repository version has
 > been updated past the submitted Delivery 05 PDF snapshot (6 December; the submitted PDF is preserved in
 > `docs/deliveries/05-delivery-sprint-3-report.pdf`). All 12 estimated product and quality items
 > (**33 of 33 SP**) were merged in pull request
@@ -47,10 +47,11 @@ section; links point directly to the verifiable repository and GitHub evidence f
 >   `#95` were closed. PRs `#96` and `#97` were merged without a teammate approval and are recorded in
 >   the [DoD exceptions](../../agile/definition-of-done.md#exceptions).
 >
-> Because Sprint 3 runs until **16 December 2026**, the formal Sprint 3 Review, Sprint 3
-> Retrospective, member confirmations and final closure (**`#71`, `#82`**) remain open and are
-> reported transparently as pending rather than backfilled. Spike **`#88`** was closed on 8 December
-> after PRs `#96` and `#97` were merged (minimum `n = 3` reached, Learning Card complete).
+> The Sprint 3 Retrospective and Review were held on **8 December 2026** with all five members, and
+> **`#71`**, **`#82`** and Spike **`#88`** were closed the same day (`#88` after PRs `#96` and `#97`
+> were merged; minimum `n = 3` reached, Learning Card complete). Milestone `v1.0.0` was closed on
+> 9 December. Because Sprint 3 runs until **16 December 2026**, the member confirmations of
+> section 8 remain open and are reported transparently as pending rather than backfilled.
 
 ## Links
 
@@ -123,18 +124,20 @@ in PR `#90` (7 Dec); and the remaining best-practices proposals (`R-2`, `R-3`, `
 `R-9`) plus `v1.0.1` improvements, docs alignment and refreshed screenshots were approved by
 Sebastiano Druda (`bdec9d5`) and merged into `main` in PR `#93` (`517f937`, 7 Dec).
 
-**Incomplete non-story / closure work (and why):** While all 33 SP of feature and quality work are
-Done (and Sprint chore `#70` plus `#83`–`#86` are closed), the process and validation items below are
-still open as of **8 December 2026** because Sprint 3 runs until 16 December:
+**Non-story / closure work (status at 9 December 2026):** All 33 SP of feature and quality work are
+Done (and Sprint chore `#70` plus `#83`–`#86` are closed). The process and validation items below
+were closed on 8 December; only the member confirmations of section 8 stay open until the Sprint ends
+on 16 December:
 
-- **`#71` (Sprint 3 coordination, 0 SP):** Member availability and twice-weekly check-in logs remain to
-  be recorded.
+- **`#71` (Sprint 3 coordination, 0 SP):** Closed on 8 December after the Retrospective rated it
+  partly effective. Member availability and twice-weekly check-ins were not recorded, and this is
+  left as it is rather than backfilled.
 - **`#82` (Sprint 3 Review, evaluation & Retrospective, 0 SP):** The Sprint 3 Retrospective
   (10:00 – 13:00, section 7) and the Sprint 3 Review (14:00 – 15:00) were both held on 8 December with
   all five members; the Review confirmed the `US-17` Learning Card decision `Tune`
   ([record](../../agile/reviews-and-retrospectives.md#sprint-3-review--2026-12-08)). The Product Owner
-  name (Usman Rafiq, course professor) was recorded on 9 December; member confirmations of section 8
-  remain open.
+  name (Usman Rafiq, course professor) was recorded on 9 December. `#82` was closed on 8 December and
+  milestone `v1.0.0` on 9 December; member confirmations of section 8 remain open.
 - **`#88` (Spike: Validate `US-17` explained task suggestions, 0 SP):** `3 of 3–5` external student
   sessions completed (`P1`–`P3` on 8 December; minimum `n = 3` reached) and the Learning Card is
   complete (decision `Tune`); closed on 8 December after PR `#96` (records) and PR `#97` (refinements)
