@@ -515,7 +515,7 @@ Weekwise is built by team *5Guys*:
 | Prince Kennedy | — | Developer | Frontend and responsive interfaces |
 | Mikias Eyob Woldetsadik | — | Developer | Database and backend |
 
-The Product Owner accountability is still to be agreed by the team. What each member contributed in a
+The Product Owner is Usman Rafiq, the course professor. What each member contributed in a
 Sprint is recorded in that Sprint's report: [Sprint 1](docs/sprints/sprint-1/report.md#8-individual-contributions) ·
 [Sprint 2](docs/sprints/sprint-2/report.md#8-individual-contributions) ·
 [Sprint 3](docs/sprints/sprint-3/report.md#8-individual-contributions). Shared product testing (all

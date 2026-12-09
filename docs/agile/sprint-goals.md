@@ -91,8 +91,8 @@ To avoid repeating this, the following is prepared **before** the first day of S
 
 - [x] Sprint 2 dates confirmed by the course: 19 November – 2 December 2026 (board corrected on
       1 December 2026, after the Sprint had started — see the deviation above).
-- [x] Product Owner accountability agreed (confirmed by the Scrum Master on 23 November; name to be
-      recorded in the [team agreements](team-agreements.md)).
+- [x] Product Owner accountability agreed (confirmed by the Scrum Master on 23 November; the name,
+      Usman Rafiq, was recorded in the [team agreements](team-agreements.md) on 9 December).
 - [ ] Availability of each member collected for the Sprint (story points are not converted into hours).
       **Not done in Sprint 2**; carried into Sprint 3 as a Retrospective action.
 - [x] Sprint 1 Retrospective action reflected: pre-merge review gate.
