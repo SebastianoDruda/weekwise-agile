@@ -163,6 +163,6 @@ Tasks are engineering steps with no story points of their own:
 
 | Risk | Mitigation |
 |---|---|
-| `v1.0.0` released before external student validation. | Conduct `3–5` student walkthroughs and complete the `US-17` Learning Card using `closure.md`, `experiment.md`, and `simulated-feedback.md` (`#88`) before 16 December (`P1`–`P3` completed 8 Dec, `n = 3` reached; Learning Card decision `Tune` for inspection at the Review; `P4`–`P5` optional). |
+| `v1.0.0` released before external student validation. | Conduct `3–5` student walkthroughs and complete the `US-17` Learning Card using `closure.md`, `experiment.md`, and `simulated-feedback.md` (`#88`) before 16 December (`P1`–`P3` completed 8 Dec, `n = 3` reached; Learning Card decision `Tune` confirmed at the Review; `P4`–`P5` optional). |
 | Schema upgraded to version 11 (`v1.0.0`) / version 12 (`revisions` `v1.0.1`). | Migrations run in transactions and are tested against prior release databases (`v0.2.2` / `v1.0.0`); backup v2 and v3 stay backwards-compatible with older backup files. |
 | GitHub Project `#4` views/README drift resolved; Windows CI verified. | Project `#4` views `03`–`06`, README, assignees and milestones restored on 6 December; `Tests on Windows` runs automatically in hosted `ci.yml` on PR `#93`. |
