@@ -424,8 +424,8 @@ in [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#spr
 
 Product priorities, scope and design tradeoffs were discussed across the team, while Git history,
 PR reviews and issue activity provide the primary traceable record. Contributions below reflect
-verified evidence through **8 December 2026**; **confirmation by every member (especially Prince
-Kennedy and Mikias Eyob Woldetsadik) is pending before final submission.**
+verified evidence through **8 December 2026**. Prince Kennedy confirmed his row on 10 December 2026.
+Mikias Eyob Woldetsadik's confirmation is still pending before final submission.
 
 - **Sebastiano Druda** — Scrum Master and repository administrator: led Sprint 3 implementation in a
   shared Claude Code session (delivering `US-13` – `US-20` and `#39` – `#42` in PR `#80`), updated
@@ -449,8 +449,14 @@ Kennedy and Mikias Eyob Woldetsadik) is pending before final submission.**
 - **Jacob Wieser** — co-authored Sprint 3 commits in the shared session and reviewed the first six
   commits of PR `#80` (`US-13` – `US-17`, `#70`), validating migrations, link checks and sharing
   timestamps.
-- **Prince Kennedy** — *contribution details for Sprint 3 (testing, external evaluation and Review
-  participation) to be confirmed and added by the member before 16 December.*
+- **Prince Kennedy** — On 10 December 2026, tested the running app on macOS (`http://localhost:3000`,
+  a separate demo database). Loaded sample data, then checked Overview (deadlines, Suggested next and
+  How this suggestion is made), My Work (tasks, completing and reopening an assignment, the course
+  filter, archive and Undo), Planner (weekly hours, an overload warning, Preview the effect, Cancel,
+  then Apply these hours), Connect (a study invitation, Copy text, Open in e-mail, a saved opportunity,
+  rejection of an unsafe link, filters and interest matches) and Backup and restore (downloaded a
+  backup). Every one of those checks worked. Was not at the student sessions on 8 December, and has no
+  implementation commits in this Sprint.
 - **Mikias Eyob Woldetsadik** — *contribution details for Sprint 3 (testing, external evaluation and
   Review participation) to be confirmed and added by the member before 16 December.*
 
