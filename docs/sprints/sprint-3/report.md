@@ -450,13 +450,11 @@ Mikias Eyob Woldetsadik's confirmation is still pending before final submission.
   commits of PR `#80` (`US-13` – `US-17`, `#70`), validating migrations, link checks and sharing
   timestamps.
 - **Prince Kennedy** — On 10 December 2026, tested the running app on macOS (`http://localhost:3000`,
-  a separate demo database). Loaded sample data, then checked Overview (deadlines, Suggested next and
-  How this suggestion is made), My Work (tasks, completing and reopening an assignment, the course
-  filter, archive and Undo), Planner (weekly hours, an overload warning, Preview the effect, Cancel,
-  then Apply these hours), Connect (a study invitation, Copy text, Open in e-mail, a saved opportunity,
-  rejection of an unsafe link, filters and interest matches) and Backup and restore (downloaded a
-  backup). Every one of those checks worked. Was not at the student sessions on 8 December, and has no
-  implementation commits in this Sprint.
+  a separate demo database): sample data, Overview, My Work, Planner, Connect and a backup download.
+  Every one of those checks worked. Was not at the student sessions on 8 December. The same day, opened
+  [#108](https://github.com/SebastianoDruda/weekwise-agile/issues/108) and fixed the task-row keyboard
+  order in [#109](https://github.com/SebastianoDruda/weekwise-agile/pull/109), so Tab goes from Change
+  to Remove and then into the editor. Drafted with AI assistance (Cursor).
 - **Mikias Eyob Woldetsadik** — *contribution details for Sprint 3 (testing, external evaluation and
   Review participation) to be confirmed and added by the member before 16 December.*
 
@@ -483,8 +481,8 @@ If Weekwise continued into a hypothetical **Sprint 4**, three priorities stand o
 
 ## 10. Acknowledgement of AI use
 
-- **AI tools used:** **Claude Code (Anthropic)**, **Google Antigravity (Gemini)** and **ChatGPT
-  (OpenAI)**.
+- **AI tools used:** **Claude Code (Anthropic)**, **Google Antigravity (Gemini)**, **ChatGPT
+  (OpenAI)** and **Cursor**.
 - **Purpose of use:** **Claude Code** was used for Sprint 3 feature implementation (`US-13` – `US-20`,
   `#39` – `#41`), database migrations (8–12), backup v2/v3 support, automated tests, the 200
   best-practices review (`#42`), lifecycle deletions (PR `#90`), and the `revisions` hardening work
@@ -495,7 +493,9 @@ If Weekwise continued into a hypothetical **Sprint 4**, three priorities stand o
   PR `#90` follow-up fixes (`366c701`), `R-2` typography tokens, `R-9` keyboard/409 tests, local-only
   Windows verification and screenshot capture scripts, documentation synchronization, and structuring
   participants `P1`–`P3`'s moderator notes into the logs. **ChatGPT** was used to edit and
-  format the submitted PDF version of this report (Delivery 05, PR `#89`) in LaTeX.
+  format the submitted PDF version of this report (Delivery 05, PR `#89`) in LaTeX. **Cursor** was
+  used on 10 December by Prince Kennedy to draft the task-row keyboard-order fix
+  ([#109](https://github.com/SebastianoDruda/weekwise-agile/pull/109)) and his confirmed contribution.
 - **Extent of use:** AI tools contributed substantially to Sprint 3 code, tests, CI hardening, and
   documentation preparation (including non-empirical synthetic prep `SIM-01`–`SIM-08`, strictly
   excluded from participant metrics). **Weekwise itself does not use any generative AI model:**
