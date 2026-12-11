@@ -31,7 +31,7 @@ The statements below were verified directly by inspecting the local repository s
 ### Verification notes and flagged assumptions
 
 - **Local inspection vs. live app run:** Product rules, sample data (`sample-data.ts`), and UI copy were verified by static inspection of the repository at commit `517f937`. The controlled divergence fixture in Section 5 must still be preflighted in a running build before student sessions start.
-- **GitHub Issue `#88` inspection:** Initially verified live via GitHub CLI on 7 December 2026 (`OPEN`, zero comments prior to PR `#96`); updated with `P1`–`P3` observations on 8 December 2026 (minimum `n = 3` reached; the Sprint 3 Review remains pending).
+- **GitHub Issue `#88` inspection:** Initially verified live via GitHub CLI on 7 December 2026 (`OPEN`, zero comments prior to PR `#96`); updated with `P1`–`P3` observations on 8 December 2026 (minimum `n = 3` reached). The Sprint 3 Review on 8 December 2026 confirmed `Tune`, and `#88` was closed the same day.
 - **Minor state and label notes in existing docs:** Commit `517f937` already reflects the merge of PR `#93`, and earlier post-`#93` review wording discrepancies in [closure.md](closure.md) and [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) were aligned on 8 December 2026. In addition, [experiment.md](experiment.md#52-15-minute-session-script) aligns with [`+page.svelte`](../../../src/routes/+page.svelte) by using the expandable summary label `How this suggestion is made`.
 
 ## 2. Eight simulated user feedback entries (`SIM-01`–`SIM-08`)
