@@ -9,7 +9,7 @@ This is the repository version of the **Sprint 3 Report** (Deliverable 5). Secti
 course structure (matching the Sprint 2 report), with the Acknowledgement of AI Use as the final
 section; links point directly to the verifiable repository and GitHub evidence for every claim.
 
-> **Verification status (9 December 2026, mid-Sprint cut-off).** This repository version has
+> **Verification status (11 December 2026).** This repository version has
 > been updated past the submitted Delivery 05 PDF snapshot (6 December; the submitted PDF is preserved in
 > `docs/deliveries/05-delivery-sprint-3-report.pdf`). All 12 estimated product and quality items
 > (**33 of 33 SP**) were merged in pull request
@@ -46,12 +46,31 @@ section; links point directly to the verifiable repository and GitHub evidence f
 >   skips major `@types/node` / `typescript` updates; Dependabot PRs `#94` (failing `npm ci`) and
 >   `#95` were closed. PRs `#96` and `#97` were merged without a teammate approval and are recorded in
 >   the [DoD exceptions](../../agile/definition-of-done.md#exceptions).
+> - **PR [#105](https://github.com/SebastianoDruda/weekwise-agile/pull/105)** (9 Dec, reviewed,
+>   extended `d7a7690`, approved and merged by Tom Springer) and
+>   **PR [#106](https://github.com/SebastianoDruda/weekwise-agile/pull/106)** (approved by Tom
+>   Springer 10 Dec, merged 11 Dec) synchronized Sprint 3 closure and Review records.
+> - **PR [#107](https://github.com/SebastianoDruda/weekwise-agile/pull/107)** and
+>   **Issue [#108](https://github.com/SebastianoDruda/weekwise-agile/issues/108) /
+>   PR [#109](https://github.com/SebastianoDruda/weekwise-agile/pull/109)** (Prince Kennedy,
+>   10–11 Dec): recorded Prince Kennedy's confirmed contributions and macOS testing (`#107`) and
+>   fixed task-row keyboard order (`Change` → `Remove` → editor fields) with an E2E test (`#109`).
+> - **PR [#110](https://github.com/SebastianoDruda/weekwise-agile/pull/110)** (Mikias Eyob
+>   Woldetsadik, 11 Dec, approved and merged by Sebastiano Druda): replaced the dark-mode toggle
+>   switch with a sun/moon theme button (`ThemeSwitch.svelte` and `tests/e2e/theme.e2e.ts`).
+> - **PR [#111](https://github.com/SebastianoDruda/weekwise-agile/pull/111)** and
+>   **PR [#112](https://github.com/SebastianoDruda/weekwise-agile/pull/112)** (Sebastiano Druda,
+>   merged by Mikias Eyob Woldetsadik on 11 Dec): refreshed all 6 README screenshots, added a
+>   dark-theme Overview screenshot (`docs/images/overview-dark-desktop.png`), updated `CHANGELOG.md`
+>   `[Unreleased]` and test counts (`210` unit / `113` integration / `19` E2E files), and recorded
+>   the DoD exception (`#112`).
 >
 > The Sprint 3 Retrospective and Review were held on **8 December 2026** with all five members, and
 > **`#71`**, **`#82`** and Spike **`#88`** were closed the same day (`#88` after PRs `#96` and `#97`
 > were merged; minimum `n = 3` reached, Learning Card complete). Milestone `v1.0.0` was closed on
-> 9 December. Because Sprint 3 runs until **16 December 2026**, the member confirmations of
-> section 8 remain open and are reported transparently as pending rather than backfilled.
+> 9 December, and Prince Kennedy confirmed his section 8 contributions on 10 December (`#107`).
+> Because Sprint 3 runs until **16 December 2026**, Mikias Eyob Woldetsadik's confirmation of
+> section 8 remains open and is reported transparently as pending rather than backfilled.
 
 ## Links
 
@@ -67,8 +86,8 @@ section; links point directly to the verifiable repository and GitHub evidence f
 | Meeting log | [meeting-log.md](meeting-log.md) |
 | Demo script (15 minutes) | [demo-script.md](demo-script.md) |
 | Sprint 3 implementation pull request | [PR #80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) |
-| Post-`v1.0.0` follow-up pull requests | Merged: [PR #87](https://github.com/SebastianoDruda/weekwise-agile/pull/87) · [PR #89](https://github.com/SebastianoDruda/weekwise-agile/pull/89) · [PR #90](https://github.com/SebastianoDruda/weekwise-agile/pull/90) · [PR #93](https://github.com/SebastianoDruda/weekwise-agile/pull/93) · [PR #96](https://github.com/SebastianoDruda/weekwise-agile/pull/96) (`US-17` experiment records) · [PR #97](https://github.com/SebastianoDruda/weekwise-agile/pull/97) (`US-17` refinements) |
-| Release notes & GitHub Release | [docs/releases/v1.0.0.md](../../releases/v1.0.0.md) · [GitHub Release `v1.0.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0) |
+| Post-`v1.0.0` follow-up pull requests | Merged: [PR #87](https://github.com/SebastianoDruda/weekwise-agile/pull/87) · [PR #89](https://github.com/SebastianoDruda/weekwise-agile/pull/89) · [PR #90](https://github.com/SebastianoDruda/weekwise-agile/pull/90) · [PR #93](https://github.com/SebastianoDruda/weekwise-agile/pull/93) · [PR #96](https://github.com/SebastianoDruda/weekwise-agile/pull/96) (`US-17` records) · [PR #97](https://github.com/SebastianoDruda/weekwise-agile/pull/97) (`US-17` refinements) · [PR #98](https://github.com/SebastianoDruda/weekwise-agile/pull/98)–[PR #107](https://github.com/SebastianoDruda/weekwise-agile/pull/107) · [PR #109](https://github.com/SebastianoDruda/weekwise-agile/pull/109)–[PR #112](https://github.com/SebastianoDruda/weekwise-agile/pull/112) |
+| Release notes & GitHub Releases | [docs/releases/v1.0.0.md](../../releases/v1.0.0.md) ([GitHub `v1.0.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0)) · [docs/releases/v1.0.1.md](../../releases/v1.0.1.md) ([GitHub `v1.0.1`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.1)) |
 | Hosted CI, E2E & Repository checks (`main`) | [CI](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47316142060) · [E2E](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47316142037) · [Repository checks](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47316142051) |
 | Sprint 3 process & experimentation issues (all closed 8 December) | [#71](https://github.com/SebastianoDruda/weekwise-agile/issues/71) · [#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82) · [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) |
 
@@ -124,10 +143,10 @@ in PR `#90` (7 Dec); and the remaining best-practices proposals (`R-2`, `R-3`, `
 `R-9`) plus `v1.0.1` improvements, docs alignment and refreshed screenshots were approved by
 Sebastiano Druda (`bdec9d5`) and merged into `main` in PR `#93` (`517f937`, 7 Dec).
 
-**Non-story / closure work (status at 9 December 2026):** All 33 SP of feature and quality work are
+**Non-story / closure work (status at 11 December 2026):** All 33 SP of feature and quality work are
 Done (and Sprint chore `#70` plus `#83`–`#86` are closed). The process and validation items below
-were closed on 8 December; only the member confirmations of section 8 stay open until the Sprint ends
-on 16 December:
+were closed on 8 December, and Prince Kennedy confirmed section 8 on 10 December (`#107`); only Mikias
+Eyob Woldetsadik's confirmation stays open until the Sprint ends on 16 December:
 
 - **`#71` (Sprint 3 coordination, 0 SP):** Closed on 8 December after the Retrospective rated it
   partly effective. Member availability and twice-weekly check-ins were not recorded, and this is
@@ -137,7 +156,8 @@ on 16 December:
   all five members; the Review confirmed the `US-17` Learning Card decision `Tune`
   ([record](../../agile/reviews-and-retrospectives.md#sprint-3-review--2026-12-08)). The Product Owner
   name (Usman Rafiq, course professor) was recorded on 9 December. `#82` was closed on 8 December and
-  milestone `v1.0.0` on 9 December; member confirmations of section 8 remain open.
+  milestone `v1.0.0` on 9 December; Prince Kennedy confirmed section 8 on 10 December (`#107`), and
+  Mikias Eyob Woldetsadik's confirmation remains open.
 - **`#88` (Spike: Validate `US-17` explained task suggestions, 0 SP):** `3 of 3–5` external student
   sessions completed (`P1`–`P3` on 8 December; minimum `n = 3` reached) and the Learning Card is
   complete (decision `Tune`); closed on 8 December after PR `#96` (records) and PR `#97` (refinements)
@@ -169,7 +189,7 @@ Sprint 3 delivers the complete local **Weekwise MVP (`v1.0.0`)**:
   (`invitations`, sharing timestamps, `opportunities`, `interests`). Backup format version 2 exports
   all eight collections while continuing to validate and restore version 1 backups from `v0.1.0` –
   `v0.2.2`.
-- **Post-`v1.0.0` hardening & `v1.0.1` candidate ([PR #90](https://github.com/SebastianoDruda/weekwise-agile/pull/90) and [PR #93](https://github.com/SebastianoDruda/weekwise-agile/pull/93) merged into `main` @ `517f937`):**
+- **Post-`v1.0.0` hardening & `v1.0.1` release ([PR #90](https://github.com/SebastianoDruda/weekwise-agile/pull/90), [PR #93](https://github.com/SebastianoDruda/weekwise-agile/pull/93), [PR #97](https://github.com/SebastianoDruda/weekwise-agile/pull/97)–[#99](https://github.com/SebastianoDruda/weekwise-agile/pull/99)):**
   Adds permanent assignment and empty-archived-course deletion plus Overview archived empty-state
   protection (`#90`), assignment completion and reopening (*Completed* section in My Work), My Work
   course filtering, Planner *Copy last week*, *Undo* on session removal, and week `.ics` export.
@@ -181,7 +201,12 @@ Sprint 3 delivers the complete local **Weekwise MVP (`v1.0.0`)**:
   repeated-`Escape` unsaved-edit guard, `R-5` 44 px coarse-pointer touch targets, `R-7` explicit
   read-transaction export & moving-data docs, `R-8` 100/1,000/5,000 workload `EXPLAIN QUERY PLAN`
   test, `R-9` keyboard journey + 409 draft test) and Dependabot / `npm audit` /
-  `Tests on Windows` CI are live on `main`.
+  `Tests on Windows` CI are live on `main`. Release `v1.0.1` (8 December) also shipped the `US-17`
+  `Tune` refinements + `P2` ergonomics (`#97`) and optional dark mode (`#98`).
+- **On `main` since `v1.0.1` (8–11 December, unreleased):** Added the PolyForm Noncommercial 1.0.0
+  `LICENSE` (`#100`), fixed task-row keyboard Tab order from *Change* → *Remove* → editor fields
+  (`#108`/`#109`), replaced the dark-mode switch with a sun/moon theme button (`#110`), and
+  refreshed all 6 README screenshots plus a dark-theme Overview screenshot (`#111`).
 
 **Verification evidence:**
 
@@ -200,8 +225,14 @@ Sprint 3 delivers the complete local **Weekwise MVP (`v1.0.0`)**:
 - **After the `US-17` refinements (PR `#97`, 8 December):** **206 unit tests**, **113 integration
   tests** and **162 Playwright E2E tests** (including two new journeys: Overview counts and My Work
   deadline status) pass locally on macOS; `npm run check` and `npm run lint` are clean.
+- **Current `main` (`46d76a8`, 11 December 2026):** **210 unit tests** (21 files), **113 SQLite
+  integration tests** (15 files), and **187 Playwright E2E + `axe-core` tests** across **19 E2E
+  files** (including dark-theme accessibility scans in `tests/e2e/theme.e2e.ts` and the `#109`
+  task keyboard-order test in `tests/e2e/tasks.e2e.ts`), with `CI`, `E2E`, and `Repository checks`
+  green on GitHub Actions.
 
 Evidence: [demo script](demo-script.md) · [Overview screenshot](../../images/overview-desktop.png) ·
+[Dark theme Overview screenshot](../../images/overview-dark-desktop.png) ·
 [My Work screenshot](../../images/work-desktop.png) · [Planner screenshot](../../images/planner-desktop.png).
 
 ## 4. Stakeholder feedback
@@ -346,10 +377,11 @@ subtracting already `plannedMinutes`.
   the remaining known estimated effort not yet planned (`max(0, estimated − planned)`) is shown
   without changing `minutesPerDay`. Small UX follow-ups from `P2` (clickable *Overview* stat cards,
   overdue/due status in *My Work*, `h:mm` effort input alongside decimal hours) are included. These
-  refinements are implemented in the follow-up `US-17` refinement PR [#97](https://github.com/SebastianoDruda/weekwise-agile/pull/97) (see
-  [`CHANGELOG.md` `[Unreleased]`](../../../CHANGELOG.md#unreleased)); dark mode (`P1`), visual
-  customization and recurring weekly availability (`P3`) are logged as future Product Backlog
-  refinements. The Review discussion explicitly notes the limitations: a small non-random sample
+  refinements are implemented in the follow-up `US-17` refinement PR [#97](https://github.com/SebastianoDruda/weekwise-agile/pull/97) and released in `v1.0.1` (see
+  [`CHANGELOG.md` `[1.0.1]`](../../../CHANGELOG.md#101--2026-12-08--sprint-3-weekwise-mvp-patch));
+  dark mode (`P1`) shipped in `v1.0.1` (`#98`) and was refined to a sun/moon theme button on `main`
+  (`#110`), while visual customization and recurring weekly availability (`P3`) are logged as future
+  Product Backlog refinements. The Review discussion explicitly notes the limitations: a small non-random sample
   (`n = 3`, reduced target `3–5` — qualitative, directional evidence rather than statistical
   significance), a controlled 15-minute demo dataset instead of multi-week semester use, a potential
   observer effect, a fixed baseline-then-explained ordering, and decision times that were not
@@ -424,7 +456,7 @@ in [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#spr
 
 Product priorities, scope and design tradeoffs were discussed across the team, while Git history,
 PR reviews and issue activity provide the primary traceable record. Contributions below reflect
-verified evidence through **8 December 2026**. Prince Kennedy confirmed his row on 10 December 2026.
+verified evidence through **11 December 2026**. Prince Kennedy confirmed his row on 10 December 2026.
 Mikias Eyob Woldetsadik's confirmation is still pending before final submission.
 
 - **Sebastiano Druda** — Scrum Master and repository administrator: led Sprint 3 implementation in a
@@ -433,8 +465,11 @@ Mikias Eyob Woldetsadik's confirmation is still pending before final submission.
   reviewed and merged PR `#87` (6 Dec), restored GitHub Project `#4` README/views/assignees/milestones
   (6 Dec), prepared Delivery 05 (`PR #89`), authored PR `#90` (lifecycle deletions), implemented the
   `revisions` hardening track (`R-3`, `R-5`, `R-7`, `R-8`, assignment completion, CSP, startup
-  auto-backups, Windows CI, Dependabot, Planner & My Work ergonomics), and verified/approved PR `#93`
-  on macOS (`160` E2E passed).
+  auto-backups, Windows CI, Dependabot, Planner & My Work ergonomics), verified/approved PR `#93`
+  on macOS (`160` E2E passed), merged PRs `#96`–`#104` and published `v1.0.1` on 8 December, recorded
+  the PO name / closure sync (`#104`, `#105`, `#106`), closed `#71`/`#82`/`#88` and milestone
+  `v1.0.0`, reviewed/approved Mikias Eyob Woldetsadik's sun/moon theme button (`#110`), merged `#107`
+  and `#109`, and refreshed the README, screenshots and DoD exception records (`#111`, `#112`).
 - **Tom Springer** — verified Sprint 3 on Windows (`295` Vitest tests, `check`, `lint`), reviewed and
   approved PR `#80` recommending `R-1`/`R-4`/`R-6`/`R-10`, co-authored Sprint 3 commits, conducted
   the full 5 December repository & GitHub Project audit, closed completed Epics (`#21`, `#24`, `#25`,
@@ -444,8 +479,9 @@ Mikias Eyob Woldetsadik's confirmation is still pending before final submission.
   empty-state/cascade fixes (`366c701`), verified `revisions` on Windows (including `v1.0.0` backup v2→v3
   restore and 23-route CSP verification), implemented `R-2` and `R-9`, aligned repository Markdown docs,
   refreshed 6 README screenshots (adding `work-desktop.png`), merged PR `#93` (`517f937`), authored
-  `US-17` moderator prep (`simulated-feedback.md`, `PR #96`), and facilitated the three external
-  student sessions (`P1`–`P3`, 8 Dec).
+  `US-17` moderator prep (`simulated-feedback.md`, `PR #96`), facilitated the three external
+  student sessions (`P1`–`P3`, 8 Dec), reviewed, pushed cleanup commit `d7a7690`, approved and merged
+  PR `#105` (9 Dec), and reviewed and approved PR `#106` (10 Dec).
 - **Jacob Wieser** — co-authored Sprint 3 commits in the shared session and reviewed the first six
   commits of PR `#80` (`US-13` – `US-17`, `#70`), validating migrations, link checks and sharing
   timestamps.
@@ -455,8 +491,12 @@ Mikias Eyob Woldetsadik's confirmation is still pending before final submission.
   [#108](https://github.com/SebastianoDruda/weekwise-agile/issues/108) and fixed the task-row keyboard
   order in [#109](https://github.com/SebastianoDruda/weekwise-agile/pull/109), so Tab goes from Change
   to Remove and then into the editor. Drafted with AI assistance (Cursor).
-- **Mikias Eyob Woldetsadik** — *contribution details for Sprint 3 (testing, external evaluation and
-  Review participation) to be confirmed and added by the member before 16 December.*
+- **Mikias Eyob Woldetsadik** — On 11 December 2026 (`micomiki`), authored
+  [PR #110](https://github.com/SebastianoDruda/weekwise-agile/pull/110) (approved and merged by
+  Sebastiano Druda), replacing the dark-mode toggle switch with a sun/moon theme button and updating
+  `tests/e2e/theme.e2e.ts`, and merged documentation PRs `#111`–`#112`. *Further Sprint 3
+  contribution details (testing, external evaluation, Review participation and hours) to be confirmed
+  and added by the member before 16 December.*
 
 ## 9. Next Sprint direction
 
@@ -474,10 +514,10 @@ If Weekwise continued into a hypothetical **Sprint 4**, three priorities stand o
 2. **Post-MVP planning ergonomics:** Allow recurring weekly availability templates so students do not
    re-enter baseline hours every week (also raised by `P3`), and support optional non-blocking calendar sync improvements
    while keeping Weekwise local, private and deterministic.
-3. **Optional design system & accessibility extensions:** Evaluate a dark theme variant using the
-   existing `--ww-*` token architecture (also noted by `P1`) and further visual customization
-   (raised by `P3`), multi-language / localization support,
-   and formal manual screen-reader + 200% zoom testing across all sections.
+3. **Optional design system & accessibility extensions:** Dark mode (`P1`) shipped in `v1.0.1`
+   (`#98`) and was refined to a sun/moon theme button on `main` (`#110`); remaining candidates are
+   further visual customization and dark-theme polish (raised by `P3`), multi-language /
+   localization support, and formal manual screen-reader + 200% zoom testing across all sections.
 
 ## 10. Acknowledgement of AI use
 

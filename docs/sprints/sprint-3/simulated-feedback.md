@@ -322,12 +322,12 @@ The Test Card thresholds and decision criteria below remain unchanged from [expe
 - [x] Update [experiment.md](experiment.md#53-observation-record-p1p3-recorded--3-of-35) (Section 5.3) and [Section 6](experiment.md#6-learning-card--known-limitations-n--3-tune) with the `P1`–`P3` session outcomes, Learning Card and limitations.
 - [x] Mirror anonymized research entries in [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#research-log).
 - [x] Update the Sprint 3 [report](report.md#4-stakeholder-feedback) stakeholder-feedback section and [closure.md](closure.md#8-final-release-and-closure-checklist) checklist to reflect only completed validation work and limitations.
-- [ ] Present findings and confirm the `Persevere` / `Tune` / `Pivot` (or continued validation) decision at the [Sprint 3 Review / #82](https://github.com/SebastianoDruda/weekwise-agile/issues/82).
+- [x] Present findings and confirm the `Tune` decision at the [Sprint 3 Review / #82](https://github.com/SebastianoDruda/weekwise-agile/issues/82) (held 8 December 2026).
 - [x] Evidence supports Candidates B and C (not A; D preserved): no duplicate backlog items existed, the records were merged in PR `#96`, the refinements in PR `#97`, and [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) was closed with its acceptance checklist met (8 December).
 
 ### Inspected repository sources
 
-- [Issue #88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) (initially inspected live on 7 December 2026; updated with `P1`–`P3` progress on 8 December 2026) and [US-17 (#17)](https://github.com/SebastianoDruda/weekwise-agile/issues/17)
+- [Issue #88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) (inspected live on 7 December 2026; updated with `P1`–`P3` progress and closed on 8 December 2026 after PRs `#96` and `#97` merged) and [US-17 (#17)](https://github.com/SebastianoDruda/weekwise-agile/issues/17)
 - [Sprint 3 Experiment Plan (`experiment.md`)](experiment.md)
 - [Sprint 3 Closure Kit (`closure.md`)](closure.md)
 - [Sprint Reviews, Retrospectives & Research Log (`reviews-and-retrospectives.md`)](../../agile/reviews-and-retrospectives.md#research-log)

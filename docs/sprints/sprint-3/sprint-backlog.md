@@ -5,8 +5,8 @@
 *Sprint 3* first carried placeholder dates (`10 – 23 December 2026`); it was aligned with the course
 schedule (`3 – 16 December 2026`) on 2 December 2026.
 
-> **Status: Review and Retrospective held on 8 December 2026; only member confirmations remain
-> open until the Sprint ends on 16 December 2026.**
+> **Status: Review and Retrospective held on 8 December 2026; only Mikias Eyob Woldetsadik's
+> contribution confirmation remains open until the Sprint ends on 16 December 2026.**
 > All 12 estimated product and quality items (**33 of 33 SP**) were implemented, reviewed by
 > Jacob Wieser and Tom Springer, and merged in pull request
 > [#80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) on 3 December 2026, followed by
@@ -26,8 +26,12 @@ schedule (`3 – 16 December 2026`) on 2 December 2026.
 > evaluated at the Retrospective as partly effective: availability and check-ins were not recorded),
 > closure ([#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82)) and the Lab #06
 > `US-17` spike ([#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88)) were closed on
-> 8 December, and milestone `v1.0.0` was closed on 9 December. Member confirmations of
-> [report.md section 8](report.md#8-individual-contributions) and the hours below remain open.
+> 8 December, and milestone `v1.0.0` was closed on 9 December. Between 9 and 11 December, PRs
+> `#105` and `#106` synced closure/Review records, Prince Kennedy confirmed his contributions
+> (`#107`) and fixed the task-row keyboard order (`#108`/`#109`), Mikias Eyob Woldetsadik replaced
+> the dark-mode switch with a sun/moon theme button (`#110`), and PRs `#111`–`#112` refreshed the
+> README/screenshots and logged the DoD exception. Only Mikias Eyob Woldetsadik's confirmation of
+> [report.md section 8](report.md#8-individual-contributions) and hours below remains open.
 
 ## Sprint Goal (Delivery 02, unchanged)
 
@@ -77,7 +81,7 @@ before Sprint closure. Story points are never converted into hours or used to co
 | Tom Springer | Not recorded as hours — shared implementation co-author, Windows check, PR `#80` approver, 5 Dec audit |
 | Jacob Wieser | Not recorded as hours — shared implementation co-author, commit review in PR `#80` |
 | Prince Kennedy | About 1 h — manual testing on macOS and the task-row keyboard-order fix (10 December) |
-| Mikias Eyob Woldetsadik | Not recorded as hours — *to be confirmed by member* |
+| Mikias Eyob Woldetsadik | Not recorded as hours — authored PR `#110` (sun/moon theme button, 11 December, approved by Sebastiano Druda) and merged PRs `#111`–`#112`; *hours and full contribution summary to be confirmed by member* |
 
 ## Review and merge rule for this Sprint
 
@@ -97,7 +101,12 @@ In Sprint 3:
   Druda at `bdec9d5` and merged into `main` at `517f937` on 7 Dec). On 8–9 December, PR `#96`
   (`US-17` records & Learning Card), PR `#97` (`US-17` `Tune` refinements) and follow-up PRs
   `#98`–`#104` were merged without prior teammate approval and logged in
-  [Definition of Done exceptions](../../agile/definition-of-done.md#exceptions).
+  [Definition of Done exceptions](../../agile/definition-of-done.md#exceptions). Between 9 and
+  11 December, PR `#105` (reviewed, extended `d7a7690`, approved and merged by Tom Springer), PR
+  `#106` (approved by Tom Springer, merged by Sebastiano Druda) and PR `#110` (Mikias Eyob
+  Woldetsadik, approved and merged by Sebastiano Druda) followed the pre-merge review gate, while
+  PRs `#107`, `#109`, `#111` and `#112` were merged without prior approval (`#111` logged in DoD
+  exceptions).
 
 ## Refinement decisions
 
@@ -144,7 +153,7 @@ Tasks are engineering steps with no story points of their own:
 | S5 | Sprint 3 Review & external student evaluation (`#82`) | [closure.md](closure.md), [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) |
 | S5b | Lab #06 `US-17` student experiment & Learning Card (`#88`) | [experiment.md](experiment.md), [backlog-baseline.md](../../product/backlog-baseline.md#refinement-log) |
 | S6 | Sprint 3 Retrospective & Sprint 4 outlook (`#82`) | [closure.md](closure.md), [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) |
-| S7 | `v1.0.0` release & optional `v1.0.1` patch after Review | [release process](../../agile/release-process.md) |
+| S7 | `v1.0.0` release (3 Dec) & `v1.0.1` patch after Review (8 Dec) | [release process](../../agile/release-process.md) |
 
 ## Impediments and changes
 
@@ -171,5 +180,5 @@ Tasks are engineering steps with no story points of their own:
 | Risk | Mitigation |
 |---|---|
 | `v1.0.0` released before external student validation. | Conduct `3–5` student walkthroughs and complete the `US-17` Learning Card using `closure.md`, `experiment.md`, and `simulated-feedback.md` (`#88`) before 16 December (`P1`–`P3` completed 8 Dec, `n = 3` reached; Learning Card decision `Tune` confirmed at the Review; `P4`–`P5` optional). |
-| Schema upgraded to version 11 (`v1.0.0`) / version 12 (`revisions` `v1.0.1`). | Migrations run in transactions and are tested against prior release databases (`v0.2.2` / `v1.0.0`); backup v2 and v3 stay backwards-compatible with older backup files. |
-| GitHub Project `#4` views/README drift resolved; Windows CI verified. | Project `#4` views `03`–`06`, README, assignees and milestones restored on 6 December; `Tests on Windows` runs automatically in hosted `ci.yml` on PR `#93`. |
+| Schema upgraded to version 11 (`v1.0.0`) / version 12 (`v1.0.1`). | Migrations run in transactions and are tested against prior release databases (`v0.2.2` / `v1.0.0`); backup v2 and v3 stay backwards-compatible with older backup files. |
+| GitHub Project `#4` views/README drift resolved; Windows CI verified. | Project `#4` views `03`–`06`, README, assignees and milestones restored on 6 December; `Tests on Windows` runs automatically in hosted `ci.yml` (merged in PR `#93`). |

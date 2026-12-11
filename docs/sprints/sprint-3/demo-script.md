@@ -15,10 +15,11 @@ WEEKWISE_DB_PATH=data/demo.db npm start   # http://localhost:3000, with a separa
 
 On Windows PowerShell: `$env:WEEKWISE_DB_PATH = "data/demo.db"; npm start` (clear afterwards with `Remove-Item Env:WEEKWISE_DB_PATH`).
 
-In `v1.0.0`, the demo database is upgraded to schema version 11 (backup format version 2); the
-merged post-`v1.0.0` hardening on `main` (PR `#93`, `517f937`) upgrades it to schema version 12 (`assignments.completed_at`,
-backup format version 3). Keep it separate from your own `data/weekwise.db`. To start again from
-an empty app, stop the server and delete `data/demo.db` with its `-wal` and `-shm` files.
+In `v1.0.0`, the demo database is upgraded to schema version 11 (backup format version 2); `v1.0.1`
+(8 December, including PRs `#90`, `#93`, `#97`, `#98`) and current `main` (additionally including
+`#109` and `#110`) upgrade it to schema version 12 (`assignments.completed_at`, backup format version
+3). Keep it separate from your own `data/weekwise.db`. To start again from an empty app, stop the
+server and delete `data/demo.db` with its `-wal` and `-shm` files.
 
 ## Walkthrough
 
@@ -36,7 +37,7 @@ an empty app, stop the server and delete `data/demo.db` with its `-wal` and `-sh
 | 10 | `#39` | **My Work → Archive** a course → click **Undo** in the confirmation banner. | Archiving is immediately reversible from the notice as well as under *Archived courses*. |
 | 11 | `#41` | Open an assignment's **Edit** page in two tabs, save in Tab B, then submit in Tab A. | Tab A does not overwrite silently; it keeps typed values and shows a field-by-field comparison table. |
 | 12 | `#40` | Show or describe a corrupted/newer `WEEKWISE_DB_PATH` recovery screen (`src/routes/+error.svelte`). | Generic errors are replaced with clear recovery steps naming the file path without losing data or logging personal records. |
-| 13 | `v1.0.1` candidate (`#90`, `#93`, optional) | Mark an assignment as done and reopen it in **My Work**; filter by course; use **Planner → Copy last week**, remove a session and click **Undo**, and download the week `.ics` export; permanently delete an assignment. | Completed assignments move to *Completed* without losing history; destructive deletions warn clearly; `data/backups/` keeps recent automatic copies. |
+| 13 | `v1.0.1` & `main` (`#90`, `#93`, `#97`, `#98`, `#109`, `#110`, optional) | Mark an assignment as done and reopen it in **My Work**; filter by course; use **Planner → Copy last week**, remove a session and click **Undo**, and download the week `.ics` export; permanently delete an assignment; check the **Overview** zero-task urgent note and *not yet planned* effort (`#97`), switch themes via the sun/moon sidebar button (`#98`/`#110`), and Tab through *Change* → *Remove* → editor fields on a task row (`#109`). | Completed assignments move to *Completed* without losing history; destructive deletions warn clearly; `data/backups/` keeps recent automatic copies; `US-17` explains missing-task exclusions and unscheduled effort; dark mode persists and task keyboard order matches visual order. |
 
 ## Questions for stakeholders
 
@@ -51,4 +52,4 @@ anonymized (`P1`, `P2`, `P3`).
 
 ## Known limitations
 
-See the [v1.0.0 release notes](../../releases/v1.0.0.md#known-limitations).
+See the [v1.0.0 release notes](../../releases/v1.0.0.md#known-limitations) and [v1.0.1 release notes](../../releases/v1.0.1.md).

@@ -9,7 +9,7 @@ Final event outcomes belong in
 [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) and the
 [meeting log](meeting-log.md) once held; the Sprint 3 academic report is [report.md](report.md).
 
-> **Sprint 3 events held; Sprint ends 16 December 2026 (verified at 9 December 2026).** All 12 estimated items (**33 of 33 SP**)
+> **Sprint 3 events held; Sprint ends 16 December 2026 (verified at 11 December 2026).** All 12 estimated items (**33 of 33 SP**)
 > were merged in PR `#80` and released early as `v1.0.0` on 3 December 2026 before the Sprint
 > Review. Post-audit PR `#87`, Project `#4` restoration, Delivery 05 PR `#89`, lifecycle fixes PR `#90`,
 > and `v1.0.1` hardening in PR `#93` (`revisions`, approved by Sebastiano Druda at `bdec9d5` and merged
@@ -18,6 +18,7 @@ Final event outcomes belong in
 > took place on **8 December 2026**, reaching the minimum `US-17` cohort (`n = 3`); the Learning Card
 > is complete with the team's decision **`Tune`**, confirmed at the Sprint 3 Review on 8 December.
 > The Retrospective (10:00 – 13:00, section 7) and the Review (14:00 – 15:00) were both held on 8 December with all five members.
+> Post-`v1.0.1` updates on `main` (9–11 December: PRs `#105`–`#107`, `#109`–`#112`) synced closure records, recorded Prince Kennedy's confirmed contributions and task-row keyboard-order fix (`#108`/`#109`), replaced the dark-mode switch with a sun/moon theme button by Mikias Eyob Woldetsadik (`#110`), and refreshed the README and screenshots (`#111`, DoD exception `#112`).
 
 ## Status
 
@@ -38,7 +39,8 @@ Final event outcomes belong in
 | Sprint 3 Review (`#82`) | Done (8 Dec, 14:00 – 15:00, 5 of 5 members; `Tune` confirmed) | Whole team | 8 December 2026 |
 | Merge PR `#96` (`US-17` prep, `P1`–`P3` logs, Learning Card), PR `#97`, release `v1.0.1` | Done (8 December evening, after the Review; `v1.0.1` published 22:18) | Sebastiano Druda | 8 December 2026 |
 | Milestone `v1.0.0` closure (`#82`) | Done (`#82` closed 8 December; milestone closed 9 December; Product Owner name recorded 9 December) | Sebastiano Druda | 8 – 9 December 2026 |
-| Member confirmations of `report.md` section 8 (Prince Kennedy, Mikias Eyob Woldetsadik) | Pending | Each member | By 16 December 2026 |
+| Post-`v1.0.1` follow-ups on `main` ([PR #105](https://github.com/SebastianoDruda/weekwise-agile/pull/105)–[#107](https://github.com/SebastianoDruda/weekwise-agile/pull/107), [#109](https://github.com/SebastianoDruda/weekwise-agile/pull/109)–[#112](https://github.com/SebastianoDruda/weekwise-agile/pull/112)) | Done — closure sync (`#105`, `#106`), Prince Kennedy's confirmed contributions & keyboard-order fix (`#107`, `#108`/`#109`), Mikias Eyob Woldetsadik's sun/moon theme button (`#110`), README/screenshots refresh (`#111`), DoD exception (`#112`) | Whole team | 9 – 11 December 2026 |
+| Member confirmations of `report.md` section 8 | Prince Kennedy confirmed 10 December (`#107`); Mikias Eyob Woldetsadik pending | Each member | By 16 December 2026 |
 
 ## 1. Post-merge verification and 5 December repository audit
 
@@ -89,7 +91,7 @@ and the [meeting log](meeting-log.md).
 ## 4. Student usability evaluation
 
 Prepared for **three to five (or more) external university students** (about 12–15 minutes each)
-evaluating the complete MVP (`v1.0.0` / `v1.0.1` candidate) and running the structured `US-17` Test Card
+evaluating the complete MVP (`v1.0.0` / `v1.0.1`) and running the structured `US-17` Test Card
 experiment detailed in [experiment.md](experiment.md) (`#88`). Use a fresh demo database
 (`WEEKWISE_DB_PATH=data/demo.db npm start`), explain that the software is being tested rather than
 the participant, ask consent for anonymous notes (`P1`, `P2`, `P3`, …), and avoid coaching unless
@@ -163,6 +165,7 @@ testing mid-Sprint before tagging a release (Tom Springer, Jacob Wieser). Full r
 - [x] Inspect the `US-17` Learning Card decision (`Tune`) at the Sprint 3 Review: confirmed on 8 December (the PR `#97` refinements were merged after the Review).
 - [x] Sprint 3 Retrospective held (8 December, 10:00 – 13:00, all five members) and recorded in `reviews-and-retrospectives.md`.
 - [x] Sprint 3 Review held (8 December, 14:00 – 15:00, all five members) and recorded in `reviews-and-retrospectives.md`.
-- [ ] Individual contributions (`report.md`, section 8) confirmed by all members (team agreements: Product Owner name recorded 9 December, license chosen 8 December).
+- [ ] Individual contributions (`report.md`, section 8) confirmed by all members (Prince Kennedy confirmed 10 December, merged in PR `#107`; Mikias Eyob Woldetsadik's confirmation pending before 16 December; team agreements: Product Owner name recorded 9 December, license chosen 8 December).
 - [x] Patch release `v1.0.1` tagged and published from `main` (8 December, the evening after the Review; PR `#99`, recorded as a release exception).
 - [x] Milestone `v1.0.0` (9 December) and `#71`/`#82` (8 December) closed.
+- [x] Post-`v1.0.1` follow-ups merged into `main` on 9–11 December: closure sync (PR `#105`, `#106`), Prince Kennedy's confirmed contributions and task keyboard-order fix (PR `#107`, `#108`/`#109`), Mikias Eyob Woldetsadik's sun/moon theme button (PR `#110`, approved by Sebastiano Druda), refreshed README/screenshots (PR `#111`) and DoD exception record (PR `#112`).
