@@ -342,7 +342,7 @@ in one place). The four ✗ rows are a type scale (116) and performance budgets 
 | 295 | Measure discoverability | ⏳ | The student evaluation is scheduled for Sprint 3. Its protocol tells participants to 'Open the Planner' and has no 'find a deadline' task without coaching. |
 | 296 | Compare wording variants | — | No navigation rename is planned or in progress, and no wording comparison has been recorded. |
 | 297 | Keep issue evidence lightweight | ✅ | `.github/ISSUE_TEMPLATE/bug.yml` asks for reproduction steps. `pull_request_template.md` asks for screenshots or demo steps, not long reports. |
-| 298 | Prioritize severe friction | ✅ | Sprint 3 fixes the data-loss and blocker risks first: #39 Undo after archive, #40 database recovery page, #41 concurrent-overwrite detection (commits `747a814`, `5854c7c`, `8d95736`). |
+| 298 | Prioritize severe friction | ✅ | Sprint 3 fixes the data-loss and blocker risks first: #39 Undo after archive, #40 database recovery page, #41 concurrent-overwrite detection (commits `50158c8`, `81f0b3f`, `a6aa33f`). |
 | 299 | Create explicit release cut criteria | ◐ | `release-process.md` has a readiness checklist and `v1.0.0-mvp.md` §6 has release criteria. Neither names which defect classes or severities block a release. |
 | 300 | Review with real devices | ◐ | The DoD and PR template require keyboard and narrow-screen checks, and E2E emulates a Pixel 7. No record of testing on a modest laptop or a real phone was found. |
 

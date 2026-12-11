@@ -171,7 +171,7 @@ Tasks are engineering steps of a story and have no story points of their own.
   used up, so the CI checks did not start. The same commands were run locally and attached to each pull
   request; the exception is recorded in the [Definition of Done](../../agile/definition-of-done.md#exceptions).
   After the quota reset, `CI`, `E2E` and `Repository checks` passed on GitHub on `main` on 1 December
-  2026 (commit `4467a916`).
+  2026 (commit `7fdce0f5`).
 - **Single reviewer.** All approvals depend on one teammate. If Tom Springer is unavailable for more than
   two working days, the team agrees a substitute in the meeting log. The story pull requests #56 – #65
   were approved before merge; #67 – #69 were merged on 24 November without an approval (recorded in the

@@ -12,8 +12,8 @@ Final event outcomes belong in
 > **Sprint 3 events held; Sprint ends 16 December 2026 (verified at 9 December 2026).** All 12 estimated items (**33 of 33 SP**)
 > were merged in PR `#80` and released early as `v1.0.0` on 3 December 2026 before the Sprint
 > Review. Post-audit PR `#87`, Project `#4` restoration, Delivery 05 PR `#89`, lifecycle fixes PR `#90`,
-> and `v1.0.1` hardening in PR `#93` (`revisions`, approved by Sebastiano Druda at `bdec9d5` and merged
-> into `main` at `517f937` on 7 December) are all complete; PR `#96` (`US-17` moderator prep +
+> and `v1.0.1` hardening in PR `#93` (`revisions`, approved by Sebastiano Druda at `b10bdb8` and merged
+> into `main` at `dd6f331` on 7 December) are all complete; PR `#96` (`US-17` moderator prep +
 > `3–5` student cohort target) was merged on 8 December. Three external student sessions (**`P1`–`P3`**)
 > took place on **8 December 2026**, reaching the minimum `US-17` cohort (`n = 3`); the Learning Card
 > is complete with the team's decision **`Tune`**, confirmed at the Sprint 3 Review on 8 December.
@@ -23,15 +23,15 @@ Final event outcomes belong in
 
 | Activity | Status | Who | When |
 |---|---|---|---|
-| Sprint 3 implementation (`US-13` – `US-20`, `#39` – `#42`, `#70`) in PR `#80` | Done (`7406dc4`) | Sebastiano Druda, Jacob Wieser, Tom Springer | 2 – 3 December 2026 |
+| Sprint 3 implementation (`US-13` – `US-20`, `#39` – `#42`, `#70`) in PR `#80` | Done (`09f1d84`) | Sebastiano Druda, Jacob Wieser, Tom Springer | 2 – 3 December 2026 |
 | Pre-merge commit reviews & PR `#80` approval | Done (6 commits reviewed by Jacob Wieser; PR approved by Tom Springer) | Jacob Wieser, Tom Springer | 3 December 2026 |
-| Hosted CI, E2E and Repository checks on `main` (`#80`, `#81`, `7ce9803`) | Done — all green | GitHub Actions | 3 – 4 December 2026 |
+| Hosted CI, E2E and Repository checks on `main` (`#80`, `#81`, `d063889`) | Done — all green | GitHub Actions | 3 – 4 December 2026 |
 | Release `v1.0.0` published (before Sprint 3 Review, Scrum Master decision) | Done ([Release `v1.0.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0)) | Sebastiano Druda | 3 December 2026 |
-| Repository & GitHub audit, Epic closures (`#21, #24, #25, #26`), `#82` – `#86` opened & follow-ups fixed (`PR #87`) | Done (`b26df20`, PR `#87` reviewed & merged closing `#83`–`#86`) | Tom Springer, Sebastiano Druda | 5 – 6 December 2026 |
+| Repository & GitHub audit, Epic closures (`#21, #24, #25, #26`), `#82` – `#86` opened & follow-ups fixed (`PR #87`) | Done (`c746236`, PR `#87` reviewed & merged closing `#83`–`#86`) | Tom Springer, Sebastiano Druda | 5 – 6 December 2026 |
 | GitHub Project `#4` UI cleanup (README, View `03`–`06` filters, `#82`–`#88` fields, assignees, PR milestones) | Done | Sebastiano Druda | 6 December 2026 |
 | Lab #06 Continuous Experimentation plan & `US-17` Test Card ([experiment.md](experiment.md), [simulated-feedback.md](simulated-feedback.md), `#88`) | Done (`PR #96` merged, refinements in `PR #97`) — `3 of 3–5` sessions complete (`P1`–`P3`); Learning Card complete (`Tune`) | Tom Springer / Whole team | 6 – 8 December 2026 |
 | Delivery 05 PDF ([PR #89](https://github.com/SebastianoDruda/weekwise-agile/pull/89)) & deletion lifecycle fixes ([PR #90](https://github.com/SebastianoDruda/weekwise-agile/pull/90)) | Done (reviewed & merged) | Sebastiano Druda, Tom Springer | 7 December 2026 |
-| `v1.0.1` hardening (`revisions`, [PR #93](https://github.com/SebastianoDruda/weekwise-agile/pull/93): `R-2`, `R-3`, `R-5`, `R-7`–`R-9`, schema v12, CSP, Windows CI, docs & 6 screenshots) | Done — approved by Sebastiano Druda (`bdec9d5`) & merged into `main` (`517f937`) | Sebastiano Druda, Tom Springer | 7 December 2026 |
+| `v1.0.1` hardening (`revisions`, [PR #93](https://github.com/SebastianoDruda/weekwise-agile/pull/93): `R-2`, `R-3`, `R-5`, `R-7`–`R-9`, schema v12, CSP, Windows CI, docs & 6 screenshots) | Done — approved by Sebastiano Druda (`b10bdb8`) & merged into `main` (`dd6f331`) | Sebastiano Druda, Tom Springer | 7 December 2026 |
 | Sprint 3 coordination check-ins & availability (`#71`) | Closed 8 December after the Retrospective: partly effective; member availability and twice-weekly check-ins were not recorded | Whole team | 3 – 8 December 2026 |
 | External student usability evaluation & `US-17` experiment ([section 4](#4-student-usability-evaluation), [experiment.md](experiment.md)) | Minimum reached (`3 of 3–5`: `P1`–`P3` done 8 Dec, `n = 3`; `P4`–`P5` optional) | Team + `3–5` students | Before 16 December 2026 |
 | Sprint 3 Retrospective (`#82`) | Done (8 Dec, 10:00 – 13:00, 5 of 5 members) | Whole team | 8 December 2026 |
@@ -42,8 +42,8 @@ Final event outcomes belong in
 
 ## 1. Post-merge verification and 5 December repository audit
 
-PR `#80` merged into `main` on **3 December 2026** (`7406dc4`), followed by PR `#73` (date
-corrections), PR `#81` (`v1.0.0` release notes) and commit `7ce9803` (`README` refresh on
+PR `#80` merged into `main` on **3 December 2026** (`09f1d84`), followed by PR `#73` (date
+corrections), PR `#81` (`v1.0.0` release notes) and commit `d063889` (`README` refresh on
 4 December). Hosted GitHub Actions on `main` passed after each merge
 ([CI](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47316142060),
 [E2E](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47316142037),
@@ -151,11 +151,11 @@ testing mid-Sprint before tagging a release (Tom Springer, Jacob Wieser). Full r
 - [x] All selected and optional Sprint 3 stories and quality items implemented and merged (`33 of 33 SP` in PR `#80`).
 - [x] Hosted `CI`, `E2E` and `Repository checks` passing on `main`; local Windows & macOS checks verified.
 - [x] All 6 Epics (`#21` – `#26`) closed and *Done* on Project `#4`; stale `needs-refinement` labels removed.
-- [x] Audit follow-ups `#83` (`R-1`), `#84` (`R-4`), `#85` (`R-6`), `#86` (`R-10`), dead-code cleanup, and Sprint 3 kit reviewed and merged in PR `#87` (`b26df20`, 6 December).
+- [x] Audit follow-ups `#83` (`R-1`), `#84` (`R-4`), `#85` (`R-6`), `#86` (`R-10`), dead-code cleanup, and Sprint 3 kit reviewed and merged in PR `#87` (`c746236`, 6 December).
 - [x] GitHub Project `#4` web UI updated (Project README, View `03`–`06` filters, `#82`–`#88` fields, assignees, PR milestones) by Sebastiano Druda (6 December).
-- [x] Delivery 05 PDF merged in PR `#89`, lifecycle deletions merged in PR `#90`, and `v1.0.1` hardening (`revisions`, `R-2`, `R-3`, `R-5`, `R-7`–`R-9`, schema v12, CSP, Windows CI, docs sync & 6 screenshots) approved by Sebastiano Druda (`bdec9d5`) and merged into `main` in PR `#93` (`517f937`, 7 December).
+- [x] Delivery 05 PDF merged in PR `#89`, lifecycle deletions merged in PR `#90`, and `v1.0.1` hardening (`revisions`, `R-2`, `R-3`, `R-5`, `R-7`–`R-9`, schema v12, CSP, Windows CI, docs sync & 6 screenshots) approved by Sebastiano Druda (`b10bdb8`) and merged into `main` in PR `#93` (`dd6f331`, 7 December).
 - [x] Lab #06 assumption audit, `US-17` Test Card and moderated protocol documented in [experiment.md](experiment.md) (`#88`), with moderator prep in [simulated-feedback.md](simulated-feedback.md) (`PR #96`) and three external student sessions (**`P1`–`P3`**, `2026-12-08`, `n = 3`) recorded.
-- [x] PR `#96` (`docs/88-user-test-experiment` → `main`; `US-17` prep, `P1`–`P3` logs, the completed Learning Card, and post-`#93` doc sync) merged on 8 December (`fcf8add`; no teammate approval, recorded in the DoD exceptions).
+- [x] PR `#96` (`docs/88-user-test-experiment` → `main`; `US-17` prep, `P1`–`P3` logs, the completed Learning Card, and post-`#93` doc sync) merged on 8 December (`cacca30`; no teammate approval, recorded in the DoD exceptions).
 - [x] PR `#97` (`US-17` `Tune` refinements, Dependabot major-update policy) merged on 8 December; Dependabot PRs `#94` and `#95` closed.
 - [ ] Sprint 3 availability and check-in logs completed (`#71`) — not recorded; `#71` closed 8 December after the Retrospective rated it partly effective.
 - [x] Complete the minimum external student cohort (`P1`–`P3`, `n = 3` of `3–5`, including Probe 3 Part B in `P3`), finish the empirical Learning Card in [experiment.md](experiment.md) (decision `Tune`), and mirror rows in `reviews-and-retrospectives.md`.

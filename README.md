@@ -742,9 +742,9 @@ report structure and Delivery 05 PDF LaTeX formatting
 ([Sprint 3 report, section 10](docs/sprints/sprint-3/report.md#10-acknowledgement-of-ai-use)). Product
 priorities, requirements, UX decisions, acceptance criteria and verification remain human
 responsibilities. Weekwise itself does not use a generative AI model: its scheduling, workload and
-priority rules are deterministic. Commits made with AI assistance up to 23 November 2026 carry a
-`Co-Authored-By` trailer; later commits do not, and this section remains the disclosure. AI output
-never replaces the teammate review required by the Definition of Done.
+priority rules are deterministic. Commits carry no AI co-author trailer: the `Co-Authored-By`
+trailers of the commits made with AI assistance up to 23 November 2026 were removed from the history
+on 11 December 2026, and this section is the disclosure. AI output never replaces the teammate review required by the Definition of Done.
 
 ## License and acknowledgements
 

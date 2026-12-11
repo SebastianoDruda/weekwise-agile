@@ -260,7 +260,7 @@ submission; AI assistance is disclosed according to the course rules.
 
 | Member | Contribution |
 |---|---|
-| Sebastiano Druda | Scrum Master and repository administrator. Prepared the Sprint 1 records (Sprint Backlog, meeting log, report, demo script) and facilitated the Sprint Planning on 15 November. Implemented US-01 – US-05 with tests, CI and the release preparation with AI assistance (Claude Code; disclosed with a `Co-Authored-By` trailer on every commit). Maintained the GitHub Project. |
+| Sebastiano Druda | Scrum Master and repository administrator. Prepared the Sprint 1 records (Sprint Backlog, meeting log, report, demo script) and facilitated the Sprint Planning on 15 November. Implemented US-01 – US-05 with tests, CI and the release preparation with AI assistance (Claude Code; disclosed with a `Co-Authored-By` trailer on every commit at the time; the trailers were removed from the history on 11 December 2026, and this report and the README remain the disclosure). Maintained the GitHub Project. |
 | Jacob Wieser | Took part in the Sprint Planning on 15 November and in the decision to accept ADR 0001. Reviewed and approved the story pull requests #29 – #33 on 16 November. *Further contributions to be completed by Jacob.* |
 | Tom Springer | Took part in the Sprint Planning on 15 November and in the decision to accept ADR 0001. *Further contributions to be completed by Tom.* |
 | Prince Kennedy | Absent from the Sprint Planning on 15 November. No Sprint 1 contribution is recorded in the repository, on the board or in the meeting log as of 17 November. Confirmed by Prince Kennedy on 10 December 2026: this record is correct. |

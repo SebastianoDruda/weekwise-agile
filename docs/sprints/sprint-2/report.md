@@ -94,11 +94,11 @@ transactional restore, so an invalid file cannot overwrite the student's work.
 
 **Verification — two distinct evidence sources.**
 
-- **Local verification** on `78066ff` (macOS, 23 – 24 November; re-run on Windows by Tom Springer on
+- **Local verification** on `104019a` (macOS, 23 – 24 November; re-run on Windows by Tom Springer on
   29 November, while GitHub Actions minutes were exhausted): **129 unit tests, 79 SQLite integration
   tests and 110 passing end-to-end checks**, including mobile viewports and `axe-core` WCAG 2.2 A/AA
   scans ([closure, section 1](closure.md#1-post-merge-check-and-team-testing-of-the-increment)).
-- **Hosted GitHub Actions** after the quota reset, on `main` at `4467a916`, 1 December 2026:
+- **Hosted GitHub Actions** after the quota reset, on `main` at `7fdce0f5`, 1 December 2026:
   [CI](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/46743496093),
   [E2E](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/46743495909) and
   [Repository checks](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/46743495932) all

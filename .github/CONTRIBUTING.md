@@ -113,8 +113,8 @@ Refs #3
 
 Common types are `feat`, `fix`, `test`, `docs`, `refactor`, `chore`, `ci` and `build`. Commit with your
 own Git identity. When a teammate actively worked on a commit with you, add a
-`Co-authored-by: Name <email>` trailer for them; AI assistance is disclosed the same way, with a
-`Co-Authored-By` trailer, according to the course rules.
+`Co-authored-by: Name <email>` trailer for them. AI assistance is not added as a commit co-author; it
+is disclosed in the README section *AI assistance* and in each Sprint report's AI-use section.
 
 ## 5. Pull requests and reviews
 

@@ -56,7 +56,7 @@ Priority, Area and Iteration are Project fields and are **not** duplicated as la
   reviewed in `#80` and released early on 2026-12-03; post-audit follow-ups `#83` – `#86` were closed in
   PR `#87` (6 Dec), GitHub Project `#4` views (`03`–`06`), README and assignees were restored (6 Dec),
   PR `#89` (Delivery 05), PR `#90` (lifecycle gaps), and PR `#93` (`revisions`, `R-1`–`R-10`, Windows CI,
-  schema v12, `517f937`) were approved and merged into `main` (7 Dec), and PR `#96`
+  schema v12, `dd6f331`) were approved and merged into `main` (7 Dec), and PR `#96`
   (`docs/88-user-test-experiment`) tracks `US-17` moderator prep, external student sessions
   `P1`–`P3` (`3 of 3–5`, `n = 3`, 8 Dec) and the completed Learning Card (decision `Tune`) while
   closure items `#71`, `#82` and `#88` remain active

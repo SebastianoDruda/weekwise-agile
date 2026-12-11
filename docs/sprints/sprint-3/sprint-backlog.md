@@ -17,7 +17,7 @@ schedule (`3 – 16 December 2026`) on 2 December 2026.
 > deletion lifecycle fixes in PR [#90](https://github.com/SebastianoDruda/weekwise-agile/pull/90)
 > (7 Dec), `v1.0.1` hardening (`revisions`, PR
 > [#93](https://github.com/SebastianoDruda/weekwise-agile/pull/93)) merged into `main` on
-> 7 December (`517f937`). External sessions `P1`–`P3` (`3 of 3–5`, minimum `n = 3` reached;
+> 7 December (`dd6f331`). External sessions `P1`–`P3` (`3 of 3–5`, minimum `n = 3` reached;
 > Learning Card decision `Tune`) took place on 8 December; `US-17` records (PR
 > [#96](https://github.com/SebastianoDruda/weekwise-agile/pull/96)) and refinements (PR
 > [#97](https://github.com/SebastianoDruda/weekwise-agile/pull/97)) were merged that evening and
@@ -88,13 +88,13 @@ In Sprint 3:
 - PR `#80` (all 12 product/quality items + `#70`) was reviewed by Jacob Wieser (first six commits)
   and approved on the final commit by Tom Springer before merging on 3 December.
 - PR `#73` (Sprint date correction) and PR `#81` (`v1.0.0` release notes) were merged without
-  approval on 3 December; commit `7ce9803` (README refresh) was pushed directly to `main` on
+  approval on 3 December; commit `d063889` (README refresh) was pushed directly to `main` on
   4 December. All are recorded in [Definition of Done exceptions](../../agile/definition-of-done.md#exceptions).
 - Subsequent post-`v1.0.0` PRs restored teammate review: PR `#87` (`#83`–`#86` & Sprint 3 kit,
   reviewed/merged by Sebastiano Druda on 6 Dec), PR `#89` (Delivery 05 PDF, approved by Tom Springer
-  on 7 Dec), PR `#90` (lifecycle deletions, reviewed and extended by Tom Springer with `366c701` before
+  on 7 Dec), PR `#90` (lifecycle deletions, reviewed and extended by Tom Springer with `5112815` before
   merge on 7 Dec), and PR `#93` (`revisions` `v1.0.1` candidate, verified & approved by Sebastiano
-  Druda at `bdec9d5` and merged into `main` at `517f937` on 7 Dec). On 8–9 December, PR `#96`
+  Druda at `b10bdb8` and merged into `main` at `dd6f331` on 7 Dec). On 8–9 December, PR `#96`
   (`US-17` records & Learning Card), PR `#97` (`US-17` `Tune` refinements) and follow-up PRs
   `#98`–`#104` were merged without prior teammate approval and logged in
   [Definition of Done exceptions](../../agile/definition-of-done.md#exceptions).
@@ -114,21 +114,21 @@ In Sprint 3:
 
 Tasks are engineering steps with no story points of their own:
 
-- **US-13 & US-14 (`3276644`, `7a53451`):** Migrations 8–9 (`invitations`, `copied_at`, `shared_at`);
+- **US-13 & US-14 (`d866ef2`, `a747956`):** Migrations 8–9 (`invitations`, `copied_at`, `shared_at`);
   domain rules in `src/lib/domain/connect/invitations.ts`; storage in
   `src/lib/server/connect/invitations.ts`; routes under `src/routes/connect/invitations/`; E2E
   coverage in `tests/e2e/invitations.e2e.ts` and `sharing.e2e.ts`.
-- **US-15 & US-16 (`cbedb99`, `a3c4be7`):** Migration 10 (`opportunities`); URL filter and link
+- **US-15 & US-16 (`023c91e`, `0e37f3f`):** Migration 10 (`opportunities`); URL filter and link
   validation in `src/lib/domain/connect/opportunities.ts`; sample opportunities in `sample-data.ts`;
   routes under `src/routes/connect/opportunities/`; E2E tests in `opportunities.e2e.ts` and
   `opportunity-filters.e2e.ts`.
-- **US-19 & US-20 (`fa45510`, `e6c4834`):** RFC 5545 generator in `domain/connect/calendar.ts` and
+- **US-19 & US-20 (`edcc11c`, `fa9ee14`):** RFC 5545 generator in `domain/connect/calendar.ts` and
   endpoint `routes/connect/opportunities/[id]/calendar/+server.ts`; Migration 11 (`interests`),
   `domain/connect/interests.ts`, `server/connect/interests.ts`, backup format v2 in `backup.ts`.
-- **US-17 & US-18 (`ca59ba3`, `d5d30e6`):** Suggestion engine in `domain/planner/suggestion.ts` +
+- **US-17 & US-18 (`a0a5846`, `d4db79d`):** Suggestion engine in `domain/planner/suggestion.ts` +
   `server/planner/suggestion.ts` surfaced on Overview; plan preview in `domain/planner/workload.ts`
   and `routes/planner/+page.svelte`.
-- **Quality & Spike (`747a814`, `5854c7c`, `8d95736`, `dd93fd0`):** Undo banner after archiving a
+- **Quality & Spike (`50158c8`, `81f0b3f`, `a6aa33f`, `272ab8c`):** Undo banner after archiving a
   course (`#39`); database error recovery page (`#40`, `errors.ts`, `+error.svelte`); optimistic
   conflict comparison on assignment edits (`#41`); 200 additional best practices review (`#42`,
   `docs/architecture/best-practices-review-101-300.md`).

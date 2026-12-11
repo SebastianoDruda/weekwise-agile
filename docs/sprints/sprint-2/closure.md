@@ -20,9 +20,9 @@ Retrospective are in [reviews-and-retrospectives.md](../../agile/reviews-and-ret
 |---|---|---|---|
 | Pre-merge teammate review of Sprint 2 pull requests #56 – #65 | Done (approved before each merge) | Tom Springer (`tom-spri`) | 23 November 2026 |
 | Story pull requests #58 – #64 merged into `main` | Done | Sebastiano Druda (after Tom Springer's approval) | 23 November 2026 |
-| UI clarity, repo structure and README pull requests #67 – #69 merged (`78066ff`) | Done — **merged without a recorded approval** ([DoD exception](../../agile/definition-of-done.md#exceptions)) | Sebastiano Druda | 24 November 2026 (00:06 – 00:17 CET) |
+| UI clarity, repo structure and README pull requests #67 – #69 merged (`104019a`) | Done — **merged without a recorded approval** ([DoD exception](../../agile/definition-of-done.md#exceptions)) | Sebastiano Druda | 24 November 2026 (00:06 – 00:17 CET) |
 | Local CI, unit, integration and E2E/WCAG 2.2 checks (while Actions minutes were exhausted) | Done | Sebastiano Druda (macOS), Tom Springer (Windows) | 23 – 24 Nov & 29 Nov 2026 |
-| Hosted GitHub Actions re-run on `main` after the quota reset (`CI`, `E2E`, `Repository checks`) | Done — all green on `4467a916` ([CI](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/46743496093), [E2E](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/46743495909), [Repository checks](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/46743495932)) | GitHub Actions | 1 December 2026 |
+| Hosted GitHub Actions re-run on `main` after the quota reset (`CI`, `E2E`, `Repository checks`) | Done — all green on `7fdce0f5` ([CI](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/46743496093), [E2E](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/46743495909), [Repository checks](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/46743495932)) | GitHub Actions | 1 December 2026 |
 | Post-merge testing of the integrated increment by every team member ([section 1](#1-post-merge-check-and-team-testing-of-the-increment)) | Done | Sebastiano Druda, Jacob Wieser, Tom Springer, Prince Kennedy, Mikias Eyob Woldetsadik | After 24 November 2026 (24 Nov – 1 Dec) |
 | Student usability evaluation ([section 4](#4-student-usability-evaluation)) | Scheduled for Sprint 3 (`v1.0.0` complete MVP) | Team | Record in the research log in Sprint 3 |
 | Sprint 2 Review ([sections 2 – 3](#2-sprint-review-agenda-30-minutes)) | Held — 24 SP accepted; no external stakeholder present | Team; Scrum Master facilitated | By 1 December 2026 (confirmed 2026-12-01; exact date not recorded) — [record](../../agile/reviews-and-retrospectives.md#sprint-2-review--held-by-1-december-2026) |
@@ -35,7 +35,7 @@ Retrospective are in [reviews-and-retrospectives.md](../../agile/reviews-and-ret
 All seven Sprint 2 story pull requests (#58 – #64, covering US-06 – US-12, 24 SP) were approved by Tom
 Springer and merged into `main` on **23 November 2026** (approvals 17:18 – 20:27 CET, merges 18:22 –
 22:38 CET), followed by the UI visual-hierarchy and week-timeline improvements (#67), internal
-section-folder modularisation (#68) and README refresh (#69) on **24 November 2026** (`78066ff`), which
+section-folder modularisation (#68) and README refresh (#69) on **24 November 2026** (`104019a`), which
 were merged without a recorded approval.
 
 After the final merge on **24 November 2026** (between 24 November and 1 December 2026), **every member
@@ -62,7 +62,7 @@ peer review, and from **independent external user feedback**, of which there was
 | Uploading a foreign or broken `.json` file is rejected with a clear message and leaves stored data untouched | US-12 | As expected |
 | Stopping and restarting the server preserves all courses, assignments, tasks, availability and planned sessions | US-02, US-07, US-09 | As expected |
 
-Automated evidence on `main` (`78066ff`, verified on 23 – 24 November on macOS and independently re-run
+Automated evidence on `main` (`104019a`, verified on 23 – 24 November on macOS and independently re-run
 on Windows on 29 November 2026 while GitHub Actions free minutes were exhausted until 1 December):
 
 - `npm run check`: 0 TypeScript / Svelte errors and 0 warnings.
@@ -185,7 +185,7 @@ Follow the [release process](../../agile/release-process.md) before closing Spri
 - [x] Post-merge walkthrough and testing completed by all five team members after 24 November 2026.
 - [x] Full local CI, Vitest (208 tests) and Playwright/WCAG 2.2 (110 passed tests) suites verified.
 - [x] Re-run the GitHub Actions workflows (`CI`, `E2E`, `Repository checks`) on `main` after the
-      monthly quota reset: all green on `4467a916` on 1 December 2026 (links in the status table).
+      monthly quota reset: all green on `7fdce0f5` on 1 December 2026 (links in the status table).
 - [x] Sprint 2 Review recorded in
       [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#sprint-reviews)
       (held; confirmed by the Scrum Master on 2026-12-01; no external stakeholder feedback).

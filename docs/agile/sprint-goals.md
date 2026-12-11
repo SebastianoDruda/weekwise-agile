@@ -118,7 +118,7 @@ Meetings: [Sprint 3 meeting log](../sprints/sprint-3/meeting-log.md).
 - **Outcome (as of 9 December 2026):** `v1.0.0` released on 3 December before the Sprint Review;
   four completed Epics (`#21`, `#24`, `#25`, `#26`) closed on 5 December; audit follow-ups
   `#83`–`#86` closed in PR `#87` and Project `#4` restored on 6 December; Delivery 05 (`#89`),
-  lifecycle deletions (`#90`), and `v1.0.1` hardening (`revisions`, PR `#93`, `517f937`) were
+  lifecycle deletions (`#90`), and `v1.0.1` hardening (`revisions`, PR `#93`, `dd6f331`) were
   approved and merged into `main` on 7 December; three external student sessions (`P1`–`P3`,
   `3 of 3–5`, 8 December) reached the minimum cohort and completed the `US-17` Learning Card
   (decision `Tune`), confirmed at the Sprint 3 Review (14:00 – 15:00, after the 10:00 – 13:00
