@@ -1,4 +1,3 @@
-
 <script lang="ts">
   import { onMount } from 'svelte';
   import Moon from '@lucide/svelte/icons/moon';
@@ -13,19 +12,11 @@
 
   function toggle() {
     dark = !dark;
-    applyTheme(
-      dark ? 'dark' : 'light',
-      document.documentElement,
-      localStorage
-    );
+    applyTheme(dark ? 'dark' : 'light', document.documentElement, localStorage);
   }
 </script>
 
-<button
-  type="button"
-  class="theme-button"
-  onclick={toggle}
->
+<button type="button" class="theme-button" onclick={toggle}>
   {#if dark}
     <Sun size={19} aria-hidden="true" />
     <span>Light mode</span>
@@ -36,23 +27,23 @@
 </button>
 
 <style>
- .theme-button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  min-height: 32px;
-  margin: 0 0 var(--ww-space-1);
-  padding: 2px 0;
-  border: 0;
-  border-radius: var(--ww-radius-md);
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 150ms ease;
-}
+  .theme-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 32px;
+    margin: 0 0 var(--ww-space-1);
+    padding: 2px 0;
+    border: 0;
+    border-radius: var(--ww-radius-md);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+  }
 
   .theme-button:hover {
     background: var(--ww-surface-muted);
