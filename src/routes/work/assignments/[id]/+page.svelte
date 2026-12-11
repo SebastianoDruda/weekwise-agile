@@ -239,39 +239,12 @@
                 <span class="visually-hidden">Move “{task.title}” down</span>
               </button>
             </form>
-            <details open={editFailed}>
-              <summary class="button-ghost">
+            <details class="task-edit" open={editFailed}>
+              <!-- role restores the button Chromium drops when summary is inline-flex. -->
+              <!-- svelte-ignore a11y_no_redundant_roles -->
+              <summary class="button-ghost" role="button" aria-controls={`task-${task.id}-editor`}>
                 Change<span class="visually-hidden"> “{task.title}”</span>
               </summary>
-              <form
-                method="POST"
-                action="?/updateTask"
-                use:enhance={enhanceWithFocus}
-                novalidate
-                class="task-form"
-              >
-                <input type="hidden" name="taskId" value={task.id} />
-                <TextField
-                  id={`task-${task.id}-title`}
-                  name="title"
-                  label="Task"
-                  value={fieldValue('title', 'update', task.id) ?? task.title}
-                  error={fieldError('title', 'update', task.id)}
-                  autocomplete="off"
-                />
-                <TextField
-                  id={`task-${task.id}-effort`}
-                  name="effortHours"
-                  label="Estimated effort in hours"
-                  optional
-                  inputmode="decimal"
-                  value={fieldValue('effortHours', 'update', task.id) ??
-                    effortToInput(task.effortMinutes)}
-                  error={fieldError('effortHours', 'update', task.id)}
-                  autocomplete="off"
-                />
-                <button type="submit" class="button-primary">Save task</button>
-              </form>
             </details>
             <a
               class="button-ghost button-ghost--danger"
@@ -283,6 +256,38 @@
             >
               Remove<span class="visually-hidden"> “{task.title}”</span>
             </a>
+            <!-- After Remove, so Tab follows the buttons and then the fields.
+                 details only shows this form. -->
+            <form
+              id={`task-${task.id}-editor`}
+              method="POST"
+              action="?/updateTask"
+              use:enhance={enhanceWithFocus}
+              novalidate
+              class="task-form"
+            >
+              <input type="hidden" name="taskId" value={task.id} />
+              <TextField
+                id={`task-${task.id}-title`}
+                name="title"
+                label="Task"
+                value={fieldValue('title', 'update', task.id) ?? task.title}
+                error={fieldError('title', 'update', task.id)}
+                autocomplete="off"
+              />
+              <TextField
+                id={`task-${task.id}-effort`}
+                name="effortHours"
+                label="Estimated effort in hours"
+                optional
+                inputmode="decimal"
+                value={fieldValue('effortHours', 'update', task.id) ??
+                  effortToInput(task.effortMinutes)}
+                error={fieldError('effortHours', 'update', task.id)}
+                autocomplete="off"
+              />
+              <button type="submit" class="button-primary">Save task</button>
+            </form>
           </div>
         </li>
       {/each}
@@ -514,9 +519,15 @@
     display: flex;
   }
 
-  .task__actions details[open] {
-    flex-basis: 100%;
-    order: 1;
+  /* Stay as wide as the Change button. display:flex here would drop the summary's button role. */
+  .task-edit {
+    flex: none;
+  }
+
+  /* Hidden until Change is open. A sibling of the buttons, so it wraps under them
+     instead of being reordered with CSS `order` (which does not change Tab order). */
+  .task__actions:not(:has(.task-edit[open])) > .task-form {
+    display: none;
   }
 
   .task__actions summary {
@@ -529,6 +540,7 @@
 
   .task-form {
     display: grid;
+    flex-basis: 100%;
     gap: var(--ww-space-1);
     justify-items: start;
     margin-top: var(--ww-space-2);

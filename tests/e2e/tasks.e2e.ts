@@ -52,6 +52,29 @@ test.describe('US-06 Break down an assignment', () => {
     await expect(form.getByLabel(/Estimated effort/)).toHaveValue('3');
   });
 
+  test('opening Change keeps Remove before the editor in keyboard order', async ({
+    page,
+    isMobile
+  }) => {
+    test.skip(isMobile, 'Keyboard order is checked on the desktop project.');
+    await addTask(page, 'Draft the outline');
+    const item = page.getByRole('list', { name: 'Tasks' }).getByRole('listitem');
+    const change = item.getByRole('button', { name: 'Change “Draft the outline”' });
+    const remove = item.getByRole('link', { name: 'Remove “Draft the outline”' });
+
+    await change.focus();
+    await page.keyboard.press('Tab');
+    await expect(remove).toBeFocused();
+
+    await change.focus();
+    await page.keyboard.press('Enter');
+    await expect(item.locator('details')).toHaveJSProperty('open', true);
+    await page.keyboard.press('Tab');
+    await expect(remove).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(item.getByLabel('Task', { exact: true })).toBeFocused();
+  });
+
   test('tasks can be reordered with the keyboard, focus stays on the moved task', async ({
     page
   }) => {
