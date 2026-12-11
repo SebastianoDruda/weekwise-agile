@@ -38,7 +38,9 @@ Processes* (MSc in Software Engineering, Free University of Bozen-Bolzano, 2026/
 > [`v1.0.1`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.1) (8 December 2026,
 > the evening after the Sprint 3 Review) adds assignment completion, lifecycle deletions, Planner and My Work
 > ergonomics, the student-tested US-17 refinements, automatic startup backups, CSP, Windows CI and an
-> optional dark mode ([release notes](docs/releases/v1.0.1.md)).
+> optional dark mode ([release notes](docs/releases/v1.0.1.md)). Since then, `main` has a theme button
+> with a sun and moon icon in place of the switch (PR `#110`) and a keyboard-order fix for editing
+> tasks (PR `#109`); neither is released yet ([changelog](CHANGELOG.md#unreleased)).
 
 ## Contents
 
@@ -227,6 +229,19 @@ and asks whether to save anyway or to discard the change. Nothing is lost while 
 - **Optional dark mode.** A *Dark mode* switch at the bottom of the sidebar (inside the menu on a
   phone); light stays the default and the choice is kept in this browser.
 
+### On `main` since `v1.0.1` (not released yet)
+
+- **Sun and moon theme button (`#110`).** The dark mode switch is now a button in line with the
+  other sidebar items: a moon icon with *Dark mode* in the light theme, a sun icon with *Light mode*
+  in the dark theme. The theme colours, the saved choice and the behaviour without JavaScript (the
+  button is hidden) are unchanged.
+- **Keyboard order when changing a task (`#109`).** After *Change* opens a task's editor, Tab moves
+  to *Remove* and then into the task's fields, in the same order as they appear on screen.
+
+### Screenshots
+
+The screenshots show the current `main` with the fictional sample data.
+
 ![My Work: active assignments with a course filter, due dates, effort, task progress and a deadline status for each (“2 days overdue”, “Due today”, “Due in 5 days”), the overdue one marked with a bar.](docs/images/work-desktop.png)
 
 *My Work: course filtering, task progress, and collapsible Completed assignments.*
@@ -239,10 +254,14 @@ and asks whether to save anyway or to discard the change. Nothing is lost while 
 
 *Connect: local study invitation drafts, saved opportunities with URL filters, and exact-tag interest matches.*
 
+![The Overview in the dark theme: dark sidebar and cards, the overdue count on a dark amber card, Suggested next with its reasons, and a sun icon with “Light mode” at the bottom of the sidebar.](docs/images/overview-dark-desktop.png)
+
+*Dark theme: the sun icon with* Light mode *switches back; light stays the default.*
+
 <p align="center">
   <img src="docs/images/overview-mobile.png" alt="The Overview on a phone, with the counts and Suggested next stacked in a single column." width="280">
   &nbsp;&nbsp;
-  <img src="docs/images/navigation-mobile.png" alt="The navigation drawer open on a phone, showing Overview, My Work, Planner, Connect, the Dark mode switch, and Backup and restore." width="280">
+  <img src="docs/images/navigation-mobile.png" alt="The navigation drawer open on a phone, showing Overview, My Work, Planner, Connect, the Dark mode button with a moon icon, and Backup and restore." width="280">
 </p>
 
 ### Known limitations
@@ -282,7 +301,7 @@ npm run demo    # builds the app and starts it
 ```
 
 To run exactly the latest release instead of the newest `main`, check out its tag first:
-`git checkout v1.0.0`.
+`git checkout v1.0.1`.
 
 Open **<http://localhost:3000>**. Stop the server with <kbd>Ctrl</kbd>+<kbd>C</kbd>; your data stays in
 `data/weekwise.db` and is there again at the next start.
@@ -371,21 +390,22 @@ a strict Content Security Policy (`script-src 'self'` with per-request nonce in 
 
 ### Testing strategy
 
-The tests follow the layers of the application. **Unit tests** (**193** tests across 20 files) cover
+The tests follow the layers of the application. **Unit tests** (**210** tests across 21 files) cover
 the pure domain rules — validation, calendar dates, effort, deadline status and ordering, weeks,
 availability, planning limits, overload, priorities, explained suggestions, study invitations, saved
 opportunities, calendar export, interest matching and backup validation — including leap years, year
-ends and daylight-saving changes. **Integration tests** (**112** tests across 15 files) run every
+ends and daylight-saving changes. **Integration tests** (**113** tests across 15 files) run every
 storage operation against real SQLite files and check constraints, transactions, restarts, automatic
 backups, upgrade migrations and a seeded realistic workload (`100` courses, `1,000` assignments,
-`5,000` tasks) with `EXPLAIN QUERY PLAN` index checks. **End-to-end tests** (**18** Playwright test
+`5,000` tasks) with `EXPLAIN QUERY PLAN` index checks. **End-to-end tests** (**19** Playwright test
 files) drive the production build in Chromium on a desktop and a phone viewport, starting from empty
 databases (restore tests have a server of their own, because restoring replaces all data), and cover
 each story's acceptance criteria, keyboard navigation including a full keyboard-only student journey
 (`tests/e2e/keyboard-journey.e2e.ts`), unsaved-edit modal protection, coarse-pointer tap targets, the
 navigation drawer, behaviour without JavaScript and the absence of horizontal scrolling at 320 px.
 Every page and key dialog state is also scanned with
-[axe](https://github.com/dequelabs/axe-core) against WCAG 2.2 A/AA rules. Automated checks find only
+[axe](https://github.com/dequelabs/axe-core) against WCAG 2.2 A/AA rules, and the five main pages are
+scanned again in the dark theme (`tests/e2e/theme.e2e.ts`). Automated checks find only
 part of all accessibility problems; manual keyboard and screen-reader checks complement them.
 
 ### Continuous integration
@@ -447,12 +467,12 @@ the backup format are recorded in [ADR 0003](docs/architecture/adr/0003-weekly-p
 100 HCI and architecture practices, and its
 [continuation](docs/architecture/best-practices-review-101-300.md) against 200 more.
 
-The interface follows the [Weekwise design system](docs/design/README.md): a light palette with
-semantic tint/status tokens in which the brand red `#B12B38` is reserved for primary actions and the
-current navigation item, the Inter Tight typeface (bundled with the app, without external requests),
-a token-based type scale (`--ww-text-xs` through `--ww-text-3xl`), a 4 px spacing scale, 44 px
-controls (extended to small controls on coarse pointers), and unsaved-edit confirmation in modal
-dialogs. Deviations from the design system are recorded there.
+The interface follows the [Weekwise design system](docs/design/README.md): a light palette, with an
+optional dark theme that maps every colour token, and semantic tint/status tokens in which the brand
+red `#B12B38` is reserved for primary actions and the current navigation item, the Inter Tight
+typeface (bundled with the app, without external requests), a token-based type scale
+(`--ww-text-xs` through `--ww-text-3xl`), a 4 px spacing scale, 44 px controls (extended to small
+controls on coarse pointers), and unsaved-edit confirmation in modal dialogs. Deviations from the design system are recorded there.
 
 ## Roadmap
 
