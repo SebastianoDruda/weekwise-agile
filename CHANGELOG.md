@@ -12,6 +12,19 @@ in [docs/releases/](docs/releases/). Version numbers are agreed by the team (see
 - `LICENSE`: PolyForm Noncommercial License 1.0.0, copyright of the five team members; noncommercial
   use only (`package.json` `license` field and README section updated).
 
+### Changed
+
+- The dark mode switch is now a theme button with a moon icon (*Dark mode*) or a sun icon
+  (*Light mode*), aligned with the other sidebar items; theme colours and the saved choice are
+  unchanged (`#110`).
+- README brought up to date with `main`: refreshed screenshots, a dark theme screenshot, current
+  test counts and the latest release tag.
+
+### Fixed
+
+- Changing a task keeps the keyboard order: Tab goes from *Change* to *Remove* and then into the
+  task's fields (`#108`, `#109`).
+
 ## [1.0.1] — 2026-12-08 — Sprint 3: Weekwise MVP patch
 
 Released on the evening of the Sprint 3 Review ([release notes](docs/releases/v1.0.1.md)).
