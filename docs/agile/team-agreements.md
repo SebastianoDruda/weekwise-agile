@@ -11,7 +11,7 @@ request after the team decides, and note the date.
 | Sebastiano Druda | Design, project management and communication | Advanced planning skills | `SebastianoDruda` |
 | Jacob Wieser | Database and application logic | Communication | `wieserjac` |
 | Tom Springer | Hardware programming and planning | Communication and database | `tom-spri` |
-| Prince Kennedy | Frontend and responsive interfaces | Communication and planning | To be added |
+| Prince Kennedy | Frontend and responsive interfaces | Communication and planning | `emekss` |
 | Mikias Eyob Woldetsadik | Database and backend | Communication and frontend | To be added |
 
 ## Roles and accountabilities
