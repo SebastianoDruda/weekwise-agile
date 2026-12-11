@@ -61,6 +61,7 @@ past work look compliant.
 | 2026-12-08 | Pull request #102 (these exception rows) and pull request #103 (Sprint 3 Review record and `v1.0.1` timing correction), documentation only | **Merged without a teammate approval** at Sebastiano Druda's decision (23:23 and 23:51 CET); all hosted checks green. | Recorded here; Tom Springer can review after the fact. |
 | 2026-12-09 | Pull request #104 (Product Owner name, `P3` moderator, wording after the Review), documentation only | **Merged without a teammate approval** at Sebastiano Druda's decision; all hosted checks green. | Recorded here; Tom Springer can review after the fact. |
 | 2026-12-11 | Pull request #111 (README brought up to date with `main`, refreshed screenshots) and pull request #112 (this exception row), documentation only | **Merged without a teammate approval** at Sebastiano Druda's decision; all hosted checks green. | Recorded here; Tom Springer can review after the fact. |
+| 2026-12-11 | Pull request #113 (README: tech stack, layers, code structure, database structure, request flow), documentation only | **Merged without a teammate approval** at Sebastiano Druda's decision; all hosted checks green. | Recorded here, in the same pull request; Tom Springer can review after the fact. |
 
 ## Pre-merge review gate (from Sprint 2)
 

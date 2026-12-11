@@ -419,60 +419,236 @@ that the tagged commit is an ancestor of `origin/main`, repeats every check on i
 GitHub Release from `docs/releases/<version>.md`. Guard jobs make sure that no workflow can report
 success for checks that do not exist.
 
-### Project structure
-
-```text
-src/
-├── routes/                 Pages and form actions: Overview, work/, planner/, connect/, backup/
-├── lib/
-│   ├── domain/             Pure rules and types, grouped as shared/, work/, planner/, connect/, backup/
-│   ├── server/             SQLite access and use cases, same groups (never sent to the browser)
-│   └── ui/                 Components (forms/, layout/, status/), design tokens, assets, helpers
-├── app.css                 Global styles built on the design tokens
-└── hooks.server.ts         Prepares the database before the first request
-tests/e2e/                  Browser journeys, accessibility scans and the test server (Playwright)
-scripts/                    Production server start
-docs/                       Product, way of working, Sprint records, architecture, design, releases
-.github/                    CI workflows, issue forms, pull request template, contributing guide
-```
-
-Each layer uses the same section names as the app (My Work, Planner, Connect, Backup), so the code for one part
-of the app sits in the same place at every level
-([ADR 0005](docs/architecture/adr/0005-feature-folders-inside-layers.md)).
-Unit tests sit next to the code they test (`*.test.ts`), SQLite integration tests next to the storage
-code (`*.integration.test.ts`). The [architecture notes](docs/architecture/README.md#repository-map)
-contain the complete map and the placement rules; the [documentation index](docs/README.md) explains the
-`docs/` folder.
-
 ## Architecture and design
 
-Weekwise is a single SvelteKit 3 application written in strict TypeScript, running on Node.js 24 and
-storing its data with Node's built-in SQLite module. The choice and its alternatives are recorded in
-[ADR 0001](docs/architecture/adr/0001-technology-stack.md).
+Weekwise is a **modular monolith**: one SvelteKit application in strict TypeScript, served by
+Node.js 24, with one SQLite database file accessed through Node's built-in `node:sqlite` module.
+There is no separate API server, no client-side state library and no external service. Pages are
+rendered on the server and enhanced in the browser when JavaScript is available. The choice and its
+alternatives are recorded in [ADR 0001](docs/architecture/adr/0001-technology-stack.md); the full
+details are in the [architecture notes](docs/architecture/README.md).
 
-The code is organised in three layers with one-way dependencies, recorded in
-[ADR 0002](docs/architecture/adr/0002-code-organisation.md) and enforced by ESLint. Domain rules in
-`src/lib/domain` are plain functions without framework or database imports, so they are easy to test and
-reuse on every screen. Data access in `src/lib/server` validates input with those rules and writes inside
-transactions; SvelteKit guarantees that this code never reaches the browser. Everything that renders
-lives in `src/lib/ui`. Pages in `src/routes` call
-the server through form actions that work without client-side JavaScript and redirect after every
-change, so refreshing a page never repeats it. The database itself enforces the most important rules a
-second time: required fields, real calendar dates, effort in whole minutes, unique active course names
-and the links between courses, assignments, tasks and planned sessions. The weekly planning model and
-the backup format are recorded in [ADR 0003](docs/architecture/adr/0003-weekly-planning-model.md) and
-[ADR 0004](docs/architecture/adr/0004-backup-format.md). Details are in the
-[architecture notes](docs/architecture/README.md), and the
-[best-practices review](docs/architecture/best-practices-review.md) checks the implementation against
-100 HCI and architecture practices, and its
-[continuation](docs/architecture/best-practices-review-101-300.md) against 200 more.
+### Tech stack
+
+| Area | Technology |
+|---|---|
+| Runtime | Node.js 24 (pinned in `.nvmrc`), production server through `@sveltejs/adapter-node` |
+| Framework | SvelteKit 3 with Svelte 5, server-side rendering and form actions |
+| Language | TypeScript 6 in strict mode, checked with `svelte-check` |
+| Database | SQLite through `node:sqlite`: one file, WAL journal, foreign keys on, versioned migrations |
+| Interface | Plain CSS on design tokens (`tokens.css`), light and dark theme, Inter Tight typeface, Lucide icons |
+| Build | Vite 8 |
+| Tests | Vitest 5 (unit and SQLite integration), Playwright with axe-core (browser journeys and accessibility) |
+| Code quality | ESLint 10 with layer import rules, Prettier 3, markdownlint, yamllint, lychee link checks |
+| Automation | GitHub Actions on Ubuntu and Windows, release workflow on version tags, Dependabot |
+
+### Layers
+
+The code in `src/lib` is split into three layers with one-way dependencies, recorded in
+[ADR 0002](docs/architecture/adr/0002-code-organisation.md) and enforced by ESLint:
+
+```mermaid
+flowchart LR
+  routes["src/routes<br/>pages, form actions,<br/>file downloads"]
+  ui["src/lib/ui<br/>components, tokens,<br/>browser helpers"]
+  server["src/lib/server<br/>SQLite access,<br/>use cases, migrations"]
+  domain["src/lib/domain<br/>pure rules and types"]
+  db[("data/weekwise.db<br/>SQLite")]
+  routes --> ui
+  routes --> server
+  ui --> domain
+  server --> domain
+  server --> db
+```
+
+| Layer | Responsibility | May import |
+|---|---|---|
+| `src/lib/domain/` | Pure business rules and types: validation, dates and weeks, effort, deadline status, progress, availability, planning limits, workload, priorities, explained suggestions, invitations, opportunities, interests, `.ics` export and the backup format. No framework, browser or database code. | nothing outside `domain/` |
+| `src/lib/server/` | The SQLite connection, migrations, data access and server-side use cases for every section, sample data, backup and restore, startup backups. Never sent to the browser (enforced by SvelteKit). | `domain/` |
+| `src/lib/ui/` | Everything that renders or runs in the browser: components, design tokens, assets, navigation, notices, dialogs, theme and form enhancement. | `domain/` |
+| `src/routes/` | Pages, form actions and download endpoints that connect the layers. | all of the above |
+
+Because the domain rules are shared, every screen derives the same result from the same data, and the
+rules are unit tested without a browser or a database.
+
+### Code structure
+
+```text
+weekwise-agile/
+├── src/
+│   ├── routes/                       Pages and form actions, one folder per app section
+│   │   ├── +layout.svelte            App shell: skip link, sidebar, menu drawer, theme button
+│   │   ├── +page.*                   Overview (/): counts, suggested next task, next tasks, deadlines
+│   │   ├── work/                     My Work: courses, assignments, tasks, removals, sample data
+│   │   ├── planner/                  Week timeline, availability, planned sessions, week .ics file
+│   │   ├── connect/                  Study invitations, saved opportunities, interests, .ics files
+│   │   └── backup/                   Backup download and restore
+│   ├── lib/
+│   │   ├── domain/                   Pure rules and types, with unit tests (*.test.ts)
+│   │   │   ├── shared/               Dates, weeks, effort, text, shared types
+│   │   │   ├── work/                 Courses, assignments, deadlines, tasks, progress
+│   │   │   ├── planner/              Availability, planning, workload, priorities, suggestion
+│   │   │   ├── connect/              Invitations, opportunities, interests, calendar export
+│   │   │   └── backup/               Backup file format and validation
+│   │   ├── server/                   SQLite access, with integration tests (*.integration.test.ts)
+│   │   │   ├── shared/               Connection, migrations, recovery errors, route parameters
+│   │   │   ├── work/                 Courses, assignments, tasks, sample data
+│   │   │   ├── planner/              Availability, planned sessions, suggestions
+│   │   │   ├── connect/              Invitations, opportunities, interests
+│   │   │   └── backup/               Export, restore and the automatic startup backup
+│   │   └── ui/
+│   │       ├── components/           forms/, layout/ (header, dialog, theme button), status/
+│   │       ├── styles/tokens.css     Design tokens for the light and the dark theme
+│   │       ├── assets/               Logo
+│   │       └── *.ts                  Navigation, notices, dialogs, theme, form enhancement
+│   ├── app.html · app.css            HTML template (CSP nonce, theme before first paint), global styles
+│   └── hooks.server.ts               Opens the database, runs migrations and the startup backup
+├── tests/e2e/                        Playwright journeys, keyboard journey, axe scans, test server
+├── scripts/start.js                  Production server start (HOST, PORT, ORIGIN)
+├── docs/                             Product, way of working, Sprint records, architecture, design, releases
+├── .github/                          Workflows, issue forms, pull request template, contributing guide
+└── data/                             Local database and backups, created at first start (not in Git)
+```
+
+The same section names (`work`, `planner`, `connect`, `backup`) are used in the routes and inside
+every layer, so the code for one part of the app sits in the same place at every level; code used by
+more than one section lives in `shared/`
+([ADR 0005](docs/architecture/adr/0005-feature-folders-inside-layers.md)). Imports use the `#lib/...`
+alias with the file extension. The [repository map](docs/architecture/README.md#repository-map) lists
+the placement rules, and the [documentation index](docs/README.md) explains the `docs/` folder.
+
+**Pages and endpoints**
+
+| Address | Purpose |
+|---|---|
+| `/` | Overview: counts, *Suggested next* with its reasons, next tasks, deadlines |
+| `/work` | My Work: courses, assignments (filter `?course=`), completed assignments, sample data |
+| `/work/assignments/new`, `/work/assignments/[id]` (`/edit`, `/remove`) | Create, view, edit and delete an assignment; its tasks and progress |
+| `/work/assignments/[id]/tasks/[taskId]/remove`, `/work/courses/[id]/remove` | Confirmation pages for deleting a task or an empty archived course |
+| `/planner` (`?week=`) | Week timeline, available hours, planned sessions, plan preview |
+| `/planner/sessions/[id]` | Change the day or length of a planned session, or remove it |
+| `/planner/calendar` | Download the shown week as an `.ics` calendar file |
+| `/connect`, `/connect/invitations/…`, `/connect/opportunities/…` | Study invitations, saved opportunities with filters, interests |
+| `/connect/opportunities/[id]/calendar` | Download an opportunity as an all-day `.ics` entry |
+| `/backup`, `/backup/download` | Restore a backup file; download all data as JSON |
+
+### Database structure
+
+All data lives in one SQLite file (`data/weekwise.db`, configurable with `WEEKWISE_DB_PATH`). The
+connection turns on foreign keys, uses the WAL journal and waits up to 5 s for a locked file.
+
+```mermaid
+erDiagram
+  courses ||--o{ assignments : "has"
+  assignments ||--o{ tasks : "is split into"
+  tasks ||--o{ planned_sessions : "is planned in"
+  assignments |o--o{ invitations : "can start"
+
+  courses {
+    INTEGER id PK
+    TEXT name "not blank, unique among active courses"
+    TEXT archived_at "NULL while active"
+    INTEGER is_sample "0 or 1"
+  }
+  assignments {
+    INTEGER id PK
+    INTEGER course_id FK "ON DELETE RESTRICT"
+    TEXT title "1-120 characters"
+    TEXT due_date "YYYY-MM-DD"
+    INTEGER effort_minutes "NULL = not estimated"
+    TEXT notes "up to 1000 characters"
+    TEXT completed_at "NULL while open"
+    INTEGER is_sample "0 or 1"
+  }
+  tasks {
+    INTEGER id PK
+    INTEGER assignment_id FK "ON DELETE CASCADE"
+    TEXT title "1-120 characters"
+    INTEGER position "order within the assignment"
+    INTEGER effort_minutes "NULL = not estimated"
+    TEXT completed_at "NULL while open"
+    INTEGER is_sample "0 or 1"
+  }
+  planned_sessions {
+    INTEGER id PK
+    INTEGER task_id FK "ON DELETE CASCADE"
+    TEXT date "YYYY-MM-DD"
+    INTEGER minutes "1-1440"
+  }
+  availability {
+    TEXT date PK "YYYY-MM-DD"
+    INTEGER minutes "0-1440, no row = not set"
+  }
+  invitations {
+    INTEGER id PK
+    INTEGER assignment_id FK "optional, ON DELETE SET NULL"
+    TEXT topic "1-120 characters"
+    TEXT date "optional"
+    TEXT time "HH:MM, needs a date"
+    TEXT place
+    TEXT message
+    TEXT copied_at
+    TEXT shared_at
+  }
+  opportunities {
+    INTEGER id PK
+    TEXT title "1-120 characters"
+    TEXT category "workshop, internship, event, ..."
+    TEXT deadline "optional YYYY-MM-DD"
+    TEXT link "empty or http(s), up to 500"
+    TEXT tags "lower case, comma separated"
+    TEXT notes
+    INTEGER is_sample "0 or 1"
+  }
+  interests {
+    TEXT tag PK "1-30 characters, lower case"
+    INTEGER position
+  }
+```
+
+| Table | Holds | Indexes |
+|---|---|---|
+| `courses` | Courses, archived or active | Unique `lower(trim(name))` among active courses |
+| `assignments` | Assignments with due date, effort estimate and completion | `due_date`, `course_id` |
+| `tasks` | Ordered tasks of an assignment, with estimate and completion | `(assignment_id, position)` |
+| `planned_sessions` | A task planned on a date for a number of minutes | `date`, `task_id` |
+| `availability` | Minutes available for studying on a date | Primary key `date` |
+| `invitations` | Study invitation drafts and what was done with them | `assignment_id` |
+| `opportunities` | Saved workshops, internships, events, scholarships, competitions | `deadline` |
+| `interests` | The student's interests, compared with opportunity tags | Primary key `tag` |
+
+Courses, assignments, tasks and opportunities also have `created_at` and `updated_at`. Dates are
+stored without time or time zone, so a deadline never shifts by a day; effort is stored in whole
+minutes, so workload sums are exact. The application validates every rule first and explains
+problems next to the field; the `CHECK` constraints and foreign keys above are a second line of
+defence. Schema changes are append-only, numbered migrations tracked with `PRAGMA user_version` and
+applied in one transaction each (`src/lib/server/shared/migrations.ts`, currently **version 12**); a
+database from a newer version is refused, never changed. Backups are JSON files in **format
+version 3** ([ADR 0004](docs/architecture/adr/0004-backup-format.md)); the weekly planning model is
+recorded in [ADR 0003](docs/architecture/adr/0003-weekly-planning-model.md).
+
+### Request flow
+
+1. A page's `+page.server.ts` load function reads data through `src/lib/server/` and returns plain
+   objects.
+2. The page renders them with components from `src/lib/ui/`.
+3. A form posts to a form action, which validates the input with `src/lib/domain/`, writes inside a
+   transaction and redirects (Post/Redirect/Get), so refreshing a page never repeats a change.
+4. With JavaScript, `enhanceWithFocus` (`src/lib/ui/forms.ts`) submits without a page reload, prevents
+   double submissions and moves focus to the first error; without JavaScript the same form still
+   works.
+
+### Design system
 
 The interface follows the [Weekwise design system](docs/design/README.md): a light palette, with an
 optional dark theme that maps every colour token, and semantic tint/status tokens in which the brand
-red `#B12B38` is reserved for primary actions and the current navigation item, the Inter Tight
-typeface (bundled with the app, without external requests), a token-based type scale
-(`--ww-text-xs` through `--ww-text-3xl`), a 4 px spacing scale, 44 px controls (extended to small
-controls on coarse pointers), and unsaved-edit confirmation in modal dialogs. Deviations from the design system are recorded there.
+red `#B12B38` is reserved for primary actions and the current navigation item; the Inter Tight
+typeface, bundled with the app without external requests; a token-based type scale (`--ww-text-xs`
+through `--ww-text-3xl`); a 4 px spacing scale; 44 px controls (extended to small controls on coarse
+pointers); and unsaved-edit confirmation in modal dialogs. Deviations from the design system are
+recorded there. The [best-practices review](docs/architecture/best-practices-review.md) checks the
+implementation against 100 HCI and architecture practices, and its
+[continuation](docs/architecture/best-practices-review-101-300.md) against 200 more.
 
 ## Roadmap
 
