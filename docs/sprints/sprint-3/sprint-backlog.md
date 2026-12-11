@@ -76,7 +76,7 @@ before Sprint closure. Story points are never converted into hours or used to co
 | Sebastiano Druda | Not recorded as hours — Scrum Master, repository administrator, integration & shared implementation |
 | Tom Springer | Not recorded as hours — shared implementation co-author, Windows check, PR `#80` approver, 5 Dec audit |
 | Jacob Wieser | Not recorded as hours — shared implementation co-author, commit review in PR `#80` |
-| Prince Kennedy | Not recorded as hours — *to be confirmed by member* |
+| Prince Kennedy | About 1 h — manual testing on macOS and the task-row keyboard-order fix (10 December) |
 | Mikias Eyob Woldetsadik | Not recorded as hours — *to be confirmed by member* |
 
 ## Review and merge rule for this Sprint
