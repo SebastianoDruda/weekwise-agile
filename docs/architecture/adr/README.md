@@ -1,9 +1,10 @@
 # Architecture Decision Records
 
-Record only meaningful trade-offs (for example the technology stack, data storage, the weekly allocation
-model or the backup format), not routine choices.
+An architecture decision record (ADR) explains one important choice: what the options were, what was
+decided and what follows from it. Write one only for real trade-offs, such as the technology stack, data
+storage, the weekly planning model or the backup format, not for routine choices.
 
-Name files `NNNN-short-title.md` (for example `0001-technology-stack.md`) and use this structure:
+Name the file `NNNN-short-title.md` (for example `0001-technology-stack.md`) and use this structure:
 
 ```markdown
 # NNNN — Title

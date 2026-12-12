@@ -9,11 +9,11 @@
 [ADR 0002](0002-code-organisation.md) split `src/lib` into three layers and noted that a layer could
 get sub-folders once a feature grew. After Sprint 2 the layers had grown flat: 28 files in
 `src/lib/domain`, 20 in `src/lib/server` and 13 components in one folder. Code for one part of the app
-was spread over a long alphabetical list, so changing a feature meant searching through every layer.
+was spread over long alphabetical lists, so changing a feature meant searching through every layer.
 
-The Software Architecture course shows two ways to group code (by part of the domain or by
-architectural role) and asks to gather what changes for the same reason (Common Closure Principle)
-without creating dependency cycles (Acyclic Dependencies Principle).
+The Software Architecture course shows two ways to group code, by part of the domain or by
+architectural role. It also asks to keep together what changes for the same reason (Common Closure
+Principle) without creating import cycles (Acyclic Dependencies Principle).
 
 Options considered:
 
