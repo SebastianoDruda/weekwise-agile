@@ -7,22 +7,23 @@
 
 ## Context
 
-The Product Vision asks for a responsive web application that runs locally for one user, starts with a
-small number of commands, keeps its data between sessions, needs no accounts or external services, and
-uses deterministic, explainable rules. The release plans already name SvelteKit and SQLite as a likely
-direction, and the draft CI workflows assume a Node.js toolchain with npm, a lockfile and Playwright.
-Sprint 1 needs a decision before any application code can be reviewed and merged.
+The Product Vision asks for a web app that works on laptops and phones, runs locally for one user,
+starts with a few commands, keeps its data between sessions, needs no accounts or external services, and
+uses fixed, explainable rules. The release plans already point to SvelteKit and SQLite, and the draft CI
+workflows expect Node.js with npm, a lockfile and Playwright. Sprint 1 needs a decision before any
+application code can be reviewed and merged.
 
 Options considered:
 
-1. **SvelteKit + SQLite (Node's built-in `node:sqlite`)** — one project for UI and server, server-side
-   form actions that work without client JavaScript, file-based local database, no native add-ons.
-2. **SvelteKit + SQLite via `better-sqlite3`** — mature API, but a native add-on that needs install
-   scripts or prebuilt binaries for every platform and Node version.
-3. **React + Vite with a separate Node API** — familiar to many developers, but two projects to
-   wire together and more boilerplate for forms and validation.
-4. **Browser-only storage (IndexedDB)** — no server, but data lives inside one browser profile and is
-   easy to lose by clearing site data, which conflicts with US-02 and US-12.
+1. **SvelteKit and SQLite through Node's built-in `node:sqlite`.** One project for the interface and the
+   server, form actions on the server that work without JavaScript in the browser, a local database file,
+   and no native add-ons.
+2. **SvelteKit and SQLite through `better-sqlite3`.** A mature library, but a native add-on that needs
+   install scripts or ready-made binaries for every platform and Node version.
+3. **React and Vite with a separate Node API.** Familiar to many developers, but two projects to connect
+   and more code for forms and validation.
+4. **Storage in the browser only (IndexedDB).** No server, but the data lives in one browser profile and
+   is easily lost by clearing the site data, which goes against US-02 and US-12.
 
 ## Decision
 
@@ -37,15 +38,15 @@ Option 1.
 | End-to-end and accessibility tests | Playwright with `@axe-core/playwright` |
 | Static checks | `svelte-check` (TypeScript), ESLint, Prettier |
 
-Domain rules (validation, deadline ordering, later workload and priority rules) live in plain
-TypeScript modules without framework or database imports, so they can be unit tested in isolation.
-Database access stays in server-only modules.
+Domain rules (validation, the order of deadlines, and later the workload and priority rules) are plain
+TypeScript modules that import no framework or database code, so they can be unit tested on their own.
+Database access stays in modules that only run on the server.
 
 ## Consequences
 
-- Every developer needs Node.js 24; `npm ci` installs everything without native compilation.
-- Forms use SvelteKit form actions and keep working without client JavaScript (progressive
-  enhancement), which helps keyboard and assistive-technology users.
-- The local database file lives in the git-ignored `data/` folder; tests use temporary files.
-- The draft CI and E2E workflows can be activated with the real npm scripts.
-- Changing the stack later requires a new ADR that supersedes this one.
+- Every developer needs Node.js 24; `npm ci` installs everything without compiling native code.
+- Forms use SvelteKit form actions and keep working without JavaScript in the browser, which helps people
+  who use a keyboard or assistive technology.
+- The local database file is in the `data/` folder, which Git ignores; tests use temporary files.
+- The draft CI and E2E workflows can be turned on with the real npm scripts.
+- Changing the stack later needs a new ADR that replaces this one.

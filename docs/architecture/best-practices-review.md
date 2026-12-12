@@ -1,13 +1,14 @@
 # HCI and software architecture best-practices review
 
-Review of 100 HCI and software architecture practices against the repository as of **2026-11-15**
-(Sprint 1, increment US-01 – US-05 on the stacked pull requests #29 – #33). It records what is already
-in place, what is partly in place, and what is planned with a later story, so the team can decide what
-to improve. It does not add features outside the current backlog. Practices 101–300 are reviewed in the
-[continuation of this review](best-practices-review-101-300.md).
+This review compares the repository with 100 HCI and software architecture practices
+([list](references/weekwise-100-hci-sa-best-practices.md)). It describes the code on **15 November 2026**:
+Sprint 1, with US-01 – US-05 in the stacked pull requests #29 – #33. For each practice it says whether it
+is in place, partly in place, or planned with a later story, so the team can decide what to improve. It
+adds no features outside the backlog. The tables are a record of that date and are not updated; practices
+101 – 300 are reviewed in the [second review](best-practices-review-101-300.md).
 
-**Status:** ✅ satisfied · ◐ partially satisfied · ✗ missing · ⏳ planned with a later story · — not
-applicable to the current product.
+**Status:** ✅ in place · ◐ partly in place · ✗ missing · ⏳ planned with a later story · — does not apply
+to the product.
 
 ## Summary
 
@@ -59,12 +60,12 @@ applicable to the current product.
 
 ### C. Task breakdown and weekly planner
 
-All ten practices (21 – 30) are **⏳ planned** with the Sprint 2 stories: task decomposition and
-progress (US-06, US-07), availability with unknown ≠ zero (US-08), planning without drag-and-drop and
-with Monday–Sunday weeks (US-09), transparent and immediately recalculated workload and overload
-warnings (US-10), and preview of changes (US-18). Two foundations already exist: effort is stored in
-whole minutes so workload sums are exact (26, 27), and dates are date-only so weeks cannot shift
-across time zones (28).
+All ten practices (21 – 30) are **⏳ planned** with the Sprint 2 stories: splitting assignments into
+tasks and showing progress (US-06, US-07), availability where unknown is not zero (US-08), planning
+without drag-and-drop with weeks from Monday to Sunday (US-09), clear workload and overload warnings that
+update at once (US-10), and a preview of changes (US-18). Two foundations are already there: effort is
+stored in whole minutes, so totals are exact (26, 27), and dates have no time, so weeks cannot move across
+time zones (28).
 
 ### D. Recommendations, networking and opportunities
 
@@ -172,7 +173,7 @@ across time zones (28).
 
 ## Improvements
 
-Applied during this review (Sprint 1):
+Changes made during this review (Sprint 1):
 
 | Practice | Change | Components | Verification |
 |---|---|---|---|
@@ -183,7 +184,7 @@ Applied during this review (Sprint 1):
 | 63, 84 | Unique active course names at database level; migration regression tests. | migration 2, `migrations.integration.test.ts` | Integration tests. |
 | 1 – 3, 6, 41 – 48 | Weekwise design system applied: sidebar and accessible menu drawer, tokens, Inter Tight, one primary action per page header ([design notes](../design/README.md), #38). | `+layout.svelte`, `tokens.css`, `PageHeader.svelte` | `tests/e2e/sidebar.e2e.ts`, axe WCAG 2.2 scans, reflow tests. |
 
-Proposed for the team to consider (not implemented, no new features):
+Proposals for the team, not built at the time of the review and adding no features:
 
 | ID | Practice | Proposal | Reason | Components | Impact | Verification |
 |---|---|---|---|---|---|---|
@@ -192,3 +193,9 @@ Proposed for the team to consider (not implemented, no new features):
 | I-3 | 78 | Detect concurrent edits with `updated_at` and ask before overwriting. | Two open tabs can overwrite each other silently. | `server/assignments.ts`, edit page | Prevents silent loss in a rare case. | Integration test with two updates. |
 | I-4 | 86, 50 | Manual check with VoiceOver/NVDA and the student observations from the demo script during the Sprint Review. | Automated checks find only part of all issues. | Process (research log) | Real evidence for the report. | Entries in the research log. |
 | I-5 | 1 | Add *Connect* to the navigation when the first Connect story (US-13) starts. | Keeps the navigation honest. | `src/lib/ui/navigation.ts` | Completes the planned information architecture. | Navigation E2E test. |
+
+**What happened next.** I-1, I-2 and I-3 became the backlog items #39, #40 and #41 and were built in
+Sprint 3 (PR #80, `v1.0.0`). I-5 was done when Connect was added to the navigation in Sprint 3. For I-4,
+the student observations of Sprint 3 are in the
+[research log](../agile/reviews-and-retrospectives.md#research-log); a manual screen-reader check has not
+been recorded.

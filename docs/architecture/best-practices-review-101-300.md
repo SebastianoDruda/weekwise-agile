@@ -1,17 +1,17 @@
 # HCI and software architecture best-practices review (101–300)
 
-Review of the 200 additional practices in
-[weekwise-200-additional-best-practices.md](references/weekwise-200-additional-best-practices.md)
-against the repository as of **2026-12-03** (Sprint 3 increment on branch `sprint-3`: US-13 –
-US-20 and #39 – #41 in pull request #80). It continues the [review of practices 1–100](best-practices-review.md)
-(spike #42). It records what is in place, what is partly in place and what is missing, so the team
-can decide what to improve. It adds no features.
+This review compares the repository with 200 more practices
+([list](references/weekwise-200-additional-best-practices.md)), as spike #42. It continues the
+[review of practices 1 – 100](best-practices-review.md) and describes the code on **3 December 2026**: the
+Sprint 3 work on branch `sprint-3`, with US-13 – US-20 and #39 – #41 in pull request #80. For each practice
+it says whether it is in place, partly in place or missing, so the team can decide what to improve. It adds
+no features. The tables are a record of that date and are not updated.
 
-Evidence comes from reading the code, tests and documents. Findings marked “Code check” were not
-tried in a browser or on a device; the proposals say how to confirm them.
+The evidence comes from reading the code, the tests and the documents. Findings marked “Code check” were
+not tried in a browser or on a device; the proposals say how to confirm them.
 
-**Status:** ✅ satisfied · ◐ partially satisfied · ✗ missing · ⏳ planned with a later story · — not
-applicable to the current product.
+**Status:** ✅ in place · ◐ partly in place · ✗ missing · ⏳ planned with a later story · — does not apply
+to the product.
 
 ## Summary
 
@@ -349,14 +349,13 @@ in one place). The four ✗ rows are a type scale (116) and performance budgets 
 ## Proposed follow-ups
 
 > [!NOTE]
-> **Follow-up status (2026-12-07):** All ten proposals (`R-1`–`R-10`) listed below from the 2026-12-03
-> review were subsequently implemented on branch `revisions` (open **PR `#93`**): `R-1`, `R-3`–`R-8`
-> and `R-10` by Sebastiano Druda, and `R-2` and `R-9` by Tom Springer, with hosted Ubuntu and Windows
-> CI checks passing. The historical 2026-12-03 table rows below are preserved verbatim for audit
-> traceability.
+> **What happened next.** All ten proposals were built after the review and released in `v1.0.1`. Tom
+> Springer built R-1, R-4, R-6 and R-10 as issues #83 – #86 in PR #87 (6 December). Sebastiano Druda built
+> R-3, R-5, R-7 and R-8 on the branch `revisions`, and Tom Springer added R-2 and R-9; that work was merged
+> in PR #93 on 7 December (`dd6f331`). The table below is kept exactly as written on 3 December.
 
-Proposed for the team to consider (not implemented at the time of the 2026-12-03 review; none adds a feature). Each one can become a
-small issue for the Sprint 3 backlog or a later sprint.
+These were proposals for the team at the time of the review: none was built yet, and none adds a feature.
+Each one could become a small issue in Sprint 3 or later.
 
 | ID | Practices | Proposal | Reason | Components | Verification |
 |---|---|---|---|---|---|
@@ -371,7 +370,7 @@ small issue for the Sprint 3 backlog or a later sprint.
 | R-9 | 267, 266, 263 | Add one desktop Playwright test that uses only the keyboard to add a course, an assignment and a task, then plan a session in the Planner. Run axe at the error-summary and focused-dialog states along the way. Add a test where a save fails (e.g. via a 409 conflict) and check that the typed values are still in the form. | Keyboard coverage is split into separate steps and a11y scans mostly cover initial page loads. The main student journey has never been driven end to end without a mouse. | `tests/e2e/keyboard-journey.e2e.ts` (new), `tests/e2e/support/accessibility.ts`, `tests/e2e/support/navigation.ts` | `npm run test:e2e` passes on the desktop project. The test uses no `.click()` calls (checked by grep), and `expectNoAccessibilityViolations` is called at least on the error-summary and day-popup states. |
 | R-10 | 286, 282 | In `release.yml`, check out with `fetch-depth: 0` and fail the verify job unless `git merge-base --is-ancestor $GITHUB_SHA origin/main` succeeds. In `e2e.yml`, run `npm run check` and `npm run lint` before installing Playwright browsers, so cheap failures stop the expensive job early. | Release authenticity currently relies only on the documented process; a tag pushed on an unreviewed branch would still be released. E2E spends browser minutes even when type or lint checks would already fail, which matters after the Sprint 2 Actions quota outage. | `.github/workflows/release.yml`, `.github/workflows/e2e.yml`, one line in `docs/agile/release-process.md` | `yamllint --strict .` passes. On a fork, a tag on a commit not in `main` fails 'Verify the tagged commit' with a clear error, and a tag on `main` passes. A PR with a deliberate lint error fails the E2E job before 'Install browser'. |
 
-Also considered, lower priority:
+Also considered, with lower priority:
 
 - **155, 156:** State the list order in one short line above My Work “Assignments” (“Sorted by due date, earliest first”) and Saved opportunities (“Sorted by deadline; no deadline last”). Make the Connect navigation link reuse the last filter query from `sessionStorage`, so filters survive leaving and returning during a session. “Clear filters” stays visible.
 - **219:** In the default 'Any deadline' view, list opportunities that are not yet due, or have no deadline, before those whose deadline has passed. Passed ones stay visible after them with 'Deadline passed …', and the existing 'Already passed' filter is unchanged.
