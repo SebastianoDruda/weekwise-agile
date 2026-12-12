@@ -1,8 +1,9 @@
-# Application CI: static and type checks, lint, tests and production build.
+# Checks the application: type checks, lint, unit and integration tests, the
+# production build and known vulnerabilities, on Ubuntu, plus the tests on Windows.
 #
-# The "guard" job fails if the application or one of its required npm scripts is
-# missing, so this workflow can never report a pass for checks that do not exist.
-# Required scripts are added here only together with real tests.
+# The "guard" job fails if the app or one of the npm scripts below is missing, so
+# this workflow can never pass for checks that do not exist. A script is added to
+# the list only together with real tests.
 name: CI
 
 on:

@@ -407,7 +407,7 @@ Three GitHub Actions workflows run on every pull request and on `main`:
 - **E2E:** type and lint checks first, so it stops early on simple errors, then the Playwright journeys
   and accessibility scans.
 
-Dependabot checks the npm dependencies every week. A fourth workflow, **Release**, runs when a version tag
+Once a month, Dependabot proposes updates to the npm dependencies and the GitHub Actions. A fourth workflow, **Release**, runs when a version tag
 is pushed: it checks that the tagged commit is on `main`, runs every check again on it, and publishes the
 GitHub release from `docs/releases/<version>.md`. Guard jobs make sure that no workflow can report success
 for checks that do not exist.
