@@ -1,157 +1,143 @@
 # Sprint 1 — Sprint Backlog
 
-**Release:** `v0.1.0 — Usable Foundation` · **Plan:** [v0.1.0-usable-foundation.md](../../product/release-plans/v0.1.0-usable-foundation.md)
-**Sprint period (course schedule):** 11–18 November 2026 · **Report deadline (course):** 18 November 2026, 23:55
+**Period:** 11 – 18 November 2026 · **Release:** `v0.1.0 — Usable Foundation`
+([release plan](../../product/release-plans/v0.1.0-usable-foundation.md))
 
-> **Date correction (2026-12-02).** The course period of Sprint 1 is **11–18 November 2026**, not
-> 11–25 November as this document first recorded; the board iteration and the `v0.1.0` milestone were
-> corrected on 2 December 2026. Statements below that rely on the 25 November end (an interim report,
-> a closure before the last day, an overlap with Sprint 2) are kept as written at the time: the Sprint
-> period ended on 18 November, and the Review, Retrospective and closure (23 November) took place after
-> it, during Sprint 2.
+The team agreed this backlog at Sprint Planning on 15 November 2026, unchanged from the proposal. All five
+stories (16 SP) were merged and accepted on 15 November and met the Definition of Done on 16 November, when
+a teammate approved them. The Sprint was closed on 23 November with nothing carried over.
 
-> **Status: agreed at Sprint Planning on 2026-11-15** (Sebastiano Druda, Jacob Wieser, Tom Springer;
-> see [sprint-goals.md](../../agile/sprint-goals.md#sprint-1) and the [meeting log](meeting-log.md)),
-> unchanged from the prepared proposal. Progress as of 2026-11-16: all five stories are implemented,
-> merged into `main` and **accepted** by the Scrum Master on behalf of the team (15 November). The
-> teammate review required by the Definition of Done was given on GitHub on 16 November, after the
-> merge (see the [report](report.md#6-impediments-and-changes)), so all five stories (16 SP) now meet
-> the Definition of Done. The live status of every item is on the
-> [Sprint Board](https://github.com/users/SebastianoDruda/projects/4).
+This file first recorded the Sprint as 11 – 25 November. The course period is 11 – 18 November; the board
+and the milestone were corrected on 2 December 2026. The Review, the Retrospective and the closure therefore
+took place after the Sprint period, during Sprint 2.
 
-## Sprint Goal (agreed, unchanged from Delivery 02)
+## Sprint Goal
 
-> Students can open Weekwise, create courses and assignments, and reliably find their upcoming
-> deadlines in a clear responsive interface.
+> Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in
+> a clear responsive interface.
+
+Agreed at Sprint Planning, unchanged from Delivery 02.
 
 ## Selection
 
-The five stories form one dependency chain, so they are ordered and integrated in sequence. Estimates
-are relative sizes, not hours.
+The five stories form one chain, so they were built and merged in this order. Story points are relative
+sizes, not hours.
 
-| Order | Issue | Story | Priority | SP | Depends on | Pull request | Status (2026-11-16) |
-|---:|---|---|---|---:|---|---|---|
-| 1 | [#1](https://github.com/SebastianoDruda/weekwise-agile/issues/1) | US-01 Find my way around | P0 | 2 | — | [#29](https://github.com/SebastianoDruda/weekwise-agile/pull/29) | Done — accepted 15 Nov; approved by a teammate 16 Nov |
-| 2 | [#2](https://github.com/SebastianoDruda/weekwise-agile/issues/2) | US-02 Keep my information | P0 | 3 | US-01 | [#30](https://github.com/SebastianoDruda/weekwise-agile/pull/30) | Done — accepted 15 Nov; approved by a teammate 16 Nov |
-| 3 | [#3](https://github.com/SebastianoDruda/weekwise-agile/issues/3) | US-03 Organize courses | P0 | 3 | US-02 | [#31](https://github.com/SebastianoDruda/weekwise-agile/pull/31) | Done — accepted 15 Nov; approved by a teammate 16 Nov |
-| 4 | [#4](https://github.com/SebastianoDruda/weekwise-agile/issues/4) | US-04 Track assignments | P0 | 5 | US-03 | [#32](https://github.com/SebastianoDruda/weekwise-agile/pull/32) | Done — accepted 15 Nov; approved by a teammate 16 Nov |
-| 5 | [#5](https://github.com/SebastianoDruda/weekwise-agile/issues/5) | US-05 See approaching deadlines | P0 | 3 | US-04 | [#33](https://github.com/SebastianoDruda/weekwise-agile/pull/33) | Done — accepted 15 Nov; approved by a teammate 16 Nov |
-| | | **Planned total** | | **16** | | | |
+| Order | Story | Priority | SP | Depends on | Pull request | Result |
+|---:|---|---|---:|---|---|---|
+| 1 | US-01 Find my way around (#1) | P0 | 2 | — | #29 | Done |
+| 2 | US-02 Keep my information (#2) | P0 | 3 | US-01 | #30 | Done |
+| 3 | US-03 Organize courses (#3) | P0 | 3 | US-02 | #31 | Done |
+| 4 | US-04 Track assignments (#4) | P0 | 5 | US-03 | #32 | Done |
+| 5 | US-05 See approaching deadlines (#5) | P0 | 3 | US-04 | #33 | Done |
+| | **Total** | | **16** | | | **16** |
 
-### Why this selection is considered realistic
+Each story was accepted on 15 November and approved by Jacob Wieser on 16 November.
 
-- It is the smallest slice that gives a demonstrable journey: open the app → add a course → add an
-  assignment → see it among upcoming or overdue deadlines → close and reopen with data preserved.
-- All five stories are P0 and form a strict dependency chain; leaving one out would break the journey.
-- The team has no observed velocity yet. 16 SP is the Delivery 02 estimate, not a measured capacity;
-  US-05, the last item in the chain, was the agreed first candidate to move out if time ran short.
-- Tasks without story points (planning records, research, review, retrospective) also consume
-  capacity and are listed below.
+**Why this selection.** It is the smallest slice that gives a full journey: open the app, add a course, add
+an assignment, see it among the deadlines, close the app and find everything again. All five stories are
+P0 and depend on each other, so leaving one out would break the journey. The team had no velocity yet: the
+16 SP came from Delivery 02, and US-05 was the first story to drop if time ran short.
+
+**Added during the Sprint.** Two chores without story points:
+
+- #38: apply the Weekwise design system (sidebar, drawer, colours, typography). The Scrum Master decided it
+  on 15 November after looking at the running app, because the interface looked plain and the top
+  navigation did not scale. No new features. Done in PR #43.
+- #37: the Sprint 1 Review, Retrospective and report, split from #27 (the planning records).
+
+**Not in this Sprint:** task breakdown, weekly planning, overload warnings, priorities, backup and restore,
+invitations, opportunities and suggestions. The Planner page exists only as an empty section.
 
 ### Capacity
 
-Availability per member was not recorded at Planning (see
-[sprint-goals.md](../../agile/sprint-goals.md#sprint-1)). Story points are not converted into hours and
-are not used to compare individuals.
+Member availability was not recorded at Planning. Story points are never turned into hours or used to
+compare people.
 
-### Added during the Sprint
+## Review and merge
 
-| Issue | Item | Why | Status (2026-11-15) |
-|---|---|---|---|
-| [#38](https://github.com/SebastianoDruda/weekwise-agile/issues/38) | Chore: apply the Weekwise design system (sidebar, drawer, palette, typography); no story points | Review of the running app by the Scrum Master on 15 November: the interface looked plain and the top navigation did not scale. Supports the Sprint Goal (*clear responsive interface*). No new features. | Done ([#43](https://github.com/SebastianoDruda/weekwise-agile/pull/43)) |
-| [#37](https://github.com/SebastianoDruda/weekwise-agile/issues/37) | Chore: Sprint 1 Review, Retrospective and report (split from #27, which covers the planning records) | Keeps the board honest: planning is done, the remaining events have not started. | Ready |
+The [Definition of Done](../../agile/definition-of-done.md) asks for a teammate's approval before a merge.
+In Sprint 1 the story pull requests were merged on 15 November before that approval, and Jacob Wieser
+approved them on 16 November. This is recorded as an
+[exception](../../agile/definition-of-done.md#exceptions).
+
+## Refinement decisions
+
+Two decisions were made inside the stories, following the
+[best-practices review](../../architecture/best-practices-review.md): effort is stored in whole minutes, and
+the accessibility checks use WCAG 2.2.
 
 ## Task breakdown
 
-Tasks are engineering steps of a story. They have **no story points of their own**; the story's points
-are not counted twice. The same tasks are checklists in each story issue; a task is ticked when it is
-merged into `main`. A story is Done only when the whole
-[Definition of Done](../../agile/definition-of-done.md) is met. As of 2026-11-15 every engineering task
-below is merged (✓).
+Tasks are the engineering steps of a story. They have no story points of their own. Every task below was
+merged by 15 November.
 
-### US-01 — Find my way around (2 SP)
+**US-01 — Find my way around (2 SP)**
 
-| Task | Description |
-|---|---|
-| ✓ T1.1 | Agree the technology stack and record it as an ADR ([ADR 0001](../../architecture/adr/0001-technology-stack.md), accepted). |
-| ✓ T1.2 | Scaffold the application with type checks, linting, formatting and test runners. |
-| ✓ T1.3 | App shell: header, main navigation with Overview, My Work and Planner, skip link, current-page indication. |
-| ✓ T1.4 | Responsive layout (usable from 320 px wide) and visible keyboard focus. |
-| ✓ T1.5 | Understandable empty states for the three sections. |
-| ✓ T1.6 | End-to-end tests: navigation with mouse and keyboard, narrow viewport, automated accessibility scan. |
-| ✓ T1.7 | Activate the application CI workflows with real checks only. |
+- T1.1 Agree the technology stack and record it ([ADR 0001](../../architecture/adr/0001-technology-stack.md)).
+- T1.2 Set up the app with type checks, linting, formatting and test runners.
+- T1.3 App shell: header, navigation (Overview, My Work, Planner), skip link, current page marked.
+- T1.4 Responsive layout from 320 px wide, with visible keyboard focus.
+- T1.5 Clear empty states for the three sections.
+- T1.6 End-to-end tests: navigation by mouse and keyboard, narrow screen, accessibility scan.
+- T1.7 Turn on the CI workflows, with real checks only.
 
-### US-02 — Keep my information (3 SP)
+**US-02 — Keep my information (3 SP)**
 
-| Task | Description |
-|---|---|
-| ✓ T2.1 | Local SQLite storage in a git-ignored data folder, with a configurable path. |
-| ✓ T2.2 | Versioned schema migrations applied in a transaction at startup; startup never resets data. |
-| ✓ T2.3 | Sample data loaded only on explicit request, clearly labeled, removable; refused when real data exists. |
-| ✓ T2.4 | Data integration tests: first launch, data survives restart, startup does not replace data, sample labels. |
-| ✓ T2.5 | README: where data is stored, how to start, how to reset local data. |
+- T2.1 Local SQLite storage in a git-ignored folder, with a configurable path.
+- T2.2 Versioned migrations at startup, in a transaction; startup never resets data.
+- T2.3 Sample data only on request, clearly labelled and removable; refused when real data exists.
+- T2.4 Integration tests: first launch, data kept after restart, startup does not replace data, sample labels.
+- T2.5 README: where data is stored, how to start, how to reset.
 
-### US-03 — Organize courses (3 SP)
+**US-03 — Organize courses (3 SP)**
 
-| Task | Description |
-|---|---|
-| ✓ T3.1 | Course name validation (blank, too long, duplicate active name) with unit tests. |
-| ✓ T3.2 | Course storage: add, rename, archive, restore, with integration tests. |
-| ✓ T3.3 | My Work — Courses UI with inline errors and archived-course section. |
-| ✓ T3.4 | End-to-end tests: add, rename, blank-name error, archive and restore. |
+- T3.1 Course name rules (empty, too long, duplicate active name) with unit tests.
+- T3.2 Course storage: add, rename, archive, restore, with integration tests.
+- T3.3 Courses in My Work, with errors next to the field and an archived section.
+- T3.4 End-to-end tests: add, rename, empty-name error, archive and restore.
 
-### US-04 — Track assignments (5 SP)
+**US-04 — Track assignments (5 SP)**
 
-| Task | Description |
-|---|---|
-| ✓ T4.1 | Schema migration adding assignments linked to courses (existing courses must survive). |
-| ✓ T4.2 | Assignment validation: title, existing course, real calendar due date, optional positive effort; unit tests. |
-| ✓ T4.3 | Assignment storage: create, read, update, list; integration tests. |
-| ✓ T4.4 | New-assignment form and assignment details/edit page with inline errors. |
-| ✓ T4.5 | Show unknown effort as "Not estimated", never as zero. |
-| ✓ T4.6 | Extend the labeled sample data with assignments. |
-| ✓ T4.7 | End-to-end tests: create, edit, validation errors, archiving a course keeps its assignments. |
+- T4.1 Migration that adds assignments linked to courses, keeping existing courses.
+- T4.2 Assignment rules: title, existing course, real due date, optional positive effort; unit tests.
+- T4.3 Assignment storage: create, read, update, list; integration tests.
+- T4.4 New-assignment form and details page, with errors next to the fields.
+- T4.5 Unknown effort shown as "Not estimated", never as zero.
+- T4.6 Sample data with assignments.
+- T4.7 End-to-end tests: create, edit, errors, archiving a course keeps its assignments.
 
-### US-05 — See approaching deadlines (3 SP)
+**US-05 — See approaching deadlines (3 SP)**
 
-| Task | Description |
-|---|---|
-| ✓ T5.1 | Deadline rules: overdue / due today / upcoming, date order with stable ties; unit tests. |
-| ✓ T5.2 | Overview lists with text labels and relative dates (status not conveyed by color alone). |
-| ✓ T5.3 | Selecting an item opens the assignment details. |
-| ✓ T5.4 | Helpful empty states (no courses yet, no deadlines). |
-| ✓ T5.5 | End-to-end tests: order, overdue label, open details, empty state. |
-| ✓ T5.6 | Demo script and README updated for the increment. |
+- T5.1 Deadline rules: overdue, due today, upcoming, in date order with stable ties; unit tests.
+- T5.2 Overview lists with text labels and relative dates, not colour alone.
+- T5.3 Selecting an item opens the assignment.
+- T5.4 Helpful empty states (no courses, no deadlines).
+- T5.5 End-to-end tests: order, overdue label, open details, empty state.
+- T5.6 Demo script and README updated.
 
-### Sprint-level work (no story points)
+**Sprint-level work (no story points)**
 
-| Task | Description | Where | Status (2026-11-15) |
-|---|---|---|---|
-| S1 | Sprint Planning: confirm goal, selection, tasks, capacity and Definition of Done. | [sprint-goals.md](../../agile/sprint-goals.md#sprint-1) | Done (2026-11-15) |
-| S2 | Keep the Sprint Board current during the Sprint (not reconstructed at the end). | [GitHub Project](https://github.com/users/SebastianoDruda/projects/4) | Ongoing |
-| S3 | Log every team meeting (Planning, Daily Scrums, Review, Retrospective). | [meeting-log.md](meeting-log.md) | Done (23 Nov); event details added by the participants |
-| S4 | Early validation: ask a few students how they track assignments; observe whether they can create and find an assignment without guidance. | [research log](../../agile/reviews-and-retrospectives.md#research-log) | Done (confirmed 23 Nov) |
-| S5 | Sprint Review with a demonstration and stakeholder feedback. | [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) | Done (confirmed 23 Nov) |
-| S6 | Sprint Retrospective with at least one improvement action for Sprint 2. | [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) | Done (confirmed 23 Nov) |
-| S7 | Sprint 1 report. | [report.md](report.md) | Final (Sprint 1 closed 23 Nov) |
+| Task | What | Result |
+|---|---|---|
+| S1 | Sprint Planning: goal, selection, tasks, capacity, Definition of Done | Done, 15 November ([Sprint Goals](../../agile/sprint-goals.md#sprint-1)) |
+| S2 | Keep the board up to date during the Sprint | Done |
+| S3 | Log every team meeting | Done, 23 November ([meeting log](meeting-log.md)) |
+| S4 | Ask a few students how they track assignments, and watch them use the app | Done (confirmed 23 November) |
+| S5 | Sprint Review with a demo | Done (confirmed 23 November) |
+| S6 | Retrospective with at least one action for Sprint 2 | Done (confirmed 23 November) |
+| S7 | Sprint 1 report | Done ([report](report.md)) |
 
-## Definition of Done for Sprint 1
+## Impediments and changes
 
-The initial Definition of Done is the [detailed checklist](../../agile/definition-of-done.md), agreed
-unchanged at Sprint Planning on 2026-11-15. Partially completed stories are never counted as Done.
-
-## Explicitly out of scope for Sprint 1
-
-Task breakdown, weekly availability and planning, overload warnings, priorities, backup/restore,
-invitations, opportunities and suggestions (Sprint 2 and 3 forecasts). The Planner section exists only
-as a navigation target with an honest empty state.
+See [section 5 of the report](report.md#5-impediments-and-challenges).
 
 ## Risks and dependencies
 
-| Risk | Mitigation |
+| Risk | What we did about it |
 |---|---|
-| Strict dependency chain US-01 → US-05: a delay early in the chain delays everything after it. | Integrate small pull requests early; pair on US-02 storage, which unblocks the rest. |
-| Technology stack new to part of the team (SvelteKit 3 was released in October 2026). | ADR 0001 accepted at Planning; architecture notes and tests document the conventions. |
-| No observed velocity. | Treat 16 SP as a forecast; move US-05 out first if capacity is lower. |
-| Branch protection unavailable on the current GitHub plan. | Review and green checks enforced by team agreement (see [backlog management](../../agile/backlog-management.md#repository-rules)). |
-| Course report deadline (18 Nov) is before the end of the Sprint period (25 Nov). | Clarify with the lecturer; until then report the state at the deadline honestly and update afterwards. |
+| One chain of stories: a delay early on delays everything after it. | Small pull requests merged early; US-02 storage first, because it unblocks the rest. |
+| The stack was new to part of the team (SvelteKit 3, released in October 2026). | ADR 0001 accepted at Planning; conventions written down in the architecture notes and tests. |
+| No velocity yet. | 16 SP treated as a forecast; US-05 first to drop. |
+| GitHub cannot enforce reviews on this plan. | Reviews and green checks kept by team agreement ([repository rules](../../agile/backlog-management.md#repository-rules)). |
+| The report deadline (18 November) came before the end of the Sprint as recorded then (25 November). | Report the state at the deadline honestly and update it afterwards. |

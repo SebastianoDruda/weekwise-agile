@@ -1,158 +1,128 @@
-# Sprint 1 — Closure: Review, student validation and Retrospective
+# Sprint 1 — Closure
 
-Everything the team needed to close Sprint 1 (11–18 November 2026; first recorded as 11–25 November,
-corrected on 2026-12-02): agendas, a usability evaluation
-with students, and ready-to-fill records. **Sprint 1 was closed on 23 November 2026** (see the status
-below). The agendas and templates below are kept as they were prepared; they do not describe what was
-said at the events. Each record is filled in during or right after the real event, with its real date and
-attendees, and then copied to [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md)
-and the [meeting log](meeting-log.md). Progress is tracked in
-[#37](https://github.com/SebastianoDruda/weekwise-agile/issues/37).
+Everything the team prepared to close Sprint 1: a check of the increment, the agendas of the Review and the
+Retrospective, the student usability check and the closure checklist. **Sprint 1 was closed on 23 November
+2026.** The agendas are kept as they were prepared; they do not describe what was said at the meetings. The
+records of the meetings are in [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md)
+and the [meeting log](meeting-log.md). The closure work was tracked in #37.
 
 ## Status
 
-| Activity | Status | Who | When |
+| Activity | Result | Who | When |
 |---|---|---|---|
-| Teammate review of the story pull requests #29 – #33 | Done, 16 November (after the merge) | Jacob Wieser | — |
-| Pre-Review check of the increment ([section 1](#1-pre-review-check-of-the-increment)) | Done, 17 November | Sebastiano Druda, with AI assistance | — |
-| Student usability evaluation ([section 4](#4-student-usability-evaluation)) | Done (confirmed 23 November) | Team | Record in the research log |
-| Sprint Review ([sections 2 – 3](#2-sprint-review-agenda-30-minutes)) | Done (confirmed 23 November) | Whole team; Scrum Master facilitated | Record in reviews-and-retrospectives.md |
-| Sprint Retrospective ([sections 5 – 7](#5-retrospective-agenda-30-minutes)) | Done (confirmed 23 November) | Whole team; Scrum Master facilitated | Record in reviews-and-retrospectives.md |
-| Product Owner accountability | Done (confirmed 23 November) | Whole team | Name to be added to the team agreements |
+| Teammate review of the story pull requests #29 – #33 | Done, after the merge | Jacob Wieser | 16 November |
+| Check of the increment ([section 1](#1-pre-review-check-of-the-increment)) | Done | Sebastiano Druda, with AI assistance | 17 November |
+| Student usability check ([section 4](#4-student-usability-evaluation)) | Held (confirmed 23 November) | Team | Before 23 November |
+| Sprint Review ([sections 2 – 3](#2-sprint-review-agenda-30-minutes)) | Held (confirmed 23 November) | Whole team, led by the Scrum Master | Before 23 November |
+| Sprint Retrospective ([sections 5 – 7](#5-retrospective-agenda-30-minutes)) | Held (confirmed 23 November) | Whole team, led by the Scrum Master | Before 23 November |
+| Product Owner agreed | Done (confirmed 23 November; name recorded on 9 December) | Whole team | — |
 | Individual contributions confirmed | Done (confirmed 23 November) | Each member, for their own row | — |
-| **Sprint 1 closure** | **Closed on 23 November 2026** | Scrum Master | [Report, section 10](report.md#10-final-sprint-1-closure) |
+| **Sprint 1 closed** ([section 8](#8-final-release-and-closure-checklist)) | **Done** | Scrum Master | 23 November |
 
 ## 1. Pre-review check of the increment
 
-On 17 November 2026 the `v0.1.0` increment was run locally from `main` on a **temporary database** and
-the demonstration journey was walked through in Chrome (Sebastiano Druda, with AI assistance through
-Claude Code). This is a technical check, not the Sprint Review: no stakeholder took part.
+On 17 November 2026 Sebastiano Druda ran `v0.1.0` from `main` on a temporary database and walked through
+the demo in Chrome, with AI assistance (Claude Code). This was a technical check, not the Sprint Review: no
+stakeholder took part.
 
 | Step | Story | Result |
 |---|---|---|
-| Empty app shows an explanatory empty state on the Overview | US-01, US-05 | As expected |
-| Adding a course with an empty name shows “Enter a course name.” next to the field | US-03 | As expected |
-| Adding a course succeeds and shows “Course added.” | US-03 | As expected |
-| Submitting an empty assignment form lists 3 problems with links to the fields | US-04 | As expected |
-| An assignment without effort is saved and shown as “Not estimated” | US-04 | As expected |
-| Effort entered as `2,5` is shown as “2 h 30 min” | US-04 | As expected |
-| The Overview lists the overdue item first (“2 days overdue”), then the upcoming one (“Due tomorrow”) | US-05 | As expected |
-| After restarting the server, all records are still there | US-02 | As expected |
-| Archiving keeps both assignments (“2 assignments kept”); Restore brings the course back | US-03 | As expected |
-| Menu drawer on a phone-sized screen | US-01 | Not checked by hand (the browser window could not be narrowed); covered by the automated mobile tests in `tests/e2e/sidebar.e2e.ts` |
+| The empty app shows a helpful empty state on the Overview | US-01, US-05 | As expected |
+| A course with an empty name shows "Enter a course name." next to the field | US-03 | As expected |
+| Adding a course works and shows "Course added." | US-03 | As expected |
+| An empty assignment form lists 3 problems, each linked to its field | US-04 | As expected |
+| An assignment without effort is saved and shown as "Not estimated" | US-04 | As expected |
+| Effort `2,5` is shown as "2 h 30 min" | US-04 | As expected |
+| The Overview shows the overdue item first ("2 days overdue"), then the upcoming one ("Due tomorrow") | US-05 | As expected |
+| After a server restart, every record is still there | US-02 | As expected |
+| Archiving keeps both assignments ("2 assignments kept"); Restore brings the course back | US-03 | As expected |
+| Menu drawer on a phone-sized screen | US-01 | Not checked by hand (the window could not be made narrow enough); covered by the automated mobile tests |
 
-Automated evidence: 85 unit, 48 SQLite integration and 79 end-to-end tests pass on `main`, including axe
-scans with WCAG 2.2 A/AA rules and a 320 px reflow check
-([Actions](https://github.com/SebastianoDruda/weekwise-agile/actions?query=branch%3Amain)). Screenshots
-of the increment are in [`docs/images/`](../../images/).
+**Automated tests on `main`:** 85 unit, 48 SQLite integration and 79 end-to-end tests passed, including
+accessibility scans (WCAG 2.2 A/AA) and a 320 px layout check. Screenshots are in
+[docs/images/](../../images/).
 
 ## 2. Sprint Review agenda (30 minutes)
 
-Before the meeting, start the app with a separate demo database, as described in the
-[demo script](demo-script.md#before-the-demo).
+Start the app with a separate demo database first, as in the [demo script](demo-script.md#before-the-demo).
 
-1. **Sprint Goal (2 min).** Read it aloud and ask: was it met?
-2. **Demonstration (10 min).** Follow the [demo script](demo-script.md) with the real app.
-3. **Accepted work (3 min).** US-01 – US-05, 16 SP; the review-after-merge exception
-   ([Definition of Done](../../agile/definition-of-done.md#exceptions)).
-4. **Feedback (10 min).** Results of the student evaluation (section 4) and comments from those present.
-   For each item decide: accept, postpone or reject, and why.
-5. **Backlog (5 min).** Does the Sprint 2 forecast (US-06 – US-12, 24 SP) still make sense? Which
-   feedback becomes an Issue?
+1. **Sprint Goal (2 min).** Read it out and ask: was it met?
+2. **Demo (10 min).** Follow the [demo script](demo-script.md) in the real app.
+3. **Accepted work (3 min).** US-01 – US-05, 16 SP, and the review given after the merge
+   ([exception](../../agile/definition-of-done.md#exceptions)).
+4. **Feedback (10 min).** The student observations (section 4) and comments from those present. For each,
+   decide: accept, postpone or reject, and why.
+5. **Backlog (5 min).** Does the Sprint 2 forecast (US-06 – US-12, 24 SP) still make sense? Which feedback
+   becomes an Issue?
 
-## 3. Sprint Review record (to fill in)
+## 3. Sprint Review record
 
-Copy this block to [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#sprint-reviews)
-after the meeting and add a row to the [meeting log](meeting-log.md).
-
-```markdown
-### Sprint 1 Review — YYYY-MM-DD
-
-- **Attendees:** … · **Absent:** … · **Stakeholders present:** … (anonymized if students)
-- **Channel / duration:** …
-- **Sprint Goal result:** met / partially met / not met, because …
-- **Demonstrated (real increment):** demo script steps 1 – 12, `v0.1.0` from `main`
-- **Accepted work:** US-01 – US-05 (16 SP); Definition of Done met on 16 November
-- **Acceptance criteria:** confirmed in the running app / exceptions: …
-- **Not done / carried over:** …
-- **Feedback received:** (one line per observation; decisions in the research log)
-- **Backlog changes decided:** (Issue links)
-- **Evidence:** (recording or screenshots in `docs/sprints/sprint-1/evidence/`, only if captured)
-```
+The Review was held before 23 November, as the Scrum Master confirmed that day. `v0.1.0` was shown, US-01 –
+US-05 (16 SP) were accepted and nothing was carried over. The date, attendees and feedback were not written
+down. Record:
+[reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#sprint-1-review--held-before-23-november-2026).
 
 ## 4. Student usability evaluation
 
-A short, task-based observation with **two or three university students**, about 10 minutes each.
+A short observation with two or three university students, about 10 minutes each, in the demo database
+(`WEEKWISE_DB_PATH=data/demo.db npm start`) so that each person starts from an empty app. Tell them the app
+is being tested, not them; ask for consent to take anonymous notes and write only P1, P2, P3. Do not help
+unless they are stuck for more than a minute, and note where that happened.
 
-**Before you start.** Use the demo database (`WEEKWISE_DB_PATH=data/demo.db npm start`) so that each
-participant starts from an empty app. Explain that the app is being tested, not the person; ask for
-consent to take anonymous notes; record no names, only P1, P2, P3. Do not help unless the participant
-is stuck for more than a minute, and note where that happened.
-
-| # | Task (read it aloud) | Success when |
+| # | Task (read it out) | Success when |
 |---:|---|---|
-| 1 | “Add a course you are taking this semester.” | The course appears in My Work. |
-| 2 | “Add an assignment for that course, due in three days.” | The assignment is saved without help. |
-| 3 | “Where can you see when it is due?” | The participant finds it on the Overview and reads “Due in 3 days”. |
-| 4 | “Where would you go to plan your week? What do the three sections mean?” | The participant explains Overview, My Work and Planner in their own words. |
-| 5 | “Was anything unclear or surprising?” | Free answer; note every hesitation. |
+| 1 | "Add a course you are taking this semester." | The course appears in My Work. |
+| 2 | "Add an assignment for that course, due in three days." | It is saved without help. |
+| 3 | "Where can you see when it is due?" | They find it on the Overview and read "Due in 3 days". |
+| 4 | "Where would you plan your week? What do the three sections mean?" | They explain Overview, My Work and Planner in their own words. |
+| 5 | "Was anything unclear or surprising?" | Free answer; note every hesitation. |
 
-Follow-up questions: which step was unclear; did the deadline list match your expectations; was the
-optional effort field understandable; what would make you use this regularly; what should we postpone to
-keep the planner simple?
+Follow-up questions: which step was unclear; did the deadline list match what you expected; was the optional
+effort field clear; what would make you use this regularly; what should we leave out to keep it simple?
 
-**Feedback record.** One row per observation; copy the rows to the
-[research log](../../agile/reviews-and-retrospectives.md#research-log).
-
-| Participant | Date | Task | Observation | Problem or suggestion | Proposed backlog action | Decision (accept / postpone / reject) |
-|---|---|---|---|---|---|---|
-| P1 | | | | | | |
-| P2 | | | | | | |
-| P3 | | | | | | |
+**Result:** the check took place before 23 November (confirmed by the Scrum Master). The observations were
+never written down and are not reconstructed.
 
 ## 5. Retrospective agenda (30 minutes)
 
-1. **Set the stage (3 min).** Everyone may speak; we discuss the process, not people.
+1. **Set the stage (3 min).** Everyone can speak; we talk about the process, not about people.
 2. **Gather data (10 min).** What went well? What slowed us down? Use the
-   [proposed reflection](report.md#7-sprint-retrospective) only as a starting point.
-3. **Discuss (10 min).** Was the 16 SP plan realistic? How did we collaborate? Why was the Planning
-   held on 15 November rather than on 11 November?
-4. **Decide (7 min).** Choose **one or two** actions from section 6 (or others), each with an owner and
-   a check for the Sprint 2 Retrospective.
+   [reflection in the report](report.md#7-sprint-retrospective) only as a starting point.
+3. **Discuss (10 min).** Was 16 SP realistic? How did we work together? Why was the Planning held on
+   15 November instead of 11 November?
+4. **Decide (7 min).** Pick one or two actions from section 6 (or others), each with an owner and a check
+   for the Sprint 2 Retrospective.
 
-## 6. Proposed improvement actions (for discussion, not agreed)
+## 6. Improvement actions
 
-| # | Action | Proposed owner | How we check it |
+These were proposed for discussion. The Retrospective adopted the first one.
+
+| # | Action | Owner | How we check it |
 |---:|---|---|---|
-| 1 | **Mandatory review before merging.** A teammate other than the author approves, and all required checks are green, before a pull request is merged. | Repository administrator, with the reviewing teammate | Every merged Sprint 2 pull request shows an approval with a time before its merge time, and green checks. |
-| 2 | **Capacity-aware Sprint Planning.** Each member states their availability for the Sprint; the selection is checked against it; the Planning is held on or before the first day. | Scrum Master, with the whole team | Availability and selection are recorded in [sprint-goals.md](../../agile/sprint-goals.md#before-sprint-2-planning) before Sprint 2 starts. |
-| 3 | **Spread implementation and reviews.** Stories are assigned to different members; reviews rotate. | Whole team | In Sprint 2, at least three members have merged implementation work or reviews recorded on GitHub. |
+| 1 | **Review before merging.** A teammate other than the author approves, and all checks are green, before a pull request is merged. | Repository administrator and the reviewer | Every Sprint 2 pull request shows an approval earlier than its merge, and green checks. |
+| 2 | **Plan with capacity in mind.** Each member gives their availability, the selection is checked against it, and the Planning happens on or before the first day. | Scrum Master and the whole team | Availability and selection are recorded in [Sprint Goals](../../agile/sprint-goals.md#before-sprint-2-planning) before Sprint 2 starts. |
+| 3 | **Share implementation and reviews.** Stories go to different members, and reviews rotate. | Whole team | In Sprint 2, at least three members have merged work or recorded reviews. |
 
-## 7. Retrospective record (to fill in)
+## 7. Retrospective record
 
-Copy this block to
-[reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#retrospectives) after the
-meeting, add a row to the [meeting log](meeting-log.md), and create an Issue for each agreed action.
+The Retrospective was held before 23 November, as the Scrum Master confirmed that day. The action carried
+into Sprint 2 is the review before merging, with Tom Springer as the approving teammate. The date, attendees
+and other outcomes were not written down. Record:
+[reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#sprint-1-retrospective--held-before-23-november-2026).
 
-```markdown
-### Sprint 1 Retrospective — YYYY-MM-DD
+## 8. Final release and closure checklist
 
-- **Attendees:** … · **Absent:** …
-- **What helped us:** …
-- **What slowed us down:** …
-- **Collaboration:** …
-- **Was the Planning realistic?** …
-- **Improvement actions (max 1–2):**
+The Scrum Master, Sebastiano Druda, closed Sprint 1 on 23 November 2026, after confirming that every closure
+activity was done.
 
-  | Action | Owner | Check at |
-  |---|---|---|
-  | … | … | Sprint 2 Retrospective |
+- [x] Every planned story has a verified result: US-01 – US-05 Done, 16 SP.
+- [x] Release `v0.1.0` published on 15 November, before the Review
+      ([release exception](../../agile/release-process.md#exceptions)).
+- [x] Sprint Review held (confirmed 23 November).
+- [x] Student usability check held (confirmed 23 November).
+- [x] Retrospective held; the review gate before merging applies in Sprint 2, with Tom Springer as approver.
+- [x] Each member's contribution confirmed (confirmed by the Scrum Master on 23 November).
+- [x] Board and documents up to date: Sprint 1 items Done, #37 closed, nothing carried over.
 
-- **Product Owner:** … (agreed on YYYY-MM-DD)
-```
-
-## 8. Short coordination meeting (Daily Scrum or check-in)
-
-Use the template in the [meeting log](meeting-log.md#how-to-log-a-meeting). Agenda, about 15 minutes:
-progress toward the Sprint Goal since the last meeting; what is next and who does it; impediments and
-who removes them; changes to the board.
+**Not written down at the time, and left to the participants:** the dates and attendees of the Review and
+the Retrospective, the student observations and each member's own row in the report.

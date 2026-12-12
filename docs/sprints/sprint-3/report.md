@@ -2,512 +2,383 @@
 
 **Team:** Sebastiano Druda, Jacob Wieser, Tom Springer, Prince Kennedy, Mikias Eyob Woldetsadik (5Guys)
 **Course:** Agile Practices and Processes — MSc in Software Engineering, Free University of Bozen-Bolzano, 2026/2027
-**Deliverable:** 5 — Sprint 3 · **Sprint period:** 3 – 16 December 2026
-**Release:** `v1.0.0 — Weekwise MVP`
+**Deliverable:** 5 — Sprint 3 · **Period:** 3 – 16 December 2026
+**Release:** `v1.0.0 — Weekwise MVP`, patch `v1.0.1`
 
-This is the repository version of the **Sprint 3 Report** (Deliverable 5). Sections 1 – 10 follow the
-course structure (matching the Sprint 2 report), with the Acknowledgement of AI Use as the final
-section; links point directly to the verifiable repository and GitHub evidence for every claim.
+This is the repository version of the Sprint 3 report (Delivery 05). It uses the same ten sections as the
+Sprint 1 and Sprint 2 reports. The submitted PDF, verified on 11 December 2026, is in
+[docs/deliveries/](../../deliveries/05-delivery-sprint-3-report.pdf).
 
-> **Verification status (9 December 2026, mid-Sprint cut-off).** This repository version has
-> been updated past the submitted Delivery 05 PDF snapshot (6 December; the submitted PDF is preserved in
-> `docs/deliveries/05-delivery-sprint-3-report.pdf`). All 12 estimated product and quality items
-> (**33 of 33 SP**) were merged in pull request
-> [#80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) on 3 December 2026 and tagged early
-> as [`v1.0.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0) before the
-> Sprint Review by the Scrum Master's decision. Following the 5 December audit and Lab #06 Continuous
-> Experimentation integration ([experiment.md](experiment.md),
-> [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88)):
->
-> - **PR [#87](https://github.com/SebastianoDruda/weekwise-agile/pull/87)** merged on 6 December,
->   closing `#83` (`R-1`), `#84` (`R-4`), `#85` (`R-6`), and `#86` (`R-10`) and landing the Sprint 3 kit.
-> - **GitHub Project [#4](https://github.com/users/SebastianoDruda/projects/4)** README, View `03`–`06`
->   filters, item fields, assignees, and PR milestones were restored on 6 December by Sebastiano Druda.
-> - **PR [#89](https://github.com/SebastianoDruda/weekwise-agile/pull/89)** (Delivery 05 PDF) and
->   **PR [#90](https://github.com/SebastianoDruda/weekwise-agile/pull/90)** (assignment/course
->   deletion lifecycle and Overview empty-state fix) merged on 7 December.
-> - **PR [#93](https://github.com/SebastianoDruda/weekwise-agile/pull/93)** (`revisions` → `main`)
->   was approved by Sebastiano Druda (`b10bdb8`) and **merged into `main` on 7 December (`dd6f331`)**,
->   completing all remaining best-practices proposals (`R-2`, `R-3`, `R-5`, `R-7`, `R-8`, `R-9`),
->   schema v12 / backup v3, assignment completion, startup auto-backups, Content Security Policy
->   (CSP), Dependabot, `Tests on Windows`, Planner/My Work ergonomics, docs sync, and 6 refreshed
->   README screenshots (adding `work-desktop.png`).
-> - **PR [#96](https://github.com/SebastianoDruda/weekwise-agile/pull/96)**
->   (`docs/88-user-test-experiment`, 8/8 checks green, merged on 8 December as `cacca30`) adds moderator preparation & synthetic risk
->   examples ([simulated-feedback.md](simulated-feedback.md)) and updates the `US-17` student target
->   to `3–5`. On **8 December 2026**, **three external student sessions (`P1`–`P3`, `3 of 3–5`)**
->   were conducted, reaching the minimum evaluable cohort (`n = 3`); the `US-17` Learning Card is
->   complete with the team's decision **`Tune`**, confirmed at the Sprint 3 Review on 8 December.
-> - **PR [#97](https://github.com/SebastianoDruda/weekwise-agile/pull/97)** (`feat/us-17-refinements`,
->   merged on 8 December) implements the `Tune` refinements: the suggestion now discloses that only
->   assignments with an open task can be suggested and names urgent assignments without open tasks
->   (Candidate B), shows the estimated work not yet planned (Candidate C), and adds the `P2` ergonomics
->   items (clickable Overview counts, deadline status in My Work, `h:mm` hour input). Dependabot now
->   skips major `@types/node` / `typescript` updates; Dependabot PRs `#94` (failing `npm ci`) and
->   `#95` were closed. PRs `#96` and `#97` were merged without a teammate approval and are recorded in
->   the [DoD exceptions](../../agile/definition-of-done.md#exceptions).
->
-> The Sprint 3 Retrospective and Review were held on **8 December 2026** with all five members, and
-> **`#71`**, **`#82`** and Spike **`#88`** were closed the same day (`#88` after PRs `#96` and `#97`
-> were merged; minimum `n = 3` reached, Learning Card complete). Milestone `v1.0.0` was closed on
-> 9 December. Because Sprint 3 runs until **16 December 2026**, the member confirmations of
-> section 8 remain open and are reported transparently as pending rather than backfilled.
+**State on 9 December 2026.** All twelve estimated items (**33 of 33 SP**) were merged in PR #80 on
+3 December and released early as `v1.0.0`, before the Sprint Review, at the Scrum Master's decision. Then:
 
-## Links
+- **PR #87** (6 December) closed the audit follow-ups #83 (R-1), #84 (R-4), #85 (R-6) and #86 (R-10) and added
+  the Sprint 3 kit. The same day Sebastiano Druda restored the GitHub Project's README, views 03 – 06, fields,
+  assignees and milestones.
+- **PR #89** (the Delivery 05 PDF) and **PR #90** (deleting assignments and courses, and an Overview fix) were
+  merged on 7 December.
+- **PR #93** (`revisions`), approved by Sebastiano Druda and merged on 7 December (`dd6f331`), finished the
+  remaining best-practice items (R-2, R-3, R-5, R-7, R-8, R-9) and added schema 12 and backup format 3,
+  finishing assignments, automatic backups at startup, a Content Security Policy, Dependabot, *Tests on
+  Windows*, Planner and My Work improvements, documentation updates and six new screenshots.
+- **PR #96** (merged on 8 December, `cacca30`) added the [moderator preparation](simulated-feedback.md) and
+  set the US-17 target to three to five students. On 8 December three external students (P1 – P3) were tested,
+  the minimum planned, and the US-17 Learning Card was completed with the decision **`Tune`**, confirmed at
+  the Sprint 3 Review that day.
+- **PR #97** (merged on 8 December) built the `Tune` refinements: the suggestion now says that only
+  assignments with an open task can be suggested and names urgent assignments without open tasks
+  (candidate B), shows the estimated work not yet planned (candidate C), and adds P2's requests (clickable
+  Overview counters, deadline status in My Work, `h:mm` input). Dependabot now skips major updates of
+  `@types/node` and `typescript`; its pull requests #94 (failing `npm ci`) and #95 were closed. PRs #96 and
+  #97 were merged without a teammate's approval ([exceptions](../../agile/definition-of-done.md#exceptions)).
 
-| What | Where |
-|---|---|
-| Submitted report (Delivery 05, PDF) | [05-delivery-sprint-3-report.pdf](../../deliveries/05-delivery-sprint-3-report.pdf) |
-| Task board & Product Backlog (GitHub Project) | [GitHub Project](https://github.com/users/SebastianoDruda/projects/4) |
-| Source-code repository | <https://github.com/SebastianoDruda/weekwise-agile> |
-| Sprint Backlog and task breakdown | [sprint-backlog.md](sprint-backlog.md) |
-| Closure kit, audit summary & usability protocol | [closure.md](closure.md) |
-| Continuous Experimentation (Lab 6 — Test & Learning Card) | [experiment.md](experiment.md) · [simulated-feedback.md](simulated-feedback.md) · [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) |
-| Review, Retrospective, research log | [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) |
-| Meeting log | [meeting-log.md](meeting-log.md) |
-| Demo script (15 minutes) | [demo-script.md](demo-script.md) |
-| Sprint 3 implementation pull request | [PR #80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) |
-| Post-`v1.0.0` follow-up pull requests | Merged: [PR #87](https://github.com/SebastianoDruda/weekwise-agile/pull/87) · [PR #89](https://github.com/SebastianoDruda/weekwise-agile/pull/89) · [PR #90](https://github.com/SebastianoDruda/weekwise-agile/pull/90) · [PR #93](https://github.com/SebastianoDruda/weekwise-agile/pull/93) · [PR #96](https://github.com/SebastianoDruda/weekwise-agile/pull/96) (`US-17` experiment records) · [PR #97](https://github.com/SebastianoDruda/weekwise-agile/pull/97) (`US-17` refinements) |
-| Release notes & GitHub Release | [docs/releases/v1.0.0.md](../../releases/v1.0.0.md) · [GitHub Release `v1.0.0`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.0) |
-| Hosted CI, E2E & Repository checks (`main`) | [CI](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47316142060) · [E2E](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47316142037) · [Repository checks](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47316142051) |
-| Sprint 3 process & experimentation issues (all closed 8 December) | [#71](https://github.com/SebastianoDruda/weekwise-agile/issues/71) · [#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82) · [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) |
+The Retrospective and the Review were held on 8 December with all five members, and #71, #82 and spike #88
+were closed that day. The `v1.0.0` milestone was closed on 9 December. Because the Sprint runs until
+16 December, the members' confirmations of section 8 are reported as still open.
+
+**Main records:** [Sprint Backlog](sprint-backlog.md) · [meeting log](meeting-log.md) ·
+[demo script](demo-script.md) · [closure](closure.md) · [experiment](experiment.md) ·
+[Reviews and Retrospectives](../../agile/reviews-and-retrospectives.md) · the task board on the GitHub
+Project · release notes [`v1.0.0`](../../releases/v1.0.0.md) and [`v1.0.1`](../../releases/v1.0.1.md).
 
 ## 1. Sprint Goal and Sprint Backlog
 
-**Sprint Goal (unchanged from Delivery 02):** *Students can invite classmates to study, keep a simple
-list of opportunities, and receive explained suggestions for their next task.* Sprint 1 established
-courses, assignments, deadlines and local SQLite persistence; Sprint 2 added task breakdowns,
-weekly capacity, overload warnings, priorities and backup/restore. Sprint 3 completes the Weekwise
-MVP by connecting personal planning with lightweight classmate collaboration, a personal
-opportunity collection and transparent task guidance.
+**Sprint Goal** (unchanged from Delivery 02):
 
-The Sprint 3 scope comprised the **16 SP core forecast** (`US-13` – `US-17`, five P1 stories across
-Study Invitations, Saved Opportunities and Explained Suggestions), plus the **10 SP optional P2
-stories** (`US-18` – `US-20`: plan preview, `.ics` calendar export, interest-based matching) and the
-**7 SP quality/spike candidates** carried from Sprint 2 (`#39` – `#42`: Undo after archiving,
-database failure recovery page, concurrent-edit detection, and best-practices review 101–300) —
-**33 story points** in total ([Sprint Backlog](sprint-backlog.md)). In addition, Sprint-level chores
-`#70` (cross-platform LF line endings) and `#71` (Sprint 3 coordination) carried zero story points so
-velocity counts only product and engineering work.
+> Students can invite classmates to study, keep a simple list of opportunities, and receive explained
+> suggestions for their next task.
 
-Refinement kept the MVP strictly local and honest: study invitations never send messages or store
-contact details, external opportunity links accept only `http`/`https` schemes and show the target
-host, `.ics` calendar files include no alarms, interest matching uses exact local tag overlap, and
-*Suggested next* explicitly treats missing estimates as *Not estimated* rather than zero.
+Sprint 1 built courses, assignments, deadlines and local storage; Sprint 2 added tasks, weekly hours,
+overload warnings, priorities and backup. Sprint 3 completes the MVP by linking personal planning with light
+collaboration, a personal list of opportunities and clear task guidance.
+
+The scope was the **16 SP core forecast** (US-13 – US-17: study invitations, saved opportunities and explained
+suggestions), plus **10 SP of optional stories** (US-18 – US-20: plan preview, calendar files, interest
+matches) and **7 SP of quality work** carried over from Sprint 2 (#39 – #42: Undo after archiving, a recovery
+page for database failures, detecting edits made at the same time, and the review of best practices 101 –
+300). **33 SP in total** ([Sprint Backlog](sprint-backlog.md)). The chores #70 (line endings) and #71
+(coordination) have no story points, so velocity counts only product and engineering work.
+
+Refinement kept the MVP local and honest: invitations never send messages or store contacts, opportunity
+links accept only `http` and `https` and show the host, calendar files have no reminders, interest matches
+use exact local tag overlap, and *Suggested next* treats missing estimates as *Not estimated*, never as zero.
 
 ## 2. Planned versus completed work
 
-All 12 estimated product and quality items (**33 of 33 story points**) were implemented, reviewed in
-[PR #80](https://github.com/SebastianoDruda/weekwise-agile/pull/80), and merged into `main` on
-3 December 2026. Zero product story points remain incomplete or carried over.
+All twelve estimated items (**33 of 33 SP**) were built, reviewed in PR #80 and merged into `main` on
+3 December 2026. Nothing is unfinished or carried over.
 
-| Item | Functionality | Priority | Planned | Done | Evidence |
+| Item | What it does | Priority | Planned | Done | Commit in PR #80 |
 |---|---|---|---:|---:|---|
-| US-13 | Draft a study invitation | P1 | 3 | 3 | PR [#80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) (`d866ef2`) |
-| US-14 | Share an invitation | P1 | 2 | 2 | PR [#80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) (`a747956`) |
-| US-15 | Save useful opportunities | P1 | 3 | 3 | PR [#80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) (`023c91e`) |
-| US-16 | Find relevant saved opportunities | P1 | 3 | 3 | PR [#80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) (`0e37f3f`) |
-| US-17 | Get an explained suggestion | P1 | 5 | 5 | PR [#80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) (`a0a5846`) |
-| US-18 | Preview a different plan | P2 | 5 | 5 | PR [#80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) (`d4db79d`) |
-| US-19 | Save an opportunity to my calendar | P2 | 2 | 2 | PR [#80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) (`edcc11c`) |
-| US-20 | See interest-based matches | P2 | 3 | 3 | PR [#80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) (`fa9ee14`) |
-| `#39` | Undo after archiving a course | P2 | 1 | 1 | PR [#80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) (`50158c8`) |
-| `#40` | Friendly recovery page for database failures | P2 | 2 | 2 | PR [#80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) (`81f0b3f`) |
-| `#41` | Detect concurrent edits of an assignment | P2 | 3 | 3 | PR [#80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) (`a6aa33f`) |
-| `#42` | Spike: review best practices 101–300 | P1 | 1 | 1 | PR [#80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) (`272ab8c`) |
-| **Total** | | | **33** | **33** | Merged 3 December 2026 |
+| US-13 | Draft a study invitation | P1 | 3 | 3 | `d866ef2` |
+| US-14 | Share an invitation | P1 | 2 | 2 | `a747956` |
+| US-15 | Save useful opportunities | P1 | 3 | 3 | `023c91e` |
+| US-16 | Find relevant saved opportunities | P1 | 3 | 3 | `0e37f3f` |
+| US-17 | Get an explained suggestion | P1 | 5 | 5 | `a0a5846` |
+| US-18 | Preview a different plan | P2 | 5 | 5 | `d4db79d` |
+| US-19 | Save an opportunity to my calendar | P2 | 2 | 2 | `edcc11c` |
+| US-20 | See interest-based matches | P2 | 3 | 3 | `fa9ee14` |
+| #39 | Undo after archiving a course | P2 | 1 | 1 | `50158c8` |
+| #40 | Friendly recovery page for database failures | P2 | 2 | 2 | `81f0b3f` |
+| #41 | Detect concurrent edits of an assignment | P2 | 3 | 3 | `a6aa33f` |
+| #42 | Spike: review best practices 101 – 300 | P1 | 1 | 1 | `272ab8c` |
+| **Total** | | | **33** | **33** | Merged 3 December |
 
-**Completed post-audit & hardening follow-ups (6–7 December 2026):** `#83` (`R-1`), `#84` (`R-4`),
-`#85` (`R-6`), and `#86` (`R-10`) plus the Lab #06 kit were reviewed and merged in PR `#87` (6 Dec,
-closing `#83`–`#86`); the Delivery 05 PDF merged in PR `#89` (7 Dec); deletion lifecycle gaps merged
-in PR `#90` (7 Dec); and the remaining best-practices proposals (`R-2`, `R-3`, `R-5`, `R-7`, `R-8`,
-`R-9`) plus `v1.0.1` improvements, docs alignment and refreshed screenshots were approved by
-Sebastiano Druda (`b10bdb8`) and merged into `main` in PR `#93` (`dd6f331`, 7 Dec).
+**Follow-ups after the audit (6 – 7 December):** #83 – #86 and the Lab 6 kit in PR #87; the Delivery 05 PDF in
+PR #89; the deletion gaps in PR #90; and the remaining best-practice items (R-2, R-3, R-5, R-7, R-8, R-9), the
+`v1.0.1` improvements, documentation and screenshots in PR #93 (`dd6f331`).
 
-**Non-story / closure work (status at 9 December 2026):** All 33 SP of feature and quality work are
-Done (and Sprint chore `#70` plus `#83`–`#86` are closed). The process and validation items below
-were closed on 8 December; only the member confirmations of section 8 stay open until the Sprint ends
-on 16 December:
+**Work without story points (state on 9 December):**
 
-- **`#71` (Sprint 3 coordination, 0 SP):** Closed on 8 December after the Retrospective rated it
-  partly effective. Member availability and twice-weekly check-ins were not recorded, and this is
-  left as it is rather than backfilled.
-- **`#82` (Sprint 3 Review, evaluation & Retrospective, 0 SP):** The Sprint 3 Retrospective
-  (10:00 – 13:00, section 7) and the Sprint 3 Review (14:00 – 15:00) were both held on 8 December with
-  all five members; the Review confirmed the `US-17` Learning Card decision `Tune`
-  ([record](../../agile/reviews-and-retrospectives.md#sprint-3-review--2026-12-08)). The Product Owner
-  name (Usman Rafiq, course professor) was recorded on 9 December. `#82` was closed on 8 December and
-  milestone `v1.0.0` on 9 December; member confirmations of section 8 remain open.
-- **`#88` (Spike: Validate `US-17` explained task suggestions, 0 SP):** `3 of 3–5` external student
-  sessions completed (`P1`–`P3` on 8 December; minimum `n = 3` reached) and the Learning Card is
-  complete (decision `Tune`); closed on 8 December after PR `#96` (records) and PR `#97` (refinements)
-  were merged.
+- **#71, Sprint 3 coordination:** closed on 8 December after the Retrospective rated it partly effective.
+  Availability and the twice-weekly check-ins were not recorded, and they are not filled in afterwards.
+- **#82, Review, evaluation and Retrospective:** the Retrospective (10:00 – 13:00) and the Review (14:00 –
+  15:00) were held on 8 December with all five members; the Review confirmed the US-17 decision `Tune`
+  ([record](../../agile/reviews-and-retrospectives.md#sprint-3-review--2026-12-08)). The Product Owner's name
+  (Usman Rafiq, course professor) was recorded on 9 December. #82 was closed on 8 December and the milestone on
+  9 December; the confirmations of section 8 remain open.
+- **#88, the US-17 experiment:** three of three to five sessions held (P1 – P3, 8 December), Learning Card
+  complete (`Tune`); closed on 8 December after PRs #96 and #97.
 
 ## 3. Product increment
 
 Sprint 3 delivers the complete local **Weekwise MVP (`v1.0.0`)**:
 
-- **Connect section (`US-13` – `US-16`, `US-19`, `US-20`):** Students draft local study invitations
-  from an assignment or any topic, preview the exact shareable text, copy it to the clipboard, hand
-  it to the device's share menu or open an email draft (`Copied` / `Passed to your share menu`,
-  without claiming delivery). They also maintain a personal collection of workshops, internships,
-  events, scholarships and competitions with validated `http`/`https` links, bookmarkable URL filters
-  that work without JavaScript, RFC 5545 `.ics` calendar exports (all-day events without reminders),
-  and deterministic interest-tag matching with plain-language match reasons. Sample data now includes
-  three clearly labelled *Sample* opportunities.
-- **Explained Guidance & Plan Preview (`US-17`, `US-18`):** The *Overview* surfaces a single
-  *Suggested next* task with deterministic reasons (deadline proximity, remaining estimated effort,
-  work per day, already planned time, and explicit handling of unknown estimates). In the *Planner*,
-  *Preview the effect* calculates day-by-day and week-level workload changes for candidate study
-  hours before saving anything.
-- **Durability, Error Recovery & Concurrency (`#39` – `#41`):** Archiving a course shows an
-  immediate *Undo* action; unreadable, locked or newer-version SQLite databases show a dedicated
-  recovery page naming the database file without modifying newer schemas or logging personal data;
-  and concurrent edits across two tabs detect conflicts (`409`) and present a side-by-side field
-  comparison table without silently overwriting typed input.
-- **Database & Backups:** Migrations 8–11 advance the local SQLite schema to version 11
-  (`invitations`, sharing timestamps, `opportunities`, `interests`). Backup format version 2 exports
-  all eight collections while continuing to validate and restore version 1 backups from `v0.1.0` –
-  `v0.2.2`.
-- **Post-`v1.0.0` hardening & `v1.0.1` candidate ([PR #90](https://github.com/SebastianoDruda/weekwise-agile/pull/90) and [PR #93](https://github.com/SebastianoDruda/weekwise-agile/pull/93) merged into `main` @ `dd6f331`):**
-  Adds permanent assignment and empty-archived-course deletion plus Overview archived empty-state
-  protection (`#90`), assignment completion and reopening (*Completed* section in My Work), My Work
-  course filtering, Planner *Copy last week*, *Undo* on session removal, and week `.ics` export.
-  Migration 12 adds `assignments.completed_at` (**schema version 12**), moving exports to **backup
-  format version 3** while restoring v1 and v2 backup files; startup writes automatic backup copies
-  into `data/backups/` (keeping the newest 7); `vite.config.ts` adds a strict Content Security Policy
-  (`script-src 'self'` nonce, `frame-ancestors 'none'`, `object-src 'none'`); all remaining
-  best-practices proposals (`R-2` type scale & `tabular-nums`, `R-3` semantic color tokens, `R-4`
-  repeated-`Escape` unsaved-edit guard, `R-5` 44 px coarse-pointer touch targets, `R-7` explicit
-  read-transaction export & moving-data docs, `R-8` 100/1,000/5,000 workload `EXPLAIN QUERY PLAN`
-  test, `R-9` keyboard journey + 409 draft test) and Dependabot / `npm audit` /
-  `Tests on Windows` CI are live on `main`.
+- **Connect (US-13 – US-16, US-19, US-20).** Students write study invitations from an assignment or any
+  topic, see the exact text first, and copy it, pass it to the share menu or open an email draft; the app
+  says *Copied* or *Passed to your share menu* and never claims it was delivered. They also keep a personal
+  list of workshops, internships, events, scholarships and competitions, with checked `http` and `https`
+  links, filters in the URL that work without JavaScript, calendar files (all-day, no reminders), and
+  interest matches with the reason in plain words. The sample data includes three *Sample* opportunities.
+- **Explained guidance and plan preview (US-17, US-18).** The *Overview* shows one *Suggested next* task with
+  clear reasons (how close the deadline is, the remaining estimated work, the work per day, the time already
+  planned, and what happens with unknown estimates). In the *Planner*, *Preview the effect* shows how new
+  study hours would change each day and the week before anything is saved.
+- **Safety, recovery and conflicts (#39 – #41).** Archiving a course offers *Undo* at once. An unreadable,
+  locked or newer database shows a recovery page that names the file, without changing newer data or logging
+  personal records. Editing the same assignment in two tabs shows a conflict (409) and a field-by-field
+  comparison instead of silently overwriting.
+- **Database and backups.** Migrations 8 – 11 bring the schema to version 11 (invitations, sharing times,
+  opportunities, interests). Backup format 2 exports all eight collections and still restores format 1
+  backups from `v0.1.0` – `v0.2.2`.
+- **Hardening for `v1.0.1` (PR #90 and PR #93, on `main` at `dd6f331`).** Permanently deleting assignments and
+  empty archived courses, with an Overview fix (#90); finishing and reopening assignments (a *Completed*
+  section in My Work); a course filter in My Work; *Copy last week*, *Undo* after removing a session and a
+  week `.ics` export in the Planner. Migration 12 adds the completion date (**schema 12**), and exports move to
+  **backup format 3** while formats 1 and 2 still restore. At startup the app keeps automatic copies in
+  `data/backups/` (the newest seven). A strict Content Security Policy is set. All remaining best-practice
+  items are in: R-2 type scale and aligned numbers, R-3 colour tokens, R-4 a guard against losing unsaved
+  edits with repeated *Escape*, R-5 44 px touch targets, R-7 a read transaction for exports and notes on moving
+  data, R-8 a query-plan test with 100, 1,000 and 5,000 assignments, R-9 a keyboard journey and a 409 draft
+  test. Dependabot, `npm audit` and *Tests on Windows* run in CI.
 
-**Verification evidence:**
+**Evidence:**
 
-- **Local verification** on `v1.0.0` (`d4db79d` macOS / `d063889` Windows: **191 unit tests** + **104
-  SQLite integration tests** + **143 E2E tests**), extended on `revisions` / `main` (`b10bdb8` on clean
-  macOS by Sebastiano Druda & Windows by Tom Springer): `540` `svelte-check` files (`0` errors/warnings),
-  **193 unit tests** (20 files), **112 SQLite integration tests** (15 files, including transactional
-  backup exports, auto-backups, Migration 12 and seeded 1,000-assignment query-plan checks), and
-  **160 Playwright E2E tests passing** (0 failed across 18 E2E files including `keyboard-journey.e2e.ts`
-  and Pixel 7 coarse-pointer assertions). Plus manual Windows verification of restoring a `v1.0.0` format
-  v2 backup into format v3 and inspecting all 23 live routes for zero CSP or console errors.
-- **Hosted GitHub Actions** on `main` (`dd6f331`): `CI` (including `Tests on Windows`), `E2E`,
-  `Repository checks`, and `Dependabot Updates` all green; `Release` workflow passed on tag `v1.0.0`
-  ([run](https://github.com/SebastianoDruda/weekwise-agile/actions/runs/47089774825)); 8/8 checks green
-  on PR `#96` and PR `#97` before merging.
-- **After the `US-17` refinements (PR `#97`, 8 December):** **206 unit tests**, **113 integration
-  tests** and **162 Playwright E2E tests** (including two new journeys: Overview counts and My Work
-  deadline status) pass locally on macOS; `npm run check` and `npm run lint` are clean.
+- **Local checks.** On `v1.0.0` (`d4db79d` on macOS, `d063889` on Windows): 191 unit, 104 SQLite integration
+  and 143 end-to-end tests. On `main` after PR #93 (`b10bdb8`, clean macOS by Sebastiano Druda and Windows by
+  Tom Springer): 540 files type-checked without errors or warnings, **193 unit tests**, **112 integration
+  tests** (including backup exports in a transaction, automatic backups, migration 12 and query plans with
+  1,000 assignments) and **160 end-to-end tests**, none failing. Also checked by hand on Windows: restoring a
+  `v1.0.0` backup (format 2) into format 3, and 23 pages without CSP or console errors.
+- **GitHub Actions** on `main` (`dd6f331`): CI (including *Tests on Windows*), E2E, Repository checks and
+  Dependabot all green; the release workflow passed for `v1.0.0`; all 8 checks green on PRs #96 and #97 before
+  the merge.
+- **After the US-17 refinements (PR #97, 8 December):** 206 unit, 113 integration and 162 end-to-end tests
+  (two new journeys: Overview counters and deadline status in My Work) pass on macOS; `npm run check` and
+  `npm run lint` are clean.
 
-Evidence: [demo script](demo-script.md) · [Overview screenshot](../../images/overview-desktop.png) ·
-[My Work screenshot](../../images/work-desktop.png) · [Planner screenshot](../../images/planner-desktop.png).
+Screenshots: [Overview](../../images/overview-desktop.png) · [My Work](../../images/work-desktop.png) ·
+[Planner](../../images/planner-desktop.png).
 
 ## 4. Stakeholder feedback
 
-As of **8 December 2026**, **`3 of 3–5` external student usability & `US-17` experiment sessions (`P1`–`P3`) have been completed**, which reaches the minimum evaluable cohort (`n = 3`) defined in the Test Card. The
-structured MVP evaluation protocol is in
-[closure.md, section 4](closure.md#4-student-usability-evaluation), paired with the focused
-`US-17` experiment in [experiment.md](experiment.md) and moderator prep in
-[simulated-feedback.md](simulated-feedback.md) (`#88`).
+On 8 December 2026 Tom Springer ran moderated sessions with **three external students (P1 – P3)**, the minimum
+set in the Test Card, on `dd6f331` with the demo database. The protocol is in
+[closure, section 4](closure.md#4-student-usability-evaluation) and the US-17 experiment in
+[experiment.md](experiment.md).
 
-**Findings from `P1` (`2026-12-08`, build `dd6f331` on `data/demo.db`):**
+**P1.** Found the app clear, simple, well organised and fully logical: the overdue markers, the relative
+deadlines, the effort shown, the course filter, the progress bars, where *Add assignment* sits, the Planner,
+Connect and the *How this suggestion is made* toggle. Nobody was blocked. P1 noted that new users may need a
+moment to find everything, missed a dark mode, would use the app professionally if it fitted their needs, and
+hesitated briefly on how to get from *My Work* to the *Planner* (and solved it alone). Without the suggestion,
+P1 chose the overdue and due-today work first. On the Overview, P1 understood why *Solve exercises 1–4* was
+suggested (the other two assignments had no tasks) and, in probe 2, why the heavier assignment due later came
+first ("it needs more work and is better split"). P1 still preferred to do the overdue and due-today work
+first — an informed choice — and noted that *How this suggestion is made* does not say that assignments
+without tasks are left out. Probe 3 was not tested.
 
-- **Usability & overall impression:** `P1` rated the interface clear, simple, and well-organized, and
-  **100% logical / self-explanatory**, highlighting clear overdue indicators, relative deadline
-  badges (`due in 5 days`), duration visibility, course filtering, task progress bars, *Add
-  assignment* placement, Planner clarity, Connect familiarity, and the discoverable *How this
-  suggestion is made* toggle (`0` blockers `> 60 s`; noted first-time users might need a moment to
-  discover everything, noted no dark mode, and would use the tool professionally if adapted to their
-  use case).
-- **Task discovery & flow observation:** `P1` paused briefly when trying to navigate from *My Work* to
-  *Planner* to schedule a task (resolved independently without intervention).
-- **`US-17` baseline & edge-case behavior (`P1`):** In baseline (`/work`), `P1` prioritized overdue
-  (*Sprint retrospective notes*) and due-today (*Normalization quiz*) work first before comparing
-  workload and moving to tomorrow's task. On Overview (`/`), `P1` understood why `Solve exercises 1–4`
-  was suggested (recognizing no tasks were entered on the other two assignments) and in **Probe 2**
-  (controlled divergence `+3d / 30 min` vs. `+4d / 300 min`) correctly explained why the heavier
-  `+4d` task was suggested (*needs more work and is better to split*). Nonetheless, `P1` still
-  chose to handle overdue and due-today zero-task work first (**`O` reasoned override**; `0/1` ranking
-  confusion), and explicitly noted that *How this suggestion is made* does **not** state that
-  assignments without tasks are ignored. (Probe 3 `Not estimated` / `plannedMinutes` was `N/T`.)
+**P2.** Found the app clear and well organised, clear about what to do, and adding assignments sensible; not
+blocked. Understood that tasks come first and that assignments without tasks are left out of *Next tasks* and
+*Suggested next*, and was the **second participant (2 of 2)** to ask that *How this suggestion is made* say
+so. In probe 1, P2 would still do the overdue and due-today work first. In probe 2, P2 agreed that suggesting
+the larger assignment first helps to spread the work. In probe 3 part A, P2 understood that one task has no
+estimate, so the real work may take longer; part B was not tested. Suggestions: make deadlines easier to spot
+and highlight overdue items in *My Work*; make the *Overview* counters for overdue and next-7-days items
+clickable; accept `h:mm` (for example `3:30`) as well as decimal hours.
 
-**Findings from `P2` (`2026-12-08`, build `dd6f331` on `data/demo.db`):**
+**P3.** Found the course, assignment and task grouping clear, the interface clean and organised, the
+*Overview* useful and the progress visible, valued the link between assignments and the *Planner*, and would
+use Weekwise in exam periods or weeks with several deadlines; not blocked. Without the suggestion, P3 started
+with the overdue *Sprint retrospective notes* and then the due-today *Normalization quiz*, deadlines first
+while also weighing the time needed. On the Overview, P3 explained without help that *Solve exercises 1–4* is
+suggested because it is an open task due within two days, and understood why the two urgent assignments
+without tasks are not eligible. In probe 2, P3 saw the workload suggestion and the deadline list as
+complementary and agreed with the heavier pick. P3 saw the suggestion as advice, valued keeping control, and
+still put the overdue and due-today assignments first. Probe 3 part A was correct (3 h 30 min is a minimum,
+because *Review with the team* has no estimate), and part B was correct (after planning 120 minutes the work
+per day stays 35 minutes, because planned is not done; the 2 h planned is shown apart; 90 minutes of known work
+is not planned yet; unknown work comes on top). Suggestions: a small reminder next to the suggestion for urgent
+assignments not yet split into tasks — the **third such request (3 of 3)**; a *not yet planned* figure; and,
+as ideas for later, more visual options and recurring weekly availability in the *Planner*.
 
-- **Usability & overall impression:** `P2` rated the interface clear and well-organized, found it
-  clear what to do, and confirmed adding assignments makes sense (`0` blockers `> 60 s`).
-- **`US-17` baseline & Probes 1 / 2 / 3A (`P2`):** `P2` understood that tasks are listed first and
-  that assignments without tasks are omitted from *Next tasks* / *Suggested next*, while providing a
-  **second independent confirmation (`2/2`)** that *How this suggestion is made* should explicitly
-  state that assignments without tasks are not shown. In **Probe 1**, `P2` stated they would still
-  tackle the overdue and due-today assignments first (**`O` reasoned override**, matching `P1`). In
-  **Probe 2** (`+3d / 30 min` vs. `+4d / 300 min`), `P2` agreed that recommending the higher-effort
-  assignment before the lighter one makes sense to split workload better (`Yes` comprehension, `No`
-  ranking confusion). In **Probe 3 Part A** (`Requirements document`), `P2` understood that one task
-  has no time estimate so real effort may take longer (`Correct`; **Probe 3 Part B** `2 h planned`
-  vs. `35 min/day` was `N/T`).
-- **Concrete UX improvement suggestions (`P2`):** (1) Make deadlines easier to spot and highlight
-  overdue assignments visually in *My Work* (not only on *Overview*); (2) make the *Overview*
-  `overdue` and `due in the next 7 days` stat cards clickable to jump directly to matching items;
-  and (3) support `hours:minutes` (`hh:mm`, e.g., `3:30`) in addition to decimal hours (`3.5h`) in
-  effort/time inputs.
+**Internal review and quality work:**
 
-**Findings from `P3` (`2026-12-08`, build `dd6f331` on `data/demo.db`):**
-
-- **Usability & overall impression:** `P3` found the grouping of courses, assignments and tasks clear,
-  described the interface as clean and organized, considered the *Overview* useful and the progress
-  indicators visible, and valued the integration between assignments and the *Planner*. The
-  participant stated they would use Weekwise in examination periods or weeks with overlapping
-  deadlines (`0` blockers `> 60 s`).
-- **`US-17` baseline & Probes 1 / 2 / 3 (`P3`):** In the baseline, `P3` started with the overdue
-  *Sprint retrospective notes* and then the due-today *Normalization quiz*, using deadlines first
-  while also weighing the time each activity needs (decision time `N/T`). On the *Overview*, `P3`
-  stated without coaching that `Solve exercises 1–4` (`SQL exercise sheet 3`) is suggested because it
-  is an open task due within two days, and in **Probe 1** understood why the two urgent assignments
-  without tasks are not eligible. In **Probe 2** (`+3d / 30 min` vs. `+4d / 300 min`), `P3` described
-  the workload-based recommendation and the deadline-ordered list as complementary and agreed with
-  the heavier pick (`Yes` comprehension, `No` ranking confusion). `P3` understood the suggestion as
-  advisory, valued keeping manual control, and still put the overdue and due-today assignments first
-  (**`O` reasoned override**). **Probe 3 Part A** was `Correct` (`3 h 30 min` is a lower bound because
-  *Review with the team* has no estimate), and **Probe 3 Part B** was `Correct` (after planning
-  `120 min`, the daily effort stays `35 min/day` because planning is not completing; `2 h` planned is
-  shown separately; `90 min` of known estimated effort is not yet covered; unknown effort comes on
-  top).
-- **Improvement suggestions (`P3`):** (1) a small reminder next to the recommendation for urgent
-  assignments that have not yet been broken into tasks — the **third independent Candidate B signal
-  (`3/3`)**; (2) an explicit *not yet planned* effort figure (Candidate C); and, as non-blocking
-  ideas, (3) more visual customization and (4) recurring weekly availability in the *Planner*.
-
-Internal review, quality analysis, and Continuous Experimentation (Lab #06) produced concrete backlog and codebase adaptations:
-
-- **PR `#80` teammate review (3 December):** Jacob Wieser reviewed the first six commits (`US-13` –
-  `US-17`, `#70`). Tom Springer verified the Windows suite and selected four high-value follow-ups
-  from Spike `#42` (`docs/architecture/best-practices-review-101-300.md`, which scored 122 ✅, 65 ◐,
-  4 ✗ across 200 practices): **R-1** (drawer resize `inert` bug), **R-4** (RouteModal unsaved-edit
-  guard), **R-6** (planned-session cascade warning on task removal), and **R-10** (CI fail-fast and
-  tag-on-`main` verification).
-- **5 December repository & GitHub Project audit:** Identified four unclosed Epics (`#21`, `#24`,
-  `#25`, `#26` — closed on 5 December), stale `needs-refinement` labels (`#39`–`#41`), outdated
-  Milestone descriptions, broken relative links in GitHub Releases `v0.2.2`/`v1.0.0`, empty filter
-  configurations and stale README on Project `#4`, missing Sprint 3 records, and minor dead code. This
-  resulted in issues `#82` – `#86` and the cleanup branch prepared for `v1.0.1`.
+- **Review of PR #80 (3 December).** Jacob Wieser reviewed the first six commits (US-13 – US-17, #70). Tom
+  Springer checked the Windows tests and picked four follow-ups from spike #42 (which rated 200 practices: 122
+  met, 65 partly, 4 not met): R-1 (a drawer `inert` bug on resize), R-4 (a guard for unsaved edits in dialogs),
+  R-6 (a warning about planned sessions when removing a task) and R-10 (CI fail-fast and checking that tags are
+  on `main`).
+- **Audit (5 December).** Found four completed epics still open (#21, #24, #25, #26, closed that day), old
+  `needs-refinement` labels (#39 – #41), outdated milestone descriptions, broken links in the `v0.2.2` and
+  `v1.0.0` releases, empty view filters and an old README on the Project, missing Sprint 3 records and some
+  dead code. This led to #82 – #86 and the cleanup for `v1.0.1`.
 
 ### Continuous Experimentation (Lab 6)
 
-Reviewing all Sprints 1–3 backlog items (`US-01` – `US-20`, `#39` – `#42`) highlighted an imbalance
-between strong **technical feedback** (305 Vitest + 160 Playwright/`axe-core` tests passing) and
-missing **external product feedback** (all hypotheses in [Product Vision](../../product/product-vision.md#hypotheses-to-validate)
-remained unchecked prior to `P1`–`P3`). Prioritizing unvalidated assumptions on an **Importance vs. Evidence** matrix
-identified **`US-17` (*Get an explained suggestion* on the *Overview*)** as our highest-risk
-unvalidated assumption, primarily concerning **Desirability** and our core **Value hypothesis**
-(feasibility is proven by automated tests, and operational viability risk is low because Weekwise
-runs locally with zero external AI cost). Code inspection revealed three specific edge cases to test:
-(1) Overview (`src/routes/+page.svelte`) shows both *Suggested next* (`SUGGESTION_RULES` in
-`src/lib/domain/planner/suggestion.ts`) and *Next tasks* (`PRIORITY_RULES` in
-`src/lib/domain/planner/priorities.ts`), which disagree whenever daily workload overrides strict
-due-date order; (2) `suggestionTasks()` (`src/lib/server/planner/suggestion.ts`) inner-joins `tasks`,
-meaning zero-task assignments (including overdue *"Sprint retrospective notes"* in `sample-data.ts`)
-are omitted from *Suggested next*; and (3) `minutesPerDay` divides estimated effort without
-subtracting already `plannedMinutes`.
+Looking back at all the items of Sprints 1 – 3 showed strong **technical feedback** (305 Vitest and 160
+Playwright tests passing) but no **product feedback from outside the team**: none of the hypotheses in the
+[Product Vision](../../product/product-vision.md#hypotheses-to-validate) had been tested before P1 – P3. Ranking
+the untested assumptions by importance and evidence pointed to **US-17, *Suggested next* on the Overview**, as
+the riskiest, mainly for desirability and the core value. Feasibility is shown by the tests, and the running
+cost is nil because Weekwise is local and uses no AI service. The code showed three questions to test: the
+Overview shows two lists with different rules that disagree when the work per day outweighs the due date;
+assignments without tasks never appear in the suggestion, including the overdue *Sprint retrospective notes*
+in the sample data; and the work per day does not subtract the time already planned.
 
-- **Chosen experiment technique & Test Card:** Because an online A/B test is unsuitable for Weekwise
-  (insufficient user numbers for statistical power, local single-user SQLite architecture with zero
-  accounts or telemetry by design, need for qualitative comprehension evidence, and peer spillover
-  risk in a university cohort), we prepared a **Moderated Task-Based Single-Feature MVP Validation
-  Experiment** targeting **3–5 external university students** before 16 December (reduced from the original 5–8 target due to Sprint 3 time constraints) on
-  `WEEKWISE_DB_PATH=data/demo.db npm start`. Each participant selects a next task from plain deadlines
-  first, then inspects *Suggested next* on `/`, explains the rule and *Not estimated* caveat in their
-  own words, and chooses whether to act on it or make a reasoned override. Success thresholds
-  (*Actionable, Accessible, Auditable* metrics): **≥ 75%** unassisted comprehension, **≥ 75%**
-  informed action or reasoned override without mistaking *Suggested next* for *Next tasks*, and
-  **≤ 1** blocking misunderstanding.
-- **Product Backlog adaptation (6 December):** **Added** Spike
-  [#88](https://github.com/SebastianoDruda/weekwise-agile/issues/88) (`type:spike`, `hci`, `0 SP`),
-  **modified** [#82](https://github.com/SebastianoDruda/weekwise-agile/issues/82) and
-  [closure.md](closure.md) to include reviewing the Learning Card, and **reprioritized** this
-  validation ahead of hypothetical Sprint 4 enhancements (`R-2`/`R-3`/`R-5`/`R-7`–`R-9`), recorded in
-  [backlog-baseline.md](../../product/backlog-baseline.md#refinement-log) and
-  [product-vision.md](../../product/product-vision.md#hypotheses-to-validate).
-- **Evidence, Learning Card & limitations (`3 of 3–5` complete, `n = 3`):** **`P1`–`P3`
-  (`2026-12-08`, `dd6f331`)** meet all Test Card thresholds: `3/3` unassisted comprehension
-  (including Probe 2 `+4d` vs. `+3d` in every session), `3/3` informed action or reasoned override
-  (all `O`, favoring overdue/due-today work), `0/3` ranking confusion and `0/3` blockers; Probe 3
-  Part A was `Correct` in `2/2` tested sessions (`P2`, `P3`) and Part B in `1/1` (`P3`), with
-  `N/T` recorded elsewhere. The recurring finding is a **`3/3` Risk 2 / Candidate B signal**: every
-  participant asked that the suggestion disclose or remind them about urgent assignments without
-  open tasks; `P3` also asked for an explicit *not yet planned* effort figure (Candidate C), while
-  relabelling the two Overview sections (Candidate A) is not supported (`0/3` confusion). Applying
-  the decision table in [experiment.md](experiment.md#7-backlog-impact--decision-rules-persevere--tune--pivot),
-  the team recorded the outcome **`Tune`** ([Learning Card](experiment.md#6-learning-card--known-limitations-n--3-tune)),
-  confirmed at the Sprint 3 Review on 8 December: the `SUGGESTION_RULES` ranking stays unchanged; *How this
-  suggestion is made* states that only assignments with an open task can be suggested; an Overview
-  note lists overdue / due-within-2-days assignments without open tasks, each linked to its page; and
-  the remaining known estimated effort not yet planned (`max(0, estimated − planned)`) is shown
-  without changing `minutesPerDay`. Small UX follow-ups from `P2` (clickable *Overview* stat cards,
-  overdue/due status in *My Work*, `h:mm` effort input alongside decimal hours) are included. These
-  refinements are implemented in the follow-up `US-17` refinement PR [#97](https://github.com/SebastianoDruda/weekwise-agile/pull/97) (see
-  [`CHANGELOG.md` `[Unreleased]`](../../../CHANGELOG.md#unreleased)); dark mode (`P1`), visual
-  customization and recurring weekly availability (`P3`) are logged as future Product Backlog
-  refinements. The Review discussion explicitly notes the limitations: a small non-random sample
-  (`n = 3`, reduced target `3–5` — qualitative, directional evidence rather than statistical
-  significance), a controlled 15-minute demo dataset instead of multi-week semester use, a potential
-  observer effect, a fixed baseline-then-explained ordering, and decision times that were not
-  measured (`N/T`).
+- **Method and Test Card.** An online A/B test does not fit Weekwise: there are too few users, the app is local
+  with no accounts or tracking by design, we need to understand *why*, and classmates would compare screens.
+  Instead we ran a **moderated test of one feature** with three to five external students (reduced from five
+  to eight for lack of time) before 16 December, on the demo database. Each participant first picks a task from
+  the plain deadlines, then looks at *Suggested next*, explains the rule and the *Not estimated* note in their
+  own words, and acts on it or chooses differently for a reason. Thresholds: **at least 75 %** understand
+  without help, **at least 75 %** make an informed choice without mixing up the two lists, and **at most one**
+  gets stuck.
+- **Backlog changes (6 December).** **Added** spike #88 (0 SP), **changed** #82 and the [closure](closure.md) so
+  the Review would look at the Learning Card, and **moved** this test ahead of further improvements, as recorded
+  in the [backlog baseline](../../product/backlog-baseline.md#refinement-log) and the
+  [Product Vision](../../product/product-vision.md#hypotheses-to-validate).
+- **Results and decision (three students).** P1 – P3 met every threshold: 3 of 3 understood without help
+  (including probe 2 every time), 3 of 3 made an informed choice (all chose the overdue and due-today work
+  first), 0 of 3 mixed up the lists and 0 of 3 got stuck. Probe 3 part A was correct 2 of 2 (P2, P3) and part B
+  1 of 1 (P3). The repeated finding, **3 of 3**, is that every participant asked the suggestion to mention or
+  remind them of urgent assignments without open tasks (candidate B). P3 also asked for a *not yet planned*
+  figure (candidate C). Renaming the two Overview sections (candidate A) is not needed. Following the
+  [decision rules](experiment.md#7-backlog-impact--decision-rules-persevere--tune--pivot), the team chose
+  **`Tune`** ([Learning Card](experiment.md#6-learning-card--known-limitations-n--3-tune)), confirmed at the
+  Sprint 3 Review on 8 December: the ranking stays; *How this suggestion is made* says that only assignments
+  with an open task can be suggested; a note on the Overview lists overdue or nearly-due assignments without
+  open tasks, each linked to its page; and the known work not yet planned is shown without changing the work
+  per day. P2's small requests (clickable counters, overdue status in *My Work*, `h:mm` input) are included.
+  All of this is in PR #97, released in `v1.0.1`. Dark mode (P1), more visual options and recurring
+  availability (P3) are kept as future backlog ideas. The Review also noted the limits: a small group chosen
+  without randomness (three students: direction, not statistics), a short session on demo data rather than a
+  real semester, the effect of being observed, a fixed order of the steps, and no measured decision times.
 
 ## 5. Impediments and challenges
 
-- **Bundled delivery vs. independent feature tracks:** Although Sprint 3's tracks were intentionally
-  decoupled, implementation happened in one combined PR (`#80`) rather than separate paced PRs, which
-  increased review batch size and left single-story PRs `#74`–`#79` closed without merge.
-- **Early `v1.0.0` release and unreviewed documentation PRs:** `v1.0.0` was tagged on 3 December
-  before the Sprint Review, and `#73`, `#81` plus `d063889` reached `main` without pre-merge
-  approvals ([DoD exceptions](../../agile/definition-of-done.md#exceptions)).
-- **GitHub Project & documentation drift (resolved 6–7 December):** Project `#4` views (`03`–`06`)
-  initially lacked their documented filters, four completed Epics remained in *Backlog*, and docs lagged
-  behind `connect/` until the 5 December audit; Sebastiano Druda restored the Project `#4` views, README,
-  assignees and milestones on 6 December, and docs were fully synchronized across PR `#87` and PR `#93`.
-- **Cross-platform line endings (`#70`):** Adding `.gitattributes` fixed Windows Prettier checks on
-  fresh clones (`#80`), though pre-existing Windows working trees needed a one-time index refresh.
-  Merged PR `#93` added a dedicated **`Tests on Windows`** CI job so Windows regressions are caught
-  automatically on GitHub Actions.
+- **One pull request instead of tracks.** The three tracks were meant to be independent, but the work went
+  into one combined pull request (#80) instead of separate ones spread over the Sprint. This made the review
+  bigger and left the single-story pull requests #74 – #79 closed without merging.
+- **Early release and documents merged without review.** `v1.0.0` was tagged on 3 December, before the Review,
+  and #73, #81 and commit `d063889` reached `main` without an approval
+  ([exceptions](../../agile/definition-of-done.md#exceptions)).
+- **Board and documents out of date (fixed 6 – 7 December).** Project views 03 – 06 were missing their filters,
+  four finished epics were still in *Backlog*, and the documents lagged behind the new Connect section until
+  the 5 December audit. Sebastiano Druda restored the views, README, assignees and milestones on 6 December,
+  and the documents were brought up to date in PRs #87 and #93.
+- **Line endings across platforms (#70).** `.gitattributes` fixed the Prettier checks on fresh Windows clones
+  (#80), though existing Windows copies needed a one-time refresh. PR #93 added a *Tests on Windows* job to CI
+  so Windows problems are caught on GitHub.
 
 ## 6. Process improvement
 
-Following the Sprint 2 Retrospective, three actions (`#70`, `#71`) were carried into Sprint 3:
+Three actions from the Sprint 2 Retrospective (#70, #71) were carried into Sprint 3:
 
-1. **Cross-platform LF line endings (`#70`) — Effective:** `.gitattributes` (`* text=auto eol=lf`)
-   and restored GitHub Actions kept `CI`, `E2E` and `Repository checks` green across macOS, Linux
-   and Windows.
-2. **Share development work (`#71` Action 1) — Partially met:** Three members actively contributed
-   through shared implementation co-authoring and documented reviews (`SebastianoDruda`,
-   `wieserjac`, `tom-spri`, plus Tom's audit and `#83`–`#86` fixes), meeting the >= 3 members check.
-   However, bundling PR `#80` and lacking assignees on Sprint 3 issues fell short of independent
-   member-owned PR tracks.
-3. **Make coordination visible (`#71` Action 2) — Partially met / incomplete:** Sprint 3 iteration
-   dates (`3 – 16 December`) were aligned before Day 1 (2 December), but individual availability,
-   twice-weekly check-in logs and the Product Owner name were still missing on 5 December.
+1. **LF line endings (#70) — worked.** `.gitattributes` (`* text=auto eol=lf`) and working GitHub Actions kept
+   CI, E2E and Repository checks green on macOS, Linux and Windows.
+2. **Share the development work (#71, action 1) — partly met.** Three members contributed through the shared
+   implementation and recorded reviews (Sebastiano Druda, Jacob Wieser, Tom Springer, plus Tom's audit and the
+   fixes for #83 – #86), which meets the check of at least three members. But the single pull request #80 and
+   the missing assignees on Sprint 3 issues fell short of independent member-owned tracks.
+3. **Make coordination visible (#71, action 2) — partly met.** The Sprint 3 dates were correct before Day 1
+   (2 December), but individual availability, the twice-weekly check-ins and the Product Owner's name were still
+   missing on 5 December.
 
-| Process area | Sprint 1 | Sprint 2 | Sprint 3 |
+| Area | Sprint 1 | Sprint 2 | Sprint 3 |
 |---|---|---|---|
-| Peer review | Approvals after merge | Pre-merge approval on `#56`–`#65`; `#67`–`#69` unreviewed | Multi-reviewer check on `#80`; `#73`/`#81`/`d063889` unreviewed |
-| Planning & board | Late Planning, wrong dates | Selection recorded; dates fixed late; no availability | Dates fixed Day 1; Epics/views/assignees drifted until 5 Dec audit |
-| Participation | Implementation concentrated | 5-member local testing; coding on 1 member | 3 members co-authored/reviewed PR `#80` + audit fixes; 2 unrecorded |
-| Release & checks | Early release before Review | Held for Review; Actions quota workaround | Early `v1.0.0` before Review; Actions green + `R-10` hardening |
+| Peer review | Approvals after the merge | Approval before the merge on #56 – #65; #67 – #69 without | Two reviewers on #80; #73, #81 and `d063889` without |
+| Planning and board | Late Planning, wrong dates | Selection recorded; dates fixed late; no availability | Dates right on Day 1; epics, views and assignees drifted until the 5 December audit |
+| Participation | Implementation by one member | All five tested; coding by one member | Three members wrote or reviewed #80 and the audit fixes; two not recorded |
+| Release and checks | Released before the Review | Held for the Review; workaround for the Actions limit | `v1.0.0` released before the Review; Actions green and R-10 hardening |
 
 ## 7. Sprint 3 Retrospective
 
-**Held on 8 December 2026, 10:00 – 13:00, with all five members** (Sebastiano Druda, Tom Springer,
-Jacob Wieser, Prince Kennedy, Mikias Eyob Woldetsadik), before the Sprint 3 Review. The full record is
-in [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#sprint-3-retrospective--2026-12-08).
+**Held on 8 December 2026, 10:00 – 13:00, with all five members** (Sebastiano Druda, Tom Springer, Jacob
+Wieser, Prince Kennedy, Mikias Eyob Woldetsadik), before the Sprint 3 Review. Full record:
+[reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#sprint-3-retrospective--2026-12-08).
 
-- **Sprint 2 actions:** `#70` (LF line endings) effective; `#71` member-owned tracks partly effective
-  (one bundled PR `#80`, no recorded implementation PRs by Prince Kennedy and Mikias Eyob Woldetsadik);
-  `#71` dates, availability and check-ins partly effective (dates correct from Day 1, availability and
-  check-ins not recorded, written coordination from 5 December).
-- **What helped us:** the layered architecture (ADR 0005); Spike `#42` turned into ten concrete fixes
-  (`R-1` – `R-10`); restored CI on Linux and Windows, with local macOS checks; the Lab 6 Test Card and
-  Learning Card for `US-17` (`P1` – `P3`, improvements in `#97`); Tom Springer's 5 December audit.
-- **What slowed us down:** releasing `v1.0.0` on Day 1, before the Review; one large PR instead of
-  tracks; merges without prior approval (`#73`, `#81`); student testing after the release; late
-  coordination records.
+- **Sprint 2 actions:** #70 (line endings) worked; #71 member-owned tracks partly worked (one combined pull
+  request, #80, and no recorded implementation pull requests by Prince Kennedy and Mikias Eyob Woldetsadik); #71
+  dates, availability and check-ins partly worked (dates right from Day 1, availability and check-ins not
+  recorded, written coordination from 5 December).
+- **What helped:** the layered architecture (ADR 0005); spike #42 turned into ten concrete fixes (R-1 – R-10);
+  CI working again on Linux and Windows, with local checks on macOS; the Lab 6 Test Card and Learning Card for
+  US-17 (P1 – P3, improvements in #97); Tom Springer's audit on 5 December.
+- **What slowed us down:** releasing `v1.0.0` on Day 1, before the Review; one large pull request instead of
+  tracks; merges without approval (#73, #81); testing with students after the release; late coordination
+  records.
 
-**Agreed improvement actions (for any continuation of the project):**
+**Actions agreed (for any continuation of the project):**
 
-1. **One PR per member-owned track, with board and docs updated in the same PR** — owners Sebastiano
-   Druda and Tom Springer; check: zero Definition of Done exceptions on `main` and at least 3 distinct
-   PR authors.
-2. **Test with students mid-Sprint, before tagging a release** — owners Tom Springer and Jacob Wieser;
-   check: the Learning Card and the Sprint Review notes are merged to `main` before a release tag.
+1. **One pull request per member-owned track, with the board and documents updated in the same pull
+   request.** Owners: Sebastiano Druda and Tom Springer. Check: no Definition of Done exceptions on `main`, and
+   at least three different pull request authors.
+2. **Test with students in the middle of the Sprint, before tagging a release.** Owners: Tom Springer and Jacob
+   Wieser. Check: the Learning Card and the Review notes are on `main` before a release is tagged.
 
 ## 8. Individual contributions
 
-Product priorities, scope and design tradeoffs were discussed across the team, while Git history,
-PR reviews and issue activity provide the primary traceable record. Contributions below reflect
-verified evidence through **8 December 2026**. Prince Kennedy confirmed his row on 10 December 2026.
-Mikias Eyob Woldetsadik's confirmation is still pending before final submission.
+The team discussed product priorities, scope and design choices together; Git history, pull request reviews and
+issue activity are the main traceable record. The contributions below are based on evidence up to **8 December
+2026**. Prince Kennedy confirmed his row on 10 December 2026. Mikias Eyob Woldetsadik's confirmation is still
+pending before the final submission.
 
-- **Sebastiano Druda** — Scrum Master and repository administrator: led Sprint 3 implementation in a
-  shared Claude Code session (delivering `US-13` – `US-20` and `#39` – `#42` in PR `#80`), updated
-  Sprint dates (`#73`), prepared and published `v1.0.0` (`#81`), updated `README.md` (`d063889`),
-  reviewed and merged PR `#87` (6 Dec), restored GitHub Project `#4` README/views/assignees/milestones
-  (6 Dec), prepared Delivery 05 (`PR #89`), authored PR `#90` (lifecycle deletions), implemented the
-  `revisions` hardening track (`R-3`, `R-5`, `R-7`, `R-8`, assignment completion, CSP, startup
-  auto-backups, Windows CI, Dependabot, Planner & My Work ergonomics), and verified/approved PR `#93`
-  on macOS (`160` E2E passed).
-- **Tom Springer** — verified Sprint 3 on Windows (`295` Vitest tests, `check`, `lint`), reviewed and
-  approved PR `#80` recommending `R-1`/`R-4`/`R-6`/`R-10`, co-authored Sprint 3 commits, conducted
-  the full 5 December repository & GitHub Project audit, closed completed Epics (`#21`, `#24`, `#25`,
-  `#26`), fixed Release notes/milestones/labels, implemented `#83`–`#86` + dead-code cleanup (PR `#87`),
-  drafted the Sprint 3 documentation kit/report and Lab #06 Continuous Experimentation dossier
-  (`experiment.md`, `#88`), reviewed and approved PR `#89`, reviewed PR `#90` and added Overview
-  empty-state/cascade fixes (`5112815`), verified `revisions` on Windows (including `v1.0.0` backup v2→v3
-  restore and 23-route CSP verification), implemented `R-2` and `R-9`, aligned repository Markdown docs,
-  refreshed 6 README screenshots (adding `work-desktop.png`), merged PR `#93` (`dd6f331`), authored
-  `US-17` moderator prep (`simulated-feedback.md`, `PR #96`), and facilitated the three external
-  student sessions (`P1`–`P3`, 8 Dec).
-- **Jacob Wieser** — co-authored Sprint 3 commits in the shared session and reviewed the first six
-  commits of PR `#80` (`US-13` – `US-17`, `#70`), validating migrations, link checks and sharing
-  timestamps.
-- **Prince Kennedy** — On 10 December 2026, tested the running app on macOS (`http://localhost:3000`,
-  a separate demo database): sample data, Overview, My Work, Planner, Connect and a backup download.
-  Every one of those checks worked. Was not at the student sessions on 8 December. The same day, opened
-  [#108](https://github.com/SebastianoDruda/weekwise-agile/issues/108) and fixed the task-row keyboard
-  order in [#109](https://github.com/SebastianoDruda/weekwise-agile/pull/109), so Tab goes from Change
-  to Remove and then into the editor. Drafted with AI assistance (Cursor).
-- **Mikias Eyob Woldetsadik** — *contribution details for Sprint 3 (testing, external evaluation and
-  Review participation) to be confirmed and added by the member before 16 December.*
+- **Sebastiano Druda** — Scrum Master and repository administrator: led the Sprint 3 implementation in a shared
+  Claude Code session (US-13 – US-20 and #39 – #42 in PR #80), updated the Sprint dates (#73), prepared and
+  published `v1.0.0` (#81), updated the README (`d063889`), reviewed and merged PR #87 (6 December), restored
+  the GitHub Project's README, views, assignees and milestones (6 December), prepared Delivery 05 (PR #89),
+  wrote PR #90 (lifecycle deletions), built the `revisions` hardening (R-3, R-5, R-7, R-8, finishing
+  assignments, CSP, automatic backups at startup, Windows CI, Dependabot, Planner and My Work improvements), and
+  checked and approved PR #93 on macOS (160 end-to-end tests passed).
+- **Tom Springer** — checked Sprint 3 on Windows (295 Vitest tests, `check`, `lint`), reviewed and approved PR
+  #80 and recommended R-1, R-4, R-6 and R-10, co-wrote Sprint 3 commits, ran the full repository and board audit
+  on 5 December, closed the completed epics (#21, #24, #25, #26), fixed the release notes, milestones and
+  labels, built #83 – #86 and the dead-code cleanup (PR #87), drafted the Sprint 3 documents and report and the
+  Lab 6 experiment (`experiment.md`, #88), reviewed and approved PR #89, reviewed PR #90 and added the Overview
+  and cascade fixes (`5112815`), checked `revisions` on Windows (including restoring a `v1.0.0` backup from
+  format 2 to 3, and CSP on 23 pages), built R-2 and R-9, updated the Markdown documents, refreshed six README
+  screenshots (adding `work-desktop.png`), merged PR #93 (`dd6f331`), wrote the US-17 moderator preparation
+  (`simulated-feedback.md`, PR #96) and moderated the three student sessions (P1 – P3, 8 December).
+- **Jacob Wieser** — co-wrote Sprint 3 commits in the shared session and reviewed the first six commits of PR #80
+  (US-13 – US-17, #70), checking the migrations, the link rules and the sharing times.
+- **Prince Kennedy** — On 10 December 2026, tested the running app on macOS (`http://localhost:3000`, a separate
+  demo database): sample data, Overview, My Work, Planner, Connect and a backup download. Every one of those
+  checks worked. Was not at the student sessions on 8 December. The same day, opened #108 and fixed the
+  task-row keyboard order in #109, so Tab goes from Change to Remove and then into the editor. Drafted with AI
+  assistance (Cursor).
+- **Mikias Eyob Woldetsadik** — *Sprint 3 contributions (testing, outside evaluation and Review participation)
+  to be confirmed and added by the member before 16 December.*
 
 ## 9. Next Sprint direction
 
-If Weekwise continued into a hypothetical **Sprint 4**, three priorities stand out after delivering
-`v1.0.0` and merging the `v1.0.1` hardening track (`PR #93`):
+If Weekwise went on into a **Sprint 4**, three priorities stand out after `v1.0.0` and the `v1.0.1` hardening:
 
-1. **Verify the `US-17` `Tune` refinements in `v1.0.1`:** The refinements are merged
-   in PR [#97](https://github.com/SebastianoDruda/weekwise-agile/pull/97) and released in `v1.0.1` (see
-   [`CHANGELOG.md` `[1.0.1]`](../../../CHANGELOG.md#101--2026-12-08--sprint-3-weekwise-mvp-patch)): disclosure that only
-   assignments with an open task can be suggested plus a note for urgent zero-task assignments
-   (Candidate B, `3/3`), a *not yet planned* effort figure (Candidate C), and the `P2` ergonomics
-   items (clickable *Overview* counts, deadline status in *My Work*, `h:mm` hour input). They were
-   merged after the Sprint 3 Review, which confirmed `Tune`. Next: check them with optional sessions
-   `P4`–`P5` and evaluate an optional *My Work* → *Planner* link (`P1`).
-2. **Post-MVP planning ergonomics:** Allow recurring weekly availability templates so students do not
-   re-enter baseline hours every week (also raised by `P3`), and support optional non-blocking calendar sync improvements
-   while keeping Weekwise local, private and deterministic.
-3. **Optional design system & accessibility extensions:** Evaluate a dark theme variant using the
-   existing `--ww-*` token architecture (also noted by `P1`) and further visual customization
-   (raised by `P3`), multi-language / localization support,
-   and formal manual screen-reader + 200% zoom testing across all sections.
+1. **Check the US-17 `Tune` refinements in `v1.0.1`.** They were merged in PR #97 after the Review that
+   confirmed `Tune`, and released in `v1.0.1` (see the [changelog](../../../CHANGELOG.md)): the note that only
+   assignments with an open task can be suggested, the reminder for urgent assignments without tasks
+   (candidate B, 3 of 3), the *not yet planned* figure (candidate C) and P2's requests (clickable counters,
+   deadline status in *My Work*, `h:mm` input). Next: check them with optional sessions P4 – P5, and consider
+   a link from *My Work* to the *Planner* (P1).
+2. **Planning comfort after the MVP.** Recurring weekly availability, so students do not enter the same hours
+   every week (also asked by P3), and optional calendar improvements, keeping Weekwise local, private and
+   rule-based.
+3. **Design and accessibility.** A dark theme using the existing colour tokens (asked by P1; later shipped in
+   `v1.0.1`), more visual options (P3), other languages, and formal manual tests with a screen reader and at
+   200 % zoom on every page.
 
 ## 10. Acknowledgement of AI use
 
-- **AI tools used:** **Claude Code (Anthropic)**, **Google Antigravity (Gemini)**, **ChatGPT
-  (OpenAI)** and **Cursor**.
-- **Purpose of use:** **Claude Code** was used for Sprint 3 feature implementation (`US-13` – `US-20`,
-  `#39` – `#41`), database migrations (8–12), backup v2/v3 support, automated tests, the 200
-  best-practices review (`#42`), lifecycle deletions (PR `#90`), and the `revisions` hardening work
-  (`R-3`, `R-5`, `R-7`, `R-8`, CSP, startup auto-backups, Windows CI). **Google Antigravity (Gemini)**
-  was used for the full repository and GitHub Project audit, implementing follow-up fixes (`#83` `R-1`,
-  `#84` `R-4`, `#85` `R-6`, `#86` `R-10`), dead-code removal, Lab #06 assumption audit & `US-17`
-  experiment plan (`experiment.md`, `#88`) + moderator prep ([simulated-feedback.md](simulated-feedback.md)),
-  PR `#90` follow-up fixes (`5112815`), `R-2` typography tokens, `R-9` keyboard/409 tests, local-only
-  Windows verification and screenshot capture scripts, documentation synchronization, and structuring
-  participants `P1`–`P3`'s moderator notes into the logs. **ChatGPT** was used to edit and
-  format the submitted PDF version of this report (Delivery 05, PR `#89`) in LaTeX. **Cursor** was
-  used on 10 December by Prince Kennedy to draft the task-row keyboard-order fix
-  ([#109](https://github.com/SebastianoDruda/weekwise-agile/pull/109)) and his confirmed contribution.
-- **Extent of use:** AI tools contributed substantially to Sprint 3 code, tests, CI hardening, and
-  documentation preparation (including non-empirical synthetic prep `SIM-01`–`SIM-08`, strictly
-  excluded from participant metrics). **Weekwise itself does not use any generative AI model:**
-  invitations, filters, interest matching, overload checks and task suggestions run entirely via
-  deterministic, explainable rules.
-- **Human verification:** **Sebastiano Druda** directed Sprint 3 and `revisions` implementation,
-  integrated PR `#80`, reviewed/merged PR `#87`, restored Project `#4`, prepared PR `#89` / PR `#90`,
-  and independently verified/approved PR `#93` on macOS (`160` E2E passed). **Jacob Wieser** reviewed
-  the first six commits in PR `#80` (`Connect` migrations, validation, sharing and filters). **Tom
-  Springer** verified local Windows checks, reviewed and approved PR `#80` and PR `#89`, audited the
-  repository and Project `#4`, reviewed PR `#90`, verified `revisions` (`v1.0.0` backup v2→v3
-  restore, 23-route CSP, `R-2` & `R-9`, screenshots) on Windows and merged PR `#93`, cross-checked
-  `experiment.md` / `simulated-feedback.md`, moderated external participants `P1`–`P3` (`2026-12-08`), and
-  reviewed the accuracy of this report. All team members remain responsible for requirements,
-  acceptance decisions and final report accuracy.
+- **Tools:** Claude Code (Anthropic), Google Antigravity (Gemini), ChatGPT (OpenAI) and Cursor.
+- **What for.** **Claude Code**: building the Sprint 3 features (US-13 – US-20, #39 – #41), migrations 8 – 12,
+  backup formats 2 and 3, automated tests, the review of 200 best practices (#42), the lifecycle deletions
+  (PR #90) and the `revisions` hardening (R-3, R-5, R-7, R-8, CSP, automatic backups, Windows CI). **Google
+  Antigravity**: the repository and board audit, the follow-up fixes (#83 R-1, #84 R-4, #85 R-6, #86 R-10),
+  dead-code removal, the Lab 6 assumption review and US-17 experiment plan (`experiment.md`, #88) with the
+  [moderator preparation](simulated-feedback.md), the PR #90 fixes (`5112815`), the R-2 typography tokens, the
+  R-9 keyboard and 409 tests, the Windows checks and screenshot scripts, documentation updates, and turning the
+  moderator's notes of P1 – P3 into the logs. **ChatGPT**: editing and formatting the submitted PDF of this
+  report (Delivery 05, PR #89) in LaTeX. **Cursor**: used on 10 December by Prince Kennedy to draft the task-row
+  keyboard-order fix (#109) and his confirmed contribution.
+- **How much.** AI contributed a lot to the Sprint 3 code, tests, CI hardening and documents, including the
+  made-up preparation examples SIM-01 – SIM-08, which are kept out of every participant result. **Weekwise
+  itself does not use any generative AI:** invitations, filters, interest matches, overload checks and task
+  suggestions all run on fixed, explainable rules.
+- **Human checks.** **Sebastiano Druda** directed the Sprint 3 and `revisions` work, merged PR #80, reviewed and
+  merged PR #87, restored the Project, prepared PRs #89 and #90, and checked and approved PR #93 on macOS (160
+  end-to-end tests passed). **Jacob Wieser** reviewed the first six commits of PR #80 (Connect migrations, rules,
+  sharing and filters). **Tom Springer** ran the Windows checks, reviewed and approved PRs #80 and #89, audited
+  the repository and the board, reviewed PR #90, checked `revisions` on Windows (backup restore from format 2 to
+  3, CSP on 23 pages, R-2 and R-9, screenshots) and merged PR #93, cross-checked `experiment.md` and
+  `simulated-feedback.md`, moderated P1 – P3 (8 December) and reviewed this report for accuracy. All team
+  members remain responsible for the requirements, the acceptance decisions and the accuracy of the report.

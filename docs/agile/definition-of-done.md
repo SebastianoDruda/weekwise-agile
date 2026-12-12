@@ -70,7 +70,7 @@ review any of them.
 - 3 December: #73 and #81, to publish `v1.0.0`.
 - 8 December, after the Sprint 3 Review: #96 – #98, the `v1.0.1` release pull request, #100 (license) and
   #101 – #103. The team can still object to the license.
-- 9 – 12 December: #104, #111 – #113 and #115.
+- 9 – 12 December: #104, #111 – #113, #115 and #116.
 
 From 1 December on, these merges were Sebastiano Druda's decision. The first action of the Sprint 3
 Retrospective (no more exceptions on `main`) targets this pattern.
