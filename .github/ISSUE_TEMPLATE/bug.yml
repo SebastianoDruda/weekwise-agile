@@ -1,5 +1,5 @@
 name: Bug
-description: Report behavior that differs from a story's acceptance criteria or expected behavior.
+description: Report something that works differently from a story's acceptance criteria or from what you expected.
 title: "Bug: "
 labels: ["type:bug"]
 projects: ["SebastianoDruda/4"]
@@ -8,7 +8,7 @@ body:
     id: story
     attributes:
       label: Related story
-      description: The User Story whose behavior is affected, if any.
+      description: The user story that is affected, if any.
       placeholder: "US-04 (#4)"
   - type: textarea
     id: steps
@@ -23,14 +23,14 @@ body:
   - type: textarea
     id: expected
     attributes:
-      label: Expected behavior
+      label: What should happen
     validations:
       required: true
   - type: textarea
     id: actual
     attributes:
-      label: Actual behavior
-      description: Include error messages, screenshots or recordings if possible.
+      label: What happens instead
+      description: Add error messages, screenshots or a recording if you can.
     validations:
       required: true
   - type: dropdown
@@ -38,22 +38,22 @@ body:
     attributes:
       label: Impact
       options:
-        - "Data loss or corruption"
-        - "Blocks a core user journey"
-        - "Degrades a feature but has a workaround"
-        - "Cosmetic / wording"
+        - "Data is lost or damaged"
+        - "A main task cannot be done"
+        - "A feature works worse, but there is a way around it"
+        - "Only looks or wording"
     validations:
       required: true
   - type: input
     id: environment
     attributes:
       label: Environment
-      description: Commit or version, browser, OS, screen width.
+      description: Commit or version, browser, operating system and screen width.
       placeholder: "main @ abc1234, Firefox 140, macOS, 390 px wide"
   - type: checkboxes
     id: data
     attributes:
       label: Privacy
       options:
-        - label: I removed personal data from screenshots and logs.
+        - label: I removed personal data from the screenshots and logs.
           required: true

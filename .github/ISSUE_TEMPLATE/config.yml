@@ -1,7 +1,7 @@
-# Blank issues stay enabled for chores and epics, which follow the formats in
+# Blank issues stay available for chores and epics, which use the formats in
 # docs/agile/backlog-management.md.
 blank_issues_enabled: true
 contact_links:
   - name: Backlog management guide
     url: https://github.com/SebastianoDruda/weekwise-agile/blob/main/docs/agile/backlog-management.md
-    about: Issue types, labels, Project fields and how the backlog is organized.
+    about: Issue types, labels, Project fields and how the backlog is organised.
