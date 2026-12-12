@@ -38,9 +38,7 @@ Processes* (MSc in Software Engineering, Free University of Bozen-Bolzano, 2026/
 > [`v1.0.1`](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.1) (8 December 2026,
 > the evening after the Sprint 3 Review) adds assignment completion, lifecycle deletions, Planner and My Work
 > ergonomics, the student-tested US-17 refinements, automatic startup backups, CSP, Windows CI and an
-> optional dark mode ([release notes](docs/releases/v1.0.1.md)). Since then, `main` has a theme button
-> with a sun and moon icon in place of the switch (PR `#110`) and a keyboard-order fix for editing
-> tasks (PR `#109`); neither is released yet ([changelog](CHANGELOG.md#unreleased)).
+> optional dark mode ([release notes](docs/releases/v1.0.1.md)).
 
 ## Contents
 
@@ -226,17 +224,8 @@ and asks whether to save anyway or to discard the change. Nothing is lost while 
   copy in `data/backups/` (keeping the newest 7); dialogs guard unsaved edits across backdrop clicks
   and repeated `Escape` presses; touch controls reach 44 px on coarse pointers; and a formal
   typography scale (`--ww-text-*`) and semantic color tokens govern all screens.
-- **Optional dark mode.** A *Dark mode* switch at the bottom of the sidebar (inside the menu on a
+- **Optional dark mode.** A *Dark mode* option at the bottom of the sidebar (inside the menu on a
   phone); light stays the default and the choice is kept in this browser.
-
-### On `main` since `v1.0.1` (not released yet)
-
-- **Sun and moon theme button (`#110`).** The dark mode switch is now a button in line with the
-  other sidebar items: a moon icon with *Dark mode* in the light theme, a sun icon with *Light mode*
-  in the dark theme. The theme colours, the saved choice and the behaviour without JavaScript (the
-  button is hidden) are unchanged.
-- **Keyboard order when changing a task (`#109`).** After *Change* opens a task's editor, Tab moves
-  to *Remove* and then into the task's fields, in the same order as they appear on screen.
 
 ### Screenshots
 
