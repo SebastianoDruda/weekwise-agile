@@ -1,75 +1,83 @@
 # Team agreements — 5Guys
 
-Working agreements for the Weekwise project. Items marked **To be agreed** are open decisions for the
-whole team. They must not be filled in by one person on behalf of others. Update this file through a pull
-request after the team decides, and note the date.
+How the team works together on Weekwise. Anything marked **to be agreed** is still open and is decided by
+the whole team, never by one person for the others. Changes to this file go through a pull request, with
+the date of the decision.
 
 ## Team
 
-| Member | Strengths (Delivery 01) | Learning goal (Delivery 01) | GitHub username |
+| Member | Strengths | Learning goal | GitHub |
 |---|---|---|---|
-| Sebastiano Druda | Design, project management and communication | Advanced planning skills | `SebastianoDruda` |
+| Sebastiano Druda | Design, project management and communication | Advanced planning | `SebastianoDruda` |
 | Jacob Wieser | Database and application logic | Communication | `wieserjac` |
-| Tom Springer | Hardware programming and planning | Communication and database | `tom-spri` |
+| Tom Springer | Hardware programming and planning | Communication and databases | `tom-spri` |
 | Prince Kennedy | Frontend and responsive interfaces | Communication and planning | `emekss` |
 | Mikias Eyob Woldetsadik | Database and backend | Communication and frontend | To be added |
 
-## Roles and accountabilities
+Strengths and learning goals come from Delivery 01.
 
-**Administrator** is Sebastiano Druda's *project* role from Delivery 01: repository and tool
-administration and the contact for the course. It is **not** an official Scrum accountability.
+## Roles
 
-| Accountability | Who | Status |
+| Role | Who | Since |
 |---|---|---|
-| Product Owner (orders the Product Backlog, owns the Product Goal) | Usman Rafiq, course professor (not one of the five developers) | Agreed by the team before 23 November 2026 (confirmed by the Scrum Master); name recorded 2026-12-09 |
-| Approving reviewer, Sprint 2 | Tom Springer (`tom-spri`) | Decided 2026-11-23 |
-| Scrum Master (facilitates events, removes impediments, coaches the process) | Sebastiano Druda | Agreed at Sprint 1 Planning (2026-11-15) |
-| Developers (build the increment, own the Sprint Backlog) | All team members | Default |
-| Repository administrator | Sebastiano Druda | Agreed in Delivery 01 |
+| Product Owner: orders the Product Backlog and owns the Product Goal | Usman Rafiq, course professor (not one of the five developers) | Agreed before 23 November 2026; name recorded on 9 December |
+| Scrum Master: runs the events, removes obstacles, coaches the process | Sebastiano Druda | Sprint 1 Planning, 15 November 2026 |
+| Developers: build the increment and own the Sprint Backlog | All five members | From the start |
+| Approving reviewer for Sprint 2 | Tom Springer | 23 November 2026 |
+| Repository administrator | Sebastiano Druda | Delivery 01 |
+
+Sebastiano Druda is also the project's *Administrator* (since Delivery 01), in charge of the repository
+and tools and the contact for the course. This is a project role, not a Scrum one.
 
 ## Communication
 
-- **Discord** for day-to-day coordination (Delivery 01).
-- **GitHub** for everything that must be traceable: backlog items, decisions on stories, reviews, and
-  Sprint records. Important decisions made on Discord are summarized in the related Issue or document.
-- Expected response time to review requests: **To be agreed**.
+Day-to-day coordination happens on **Discord**. Everything that must stay traceable is on **GitHub**:
+backlog items, story decisions, reviews and Sprint records. When an important decision is made on
+Discord, it is summarized in the related Issue or document.
+
+The expected response time for review requests is **to be agreed**.
 
 ## Scrum events
 
-| Event | Proposed format | Agreed time / channel |
+| Event | Purpose | When |
 |---|---|---|
-| Sprint Planning | Start of each two-week Sprint; agree Sprint Goal, dates, capacity and selection. | Sprint 1: 2026-11-15; later Sprints to be agreed |
-| Daily Scrum | Short check on progress toward the Sprint Goal, blockers, adaptations. | To be agreed |
-| Backlog refinement | Clarify acceptance criteria, split large stories, re-estimate, re-order. | To be agreed |
-| Sprint Review | Demonstrate the real increment, collect feedback, update the backlog. | To be agreed |
-| Sprint Retrospective | One or two concrete improvements, each with an owner. | To be agreed |
+| Sprint Planning | Agree the Sprint Goal, dates, capacity and selection at the start of each Sprint. | Sprint 1: 15 November 2026; later Sprints to be agreed |
+| Daily Scrum | A short check on progress, blockers and changes of plan. | To be agreed |
+| Backlog refinement | Clarify acceptance criteria, split large stories, re-estimate and re-order. | To be agreed |
+| Sprint Review | Show the real increment, collect feedback and update the backlog. | To be agreed |
+| Sprint Retrospective | Pick one or two concrete improvements, each with an owner. | To be agreed |
 
-Outcomes are recorded in [sprint-goals.md](sprint-goals.md) and
-[reviews-and-retrospectives.md](reviews-and-retrospectives.md). Only real outcomes are recorded.
+The outcomes are recorded in [sprint-goals.md](sprint-goals.md) and
+[reviews-and-retrospectives.md](reviews-and-retrospectives.md).
 
-## Working agreements (proposals)
+## Working agreements
 
-These are proposals from repository setup, to be confirmed or changed at the first Sprint Planning:
+These were proposed when the repository was set up, to be confirmed at the first Sprint Planning:
 
-1. Every piece of work has an Issue in the GitHub Project; the board reflects reality.
-2. Work in progress: at most one or two items *In Progress* per person.
-3. Every pull request gets at least one teammate review before merge. **Sprint 2:** Tom Springer
-   (`tom-spri`) approves every pull request before it is merged (decided 2026-11-23).
-4. `main` stays releasable; a failing check is fixed before new work is merged.
-5. Estimates are relative and owned by the whole team. Story points are never used to compare
-   individuals.
-6. Blockers are raised early (`blocked` label + Discord message), not at the end of the Sprint.
-7. AI assistance is disclosed according to course rules and never replaces human review.
+1. Every piece of work has an Issue on the GitHub Project, and the board shows the real state.
+2. Each person has at most one or two items *In Progress*.
+3. Every pull request is reviewed by at least one teammate before it is merged. In Sprint 2, Tom Springer
+   approves every pull request before the merge (decided on 23 November 2026).
+4. `main` is always releasable. A failing check is fixed before anything new is merged.
+5. Estimates are relative and belong to the whole team. Story points are never used to compare people.
+6. Blockers are raised early, with the `blocked` label and a message on Discord, not at the end of the
+   Sprint.
+7. AI assistance is disclosed as the course requires and never replaces a human review.
 
-## Open decisions
+## Decisions
 
-- [x] Product Owner accountability: Usman Rafiq, course professor (name recorded 2026-12-09); Scrum Master:
-  Sebastiano Druda (agreed 2026-11-15).
-- [x] Sprint dates (course schedule): Sprint 1 11–18 November, Sprint 2 19 November – 2 December,
-  Sprint 3 3–16 December 2026 (confirmed 2026-12-02; Sprint 1 was first recorded as 11–25 November).
-- [x] Technology stack: [ADR 0001](../architecture/adr/0001-technology-stack.md), accepted 2026-11-15.
-- [x] License for the repository: [PolyForm Noncommercial License 1.0.0](../../LICENSE), copyright of all five
-  members, noncommercial use only (decided by Sebastiano Druda on 2026-12-08; teammates can still raise
-  objections).
-- [ ] Whether a `CODE_OF_CONDUCT.md` adds value beyond these agreements.
-- [ ] Event times and review response expectations.
+Made:
+
+- **Product Owner:** Usman Rafiq, course professor (name recorded on 9 December 2026). **Scrum Master:**
+  Sebastiano Druda (15 November 2026).
+- **Sprint dates:** the course schedule, confirmed on 2 December 2026 (Sprint 1 had first been recorded as
+  11 – 25 November).
+- **Technology stack:** [ADR 0001](../architecture/adr/0001-technology-stack.md), accepted on 15 November
+  2026.
+- **License:** the [PolyForm Noncommercial License 1.0.0](../../LICENSE), with copyright shared by all
+  five members, decided by Sebastiano Druda on 8 December 2026. Teammates can still object.
+
+Still open:
+
+- Whether a `CODE_OF_CONDUCT.md` would add anything to these agreements.
+- Event times and the expected response time for reviews.
