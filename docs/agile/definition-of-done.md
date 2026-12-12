@@ -50,27 +50,43 @@ The [release process](release-process.md) describes when a release is tagged.
 ## Exceptions
 
 Every time the rules above were not followed, it is written down here. The rules are never relaxed
-afterwards to make past work look compliant. All the pull requests marked *docs only* changed
-documentation and nothing else.
+afterwards to make past work look compliant.
 
-| Date | What | What happened | Follow-up |
-|---|---|---|---|
-| 15 – 16 Nov 2026 | US-01 – US-05 (PRs #29 – #33) | Merged on 15 November before any approval. Jacob Wieser approved all five on 16 November. | The stories count as Done from 16 November. Discussed at the Sprint 1 Retrospective. |
-| 23 Nov – 1 Dec 2026 | Sprint 2 PRs #56 – #65 | GitHub Actions was suspended because the free monthly minutes were used up, so the required checks could not run on GitHub. | The Scrum Master decided (23 November) to run the same checks locally before each merge and attach the output to the pull request; Tom Springer's approval was still required. Closed on 1 December, when all checks passed on GitHub on `main` (`7fdce0f5`). |
-| 24 Nov 2026 | PRs #67 (UI clarity), #68 (repository structure), #69 (README), no story points | Merged without approval, at the Scrum Master's decision, after the story pull requests had been approved. | Discussed at the Sprint 2 Retrospective; Tom Springer can still review them. The story pull requests kept the gate. |
-| 1 Dec 2026 | PR #72 (Sprint 2 alignment and `v0.2.2` release notes), docs only | Merged without approval at the Scrum Master's decision, to publish `v0.2.2` before the Delivery 04 deadline. Checks green. | Also in the [release process](release-process.md#exceptions); Tom Springer can review later. |
-| 1 Dec 2026 | Commits `d5ed3f6` – `7fdce0f` (Sprint 2 report drafts) | Pushed by Tom Springer directly to `main`, without a pull request or review (21:21 – 21:57). The temporary drafts were removed in `7fdce0f`. | All Sprint 2 deliverables were checked again on `7fdce0f5`. |
-| 3 Dec 2026 | PRs #73 (Sprint dates) and #81 (`v1.0.0` release notes), docs only | Merged without approval at the Scrum Master's decision, to publish `v1.0.0`. Checks green. | Also in the [release process](release-process.md#exceptions); Tom Springer can review later. |
-| 4 Dec 2026 | Commit `d063889` (README for `v1.0.0`) | Pushed by Sebastiano Druda directly to `main` after tagging `v1.0.0`. Checks green. | The remaining README gaps were fixed in the Sprint 3 cleanup pull request. |
-| 8 Dec 2026 | PRs #96 (`US-17` session records), docs only, and #97 (`US-17` refinements) | Merged without approval at Sebastiano Druda's decision, in the evening after the Sprint 3 Review. Checks green; full local test run recorded in #97. | Tom Springer can review both later. The Review had confirmed the `Tune` decision that #97 implements. |
-| 8 Dec 2026 | PR #98 (optional dark mode) and the `v1.0.1` release pull request | Merged without approval at Sebastiano Druda's decision, after the Sprint 3 Review. Checks green. | Also in the [release process](release-process.md#exceptions). |
-| 8 Dec 2026 | PRs #100 (license) and #101 (Sprint 3 Retrospective record), docs only | Merged without approval at Sebastiano Druda's decision. Checks green. | The license was chosen after the Review, so the team can still object to it. The first Sprint 3 Retrospective action (no more exceptions) targets this pattern. |
-| 8 Dec 2026 | PRs #102 (exception rows) and #103 (Sprint 3 Review record, `v1.0.1` timing), docs only | Merged without approval at Sebastiano Druda's decision (23:23 and 23:51). Checks green. | Tom Springer can review later. |
-| 9 Dec 2026 | PR #104 (Product Owner name, `P3` moderator, wording), docs only | Merged without approval at Sebastiano Druda's decision. Checks green. | Tom Springer can review later. |
-| 11 Dec 2026 | PRs #111 (README and screenshots) and #112 (its exception row), docs only | Merged without approval at Sebastiano Druda's decision. Checks green. | Tom Springer can review later. |
-| 11 Dec 2026 | PR #113 (README architecture section), docs only | Merged without approval at Sebastiano Druda's decision. Checks green. | Tom Springer can review later. |
-| 11 Dec 2026 | History of `main` and the tags `v0.1.0`, `v0.2.2`, `v1.0.0`, `v1.0.1` | Rewritten and force-pushed at Sebastiano Druda's decision, to remove the AI `Co-Authored-By` trailer from 130 commits (9 – 23 November). Authors, dates, file contents and the teammates' co-author trailers did not change, but every commit hash did, and the four tags were moved. The commit that updates the cited hashes was pushed directly to `main`. | Also in the [release process](release-process.md#exceptions) and the README (*AI assistance*). The hashes in the documentation were updated; Sebastiano Druda keeps a backup of the old history. Teammates re-clone or reset their `main` to `origin/main`. |
-| 12 Dec 2026 | PR #115 (editorial revision of `docs/agile/`), docs only | Merged without approval at Sebastiano Druda's decision. Checks green. | Tom Springer can review later. |
+**Merged before the approval (15 – 16 November 2026).** The story pull requests #29 – #33 (US-01 – US-05)
+were merged on 15 November; Jacob Wieser approved them on 16 November, so the stories count as Done from
+that day.
+
+**Checks run locally instead of on GitHub (23 November – 1 December 2026).** GitHub Actions was suspended
+when the free monthly minutes ran out, so for the Sprint 2 pull requests #56 – #65 the same checks were
+run locally and their output attached to each pull request, as the Scrum Master decided. Tom Springer
+still approved each one. Closed on 1 December, when all checks passed on GitHub on `main` (`7fdce0f5`).
+
+**Merged without a teammate approval.** All of these had their checks green from #72 on, and all are
+documentation only except #97 (`US-17` refinements) and #98 (optional dark mode). Tom Springer can still
+review any of them.
+
+- 24 November: #67 – #69, at the Scrum Master's decision, after the story pull requests were approved.
+- 1 December: #72, to publish `v0.2.2` before the Delivery 04 deadline.
+- 3 December: #73 and #81, to publish `v1.0.0`.
+- 8 December, after the Sprint 3 Review: #96 – #98, the `v1.0.1` release pull request, #100 (license) and
+  #101 – #103. The team can still object to the license.
+- 9 – 12 December: #104, #111 – #113 and #115.
+
+From 1 December on, these merges were Sebastiano Druda's decision. The first action of the Sprint 3
+Retrospective (no more exceptions on `main`) targets this pattern.
+
+**Pushed directly to `main`, without a pull request.** Commits `d5ed3f6` – `7fdce0f` by Tom Springer on
+1 December (Sprint 2 report drafts, removed again in `7fdce0f`); commit `d063889` by Sebastiano Druda on
+4 December (README for `v1.0.0`); and commit `693faf7` on 11 December (the updated commit hashes, see
+below). The Sprint 2 deliverables were checked again on `7fdce0f5`, and all checks were green.
+
+**History rewritten (11 December 2026).** At Sebastiano Druda's decision, the history of `main` was
+rewritten and force-pushed to remove the AI `Co-Authored-By` trailer from 130 commits (9 – 23 November).
+Authors, dates, file contents and the teammates' co-author trailers did not change, but every commit hash
+did, and the tags `v0.1.0`, `v0.2.2`, `v1.0.0` and `v1.0.1` were moved (see the
+[release process](release-process.md#exceptions) and the README, *AI assistance*). The hashes in the
+documentation were updated, and Sebastiano Druda keeps a backup of the old history. Teammates re-clone or
+reset their `main` to `origin/main`.
 
 ## Change log
 
