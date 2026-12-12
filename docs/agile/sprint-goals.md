@@ -1,130 +1,94 @@
-# Sprint Goals and Sprint Planning records
+# Sprint Goals and Sprint Planning
 
-Each Sprint lasts two weeks. The Sprint Goals start as the **proposals from Delivery 02**; a Sprint
-Goal becomes agreed only during that Sprint's Planning (Sprint 1: agreed on 2026-11-15). Record the real outcome below; do not backfill or
-invent dates, capacity or results.
+Each Sprint lasts two weeks and follows the course schedule: Sprint 1 from 11 to 18 November 2026,
+Sprint 2 from 19 November to 2 December, and Sprint 3 from 3 to 16 December. Each Sprint Goal started as
+a proposal in Delivery 02 and became agreed at that Sprint's Planning. This file records what really
+happened; dates, capacity and results are never filled in afterwards.
 
-> **Iteration dates in the GitHub Project.** All iterations follow the course schedule: Sprint 1
-> **11–18 November 2026**, Sprint 2 **19 November – 2 December 2026** and Sprint 3 **3–16 December
-> 2026**. The board was corrected on 2026-12-02: Sprint 1 had been set to 11–25 November (on
-> 2026-11-15), Sprint 2 and 3 still carried the provisional dates 26 November – 9 December and
-> 10 – 23 December. (The documents of 2026-12-01 already gave the course dates for Sprint 2 and 3, but
-> the board itself had not been changed.) The items assigned to each iteration were kept. Change dates
-> in the web UI (Project → ⋯ → Settings → *Iteration*) or through the API with the existing iteration
-> IDs.
+The GitHub Project showed other dates for a while. Sprint 1 was set to 11 – 25 November, and Sprints 2
+and 3 kept provisional dates (26 November – 9 December and 10 – 23 December). The board was corrected on
+2 December 2026, and every item kept its Sprint.
 
 ## Overview
 
-| Sprint | Release | Sprint Goal | Selection | Status |
+| Sprint | Release | Sprint Goal | Scope | Result |
 |---|---|---|---|---|
-| Sprint 1 | `v0.1.0` — Usable Foundation | Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface. | US-01 – US-05 (16 SP), agreed | **Closed 23 Nov 2026.** 16 of 16 SP Done; `v0.1.0` released 15 Nov; Review and Retrospective held |
-| Sprint 2 | `v0.2.2` — Academic Planning | Students can turn assignments into smaller tasks, place work in their week, and recognize when the plan is too full. | US-06 – US-12 (24 SP), selected 23 Nov; #39 – #42 not selected | **Closed.** 24 of 24 SP Done (merged 23 Nov after Tom Springer's approval); Review and Retrospective held; `v0.2.2` released |
-| Sprint 3 | `v1.0.0` — Weekwise MVP | Students can invite classmates to study, keep a simple list of opportunities, and receive explained suggestions for their next task. | US-13 – US-20, `#39` – `#42` (33 SP), merged in `#80` | **33 of 33 SP Done (`#80`).** `v1.0.0` released 3 Dec (before Review); external evaluation reached `n = 3` (`3 of 3–5`: `P1`–`P3`; `US-17` Learning Card decision `Tune`); Review & Retrospective held 8 Dec; `v1.0.1` released 8 Dec (after Review); milestone `v1.0.0` closed 9 Dec; member confirmations of report section 8 open until 16 Dec |
+| Sprint 1 | `v0.1.0` *Usable Foundation* | Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface. | US-01 – US-05, 16 SP | Closed on 23 November. 16 of 16 SP Done, released on 15 November, Review and Retrospective held. |
+| Sprint 2 | `v0.2.2` *Academic Planning* | Students can turn assignments into smaller tasks, place work in their week, and recognize when the plan is too full. | US-06 – US-12, 24 SP | Closed. 24 of 24 SP Done, Review and Retrospective held, released after the Review. |
+| Sprint 3 | `v1.0.0` *Weekwise MVP* | Students can invite classmates to study, keep a simple list of opportunities, and receive explained suggestions for their next task. | US-13 – US-20 and #39 – #42, 33 SP | 33 of 33 SP Done. Released on 3 December, before the Review; Review and Retrospective held on 8 December; `v1.0.1` released the same evening. Member confirmations of the report are open until 16 December. |
 
 ## Sprint 1
 
-Sprint Backlog and task breakdown: [Sprint 1 Sprint Backlog](../sprints/sprint-1/sprint-backlog.md).
-Meetings: [Sprint 1 meeting log](../sprints/sprint-1/meeting-log.md).
+Details: [Sprint Backlog](../sprints/sprint-1/sprint-backlog.md) and
+[meeting log](../sprints/sprint-1/meeting-log.md).
 
-- **Sprint period:** 11–18 November 2026 (course schedule, Deliverable 3; first recorded as 11–25 November,
-  corrected on 2026-12-02); report deadline 18 November 2026, 23:55
-- **Planning date and attendees:** 2026-11-15 — Sebastiano Druda (Scrum Master), Jacob Wieser, Tom
-  Springer. Prince Kennedy and Mikias Eyob Woldetsadik were absent and are asked to confirm the outcome.
-  The Planning took place four days after the Sprint period started (11 November). **Open
-  clarification:** the reason is not documented; the team records it at the Retrospective.
-- **Agreed Sprint Goal:** Students can open Weekwise, create courses and assignments, and reliably find
-  their upcoming deadlines in a clear responsive interface. (Unchanged from Delivery 02.)
-- **Selected stories and total SP:** US-01 – US-05, **16 SP**, broken into tasks T1.1 – T5.6 plus
-  sprint-level work S1 – S7.
-- **Definition of Done:** the [detailed checklist](definition-of-done.md) was agreed unchanged as the
-  initial Definition of Done.
-- **Technology stack:** [ADR 0001](../architecture/adr/0001-technology-stack.md) (SvelteKit + SQLite)
-  accepted.
-- **Capacity / availability notes:** not recorded at Planning. Add availability per member if the team
-  wants it for Sprint 2 planning (never convert story points into hours).
-- **Changes compared to the proposal and why:** none.
-- **Added during the Sprint:** design system applied to the existing screens (#38, no story points),
-  decided by the Scrum Master on 2026-11-15 after reviewing the running app; no new features.
-- **Story acceptance:** US-01 – US-05 accepted on 2026-11-15 by Sebastiano Druda (Scrum Master), on
-  behalf of the team, after the Planning session; acceptance criteria verified by automated tests. The
-  teammate review required by the Definition of Done had not been done (PRs merged without it); this is
-  recorded as a deviation in the [Sprint 1 report](../sprints/sprint-1/report.md#6-impediments-and-changes).
-  The review followed on 2026-11-16: the story pull requests #29 – #33 were approved on GitHub by Jacob
-  Wieser, which completed the Definition of Done for US-01 – US-05.
-- **Sprint closure:** **closed on 2026-11-23** by the Scrum Master after the Sprint Review, the student
-  evaluation and the Retrospective had taken place; nothing carried over
-  ([report, section 10](../sprints/sprint-1/report.md#10-final-sprint-1-closure),
-  [#37](https://github.com/SebastianoDruda/weekwise-agile/issues/37)).
+The Planning took place on 15 November 2026, four days after the Sprint started; the reason was not
+written down. Sebastiano Druda (Scrum Master), Jacob Wieser and Tom Springer attended. Prince Kennedy and
+Mikias Eyob Woldetsadik were absent and were asked to confirm the outcome.
+
+The team agreed the Sprint Goal as proposed and selected US-01 – US-05 (16 SP), split into tasks
+T1.1 – T5.6 plus Sprint-level work S1 – S7. It also agreed the [Definition of Done](definition-of-done.md)
+and accepted [ADR 0001](../architecture/adr/0001-technology-stack.md) for the technology stack (SvelteKit
+and SQLite). Capacity was not recorded. The only addition during the Sprint was applying the design system
+to the existing screens (#38, no story points), decided by the Scrum Master on 15 November.
+
+The Scrum Master accepted US-01 – US-05 for the team on 15 November, after the Planning, based on the
+automated tests. The pull requests #29 – #33 had been merged without the teammate review that the
+Definition of Done requires; Jacob Wieser approved them on 16 November, which completed the Definition of
+Done. This is recorded as a deviation in the [Sprint 1 report](../sprints/sprint-1/report.md).
+
+The Scrum Master closed the Sprint on 23 November, after the Review, the student check and the
+Retrospective. Nothing was carried over.
 
 ## Sprint 2
 
-Sprint Backlog and task breakdown: [Sprint 2 Sprint Backlog](../sprints/sprint-2/sprint-backlog.md).
-Meetings: [Sprint 2 meeting log](../sprints/sprint-2/meeting-log.md).
+Details: [Sprint Backlog](../sprints/sprint-2/sprint-backlog.md) and
+[meeting log](../sprints/sprint-2/meeting-log.md).
 
-- **Sprint period:** 19 November – 2 December 2026 (course schedule). The GitHub Project iteration first
-  used the provisional dates 26 November – 9 December 2026; it was corrected on 2026-12-02.
-- **Selection date:** 2026-11-23, by the Scrum Master, Sebastiano Druda, after the closure of Sprint 1.
-  No separate team Planning meeting is recorded; the selection followed the release plan unchanged.
-- **Sprint Goal:** Students can turn assignments into smaller tasks, place work in their week, and
-  recognize when the plan is too full. (Unchanged from Delivery 02.)
-- **Selected stories and total SP:** US-06 – US-12, **24 SP** (P0: US-06 – US-10, 18 SP). Contingency:
-  US-11, then US-12 move out first. Quality candidates #39 – #42 not selected.
-- **Definition of Done:** unchanged, with the **pre-merge review gate** now explicit: Tom Springer
-  approves every pull request before it is merged ([Definition of Done](definition-of-done.md)).
-- **Capacity / availability notes:** not recorded per member. The team used a capacity contingency
-  instead: the 18 P0 points first, the P1 stories US-11 and US-12 postponed if needed. Story points are
-  not hours.
-- **Changes compared to the proposal and why:** none to scope; refinement decisions for US-08 – US-12
-  (including the US-10 example, read per day) are in the
-  [Sprint Backlog](../sprints/sprint-2/sprint-backlog.md#refinement-decisions).
-- **Deviation:** the course Sprint started on 19 November while Sprint 1 was closed and the selection
-  recorded on 23 November; the board showed provisional dates until 1 December. Recorded as a planning
-  issue, not relabeled.
-- **Outcome:** 24 of 24 SP Done, nothing carried over. Sprint Review and Retrospective held
-  ([records](reviews-and-retrospectives.md)); release `v0.2.2` published after the Review
-  ([report](../sprints/sprint-2/report.md), [closure](../sprints/sprint-2/closure.md)).
+The Scrum Master selected the work on 23 November, after closing Sprint 1. There was no separate team
+Planning meeting; the selection followed the release plan unchanged. The Sprint had officially started on
+19 November, and the board kept the provisional dates until 2 December. This is recorded as a planning
+issue.
 
-### Before Sprint 2 Planning (checklist prepared in Sprint 1)
+The Sprint Goal stayed as proposed. The selection was US-06 – US-12 (24 SP), of which US-06 – US-10 were
+essential (18 SP); if time ran short, US-11 and then US-12 would move out first. The quality
+items #39 – #42 were not selected. Capacity per member was not recorded. The Definition of Done gained an explicit
+pre-merge review gate: Tom Springer approves every pull request before it is merged. The refinement
+decisions for US-08 – US-12 are in the Sprint Backlog.
 
-Sprint 1 Planning was held four days after the Sprint period started and without recorded capacity.
-To avoid repeating this, the following is prepared **before** the first day of Sprint 2:
+**Result:** 24 of 24 SP Done and nothing carried over. The Review and the Retrospective were held, and
+`v0.2.2` was released after the Review ([Sprint 2 report](../sprints/sprint-2/report.md)).
 
-- [x] Sprint 2 dates confirmed by the course: 19 November – 2 December 2026 (board corrected on
-      1 December 2026, after the Sprint had started — see the deviation above).
-- [x] Product Owner accountability agreed (confirmed by the Scrum Master on 23 November; the name,
-      Usman Rafiq, was recorded in the [team agreements](team-agreements.md) on 9 December).
-- [ ] Availability of each member collected for the Sprint (story points are not converted into hours).
-      **Not done in Sprint 2**; carried into Sprint 3 as a Retrospective action.
-- [x] Sprint 1 Retrospective action reflected: pre-merge review gate.
-- [x] Selection made before the first day of the Sprint (23 November).
-- [x] Sprint Goal, selection, dependencies and risks recorded here and in the Sprint Backlog;
-      Definition of Done confirmed, including the pre-merge review decision.
+### Before Sprint 2 Planning
+
+Before Sprint 2 the team had prepared a short checklist, because Sprint 1 Planning came late and without
+capacity. The dates were confirmed (though the board was only corrected later), the Product Owner role was
+agreed (Usman Rafiq, name recorded on 9 December), the Sprint 1 action was applied, and the selection was
+made before work started. Member availability was **not** collected, so it became a Sprint 2 Retrospective
+action.
 
 ## Sprint 3
 
-Sprint Backlog and task breakdown: [Sprint 3 Sprint Backlog](../sprints/sprint-3/sprint-backlog.md).
-Meetings: [Sprint 3 meeting log](../sprints/sprint-3/meeting-log.md).
+Details: [Sprint Backlog](../sprints/sprint-3/sprint-backlog.md) and
+[meeting log](../sprints/sprint-3/meeting-log.md).
 
-- **Sprint period:** 3–16 December 2026 (course schedule; corrected on the GitHub Project on
-  2 December 2026).
-- **Sprint Goal:** Students can invite classmates to study, keep a simple list of opportunities, and
-  receive explained suggestions for their next task. (Unchanged from Delivery 02.)
-- **Delivered scope:** All core (`US-13`–`US-17`, 16 SP), optional (`US-18`–`US-20`, 10 SP) and
-  quality/spike items (`#39`–`#42`, 7 SP) — **33 of 33 SP Done** in
-  [PR #80](https://github.com/SebastianoDruda/weekwise-agile/pull/80) (merged 3 December after
-  reviews by Jacob Wieser and approval by Tom Springer), plus `#70` (LF line endings).
-- **Capacity / availability notes:** Not recorded per member and twice-weekly check-ins were not
-  logged; `#71` was closed on 8 December after the Retrospective rated it partly effective.
-- **Outcome (as of 9 December 2026):** `v1.0.0` released on 3 December before the Sprint Review;
-  four completed Epics (`#21`, `#24`, `#25`, `#26`) closed on 5 December; audit follow-ups
-  `#83`–`#86` closed in PR `#87` and Project `#4` restored on 6 December; Delivery 05 (`#89`),
-  lifecycle deletions (`#90`), and `v1.0.1` hardening (`revisions`, PR `#93`, `dd6f331`) were
-  approved and merged into `main` on 7 December; three external student sessions (`P1`–`P3`,
-  `3 of 3–5`, 8 December) reached the minimum cohort and completed the `US-17` Learning Card
-  (decision `Tune`), confirmed at the Sprint 3 Review (14:00 – 15:00, after the 10:00 – 13:00
-  Retrospective, both held on 8 December 2026 with all five members). PR `#96` (experiment
-  records, [simulated-feedback.md](../sprints/sprint-3/simulated-feedback.md)) and PR `#97`
-  (`Tune` refinements) merged that evening and shipped in `v1.0.1` (8 December); `#71`, `#82`
-  and `#88` closed on 8 December, milestone `v1.0.0` closed on 9 December, and only member
-  confirmations of `report.md` section 8 remain open until 16 December
-  ([closure](../sprints/sprint-3/closure.md), [report](../sprints/sprint-3/report.md)).
+The Sprint Goal stayed as proposed, and the board had the right dates from Day 1. The whole scope was
+delivered: the core stories US-13 – US-17 (16 SP), the optional stories US-18 – US-20 (10 SP) and the
+quality items and spike #39 – #42 (7 SP), **33 of 33 SP** in PR #80. It was merged on 3 December after a
+review by Jacob Wieser and approval by Tom Springer. Line endings (#70) were also fixed. Member
+availability and twice-weekly check-ins were not recorded.
+
+**What happened next:**
+
+- **3 December:** `v1.0.0` released, before the Sprint Review.
+- **5 – 6 December:** four completed epics closed (#21, #24, #25, #26); audit follow-ups #83 – #86 fixed in
+  PR #87; the GitHub Project restored.
+- **7 December:** Delivery 05 (#89), lifecycle deletions (#90) and the hardening work (PR #93) merged.
+- **8 December:** three external student sessions (P1 – P3) completed the `US-17` Learning Card with the
+  decision `Tune`. The Retrospective (10:00 – 13:00) and the Review (14:00 – 15:00) took place with all
+  five members, and the Review confirmed `Tune`. That evening PRs #96 and #97 were merged and `v1.0.1` was
+  released. Issues #71, #82 and #88 were closed.
+- **9 December:** the `v1.0.0` milestone closed.
+
+Only the members' confirmations of section 8 of the [Sprint 3 report](../sprints/sprint-3/report.md)
+remain open, until 16 December.
