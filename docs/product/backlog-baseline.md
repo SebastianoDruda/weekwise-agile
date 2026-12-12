@@ -1,21 +1,21 @@
 # Product Backlog baseline — Delivery 02
 
-This is a **versioned snapshot** of the initial Product Backlog exactly as delivered in Delivery 02 —
-*Product Vision and Initial Backlog* ([PDF](../deliveries/02-delivery-product-vision-and-initial-backlog.pdf)).
-It is not the live backlog: the live, ordered Product Backlog is the
-[GitHub Project](https://github.com/users/SebastianoDruda/projects/4), where each story is one Issue with
-the same `US-xx` ID. Refinements (split stories, new estimates, changed priorities) happen there and are
-logged in the [refinement log](#refinement-log) below; this snapshot itself is not rewritten.
+This is a fixed copy of the first Product Backlog, as submitted in Delivery 02, *Product Vision and Initial
+Backlog* ([PDF](../deliveries/02-delivery-product-vision-and-initial-backlog.pdf)). It is not the live
+backlog. The live, ordered Product Backlog is the
+[GitHub Project](https://github.com/users/SebastianoDruda/projects/4), where each story is one issue with the
+same `US-xx` ID. Changes such as split stories, new estimates or new priorities are made there and listed in
+the [refinement log](#refinement-log) at the end; the copy itself is not rewritten.
 
-- Estimates use the 1, 2, 3, 5, 8 story-point scale and are **relative sizes, not hours**.
+- Estimates use the scale 1, 2, 3, 5, 8 story points. They are relative sizes, not hours.
 - Priorities: **P0** essential, **P1** important, **P2** optional.
-- Sprint groupings are proposals/forecasts. Only the current Sprint is agreed, at its Sprint Planning.
-- Epics are a **proposed organizational grouping** added during repository setup; they are not User
-  Stories and carry no Story Points.
+- The Sprint for each story is a forecast. Only the current Sprint is agreed, at its Sprint Planning.
+- The epics were added when the repository was set up, to group the stories. They are not user stories and
+  have no story points.
 
 ## Overview
 
-| ID | User story | Priority | SP | Dependencies | Epic (proposed) | Indicative sprint |
+| ID | User story | Priority | SP | Dependencies | Epic | Forecast Sprint |
 |---|---|---|---:|---|---|---|
 | US-01 | Find my way around | P0 | 2 | — | EP-01 | Sprint 1 |
 | US-02 | Keep my information | P0 | 3 | US-01 | EP-01 | Sprint 1 |
@@ -46,7 +46,7 @@ logged in the [refinement log](#refinement-log) below; this snapshot itself is n
 | **Core total** | **56** |
 | Optional (US-18 5, US-19 2, US-20 3) | 10 |
 
-## Sprint 1 — proposed 16 SP
+## Sprint 1 — proposed, 16 SP
 
 **Goal (Delivery 02):** Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface.
 
@@ -90,7 +90,7 @@ As a student, I want to see upcoming and overdue assignments so that I can plan 
 
 **Acceptance:** Items appear in date order; overdue work is distinguishable; selecting an item opens its details; empty lists have a helpful message.
 
-## Sprint 2 — indicative 24 SP
+## Sprint 2 — forecast, 24 SP
 
 **Goal (Delivery 02):** Students can turn assignments into smaller tasks, place work in their week, and recognize when the plan is too full.
 
@@ -150,7 +150,7 @@ As a student, I want to back up and restore my information so that I do not lose
 
 **Acceptance:** A backup can be exported; restore requires confirmation; invalid or incompatible data never overwrites current records.
 
-## Sprint 3 — indicative 16 + 5 SP
+## Sprint 3 — forecast, 16 + 5 SP
 
 **Goal (Delivery 02):** Students can invite classmates to study, keep a simple list of opportunities, and receive explained suggestions for their next task.
 
@@ -233,25 +233,25 @@ As a student, I want opportunities to be compared with my interests so that I ca
 
 ## Baseline Definition of Done (Delivery 02)
 
-A story is Done when its acceptance criteria are met, the change works in the running application,
-relevant tests pass, the code is integrated, and any necessary documentation is updated. The team's
-detailed, current version lives in [definition-of-done.md](../agile/definition-of-done.md).
+From Delivery 02: a story is Done when its acceptance criteria are met, the change works in the running
+application, relevant tests pass, the code is integrated, and any necessary documentation is updated. The
+team's current, more detailed version is in [definition-of-done.md](../agile/definition-of-done.md).
 
 ## Refinement log
 
-Record every change made to the live backlog relative to this baseline.
+Every change to the live backlog compared with this baseline, in date order.
 
-| Date | Story | Change | Reason / evidence | Decided in |
+| Date | Items | Change | Reason | Decided in |
 |---|---|---|---|---|
-| 2026-11-09 | US-01 – US-20 | Imported as GitHub Issues; no content changes. | Repository setup. | — |
-| 2026-11-15 | US-01 – US-05 | Selected for Sprint 1 unchanged (16 SP); task breakdown added to each issue. | Sprint 1 Planning. | Sprint 1 Planning (2026-11-15) |
-| 2026-11-15 | US-01 – US-05 | Accepted (16 SP Done); released in `v0.1.0`. | Acceptance criteria verified by automated tests. | Scrum Master, on behalf of the team |
-| 2026-11-15 | US-18, US-19, US-20 | Placed in Sprint 3 and milestone `v1.0.0` as **P2 candidates** (US-19 and US-20 previously had no iteration). Not committed; selected only if Sprint 3 capacity allows. | Every backlog item gets an indicative Sprint and release on the board. | Scrum Master (2026-11-15) |
-| 2026-11-23 | US-06 – US-12 | Selected for Sprint 2 unchanged (24 SP); task breakdown in the Sprint 2 Sprint Backlog. US-10 example read **per day** (daily totals, as the criterion states); availability per calendar date (US-08); several planned sessions per task (US-09); visible priority rules (US-11); JSON backup format (US-12). Wording of the stories unchanged. | [Sprint 2 Sprint Backlog — refinement decisions](../sprints/sprint-2/sprint-backlog.md#refinement-decisions). | Scrum Master (2026-11-23) |
-| 2026-11-15 | #39 – #42 (new) | Quality items from the best-practices review added: Undo after archiving (1 SP), friendly database error page (2 SP), concurrent edit detection (3 SP), review of practices 101–300 (spike, 1 SP); forecast for Sprint 2 / `v0.2.2`, epic EP-01. | [Best-practices review](../architecture/best-practices-review.md). | Scrum Master (2026-11-15) |
-| 2026-11-24 | #39 – #42 | Not selected for Sprint 2 (Sprint 2 Planning, 2026-11-23): moved from Sprint 2 / `v0.2.2` to Sprint 3 / `v1.0.0` as **candidates**, not committed, following the rule that every backlog item has an indicative Sprint and release. Estimates and priorities unchanged. | [Sprint 2 Sprint Backlog](../sprints/sprint-2/sprint-backlog.md). | Scrum Master (2026-11-24) |
-| 2026-11-24 | EP-01 – EP-06 | Epics get the Sprint and milestone of their last planned story (EP-02 Sprint 1 / `v0.1.0`, EP-03 Sprint 2 / `v0.2.2`, the others Sprint 3 / `v1.0.0`); EP-03 closed because US-06 and US-07 are Done. Epics keep no story points. | [Backlog and board guide](../agile/backlog-management.md#current-values). | Scrum Master (2026-11-24) |
-| 2026-12-06 | `#88` (new, 0 SP), `#82` (modified), reprioritization | **Added** Spike `#88` (`Validate explained task suggestions (US-17) with student experiment`, `type:spike`, `hci`, Milestone `v1.0.0`); **modified** `#82` and Sprint 3 closure to inspect the `US-17` Learning Card at the Review; **reprioritized** external validation ahead of optional Sprint 4 enhancements (`R-2`/`R-3`/`R-5`/`R-7`–`R-9`). | Strong technical tests (`295` Vitest + `148` E2E) alongside zero external student evidence on `US-17` Desirability/Value (`SUGGESTION_RULES` vs. `PRIORITY_RULES`, zero-task overdue omission in `sample-data.ts`); [experiment.md](../sprints/sprint-3/experiment.md). | Lab #06 Continuous Experimentation review (Tom Springer, pending Sprint 3 Review confirmation) |
-| 2026-12-07 | Post-`v1.0.0` hardening (`#87`, `#90`, `#93`) | Merged `#87` (`#83`–`#86` closed) and `#90` (lifecycle deletions); completed remaining review refinements (`R-2`, `R-3`, `R-5`, `R-7`–`R-9`) and `v1.0.1` candidate improvements, approved and merged into `main` in PR `#93` (`dd6f331`). | Closes all 10 proposals from `best-practices-review-101-300.md` cleanly while keeping external student validation (`#88`) and Review/Retrospective (`#82`) as the final Sprint 3 focus before any Sprint 4 work. | Sebastiano Druda & Tom Springer (PR `#93` approved & merged 2026-12-07) |
-| 2026-12-08 | `#88` (`US-17` experiment, PR `#96`) | Added moderator preparation & synthetic risk analysis ([simulated-feedback.md](../sprints/sprint-3/simulated-feedback.md)), reduced actual `US-17` target cohort from `5–8` to `3–5` external students, and recorded preliminary observations from the first two sessions (`P1`–`P2`, `2 of 3–5`; `P3`–`P5` pending). | Sprint 3 time constraints before 16 December; `P1`–`P2` show `2/2` unassisted comprehension (incl. Probe 2 + Probe 3A in `P2`), `2/2` reasoned override (`O`), `0/2` blockers, and a recurring `2/2` **Candidate B** signal (zero-task omission missing from *How this suggestion is made*), plus UX feedback — kept preliminary (`n < 3`) until `P3`–`P5` finish before opening follow-up issues. | Sprint 3 Lab #06 execution (Tom Springer, PR `#96`, pending Sprint 3 Review `#82`) |
-| 2026-12-08 | `#88` (`US-17` Learning Card), `US-17` refinements, future refinements | Recorded the third external session (`P3`, `3 of 3–5`, `n = 3`) and completed the Learning Card with the decision **`Tune`**: keep the `SUGGESTION_RULES` ranking; (B) state in *How this suggestion is made* that only assignments with an open task can be suggested and add an Overview note listing overdue / due-within-2-days assignments with no open tasks, each linked to its page; (C) show known estimated effort not yet planned (`max(0, estimated − planned)`) without changing `minutesPerDay`; plus `P2` ergonomics (clickable *Overview* stat cards, overdue/due status in *My Work*, `h:mm` effort input). Implemented in the follow-up `US-17` refinement PR [#97](https://github.com/SebastianoDruda/weekwise-agile/pull/97) (see [`CHANGELOG.md` `[Unreleased]`](../../CHANGELOG.md#unreleased)). **Added as future refinements (not implemented now):** dark mode (`P1`), more visual customization and recurring weekly availability in the Planner (`P3`). Candidate A (relabel the two Overview sections) not pursued. | `P1`–`P3` meet all Test Card thresholds (`3/3` comprehension, `3/3` informed override, `0/3` blockers, `0/3` ranking confusion; Probe 3 Part A `2/2`, Part B `1/1` `Correct`) with repeated specific friction around zero-task urgent assignments (`3/3`); [experiment.md](../sprints/sprint-3/experiment.md#6-learning-card--known-limitations-n--3-tune). | Recorded by the team (PR `#96`) for inspection at the Sprint 3 Review (`#82`) |
+| 2026-11-09 | US-01 – US-20 | Created as GitHub issues, without changes. | Repository setup. | — |
+| 2026-11-15 | US-01 – US-05 | Selected for Sprint 1 unchanged (16 SP); a task breakdown was added to each issue. | Sprint 1 Planning. | Sprint 1 Planning (2026-11-15) |
+| 2026-11-15 | US-01 – US-05 | Accepted (16 SP done) and released in `v0.1.0`. | Acceptance criteria checked by automated tests. | Scrum Master, for the team |
+| 2026-11-15 | US-18, US-19, US-20 | Placed in Sprint 3 and the `v1.0.0` milestone as **P2 candidates**; before, US-19 and US-20 had no Sprint. Not committed: selected only if Sprint 3 has room. | Every backlog item gets a forecast Sprint and release on the board. | Scrum Master (2026-11-15) |
+| 2026-11-15 | #39 – #42 (new) | Quality items from the best-practices review added: Undo after archiving (1 SP), a friendly database error page (2 SP), detecting edits made at the same time (3 SP), and a spike to review practices 101 – 300 (1 SP). Forecast for Sprint 2 and `v0.2.2`, epic EP-01. | [Best-practices review](../architecture/best-practices-review.md). | Scrum Master (2026-11-15) |
+| 2026-11-23 | US-06 – US-12 | Selected for Sprint 2 unchanged (24 SP), with the task breakdown in the Sprint 2 Sprint Backlog. Clarified: the US-10 example is read **per day**, as the criterion says; hours are set per calendar date (US-08); a task can have several planned sessions (US-09); the priority rules are visible (US-11); backups use JSON (US-12). The wording of the stories is unchanged. | [Sprint 2 refinement decisions](../sprints/sprint-2/sprint-backlog.md#refinement-decisions). | Scrum Master (2026-11-23) |
+| 2026-11-24 | #39 – #42 | Not selected at Sprint 2 Planning (23 November). Moved from Sprint 2 and `v0.2.2` to Sprint 3 and `v1.0.0` as **candidates**, not committed, so that every item keeps a forecast Sprint and release. Estimates and priorities unchanged. | [Sprint 2 Sprint Backlog](../sprints/sprint-2/sprint-backlog.md). | Scrum Master (2026-11-24) |
+| 2026-11-24 | EP-01 – EP-06 | Each epic gets the Sprint and milestone of its last planned story (EP-02 Sprint 1 and `v0.1.0`, EP-03 Sprint 2 and `v0.2.2`, the others Sprint 3 and `v1.0.0`). EP-03 is closed because US-06 and US-07 are done. Epics still have no story points. | [Backlog and board guide](../agile/backlog-management.md#current-values). | Scrum Master (2026-11-24) |
+| 2026-12-06 | #88 (new, 0 SP), #82 (changed), order | **Added** spike #88, *Validate explained task suggestions (US-17) with student experiment* (`type:spike`, `hci`, milestone `v1.0.0`). **Changed** #82 and the Sprint 3 closure, so the Review would look at the US-17 Learning Card. **Moved** the test with students ahead of further improvements (R-2, R-3, R-5, R-7 – R-9). | Strong technical tests (295 Vitest and 148 end-to-end tests) but no evidence from students on whether US-17 is valuable: the two lists use different rules, and overdue assignments without tasks are left out of the suggestion. See the [experiment](../sprints/sprint-3/experiment.md). | Lab 6 review (Tom Springer), to be confirmed at the Sprint 3 Review |
+| 2026-12-07 | Work after `v1.0.0` (#87, #90, #93) | Merged #87 (closing #83 – #86) and #90 (deleting assignments and courses). The remaining best-practice items (R-2, R-3, R-5, R-7 – R-9) and other improvements for `v1.0.1` were approved and merged in PR #93 (`dd6f331`). | Finishes all ten proposals of the review of practices 101 – 300, and leaves the test with students (#88) and the Review and Retrospective (#82) as the last focus of Sprint 3. | Sebastiano Druda and Tom Springer (PR #93, merged 2026-12-07) |
+| 2026-12-08 | #88 (US-17 experiment, PR #96) | Added the [moderator preparation](../sprints/sprint-3/simulated-feedback.md), reduced the US-17 target from five to eight external students to three to five, and recorded the first two sessions (P1, P2) as preliminary. | Not enough time in Sprint 3 before 16 December. P1 and P2: 2 of 2 understood without help, 2 of 2 made an informed choice, nobody got stuck, and both asked the same thing (candidate B: say that assignments without tasks are left out). Kept preliminary until at least three sessions. | Lab 6 sessions (Tom Springer, PR #96), for the Sprint 3 Review (#82) |
+| 2026-12-08 | #88 (US-17 Learning Card), US-17 refinements, ideas for later | Recorded the third session (P3) and completed the Learning Card with the decision **`Tune`**. The ranking stays. (B) *How this suggestion is made* says that only assignments with an open task can be suggested, and a note on the Overview lists overdue or nearly-due assignments without open tasks, each linked to its page. (C) The estimated work not yet planned is shown, without changing the work per day. P2's requests are added: clickable Overview counters, overdue and due status in My Work, and `h:mm` input. Built in PR [#97](https://github.com/SebastianoDruda/weekwise-agile/pull/97) and released in [`v1.0.1`](../releases/v1.0.1.md). **Kept for later:** dark mode (P1), more visual options and recurring weekly availability (P3). Candidate A (renaming the two Overview sections) was not needed. | P1 – P3 met every Test Card threshold (3 of 3 understood, 3 of 3 informed choices, nobody stuck, nobody confused the two lists; probe 3 part A 2 of 2 and part B 1 of 1 correct), and all three asked about urgent assignments without tasks. See the [Learning Card](../sprints/sprint-3/experiment.md#6-learning-card--known-limitations-n--3-tune). | Recorded by the team (PR #96) for the Sprint 3 Review (#82) |
