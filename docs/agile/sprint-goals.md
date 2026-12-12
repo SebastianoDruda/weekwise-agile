@@ -51,13 +51,15 @@ Planning meeting; the selection followed the release plan unchanged. The Sprint 
 issue.
 
 The Sprint Goal stayed as proposed. The selection was US-06 – US-12 (24 SP), of which US-06 – US-10 were
-essential (18 SP); if time ran short, US-11 and then US-12 would move out first. The quality items #39 –
-#42 were not selected. Capacity per member was not recorded. The Definition of Done gained an explicit
+essential (18 SP); if time ran short, US-11 and then US-12 would move out first. The quality
+items #39 – #42 were not selected. Capacity per member was not recorded. The Definition of Done gained an explicit
 pre-merge review gate: Tom Springer approves every pull request before it is merged. The refinement
 decisions for US-08 – US-12 are in the Sprint Backlog.
 
 **Result:** 24 of 24 SP Done and nothing carried over. The Review and the Retrospective were held, and
 `v0.2.2` was released after the Review ([Sprint 2 report](../sprints/sprint-2/report.md)).
+
+### Before Sprint 2 Planning
 
 Before Sprint 2 the team had prepared a short checklist, because Sprint 1 Planning came late and without
 capacity. The dates were confirmed (though the board was only corrected later), the Product Owner role was
