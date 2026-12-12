@@ -152,7 +152,7 @@ model is described in [ADR 0003](adr/0003-weekly-planning-model.md) and the back
   (`src/lib/server/backup/auto-backup.ts`). Starting the app never resets data or adds sample data.
 - `tests/e2e/support/server.js` is only for tests: it starts the build with a fresh database in
   `data/e2e/` and refuses any other path.
-- CI runs `npm audit`, Dependabot proposes updates every week (`.github/dependabot.yml`), and the unit and
+- CI runs `npm audit`, Dependabot proposes updates once a month (`.github/dependabot.yml`), and the unit and
   integration tests run on both Ubuntu and Windows (`Tests on Windows`).
 
 ## Principles
