@@ -1,6 +1,7 @@
-# End-to-end and accessibility checks of the critical user journeys, run in a real
-# browser against the production build (desktop and narrow mobile viewports).
-# Automated accessibility checks are evidence, not a claim of full WCAG conformance.
+# Runs the main user journeys and the accessibility scans in a real browser, against
+# the production build, at a desktop and a phone screen size. Type checks and lint
+# run first, so the job stops early on simple errors. Automated accessibility checks
+# are evidence, not a claim of full WCAG conformance.
 name: E2E
 
 on:

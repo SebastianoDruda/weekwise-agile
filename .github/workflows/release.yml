@@ -1,9 +1,10 @@
-# Publishes a GitHub Release when a version tag (for example v0.1.0) is pushed.
+# Publishes a GitHub release when a version tag (for example v0.1.0) is pushed.
 #
-# Tags are created by a team member only after the Sprint Review has accepted the
-# increment (docs/agile/release-process.md). The workflow re-runs every quality check on
-# the tagged commit and publishes the release notes from docs/releases/<tag>.md; it
-# refuses to publish if a check fails, the notes are missing or still marked as a draft.
+# A team member creates the tag only after the Sprint Review has accepted the
+# increment (docs/agile/release-process.md). The workflow checks that the tagged
+# commit is on main, runs every check again on it, and publishes the release notes
+# from docs/releases/<tag>.md. It publishes nothing if the commit is not on main, a
+# check fails, or the notes are missing or still marked as a draft.
 name: Release
 
 on:

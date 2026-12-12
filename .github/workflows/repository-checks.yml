@@ -1,5 +1,5 @@
-# Checks the repository's text and configuration only.
-# These jobs do NOT test the application; see ci.yml and e2e.yml.
+# Checks only the repository's text and configuration files: Markdown, links
+# between files, and YAML. It does NOT test the application; see ci.yml and e2e.yml.
 name: Repository checks
 
 on:
@@ -30,8 +30,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # Offline mode checks links between repository files only. External URLs
-      # (including the private GitHub Project) are not fetched.
+      # Offline mode checks only links between files in the repository. Links to
+      # other sites (including the private GitHub Project) are not opened.
       - uses: lycheeverse/lychee-action@v2
         with:
           args: --offline --no-progress "./**/*.md"
