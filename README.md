@@ -718,22 +718,11 @@ green checks. Bugs, stories and research questions are proposed through the
 
 ## AI assistance
 
-At the request of Sebastiano Druda, an AI assistant (Claude Code, Anthropic) prepared the repository
-scaffolding and, in Sprints 1 to 3, drafted Sprint records and implemented increments — code, tests,
-refactoring, debugging, continuous integration, post-`v1.0.0` `revisions` hardening and technical
-documentation — under the Scrum Master's direction. In Sprint 3 the core increment was implemented in
-a shared Claude Code session with Tom Springer and Jacob Wieser, who are co-authors of its commits;
-Tom Springer reviewed and approved it. In Sprints 2 and 3, Tom Springer used Google Antigravity
-(Gemini) for repository QA, cross-platform verification, Sprint 3 closure and Lab #06 documentation,
-PR `#90` lifecycle follow-ups, `R-2`/`R-9` implementation, Windows verification (backup restore and
-live CSP checks) and documentation synchronization; the team also used ChatGPT (OpenAI) for academic
-report structure and Delivery 05 PDF LaTeX formatting
-([Sprint 3 report, section 10](docs/sprints/sprint-3/report.md#10-acknowledgement-of-ai-use)). Product
-priorities, requirements, UX decisions, acceptance criteria and verification remain human
-responsibilities. Weekwise itself does not use a generative AI model: its scheduling, workload and
-priority rules are deterministic. Commits carry no AI co-author trailer: the `Co-Authored-By`
-trailers of the commits made with AI assistance up to 23 November 2026 were removed from the history
-on 11 December 2026, and this section is the disclosure. AI output never replaces the teammate review required by the Definition of Done.
+The team used AI coding assistants to build Weekwise iteratively, for simplicity and speed of
+implementation. All team members agreed on this. The details for each Sprint are in section 10 of the
+Sprint reports ([Sprint 1](docs/sprints/sprint-1/report.md#10-acknowledgement-of-ai-use),
+[Sprint 2](docs/sprints/sprint-2/report.md#10-acknowledgement-of-ai-use),
+[Sprint 3](docs/sprints/sprint-3/report.md#10-acknowledgement-of-ai-use)).
 
 ## License and acknowledgements
 
