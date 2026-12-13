@@ -61,6 +61,11 @@ when the free monthly minutes ran out, so for the Sprint 2 pull requests #56 –
 run locally and their output attached to each pull request, as the Scrum Master decided. Tom Springer
 still approved each one. Closed on 1 December, when all checks passed on GitHub on `main` (`7fdce0f`).
 
+**Checks run locally again (from 13 December 2026).** GitHub stopped starting jobs because of the account's
+billing. For the documentation pull request #129 the repository checks (Markdown lint, relative links) were
+run locally and their output attached to the pull request; the application code did not change, and Jacob
+Wieser ran the full test suite on Windows on `9fcfc47` (#127).
+
 **Merged without a teammate approval.** All of these had their checks green from #72 on. Most are
 documentation only; the others are #67 (interface layout), #68 (code organisation), #90 – #92 (lifecycle
 fixes, and a pull request merged too early and then reverted), #97 (`US-17` refinements), #98 (optional
