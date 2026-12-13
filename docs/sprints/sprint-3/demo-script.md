@@ -51,4 +51,6 @@ anonymous participants (P1, P2, P3).
 
 ## Known limitations
 
-See the [`v1.0.0` release notes](../../releases/v1.0.0.md#known-limitations).
+See the [`v1.0.1` release notes](../../releases/v1.0.1.md#known-limitations). Step 13 shows `v1.0.1`, so the
+[`v1.0.0` limitations](../../releases/v1.0.0.md#known-limitations) about finishing and deleting assignments
+no longer apply.

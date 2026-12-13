@@ -3,7 +3,7 @@
 - Status: accepted
 - Date: 2026-11-15
 - Deciders: Sebastiano Druda (Scrum Master), as part of the Sprint 1 restructuring; to be reviewed by
-  the team at the Sprint 1 Retrospective
+  the team at the Sprint 1 Retrospective (no review is recorded)
 
 ## Context
 

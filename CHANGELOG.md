@@ -32,7 +32,8 @@ Released on the evening of the Sprint 3 Review ([release notes](docs/releases/v1
 ### Added
 
 - Mark an assignment as done and reopen it. Done assignments leave the deadlines, the suggestions and the
-  Planner, and are listed under *Completed* in My Work (migration 12, backup format version 3).
+  Planner's list of tasks to plan (sessions already planned stay), and are listed under *Completed* in My
+  Work (migration 12, backup format version 3).
 - Planner: copy last week's hours into empty days, Undo after removing a planned session, and a calendar
   file (`.ics`) for the week with the planned sessions and deadlines.
 - My Work: filter assignments by course.
@@ -72,8 +73,8 @@ Released on the evening of the Sprint 3 Review ([release notes](docs/releases/v1
   a 409 conflict (R-9).
 - The release workflow checks that a pushed tag is on `main` and rewrites relative `../` links in the
   published release; `e2e.yml` runs the type and lint checks before installing the browsers (#86, R-10).
-- `package.json` version set to `1.0.0`; `README.md`, `docs/architecture/README.md` and
-  `docs/design/README.md` updated; ADR 0005 marked as accepted.
+- `package.json` version set to `1.0.0` (#87) and then to `1.0.1`; `README.md`, `docs/architecture/README.md`
+  and `docs/design/README.md` updated; ADR 0005 marked as accepted.
 
 ### Fixed
 

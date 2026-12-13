@@ -87,7 +87,9 @@ ones, a light palette with the brand red, the Inter Tight font and one main acti
 - A check of the whole demo on 17 November, on a temporary database, with the expected result at every step
   ([closure, section 1](closure.md#1-pre-review-check-of-the-increment)). This was a technical check, not the
   Sprint Review.
-- Screenshots in [docs/images/](../../images/).
+- Screenshots of that time: [docs/images/ on 15
+  November](https://github.com/SebastianoDruda/weekwise-agile/tree/5cd4f13/docs/images) (the files in
+  `docs/images/` now show the latest version).
 
 ## 4. Stakeholder feedback
 
@@ -128,10 +130,10 @@ observation were still planned.
   advises keeping the repository out of synced folders.
 - **Course schedule.** The report deadline (18 November) came before the end of the Sprint as recorded then,
   so the first version of this report was an interim one.
-- **Scope.** One addition without story points: the design system applied to the existing screens (#38),
-  after the Scrum Master looked at the running app. No new features. Inside the stories, effort is stored in
-  whole minutes and the accessibility checks use WCAG 2.2, following the
-  [best-practices review](../../architecture/best-practices-review.md).
+- **Scope.** One product addition without story points: the design system applied to the existing screens
+  (#38), after the Scrum Master looked at the running app. The Sprint 1 records (#37) were split from #27. No
+  new features. Inside the stories, effort is stored in whole minutes and the accessibility checks use WCAG
+  2.2, following the [best-practices review](../../architecture/best-practices-review.md).
 
 ## 6. Process improvement
 

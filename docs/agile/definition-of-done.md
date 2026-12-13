@@ -59,26 +59,35 @@ that day.
 **Checks run locally instead of on GitHub (23 November – 1 December 2026).** GitHub Actions was suspended
 when the free monthly minutes ran out, so for the Sprint 2 pull requests #56 – #65 the same checks were
 run locally and their output attached to each pull request, as the Scrum Master decided. Tom Springer
-still approved each one. Closed on 1 December, when all checks passed on GitHub on `main` (`7fdce0f5`).
+still approved each one. Closed on 1 December, when all checks passed on GitHub on `main` (`7fdce0f`).
 
-**Merged without a teammate approval.** All of these had their checks green from #72 on, and all are
-documentation only except #97 (`US-17` refinements) and #98 (optional dark mode). Tom Springer can still
-review any of them.
+**Checks run locally again (from 13 December 2026).** GitHub stopped starting jobs because of the account's
+billing. For the documentation pull request #129 the repository checks (Markdown lint, relative links) were
+run locally and their output attached to the pull request; the application code did not change, and Jacob
+Wieser ran the full test suite on Windows on `9fcfc47` (#127).
+
+**Merged without a teammate approval.** All of these had their checks green from #72 on. Most are
+documentation only; the others are #67 (interface layout), #68 (code organisation), #90 – #92 (lifecycle
+fixes, and a pull request merged too early and then reverted), #97 (`US-17` refinements), #98 (optional
+dark mode), #99 (version number), #100 (license and `package.json`), #109 (keyboard order of the task
+rows) and #125 (workflow comments). Tom Springer can still review any of them.
 
 - 24 November: #67 – #69, at the Scrum Master's decision, after the story pull requests were approved.
 - 1 December: #72, to publish `v0.2.2` before the Delivery 04 deadline.
 - 3 December: #73 and #81, to publish `v1.0.0`.
-- 8 December, after the Sprint 3 Review: #96 – #98, the `v1.0.1` release pull request, #100 (license) and
-  #101 – #103. The team can still object to the license.
-- 9 – 12 December: #104, #111 – #113 and #115 – #125.
+- 7 December: #90 – #92, merged by Tom Springer. #90 had comments from Jacob Wieser and a commit from Tom
+  Springer, but no approval; #91 was merged too early and reverted in #92.
+- 8 December, after the Sprint 3 Review: #96 – #98, the `v1.0.1` release pull request #99, #100 (license)
+  and #101 – #103. The team can still object to the license.
+- 9 – 13 December: #104, #107 and #109 (Prince Kennedy's), #111 – #113, #115 – #125 and #129.
 
-From 1 December on, these merges were Sebastiano Druda's decision. The first action of the Sprint 3
-Retrospective (no more exceptions on `main`) targets this pattern.
+Apart from #90 – #92, these merges from 1 December on were Sebastiano Druda's decision. The first action of
+the Sprint 3 Retrospective (no more exceptions on `main`) targets this pattern.
 
 **Pushed directly to `main`, without a pull request.** Commits `d5ed3f6` – `7fdce0f` by Tom Springer on
 1 December (Sprint 2 report drafts, removed again in `7fdce0f`); commit `d063889` by Sebastiano Druda on
 4 December (README for `v1.0.0`); and commit `693faf7` on 11 December (the updated commit hashes, see
-below). The Sprint 2 deliverables were checked again on `7fdce0f5`, and all checks were green.
+below). The Sprint 2 deliverables were checked again on `7fdce0f`, and all checks were green.
 
 **History rewritten (11 December 2026).** At Sebastiano Druda's decision, the history of `main` was
 rewritten and force-pushed to remove the AI `Co-Authored-By` trailer from 130 commits (9 – 23 November).

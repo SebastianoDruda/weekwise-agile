@@ -33,7 +33,7 @@ and tools and the contact for the course. This is a project role, not a Scrum on
 
 Day-to-day coordination happens on **Discord**. Everything that must stay traceable is on **GitHub**:
 backlog items, story decisions, reviews and Sprint records. When an important decision is made on
-Discord, it is summarized in the related Issue or document.
+Discord, it is summarised in the related Issue or document.
 
 The expected response time for review requests is **to be agreed**.
 

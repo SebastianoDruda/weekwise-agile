@@ -16,7 +16,7 @@ and the [meeting log](meeting-log.md). The closure work was tracked in #37.
 | Sprint Review ([sections 2 – 3](#2-sprint-review-agenda-30-minutes)) | Held (confirmed 23 November) | Whole team, led by the Scrum Master | Before 23 November |
 | Sprint Retrospective ([sections 5 – 7](#5-retrospective-agenda-30-minutes)) | Held (confirmed 23 November) | Whole team, led by the Scrum Master | Before 23 November |
 | Product Owner agreed | Done (confirmed 23 November; name recorded on 9 December) | Whole team | — |
-| Individual contributions confirmed | Done (confirmed 23 November) | Each member, for their own row | — |
+| Individual contributions confirmed | Partly: confirmed by the Scrum Master on 23 November; Prince Kennedy confirmed his row on 10 December; the rows of Jacob Wieser, Tom Springer and Mikias Eyob Woldetsadik still wait for their additions | Each member, for their own row | — |
 | **Sprint 1 closed** ([section 8](#8-final-release-and-closure-checklist)) | **Done** | Scrum Master | 23 November |
 
 ## 1. Pre-review check of the increment
@@ -39,8 +39,8 @@ stakeholder took part.
 | Menu drawer on a phone-sized screen | US-01 | Not checked by hand (the window could not be made narrow enough); covered by the automated mobile tests |
 
 **Automated tests on `main`:** 85 unit, 48 SQLite integration and 79 end-to-end tests passed, including
-accessibility scans (WCAG 2.2 A/AA) and a 320 px layout check. Screenshots are in
-[docs/images/](../../images/).
+accessibility scans (WCAG 2.2 A/AA) and a 320 px layout check. Screenshots of that time:
+[docs/images/ on 15 November](https://github.com/SebastianoDruda/weekwise-agile/tree/5cd4f13/docs/images).
 
 ## 2. Sprint Review agenda (30 minutes)
 
@@ -121,7 +121,8 @@ activity was done.
 - [x] Sprint Review held (confirmed 23 November).
 - [x] Student usability check held (confirmed 23 November).
 - [x] Retrospective held; the review gate before merging applies in Sprint 2, with Tom Springer as approver.
-- [x] Each member's contribution confirmed (confirmed by the Scrum Master on 23 November).
+- [ ] Each member's contribution confirmed: confirmed by the Scrum Master on 23 November and by Prince
+      Kennedy on 10 December; Jacob Wieser, Tom Springer and Mikias Eyob Woldetsadik still to add or confirm.
 - [x] Board and documents up to date: Sprint 1 items Done, #37 closed, nothing carried over.
 
 **Not written down at the time, and left to the participants:** the dates and attendees of the Review and

@@ -1,6 +1,8 @@
 # Course deliveries
 
-The five course deliverables, as PDF files. They are not edited in the repository. Later changes live in the
+The five course deliverables, as PDF files. They are not edited in the repository: each file is the
+submitted version. The Sprint 3 PDF was replaced once, on 12 December 2026 (PR #116), by the final version
+verified on 11 December. Later changes live in the
 living documents and on the GitHub Project.
 
 | Delivery | File | Content | Repository version |

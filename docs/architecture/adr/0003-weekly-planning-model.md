@@ -26,6 +26,8 @@ restarts, stay correct across time zones and be simple enough to explain on scre
   warning; it is never blocked or changed automatically.
 - **Archived courses.** Their deadlines, suggestions and tasks to plan are hidden, but planned sessions
   that already exist stay visible in the Planner as a true record of the plan.
+- **Done assignments** (added in `v1.0.1`, migration 12). The same rule applies: their tasks leave the list
+  of tasks to plan, and their planned sessions stay visible.
 
 ## Consequences
 

@@ -1,7 +1,7 @@
 # Sprint Goals and Sprint Planning
 
-Each Sprint lasts two weeks and follows the course schedule: Sprint 1 from 11 to 18 November 2026,
-Sprint 2 from 19 November to 2 December, and Sprint 3 from 3 to 16 December. Each Sprint Goal started as
+The Sprints follow the course schedule: Sprint 1 from 11 to 18 November 2026 (one week), Sprint 2 from
+19 November to 2 December, and Sprint 3 from 3 to 16 December (two weeks each). Each Sprint Goal started as
 a proposal in Delivery 02 and became agreed at that Sprint's Planning. This file records what really
 happened; dates, capacity and results are never filled in afterwards.
 
@@ -29,8 +29,9 @@ Mikias Eyob Woldetsadik were absent and were asked to confirm the outcome.
 The team agreed the Sprint Goal as proposed and selected US-01 – US-05 (16 SP), split into tasks
 T1.1 – T5.6 plus Sprint-level work S1 – S7. It also agreed the [Definition of Done](definition-of-done.md)
 and accepted [ADR 0001](../architecture/adr/0001-technology-stack.md) for the technology stack (SvelteKit
-and SQLite). Capacity was not recorded. The only addition during the Sprint was applying the design system
-to the existing screens (#38, no story points), decided by the Scrum Master on 15 November.
+and SQLite). Capacity was not recorded. The only product addition during the Sprint was applying the design
+system to the existing screens (#38, no story points), decided by the Scrum Master on 15 November; #37
+(the Sprint 1 records) was split from #27.
 
 The Scrum Master accepted US-01 – US-05 for the team on 15 November, after the Planning, based on the
 automated tests. The pull requests #29 – #33 had been merged without the teammate review that the
@@ -85,9 +86,9 @@ availability and twice-weekly check-ins were not recorded.
   PR #87; the GitHub Project restored.
 - **7 December:** Delivery 05 (#89), lifecycle deletions (#90) and the hardening work (PR #93) merged.
 - **8 December:** three external student sessions (P1 – P3) completed the `US-17` Learning Card with the
-  decision `Tune`. The Retrospective (10:00 – 13:00) and the Review (14:00 – 15:00) took place with all
-  five members, and the Review confirmed `Tune`. That evening PRs #96 and #97 were merged and `v1.0.1` was
-  released. Issues #71, #82 and #88 were closed.
+  decision `Tune`. The Retrospective (10:00 – 13:00) and the Review (14:00 – 15:00) took place with all five
+  members, and the Review confirmed `Tune`. That evening PRs #96 – #98 were merged (#98: optional dark mode)
+  and `v1.0.1` was released. Issues #71, #82 and #88 were closed.
 - **9 December:** the `v1.0.0` milestone closed.
 
 Only the members' confirmations of section 8 of the [Sprint 3 report](../sprints/sprint-3/report.md)

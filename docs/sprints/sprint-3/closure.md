@@ -6,7 +6,7 @@ MVP and the closure checklist. The Lab 6 experiment on US-17 is described in [ex
 The meeting records are in [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) and the
 [meeting log](meeting-log.md).
 
-**State on 9 December 2026.** All twelve estimated items (33 of 33 SP) were merged in PR #80 and released as
+**State on 10 December 2026.** All twelve estimated items (33 of 33 SP) were merged in PR #80 and released as
 `v1.0.0` on 3 December, before the Review. The follow-ups (PR #87), the board cleanup, Delivery 05 (PR #89),
 the lifecycle fixes (PR #90) and the `v1.0.1` hardening (PR #93, merged at `dd6f331` on 7 December) are done.
 Three external students (P1 – P3) were tested on 8 December, which completed the US-17 Learning Card with the
@@ -30,7 +30,7 @@ decision `Tune`. The Retrospective (10:00 – 13:00) and the Review (14:00 – 1
 | Student usability evaluation and US-17 experiment ([section 4](#4-student-usability-evaluation)) | Minimum reached: P1 – P3 on 8 December; P4 – P5 optional | Team and students | Before 16 December |
 | Sprint 3 Retrospective (#82) | Held: 8 December, 10:00 – 13:00, 5 of 5 members | Whole team | 8 December |
 | Sprint 3 Review (#82) | Held: 8 December, 14:00 – 15:00, 5 of 5 members; `Tune` confirmed | Whole team | 8 December |
-| PRs #96 and #97 merged, release `v1.0.1` | Done in the evening, after the Review; `v1.0.1` published at 22:18 | Sebastiano Druda | 8 December |
+| PRs #96 – #98 merged, release `v1.0.1` | Done in the evening, after the Review; `v1.0.1` published at 22:18 | Sebastiano Druda | 8 December |
 | Milestone `v1.0.0` closed | #82 closed on 8 December, milestone on 9 December; Product Owner's name recorded on 9 December | Sebastiano Druda | 8 – 9 December |
 | Members confirm their row in [report section 8](report.md#8-individual-contributions) | Prince Kennedy confirmed on 10 December; Mikias Eyob Woldetsadik pending | Each member | By 16 December |
 
@@ -154,7 +154,7 @@ Jacob Wieser). Record:
       effective.
 - [x] Minimum of three external sessions reached, Learning Card completed (`Tune`) and the rows copied to the
       research log.
-- [x] Spike #88 closed on 8 December after PRs #96 and #97.
+- [x] Spike #88 closed on 8 December after PRs #96 and #97 (PR #98, dark mode, followed the same evening).
 - [x] Learning Card decision `Tune` confirmed at the Sprint 3 Review on 8 December (PR #97 was merged after
       the Review).
 - [x] Sprint 3 Retrospective held (8 December, 10:00 – 13:00, all five members) and recorded.

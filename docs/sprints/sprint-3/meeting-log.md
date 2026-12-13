@@ -22,7 +22,7 @@ The twice-weekly check-ins agreed in #71 were not recorded; #71 was closed on 8 
 | 8 Dec, 14:00 – 15:00 | Sprint 3 Review | 5 | Increment on `main` (`dd6f331`) inspected; Learning Card decision `Tune` confirmed ([record](../../agile/reviews-and-retrospectives.md#sprint-3-review--2026-12-08)) |
 | 8 Dec | Student sessions P1 and P2 | 1 (+ P1, P2) | Both understood the suggestion; both asked for a note about urgent assignments without tasks |
 | 8 Dec | Student session P3 | 1 (+ P3) | Third such request; minimum of three sessions reached; Learning Card completed with `Tune` |
-| 8 Dec | US-17 refinements and merges (Sebastiano Druda) | 1 | PRs #96 and #97 merged without approval; #88 closed |
+| 8 Dec | US-17 refinements and merges (Sebastiano Druda) | 1 | PRs #96 – #98 merged without approval (#98: dark mode); #88 closed; `v1.0.1` released |
 
 ## Log
 
@@ -125,7 +125,7 @@ The twice-weekly check-ins agreed in #71 were not recorded; #71 was closed on 8 
     in exam periods; more visual options and recurring weekly availability were raised as ideas.
   - With three sessions the team completed the Learning Card with the decision **`Tune`**, confirmed at the
     Sprint 3 Review the same day (#82). Dark mode, visual options and recurring availability were logged as
-    future backlog ideas.
+    future backlog ideas; dark mode was then built the same evening (PR #98) and released in `v1.0.1`.
 
 ### Optional sessions P4 – P5 (by 16 December 2026)
 

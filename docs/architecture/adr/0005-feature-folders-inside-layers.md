@@ -2,7 +2,8 @@
 
 - Status: accepted (implemented in PR #68 on 2026-11-24 and extended with `connect/` in PR #80 on 2026-12-03)
 - Date: 2026-11-23
-- Deciders: Sebastiano Druda (Scrum Master), to be reviewed by Tom Springer
+- Deciders: Sebastiano Druda (Scrum Master), to be reviewed by Tom Springer. Tom Springer approved PR #80,
+  which extended the structure with `connect/`; no separate review of this ADR is recorded.
 
 ## Context
 
