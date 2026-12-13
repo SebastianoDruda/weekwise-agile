@@ -12,7 +12,7 @@ the date of the decision.
 | Jacob Wieser | Database and application logic | Communication | `wieserjac` |
 | Tom Springer | Hardware programming and planning | Communication and databases | `tom-spri` |
 | Prince Kennedy | Frontend and responsive interfaces | Communication and planning | `emekss` |
-| Mikias Eyob Woldetsadik | Database and backend | Communication and frontend | To be added |
+| Mikias Eyob Woldetsadik | Database and backend | Communication and frontend | `micomiki` |
 
 Strengths and learning goals come from Delivery 01.
 
@@ -35,24 +35,25 @@ Day-to-day coordination happens on **Discord**. Everything that must stay tracea
 backlog items, story decisions, reviews and Sprint records. When an important decision is made on
 Discord, it is summarised in the related Issue or document.
 
-The expected response time for review requests is **to be agreed**.
+No expected response time for review requests was agreed.
 
 ## Scrum events
 
 | Event | Purpose | When |
 |---|---|---|
-| Sprint Planning | Agree the Sprint Goal, dates, capacity and selection at the start of each Sprint. | Sprint 1: 15 November 2026; later Sprints to be agreed |
-| Daily Scrum | A short check on progress, blockers and changes of plan. | To be agreed |
-| Backlog refinement | Clarify acceptance criteria, split large stories, re-estimate and re-order. | To be agreed |
-| Sprint Review | Show the real increment, collect feedback and update the backlog. | To be agreed |
-| Sprint Retrospective | Pick one or two concrete improvements, each with an owner. | To be agreed |
+| Sprint Planning | Agree the Sprint Goal, dates, capacity and selection at the start of each Sprint. | Sprint 1: 15 November 2026; later Plannings had no fixed time |
+| Daily Scrum | A short check on progress, blockers and changes of plan. | No fixed time agreed |
+| Backlog refinement | Clarify acceptance criteria, split large stories, re-estimate and re-order. | No fixed time agreed |
+| Sprint Review | Show the real increment, collect feedback and update the backlog. | No fixed time agreed; dates in the records |
+| Sprint Retrospective | Pick one or two concrete improvements, each with an owner. | No fixed time agreed; dates in the records |
 
 The outcomes are recorded in [sprint-goals.md](sprint-goals.md) and
 [reviews-and-retrospectives.md](reviews-and-retrospectives.md).
 
 ## Working agreements
 
-These were proposed when the repository was set up, to be confirmed at the first Sprint Planning:
+These were proposed when the repository was set up, to be confirmed at the first Sprint Planning (no
+confirmation is recorded):
 
 1. Every piece of work has an Issue on the GitHub Project, and the board shows the real state.
 2. Each person has at most one or two items *In Progress*.

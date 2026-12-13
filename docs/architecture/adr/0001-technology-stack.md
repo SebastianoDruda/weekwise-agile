@@ -3,7 +3,7 @@
 - Status: accepted (Sprint 1 Planning, 2026-11-15)
 - Date: 2026-11-15
 - Deciders: Sebastiano Druda, Jacob Wieser, Tom Springer (Prince Kennedy and Mikias Eyob Woldetsadik
-  to confirm)
+  were absent from that Planning; no confirmation is recorded)
 
 ## Context
 

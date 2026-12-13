@@ -48,6 +48,7 @@ rules can be unit tested without a browser or a database.
 │   ├── routes/                     Pages and form actions, one folder per app section
 │   │   ├── +layout.svelte          App shell: skip link, sidebar, menu drawer, theme button, <main>
 │   │   ├── +page.*                 Overview (/): counts, suggested next task, next tasks, deadlines
+│   │   ├── +error.svelte           Error page
 │   │   ├── work/                   My Work (/work), assignments, tasks, course/assignment removal, sample data
 │   │   ├── planner/                Week timeline, availability, planned sessions, week .ics export (/planner)
 │   │   ├── connect/                Study invitations, saved opportunities and interests (/connect)
@@ -125,10 +126,10 @@ Configuration files that tools only look for in the repository root (`package.js
 | `opportunities` | `id`, `title`, `category`, `deadline`, `link`, `tags`, `notes`, `is_sample` | Title 1–120 chars; category in allowed set; `link` empty or `http://`/`https://` ≤ 500 chars; tags ≤ 300 chars. |
 | `interests` | `tag`, `position` | Primary key `tag` (1–30 chars, trimmed lowercase); positive integer `position`. |
 
-Deadlines are stored as dates without a time or time zone, so they never move by a day. Effort is
-stored in whole minutes, so totals are exact; students enter it in hours, and it is always shown the
-same way (“2 h 30 min”). The application checks the same rules first and gives friendly messages; the
-database constraints are a second safety net.
+Deadlines are stored as dates without a time or time zone, so they never move by a day. Effort is stored in
+whole minutes, so totals are exact; students enter it in hours, and the app always shows it the same way
+(“2 h 30 min”; calendar files write “0 h 45 min” for less than an hour). The application checks the same
+rules first and gives friendly messages; the database constraints are a second safety net.
 
 The schema changes only through numbered migrations that are never edited once released. The current
 version is kept in `PRAGMA user_version`, and each migration runs in a transaction
@@ -148,12 +149,14 @@ model is described in [ADR 0003](adr/0003-weekly-planning-model.md) and the back
   per-request nonce in `src/app.html`, `object-src 'none'`, `frame-ancestors 'none'`, `base-uri 'self'`,
   `form-action 'self'`, `style-src 'self' 'unsafe-inline'` for Svelte style directives).
 - Before the first request, `src/hooks.server.ts` opens the database, runs the migrations and saves an
-  automatic JSON backup in `data/backups/`, keeping the newest seven
-  (`src/lib/server/backup/auto-backup.ts`). Starting the app never resets data or adds sample data.
+  automatic JSON backup in a `backups/` folder next to the database (`data/backups/` by default), keeping the
+  newest seven (`src/lib/server/backup/auto-backup.ts`). Starting the app never resets data or adds sample
+  data.
 - `tests/e2e/support/server.js` is only for tests: it starts the build with a fresh database in
   `data/e2e/` and refuses any other path.
-- CI runs `npm audit`, Dependabot proposes updates once a month (`.github/dependabot.yml`), and the unit and
-  integration tests run on both Ubuntu and Windows (`Tests on Windows`).
+- CI runs `npm audit` on the runtime dependencies (there are none yet, so it finds nothing), Dependabot
+  proposes updates once a month (`.github/dependabot.yml`), and lint and the unit and integration tests run
+  on both Ubuntu and Windows (`Tests on Windows`). E2E runs the type checks and lint before the browser tests.
 
 ## Principles
 

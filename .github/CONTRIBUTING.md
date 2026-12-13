@@ -176,9 +176,10 @@ zero.
 or sizes, and follow the [design notes](../docs/design/README.md): at most one primary action per page, the
 brand red only for primary actions and the current navigation item, and every status said in words.
 
-**Accessibility.** Every field has a visible label, a hint where useful, and errors linked to it; every
-action works with the keyboard and shows a visible focus; controls are at least 44 px; information never
-depends on colour alone; no page scrolls sideways at 320 px.
+**Accessibility.** Every field has a visible label, a hint where useful, and errors linked to it; every action
+works with the keyboard and shows a visible focus; buttons are at least 44 px high (small row buttons on touch
+screens too) and every other target at least 24 px; information never depends on colour alone; no page scrolls
+sideways at 320 px.
 
 ## 7. Tests and quality checks
 
@@ -209,14 +210,14 @@ record written later says so.
 
 ## 9. Releases
 
-Each Sprint usually ends with one release (`v0.1.0`, `v0.2.2`, `v1.0.0`); a patch such as `v1.0.1` can
-follow. After the increment has been accepted, the release notes in `docs/releases/<version>.md` and the
-[changelog](../CHANGELOG.md) are finished through a pull request, and an annotated tag is pushed on
-`main`. The [release workflow](../.github/workflows/release.yml) then runs every check again on the tagged
-commit and publishes the GitHub release. Published tags are not moved or deleted, and problems are fixed in
-a new version; the one time tags were moved is recorded in the
-[release process exceptions](../docs/agile/release-process.md#exceptions). The full procedure is in the
-[release process](../docs/agile/release-process.md).
+Each Sprint usually ends with one release (`v0.1.0`, `v0.2.2`, `v1.0.0`); a patch such as `v1.0.1` can follow.
+After the increment has been accepted, the release notes in `docs/releases/<version>.md` and the
+[changelog](../CHANGELOG.md) are finished through a pull request, and an annotated tag is pushed on `main`.
+The [release workflow](../.github/workflows/release.yml) then runs the type checks, lint, unit, integration
+and end-to-end tests again on the tagged commit and publishes the GitHub release. Published tags are not moved
+or deleted, and problems are fixed in a new version; the one time tags were moved is recorded in the [release
+process exceptions](../docs/agile/release-process.md#exceptions). The full procedure is in the [release
+process](../docs/agile/release-process.md).
 
 ## 10. Reporting bugs and proposing work
 

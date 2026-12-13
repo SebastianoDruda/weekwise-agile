@@ -62,9 +62,9 @@ run locally and their output attached to each pull request, as the Scrum Master 
 still approved each one. Closed on 1 December, when all checks passed on GitHub on `main` (`7fdce0f`).
 
 **Checks run locally again (from 13 December 2026).** GitHub stopped starting jobs because of the account's
-billing. For the documentation pull request #129 the repository checks (Markdown lint, relative links) were
-run locally and their output attached to the pull request; the application code did not change, and Jacob
-Wieser ran the full test suite on Windows on `9fcfc47` (#127).
+billing. For the documentation pull requests #129 and #132 the repository checks (Markdown lint, relative
+links, YAML) were run locally and their output attached to each pull request; the application code did not
+change, and Jacob Wieser ran the full test suite on Windows on `9fcfc47` (#127).
 
 **Merged without a teammate approval.** All of these had their checks green from #72 on. Most are
 documentation only; the others are #67 (interface layout), #68 (code organisation), #90 – #92 (lifecycle
@@ -79,10 +79,15 @@ rows) and #125 (workflow comments). Tom Springer can still review any of them.
   Springer, but no approval; #91 was merged too early and reverted in #92.
 - 8 December, after the Sprint 3 Review: #96 – #98, the `v1.0.1` release pull request #99, #100 (license)
   and #101 – #103. The team can still object to the license.
-- 9 – 13 December: #104, #107 and #109 (Prince Kennedy's), #111 – #113, #115 – #125 and #129.
+- 9 – 13 December: #104, #107 and #109 (Prince Kennedy's), #111 – #113 (merged by Mikias Eyob
+  Woldetsadik), #115 – #125, #129 and #132.
 
-Apart from #90 – #92, these merges from 1 December on were Sebastiano Druda's decision. The first action of
-the Sprint 3 Retrospective (no more exceptions on `main`) targets this pattern.
+Tom Springer merged #90 – #92 and Mikias Eyob Woldetsadik merged #111 – #113; the other merges from
+1 December on were Sebastiano Druda's decision. The first action of the Sprint 3 Retrospective (no more
+exceptions on `main`) targets this pattern.
+
+The review gate started in Sprint 2. In Sprint 1 only the story pull requests needed a review, so the other
+Sprint 1 pull requests merged without one (#28, #34 – #36, #43 – #53) are not listed as exceptions.
 
 **Pushed directly to `main`, without a pull request.** Commits `d5ed3f6` – `7fdce0f` by Tom Springer on
 1 December (Sprint 2 report drafts, removed again in `7fdce0f`); commit `d063889` by Sebastiano Druda on

@@ -108,7 +108,7 @@ not part of the discussion: the merges of #96 – #100 and release `v1.0.1`.
 | Action | Result | What happened |
 |---|---|---|
 | Stable line endings (#70) | Worked | Line endings stayed clean on Windows and macOS, and PR #93 added a *Tests on Windows* job to CI. |
-| Member-owned tracks (#71) | Partly worked | Sebastiano Druda, Tom Springer and Jacob Wieser authored or reviewed PR #80, but putting all 33 SP into that one pull request on 3 December meant closing the track pull requests #74 – #79. Prince Kennedy and Mikias Eyob Woldetsadik have no recorded implementation pull requests. |
+| Member-owned tracks (#71) | Partly worked | Sebastiano Druda, Tom Springer and Jacob Wieser authored or reviewed PR #80, but putting all 33 SP into that one pull request on 3 December meant closing the track pull requests #74 – #79. Prince Kennedy and Mikias Eyob Woldetsadik have no recorded implementation pull requests (later, on 11 December, they wrote #109 and #110). |
 | Dates, availability and check-ins (#71) | Partly worked | The board dates were correct from Day 1. Availability and the twice-weekly check-ins were not recorded, and written daily coordination started only on 5 December. |
 
 **What helped:**
@@ -132,8 +132,8 @@ not part of the discussion: the merges of #96 – #100 and release `v1.0.1`.
 - **Releasing on Day 1.** Tagging `v1.0.0` on 3 December left little time for review and documentation,
   and the release came before the Sprint Review.
 - **One large pull request instead of tracks.** Putting all 33 SP into PR #80 replaced the member-owned
-  tracks (#74 – #79), and as a result Prince Kennedy's and Mikias Eyob Woldetsadik's Sprint 3 work does
-  not appear in the repository records.
+  tracks (#74 – #79), and as a result Prince Kennedy's and Mikias Eyob Woldetsadik's Sprint 3 work did
+  not appear in the repository records (until #109 and #110 on 11 December).
 - **Merges without approval.** PR #80 was reviewed by Jacob Wieser and approved by Tom Springer, but #73
   and #81 were merged without approval, and later #90 – #92 and #96 – #103 too (see the
   [exceptions](definition-of-done.md#exceptions)).

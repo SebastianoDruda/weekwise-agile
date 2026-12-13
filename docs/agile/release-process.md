@@ -49,9 +49,9 @@ Only then is the release tagged.
    git push origin v0.1.0
    ```
 
-3. The `release.yml` workflow does the rest. It checks that the tag is on `main`, runs every check again
-   and publishes the GitHub Release from the notes file. It stops if the tag is not on `main`, a check
-   fails, or the notes are missing or still marked as a draft.
+3. The `release.yml` workflow does the rest. It checks that the tag is on `main`, runs the type checks, lint,
+   unit, integration and end-to-end tests again and publishes the GitHub Release from the notes file. It stops
+   if the tag is not on `main`, a check fails, or the notes are missing or still marked as a draft.
 4. Close the milestone and mention the release in the Sprint report.
 
 The GitHub Release is named after the Sprint, for example *Sprint 1 — v0.1.0 Usable Foundation*. A
@@ -74,9 +74,9 @@ record. Any further exception needs a team decision recorded in the meeting log.
 
 | Workflow | What it checks | When it runs |
 |---|---|---|
-| `repository-checks.yml` | Markdown style, links between repository files, and YAML. | Every push and pull request |
-| `ci.yml` | Type checks, lint and formatting, unit tests, database integration tests and the production build; the tests also run on Windows. | Pushes to `main` and pull requests |
-| `e2e.yml` | The main user journeys and automated accessibility checks (axe, WCAG 2.2 A/AA) in Chromium, on desktop and mobile widths. | Pushes to `main` and pull requests |
-| `release.yml` | Checks a version tag, runs every check again and publishes the GitHub Release. | Version tags only |
+| `repository-checks.yml` | Markdown style, links between repository files, and YAML. | Pushes to `main` and pull requests |
+| `ci.yml` | Type checks, lint and formatting, unit tests, database integration tests, the production build and `npm audit`; lint and the tests also run on Windows. | Pushes to `main` and pull requests |
+| `e2e.yml` | Type checks and lint, then the main user journeys and automated accessibility checks (axe, WCAG 2.2 A/AA) in Chromium, on desktop and mobile widths. | Pushes to `main` and pull requests |
+| `release.yml` | Checks a version tag, runs the type checks, lint, unit, integration and end-to-end tests again, and publishes the GitHub Release. | Version tags only |
 
 A new check is added only together with real tests to run.
