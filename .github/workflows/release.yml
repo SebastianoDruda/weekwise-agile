@@ -2,9 +2,10 @@
 #
 # A team member creates the tag only after the Sprint Review has accepted the
 # increment (docs/agile/release-process.md). The workflow checks that the tagged
-# commit is on main, runs every check again on it, and publishes the release notes
-# from docs/releases/<tag>.md. It publishes nothing if the commit is not on main, a
-# check fails, or the notes are missing or still marked as a draft.
+# commit is on main, runs the type checks, lint, unit, integration and end-to-end
+# tests again on it, and publishes the release notes from docs/releases/<tag>.md.
+# It publishes nothing if the commit is not on main, a check fails, or the notes
+# are missing or still marked as a draft.
 name: Release
 
 on:

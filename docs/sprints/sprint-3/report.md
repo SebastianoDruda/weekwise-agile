@@ -130,15 +130,15 @@ Sprint 3 delivers the complete local **Weekwise MVP (`v1.0.0`)**:
   `data/backups/` (the newest seven). A strict Content Security Policy is set. All remaining best-practice
   items are in: R-2 type scale and aligned numbers, R-3 colour tokens, R-4 a guard against losing unsaved
   edits with repeated *Escape*, R-5 44 px touch targets, R-7 a read transaction for exports and notes on
-  moving data, R-8 a query-plan test with 100 courses, 1,000 assignments and 5,000 tasks, R-9 a keyboard
-  journey and a 409 draft test. Dependabot, `npm audit` and *Tests on Windows* run in CI.
+  moving data, R-8 a load test with 100 courses, 1,000 assignments and 5,000 tasks (under one second), R-9 a
+  keyboard journey and a 409 draft test. Dependabot, `npm audit` and *Tests on Windows* run in CI.
 
 **Evidence:**
 
 - **Local checks.** On `v1.0.0` (`d4db79d` on macOS, `d063889` on Windows): 191 unit, 104 SQLite integration
   and 143 end-to-end tests. On PR #93 before the merge (`b10bdb8`, clean macOS by Sebastiano Druda and Windows
   by Tom Springer): 540 files type-checked without errors or warnings, **193 unit tests**, **112 integration
-  tests** (including backup exports in a transaction, automatic backups, migration 12 and query plans with
+  tests** (including backup exports in a transaction, automatic backups, migration 12 and a load test with
   1,000 assignments) and **160 end-to-end tests**, none failing. Also checked by hand on Windows: restoring a
   `v1.0.0` backup (format 2) into format 3, and 23 pages without CSP or console errors.
 - **GitHub Actions** on `main` (`dd6f331`): CI (including *Tests on Windows*), E2E, Repository checks and
@@ -279,7 +279,7 @@ Three actions from the Sprint 2 Retrospective (#70, #71) were carried into Sprin
 
 | Area | Sprint 1 | Sprint 2 | Sprint 3 |
 |---|---|---|---|
-| Peer review | Approvals after the merge | Approval before the merge on #56 – #65; #67 – #69 without | Two reviewers on #80; #73, #81 and `d063889` without |
+| Peer review | Approvals after the merge | Approval before the merge on #56 – #65; #67 – #69 without | Two reviewers on #80; #73, #81, `d063889` and later merges without ([exceptions](../../agile/definition-of-done.md#exceptions)) |
 | Planning and board | Late Planning, wrong dates | Selection recorded; dates fixed late; no availability | Dates right on Day 1; epics, views and assignees drifted until the 5 December audit |
 | Participation | Implementation by one member | All five tested; coding by one member | Three members wrote or reviewed #80 and the audit fixes; two not recorded |
 | Release and checks | Released before the Review | Held for the Review; workaround for the Actions limit | `v1.0.0` released before the Review; Actions green and R-10 hardening |
@@ -291,15 +291,16 @@ Wieser, Prince Kennedy, Mikias Eyob Woldetsadik), before the Sprint 3 Review. Fu
 [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md#sprint-3-retrospective--2026-12-08).
 
 - **Sprint 2 actions:** #70 (line endings) worked; #71 member-owned tracks partly worked (one combined pull
-  request, #80, and no recorded implementation pull requests by Prince Kennedy and Mikias Eyob Woldetsadik); #71
-  dates, availability and check-ins partly worked (dates right from Day 1, availability and check-ins not
-  recorded, written coordination from 5 December).
+  request, #80, and, as of 8 December, no recorded implementation pull requests by Prince Kennedy and Mikias
+  Eyob Woldetsadik, who wrote #109 and #110 on 11 December); #71 dates, availability and check-ins partly
+  worked (dates right from Day 1, availability and check-ins not recorded, written coordination from 5
+  December).
 - **What helped:** the layered architecture (ADR 0005); spike #42 turned into ten concrete fixes (R-1 – R-10);
   CI working again on Linux and Windows, with local checks on macOS; the Lab 6 Test Card and Learning Card for
   US-17 (P1 – P3, improvements in #97); Tom Springer's audit on 5 December.
 - **What slowed us down:** releasing `v1.0.0` on Day 1, before the Review; one large pull request instead of
-  tracks; merges without approval (#73, #81); testing with students after the release; late coordination
-  records.
+  tracks; merges without approval (#73, #81 and later ones); testing with students after the release; late
+  coordination records.
 
 **Actions agreed (for any continuation of the project):**
 
@@ -313,8 +314,8 @@ Wieser, Prince Kennedy, Mikias Eyob Woldetsadik), before the Sprint 3 Review. Fu
 
 The team discussed product priorities, scope and design choices together; Git history, pull request reviews
 and issue activity are the main traceable record. The contributions below are based on evidence up to **8
-December 2026**, and for Prince Kennedy up to 10 December. Prince Kennedy confirmed his row on 10 December 2026.
-Mikias Eyob Woldetsadik's confirmation is still pending before the final submission.
+December 2026**, with the later pull requests and checks added up to 13 December. Prince Kennedy confirmed his
+row on 10 December 2026. Mikias Eyob Woldetsadik's confirmation is still pending before the final submission.
 
 - **Sebastiano Druda** — Scrum Master and repository administrator: led the Sprint 3 implementation in a shared
   Claude Code session (US-13 – US-20 and #39 – #42 in PR #80), updated the Sprint dates (#73), prepared and
@@ -333,16 +334,20 @@ Mikias Eyob Woldetsadik's confirmation is still pending before the final submiss
   and cascade fixes (`5112815`), checked `revisions` on Windows (including restoring a `v1.0.0` backup from
   format 2 to 3, and CSP on 23 pages), built R-2 and R-9, updated the Markdown documents, refreshed six README
   screenshots (adding `work-desktop.png`), merged PR #93 (`dd6f331`), wrote the US-17 moderator preparation
-  (`simulated-feedback.md`, PR #96) and moderated the three student sessions (P1 – P3, 8 December).
+  (`simulated-feedback.md`, PR #96) and moderated the three student sessions (P1 – P3, 8 December). Attended
+  the Retrospective and the Review on 8 December, and approved PRs #105 (9 December) and #106 (10 December).
 - **Jacob Wieser** — co-wrote Sprint 3 commits in the shared session and reviewed the first six commits of PR #80
-  (US-13 – US-17, #70), checking the migrations, the link rules and the sharing times.
+  (US-13 – US-17, #70), checking the migrations, the link rules and the sharing times. Commented on PR #90 (7
+  December), attended the Retrospective and the Review on 8 December, and on 13 December ran the full checks
+  on Windows on `9fcfc47` (lint, 210 unit and 113 integration tests passed, #127).
 - **Prince Kennedy** — On 10 December 2026, tested the running app on macOS (`http://localhost:3000`, a separate
   demo database): sample data, Overview, My Work, Planner, Connect and a backup download. Every one of those
   checks worked. Was not at the student sessions on 8 December. The same day, opened #108 and fixed the
   task-row keyboard order in #109, so Tab goes from Change to Remove and then into the editor. Drafted with AI
   assistance (Cursor).
-- **Mikias Eyob Woldetsadik** — *Sprint 3 contributions (testing, outside evaluation and Review participation)
-  to be confirmed and added by the member before 16 December.*
+- **Mikias Eyob Woldetsadik** — attended the Retrospective and the Review on 8 December. On 11 December wrote
+  PR #110 (the theme button with sun and moon icons, approved by Sebastiano Druda) and merged PRs #111 – #113.
+  *Other Sprint 3 contributions to be confirmed and added by the member before 16 December (#128).*
 
 ## 9. Next Sprint direction
 

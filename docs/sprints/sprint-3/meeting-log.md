@@ -127,6 +127,27 @@ The twice-weekly check-ins agreed in #71 were not recorded; #71 was closed on 8 
     Sprint 3 Review the same day (#82). Dark mode, visual options and recurring availability were logged as
     future backlog ideas; dark mode was then built the same evening (PR #98) and released in `v1.0.1`.
 
+### 2026-12-08 — Sprint 3 Retrospective (10:00 – 13:00)
+
+- **Who:** all five members.
+- **Outcomes:** the Sprint 2 actions were checked and two actions agreed; full
+  [record](../../agile/reviews-and-retrospectives.md#sprint-3-retrospective--2026-12-08).
+
+### 2026-12-08 — Sprint 3 Review (14:00 – 15:00)
+
+- **Who:** all five members.
+- **Outcomes:** the increment on `main` (`dd6f331`) was inspected and the US-17 decision `Tune` confirmed;
+  full [record](../../agile/reviews-and-retrospectives.md#sprint-3-review--2026-12-08).
+
+### 2026-12-08 — Evening merges and `v1.0.1`
+
+- **Who:** Sebastiano Druda.
+- **Outcomes:** PRs #96 (21:18), #97 (21:29) and #98 (22:04, dark mode) merged without approval; `v1.0.1`
+  published at 22:18 (PR #99); the license merged at 22:20 (PR #100); #88 closed.
+
+The times of the student sessions P1 – P3 were not recorded (asked in #131), so their place among the
+8 December entries is not certain.
+
 ### Optional sessions P4 – P5 (by 16 December 2026)
 
 Not needed, because the minimum of three sessions was reached and #88 was closed on 8 December. If they take

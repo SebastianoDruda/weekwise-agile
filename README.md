@@ -98,10 +98,10 @@ characters and must be unique among active courses; problems are explained next 
 never deletes anything: an archived course keeps its assignments and can be restored at any time. An
 archived course without assignments can be deleted for good after a confirmation. *(US-03)*
 
-**Assignments.** Each assignment has a title, a course and a due date; an effort estimate in hours and
-notes are optional. Assignments can be opened, edited and deleted for good after a confirmation that lists
-the tasks, planned sessions and invitations that go with them. Errors are listed at the top of the form and
-next to each field, and nothing typed is lost. *(US-04)*
+**Assignments.** Each assignment has a title, a course and a due date; an effort estimate in hours and notes
+are optional. Assignments can be opened, edited and deleted for good after a confirmation that lists the tasks
+and planned sessions deleted with them; linked invitations are kept, without the link. Errors are listed at
+the top of the form and next to each field, and nothing typed is lost. *(US-04)*
 
 **Deadlines.** The Overview lists overdue assignments first, then everything due today or later, by date.
 Each item says its status in words, such as “Due today”, “Due tomorrow” or “2 days overdue”, and opens its
@@ -130,8 +130,8 @@ words and numbers, for example “8 h over: 20 h planned, 12 h available.” The
 overloaded days. Warnings never block or change the plan. *(US-10)*
 
 **Next tasks.** The Overview orders unfinished tasks by rules shown on the page: overdue assignments first,
-then the earliest due date, then the order of the tasks within an assignment. Each task says why it is in
-its place. *(US-11)*
+then the earliest due date, then the order of the tasks within an assignment. Each task shows its due status
+and its number within the assignment, which explain its place. *(US-11)*
 
 **Backup and restore.** *Backup and restore* (in the sidebar) downloads all data as one JSON file.
 Restoring checks the whole file first, shows what it contains and what will be replaced, and only replaces
@@ -151,11 +151,11 @@ recipient. Without these features the text can be selected and copied by hand. T
 the student did last (*Draft*, *Copied* or *Passed to your share menu*) and always says that Weekwise
 cannot know whether a message was sent or read. *(US-14)*
 
-**Saved opportunities.** *Connect* also keeps a personal list of workshops, internships, events,
-scholarships and competitions. Title and category are required; a deadline, a link (only `http` or
-`https` addresses), tags and notes are optional. The list shows each deadline in words, and opportunities
-can be edited, or deleted after a confirmation. The sample data has three made-up opportunities marked
-“Sample”, which are removed together with the other sample records. *(US-15)*
+**Saved opportunities.** *Connect* also keeps a personal list of workshops, internships, events, scholarships,
+competitions and other opportunities. Title and category are required; a deadline, a link (only `http` or
+`https` addresses), tags and notes are optional. The list shows each deadline in words, and opportunities can
+be edited, or deleted after a confirmation. The sample data has three made-up opportunities marked “Sample”,
+which are removed together with the other sample records. *(US-15)*
 
 **Finding opportunities.** Saved opportunities can be filtered by category, by deadline (next 7 or 30
 days, not passed yet, already passed, no deadline) and by tag. The filter is part of the page address, so
@@ -203,7 +203,7 @@ and asks whether to save anyway or to drop the change. Nothing is lost while you
 ### New in `v1.0.1` (Sprint 3 patch)
 
 - **Finishing and reopening assignments.** An assignment can be marked as done and reopened at any time.
-  Done assignments move to a *Completed* section in My Work, which can be folded, and leave the overdue and
+  Done assignments move to a *Completed* section in My Work and leave the overdue and
   upcoming counters, *Suggested next* and the Planner's list of tasks to plan (sessions already planned
   stay), but stay in backups (schema version 12, backup format version 3).
 - **Suggestions improved with students (US-17, #88).** After sessions with three external students (P1 –
@@ -216,13 +216,13 @@ and asks whether to save anyway or to drop the change. Nothing is lost while you
 - **Deleting (#90).** An assignment can be deleted for good after a confirmation that names its tasks,
   planned sessions and linked invitations, and an empty archived course can be deleted. The Overview hides
   *Add assignment* when every course is archived.
-- **My Work and Planner.** My Work can filter assignments by course (`?course=`). The Planner adds *Copy
-  last week* (copying the available hours into the shown week), *Undo* after removing a planned session,
-  and a download of the shown week as an `.ics` calendar file.
-- **Automatic backups and safer dialogs (R-1 – R-10).** Every start of the app saves a JSON backup copy in
-  `data/backups/` and keeps the newest seven. Dialogs protect unsaved edits from backdrop clicks and
-  repeated Escape presses, controls on touch screens are at least 44 px, and one type scale
-  (`--ww-text-*`) and named colour tokens are used on every screen.
+- **My Work and Planner.** My Work can filter assignments by course (`?course=`). The Planner adds *Copy last
+  week's hours* (filling the empty days of the shown week from the week before), *Undo* after removing a
+  planned session, and a download of the shown week as an `.ics` calendar file.
+- **Automatic backups and safer dialogs (R-1 – R-10).** Every start of the app saves a JSON backup copy in a
+  `backups/` folder next to the database (`data/backups/` by default) and keeps the newest seven. Dialogs
+  protect unsaved edits from backdrop clicks and repeated Escape presses, small buttons on touch screens are
+  44 px high, and one type scale (`--ww-text-*`) and named colour tokens are used on every screen.
 - **Optional dark mode.** A *Dark mode* option at the bottom of the sidebar (inside the menu on a phone);
   light stays the default, and the choice is kept in this browser.
 
@@ -232,7 +232,7 @@ The screenshots show the app with the made-up sample data.
 
 ![My Work: active assignments with a course filter, due dates, effort, task progress and a deadline status for each (“2 days overdue”, “Due today”, “Due in 5 days”), the overdue one marked with a bar.](docs/images/work-desktop.png)
 
-*My Work: course filtering, task progress, and collapsible Completed assignments.*
+*My Work: course filtering, task progress and deadline status.*
 
 ![The Planner for one week: each day is a row on a shared hour scale with its planned tasks, its available time and a status such as “Fits” or “1 h over”, below a week summary that names the overloaded day and controls for copying hours or exporting the week calendar (.ics).](docs/images/planner-desktop.png)
 
@@ -340,12 +340,12 @@ schema version 11 and backup format 2; `v1.0.1` upgrades the database to **schem
 Earlier releases (`v0.1.0`, `v0.2.2`, `v1.0.0`) cannot open a schema version 12 database, so to keep an
 older database as it is, try a new version with a separate `WEEKWISE_DB_PATH` (see below).
 
-**Backups and moving data.** *Backup and restore* downloads a JSON file with every record
-([format: ADR 0004](docs/architecture/adr/0004-backup-format.md)). Keep backups outside the project
-folder; uploads larger than 5 MB are refused. Every start of the app also writes a copy to
-`data/backups/` and keeps the newest seven, and each can be restored the same way. To move your data to
-another computer, either download and restore a backup, or stop Weekwise completely and copy
-`data/weekwise.db` together with its `-wal` and `-shm` files.
+**Backups and moving data.** *Backup and restore* downloads a JSON file with every record ([format: ADR
+0004](docs/architecture/adr/0004-backup-format.md)). Keep backups outside the project folder; uploads larger
+than 5 MB are refused. Every start of the app also writes a copy to `data/backups/` (next to the database) and
+keeps the newest seven, and each can be restored the same way. To move your data to another computer, either
+download and restore a backup, or stop Weekwise completely and copy `data/weekwise.db` together with its
+`-wal` and `-shm` files.
 
 **Starting over.** Stop the app and delete `data/weekwise.db` together with the `-wal` and `-shm` files
 next to it; this removes all your records. Sample data alone can be removed in the app (My Work →
@@ -385,13 +385,13 @@ The tests follow the layers of the app.
   backup validation, including leap years, year ends and daylight-saving changes.
 - **Integration tests** (**113** tests in 15 files) run every storage operation against real SQLite files.
   They check constraints, transactions, restarts, automatic backups, migrations from older versions, and a
-  realistic load (100 courses, 1,000 assignments, 5,000 tasks) with `EXPLAIN QUERY PLAN` checks that the
-  indexes are used.
+  realistic load (100 courses, 1,000 assignments, 5,000 tasks) that must load in under a second.
 - **End-to-end tests** (**19** Playwright files) drive the built app in Chromium, at a desktop and a phone
-  size, starting from empty databases (the restore tests have their own server, because restoring replaces
-  all data). They cover each story's acceptance criteria, keyboard use including a full keyboard-only
-  student journey (`tests/e2e/keyboard-journey.e2e.ts`), the protection of unsaved edits in dialogs, touch
-  target sizes, the navigation drawer, the app without JavaScript, and no sideways scrolling at 320 px.
+  size, starting from empty databases (the first-launch and restore tests have their own servers, because they
+  need an empty database or replace all data). They cover each story's acceptance criteria, keyboard use
+  including a full keyboard-only student journey (`tests/e2e/keyboard-journey.e2e.ts`), the protection of
+  unsaved edits in dialogs, the navigation drawer, the app without JavaScript, and no sideways scrolling at
+  320 px.
 
 Every page and important dialog state is also scanned with [axe](https://github.com/dequelabs/axe-core)
 against the WCAG 2.2 A and AA rules, and the five main pages are scanned again in the dark theme
@@ -408,10 +408,14 @@ Three GitHub Actions workflows run on every pull request and on `main`:
 - **E2E:** type and lint checks first, so it stops early on simple errors, then the Playwright journeys
   and accessibility scans.
 
-Once a month, Dependabot proposes updates to the npm dependencies and the GitHub Actions. A fourth workflow, **Release**, runs when a version tag
-is pushed: it checks that the tagged commit is on `main`, runs every check again on it, and publishes the
-GitHub release from `docs/releases/<version>.md`. Guard jobs make sure that no workflow can report success
-for checks that do not exist.
+Once a month, Dependabot proposes updates to the npm dependencies and the GitHub Actions. `npm audit`
+checks only runtime dependencies, and Weekwise has none yet (all packages are needed only to build and
+test it), so it reports nothing for now.
+
+A fourth workflow, **Release**, runs when a version tag is pushed: it checks that the tagged commit is on
+`main`, runs the type checks, lint, unit, integration and end-to-end tests again on it, and publishes the
+GitHub release from `docs/releases/<version>.md`. Guard jobs in CI and E2E make sure that they cannot report
+success for checks that do not exist.
 
 ## Architecture and design
 
@@ -473,6 +477,7 @@ weekwise-agile/
 │   ├── routes/                       Pages and form actions, one folder per app section
 │   │   ├── +layout.svelte            App shell: skip link, sidebar, menu drawer, theme button
 │   │   ├── +page.*                   Overview (/): counts, suggested next task, next tasks, deadlines
+│   │   ├── +error.svelte             Error page
 │   │   ├── work/                     My Work: courses, assignments, tasks, removals, sample data
 │   │   ├── planner/                  Week timeline, availability, planned sessions, week .ics file
 │   │   ├── connect/                  Study invitations, saved opportunities, interests, .ics files
@@ -519,8 +524,9 @@ Imports use the `#lib/...` alias with the file extension. The
 | `/work` | My Work: courses, assignments (filter `?course=`), completed assignments, sample data |
 | `/work/assignments/new`, `/work/assignments/[id]` (`/edit`, `/remove`) | Create, view, edit and delete an assignment; its tasks and progress |
 | `/work/assignments/[id]/tasks/[taskId]/remove`, `/work/courses/[id]/remove` | Confirmation pages for deleting a task or an empty archived course |
+| `/work/sample-data` | Remove the sample data |
 | `/planner` (`?week=`) | Week timeline, available hours, planned sessions, plan preview |
-| `/planner/sessions/[id]` | Change the day or length of a planned session, or remove it |
+| `/planner/sessions/[id]` | Change the day or length of a planned session (removing is done in the Planner's day dialog) |
 | `/planner/calendar` | Download the shown week as an `.ics` calendar file |
 | `/connect`, `/connect/invitations/…`, `/connect/opportunities/…` | Study invitations, saved opportunities with filters, interests |
 | `/connect/opportunities/[id]/calendar` | Download an opportunity as an all-day `.ics` entry |
@@ -608,7 +614,7 @@ erDiagram
 | `planned_sessions` | A task planned on a date for a number of minutes | `date`, `task_id` |
 | `availability` | Minutes available for studying on a date | Primary key `date` |
 | `invitations` | Study invitation drafts and what was done with them | `assignment_id` |
-| `opportunities` | Saved workshops, internships, events, scholarships, competitions | `deadline` |
+| `opportunities` | Saved workshops, internships, events, scholarships, competitions and others | `deadline` |
 | `interests` | The student's interests, compared with opportunity tags | Primary key `tag` |
 
 Courses, assignments, tasks, planned sessions, invitations and opportunities also have `created_at` and
@@ -642,8 +648,8 @@ The interface follows the [Weekwise design system](docs/design/README.md):
   for status colours and light backgrounds;
 - the Inter Tight font, shipped with the app without loading anything from other sites;
 - one type scale (`--ww-text-xs` to `--ww-text-3xl`) and a 4 px spacing scale;
-- controls at least 44 px high (small controls too on touch screens), and dialogs that ask before
-  throwing away unsaved edits.
+- buttons at least 44 px high (small row buttons too on touch screens), other links and toggles at least
+  24 px, and dialogs that ask before throwing away unsaved edits.
 
 Where the app differs from the design system is recorded in the design notes. Two reviews compare the code
 with lists of HCI and architecture practices: [practices 1 – 100](docs/architecture/best-practices-review.md)
@@ -708,7 +714,7 @@ Weekwise is built by team *5Guys*:
 | Jacob Wieser | [@wieserjac](https://github.com/wieserjac) | Developer | Database and application logic |
 | Tom Springer | [@tom-spri](https://github.com/tom-spri) | Developer | Hardware programming and planning |
 | Prince Kennedy | [@emekss](https://github.com/emekss) | Developer | Frontend and responsive interfaces |
-| Mikias Eyob Woldetsadik | — | Developer | Database and backend |
+| Mikias Eyob Woldetsadik | [@micomiki](https://github.com/micomiki) | Developer | Database and backend |
 
 The Product Owner is Usman Rafiq, the course professor. What each member contributed is recorded in each
 Sprint's report: [Sprint 1](docs/sprints/sprint-1/report.md#8-individual-contributions) ·
@@ -747,7 +753,7 @@ replacing the license text:
 |---|---|
 | Use, study, run and change Weekwise for personal study, teaching, research and other noncommercial purposes | Use it, or software based on it, for a commercial purpose: selling it, offering it as a paid service, or using it in a business for profit |
 | Share copies and changed versions, if they keep the license and the `Required Notice` lines in [LICENSE](LICENSE) | Remove the copyright notice or present the work as your own |
-| Use it in schools, universities, public research bodies, charities and other noncommercial organizations | Hold the authors liable: the software is provided as is, without any warranty |
+| Use it in schools, universities, public research bodies, charities and other noncommercial organisations | Hold the authors liable: the software is provided as is, without any warranty |
 
 For any commercial use, contact the authors for a separate license. Because commercial use is
 excluded, this is a *source-available* license, not an open-source license in the sense of the Open

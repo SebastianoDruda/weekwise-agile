@@ -1,6 +1,6 @@
 # Backlog management
 
-The Product Backlog lives in the GitHub Project *Weekwise | Agile Development*. The Project is the single
+The Product Backlog lives in the GitHub Project *Weekwise · Backlog*. The Project is the single
 source of truth: its Issues are the live backlog. Markdown files only keep baselines, such as the
 [backlog baseline](../product/backlog-baseline.md), and decisions.
 

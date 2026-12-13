@@ -53,7 +53,8 @@ delivered in PR #80.
 ### Capacity
 
 Sprint 2 Retrospective action 2 asked for every member's availability by Day 1 (3 December). It was still
-missing at the 5 December audit, and it is not filled in afterwards. Story points are never turned into hours
+missing at the 5 December audit, and it is not filled in afterwards; the only figure is Prince Kennedy's
+own, for 10 December. Story points are never turned into hours
 or used to compare people.
 
 | Member | Availability and role in Sprint 3 |
@@ -140,9 +141,10 @@ Tasks are the engineering steps of a story. They have no story points of their o
   README, missing Sprint 3 records, old documentation, some dead code, and review follow-ups not yet opened
   (#83 – #86).
 - **Backlog change for Lab 6 (6 December).** Looking back at Sprints 1 – 3 showed many automated tests (295
-  Vitest and 148 end-to-end) but no outside evidence for the main product assumptions. The team **added** #88
-  (the US-17 experiment, 0 SP), **changed** #82 and the [closure](closure.md) so the Review would look at the
-  Learning Card, and **moved** this test ahead of further features ([experiment](experiment.md)).
+  Vitest and 148 end-to-end, on `main` after PR #87) but no outside evidence for the main product assumptions.
+  The team **added** #88 (the US-17 experiment, 0 SP), **changed** #82 and the [closure](closure.md) so the
+  Review would look at the Learning Card, and **moved** this test ahead of further features
+  ([experiment](experiment.md)).
 
 ## Risks and dependencies
 
