@@ -9,7 +9,7 @@ This is the repository version of the Sprint 3 report (Delivery 05). It uses the
 Sprint 1 and Sprint 2 reports. The submitted PDF, verified on 11 December 2026, is in
 [docs/deliveries/](../../deliveries/05-delivery-sprint-3-report.pdf).
 
-**State on 9 December 2026.** All twelve estimated items (**33 of 33 SP**) were merged in PR #80 on
+**State on 11 December 2026.** All twelve estimated items (**33 of 33 SP**) were merged in PR #80 on
 3 December and released early as `v1.0.0`, before the Sprint Review, at the Scrum Master's decision. Then:
 
 - **PR #87** (6 December) closed the audit follow-ups #83 (R-1), #84 (R-4), #85 (R-6) and #86 (R-10) and added
@@ -29,8 +29,9 @@ Sprint 1 and Sprint 2 reports. The submitted PDF, verified on 11 December 2026, 
   assignments with an open task can be suggested and names urgent assignments without open tasks
   (candidate B), shows the estimated work not yet planned (candidate C), and adds P2's requests (clickable
   Overview counters, deadline status in My Work, `h:mm` input). Dependabot now skips major updates of
-  `@types/node` and `typescript`; its pull requests #94 (failing `npm ci`) and #95 were closed. PRs #96 and
-  #97 were merged without a teammate's approval ([exceptions](../../agile/definition-of-done.md#exceptions)).
+  `@types/node` and `typescript`; its pull requests #94 (failing `npm ci`) and #95 were closed.
+- **PR #98** (merged on 8 December) added the optional dark mode. PRs #96 – #98 were merged without a
+  teammate's approval ([exceptions](../../agile/definition-of-done.md#exceptions)).
 
 The Retrospective and the Review were held on 8 December with all five members, and #71, #82 and spike #88
 were closed that day. The `v1.0.0` milestone was closed on 9 December. Because the Sprint runs until
@@ -120,23 +121,23 @@ Sprint 3 delivers the complete local **Weekwise MVP (`v1.0.0`)**:
   comparison instead of silently overwriting.
 - **Database and backups.** Migrations 8 – 11 bring the schema to version 11 (invitations, sharing times,
   opportunities, interests). Backup format 2 exports all eight collections and still restores format 1
-  backups from `v0.1.0` – `v0.2.2`.
-- **Hardening for `v1.0.1` (PR #90 and PR #93, on `main` at `dd6f331`).** Permanently deleting assignments and
-  empty archived courses, with an Overview fix (#90); finishing and reopening assignments (a *Completed*
+  backups from `v0.2.2`.
+- **Hardening for `v1.0.1` (PR #90 and PR #93, on `main` at `dd6f331`).** Permanently deleting assignments
+  and empty archived courses, with an Overview fix (#90); finishing and reopening assignments (a *Completed*
   section in My Work); a course filter in My Work; *Copy last week*, *Undo* after removing a session and a
-  week `.ics` export in the Planner. Migration 12 adds the completion date (**schema 12**), and exports move to
-  **backup format 3** while formats 1 and 2 still restore. At startup the app keeps automatic copies in
+  week `.ics` export in the Planner. Migration 12 adds the completion date (**schema 12**), and exports move
+  to **backup format 3** while formats 1 and 2 still restore. At startup the app keeps automatic copies in
   `data/backups/` (the newest seven). A strict Content Security Policy is set. All remaining best-practice
   items are in: R-2 type scale and aligned numbers, R-3 colour tokens, R-4 a guard against losing unsaved
-  edits with repeated *Escape*, R-5 44 px touch targets, R-7 a read transaction for exports and notes on moving
-  data, R-8 a query-plan test with 100, 1,000 and 5,000 assignments, R-9 a keyboard journey and a 409 draft
-  test. Dependabot, `npm audit` and *Tests on Windows* run in CI.
+  edits with repeated *Escape*, R-5 44 px touch targets, R-7 a read transaction for exports and notes on
+  moving data, R-8 a query-plan test with 100 courses, 1,000 assignments and 5,000 tasks, R-9 a keyboard
+  journey and a 409 draft test. Dependabot, `npm audit` and *Tests on Windows* run in CI.
 
 **Evidence:**
 
 - **Local checks.** On `v1.0.0` (`d4db79d` on macOS, `d063889` on Windows): 191 unit, 104 SQLite integration
-  and 143 end-to-end tests. On `main` after PR #93 (`b10bdb8`, clean macOS by Sebastiano Druda and Windows by
-  Tom Springer): 540 files type-checked without errors or warnings, **193 unit tests**, **112 integration
+  and 143 end-to-end tests. On PR #93 before the merge (`b10bdb8`, clean macOS by Sebastiano Druda and Windows
+  by Tom Springer): 540 files type-checked without errors or warnings, **193 unit tests**, **112 integration
   tests** (including backup exports in a transaction, automatic backups, migration 12 and query plans with
   1,000 assignments) and **160 end-to-end tests**, none failing. Also checked by hand on Windows: restoring a
   `v1.0.0` backup (format 2) into format 3, and 23 pages without CSP or console errors.
@@ -241,7 +242,8 @@ in the sample data; and the work per day does not subtract the time already plan
   open tasks, each linked to its page; and the known work not yet planned is shown without changing the work
   per day. P2's small requests (clickable counters, overdue status in *My Work*, `h:mm` input) are included.
   All of this is in PR #97, released in `v1.0.1`. Dark mode (P1), more visual options and recurring
-  availability (P3) are kept as future backlog ideas. The Review also noted the limits: a small group chosen
+  availability (P3) were kept as future backlog ideas; dark mode was then built the same evening (PR #98)
+  and released in `v1.0.1`. The Review also noted the limits: a small group chosen
   without randomness (three students: direction, not statistics), a short session on demo data rather than a
   real semester, the effect of being observed, a fixed order of the steps, and no measured decision times.
 
@@ -309,10 +311,10 @@ Wieser, Prince Kennedy, Mikias Eyob Woldetsadik), before the Sprint 3 Review. Fu
 
 ## 8. Individual contributions
 
-The team discussed product priorities, scope and design choices together; Git history, pull request reviews and
-issue activity are the main traceable record. The contributions below are based on evidence up to **8 December
-2026**. Prince Kennedy confirmed his row on 10 December 2026. Mikias Eyob Woldetsadik's confirmation is still
-pending before the final submission.
+The team discussed product priorities, scope and design choices together; Git history, pull request reviews
+and issue activity are the main traceable record. The contributions below are based on evidence up to **8
+December 2026**, and for Prince Kennedy up to 10 December. Prince Kennedy confirmed his row on 10 December 2026.
+Mikias Eyob Woldetsadik's confirmation is still pending before the final submission.
 
 - **Sebastiano Druda** — Scrum Master and repository administrator: led the Sprint 3 implementation in a shared
   Claude Code session (US-13 – US-20 and #39 – #42 in PR #80), updated the Sprint dates (#73), prepared and
@@ -320,7 +322,9 @@ pending before the final submission.
   the GitHub Project's README, views, assignees and milestones (6 December), prepared Delivery 05 (PR #89),
   wrote PR #90 (lifecycle deletions), built the `revisions` hardening (R-3, R-5, R-7, R-8, finishing
   assignments, CSP, automatic backups at startup, Windows CI, Dependabot, Planner and My Work improvements), and
-  checked and approved PR #93 on macOS (160 end-to-end tests passed).
+  checked and approved PR #93 on macOS (160 end-to-end tests passed). On 8 December: attended the
+  Retrospective and the Review, built the `Tune` refinements (PR #97) and the optional dark mode (PR #98),
+  published `v1.0.1` (PR #99) and added the license (PR #100).
 - **Tom Springer** — checked Sprint 3 on Windows (295 Vitest tests, `check`, `lint`), reviewed and approved PR
   #80 and recommended R-1, R-4, R-6 and R-10, co-wrote Sprint 3 commits, ran the full repository and board audit
   on 5 December, closed the completed epics (#21, #24, #25, #26), fixed the release notes, milestones and

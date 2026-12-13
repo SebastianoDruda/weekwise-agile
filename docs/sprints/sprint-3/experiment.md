@@ -197,9 +197,11 @@ On 6 December 2026 the team made three backlog changes for this test (recorded i
 | **Tune** | 50 – 74 % understanding, or repeated confusion about urgent assignments without tasks, planned time, or the two lists | Add targeted refinements for `v1.0.1` or Sprint 4: (a) show urgent assignments without tasks in the suggestion or in a separate note on the Overview; (b) base the work per day on the effort not yet planned; and/or (c) make the two Overview headings clearer. |
 | **Pivot** | Below 50 % understanding, or students clearly preferring the plain deadline list | Simplify *Suggested next* to the most urgent deadline, or a task the student pins, instead of work per day. |
 
-**Decision (8 December 2026, three students):** **`Tune`** ([section 6](#6-learning-card--known-limitations-n--3-tune)).
-Option (a) became a sentence in *How this suggestion is made* and a note on the Overview for overdue or
-nearly-due assignments without open tasks; the ranking itself is unchanged. Option (b) became a separate *not
-yet planned* figure instead of a change to the work per day. Option (c) was not needed (0 of 3 confused). The
-refinements are in PR #97, released in `v1.0.1`; dark mode, visual options and recurring availability are in
-the [backlog baseline](../../product/backlog-baseline.md#refinement-log) as future ideas.
+**Decision (8 December 2026, three students):** **`Tune`** ([section
+6](#6-learning-card--known-limitations-n--3-tune)). Option (a) became a sentence in *How this suggestion is
+made* and a note on the Overview for overdue or nearly-due assignments without open tasks; the ranking itself
+is unchanged. Option (b) became a separate *not yet planned* figure instead of a change to the work per day.
+Option (c) was not needed (0 of 3 confused). The refinements are in PR #97, released in `v1.0.1`. Visual
+options and recurring availability are in the [backlog
+baseline](../../product/backlog-baseline.md#refinement-log) as future ideas; dark mode was built the same
+evening (PR #98) and is also in `v1.0.1`.

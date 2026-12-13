@@ -120,7 +120,7 @@ merged by 15 November.
 
 | Task | What | Result |
 |---|---|---|
-| S1 | Sprint Planning: goal, selection, tasks, capacity, Definition of Done | Done, 15 November ([Sprint Goals](../../agile/sprint-goals.md#sprint-1)) |
+| S1 | Sprint Planning: goal, selection, tasks, Definition of Done (capacity not recorded) | Done, 15 November ([Sprint Goals](../../agile/sprint-goals.md#sprint-1)) |
 | S2 | Keep the board up to date during the Sprint | Done |
 | S3 | Log every team meeting | Done, 23 November ([meeting log](meeting-log.md)) |
 | S4 | Ask a few students how they track assignments, and watch them use the app | Done (confirmed 23 November) |
@@ -136,7 +136,7 @@ See [section 5 of the report](report.md#5-impediments-and-challenges).
 
 | Risk | What we did about it |
 |---|---|
-| One chain of stories: a delay early on delays everything after it. | Small pull requests merged early; US-02 storage first, because it unblocks the rest. |
+| One chain of stories: a delay early on delays everything after it. | Small pull requests merged early; US-01 (the app shell) and US-02 (storage) first, because they unblock the rest. |
 | The stack was new to part of the team (SvelteKit 3, released in October 2026). | ADR 0001 accepted at Planning; conventions written down in the architecture notes and tests. |
 | No velocity yet. | 16 SP treated as a forecast; US-05 first to drop. |
 | GitHub cannot enforce reviews on this plan. | Reviews and green checks kept by team agreement ([repository rules](../../agile/backlog-management.md#repository-rules)). |

@@ -204,8 +204,8 @@ and asks whether to save anyway or to drop the change. Nothing is lost while you
 
 - **Finishing and reopening assignments.** An assignment can be marked as done and reopened at any time.
   Done assignments move to a *Completed* section in My Work, which can be folded, and leave the overdue and
-  upcoming counters, *Suggested next* and the Planner, but stay in backups (schema version 12, backup
-  format version 3).
+  upcoming counters, *Suggested next* and the Planner's list of tasks to plan (sessions already planned
+  stay), but stay in backups (schema version 12, backup format version 3).
 - **Suggestions improved with students (US-17, #88).** After sessions with three external students (P1 –
   P3, see the [experiment](docs/sprints/sprint-3/experiment.md)), *How this suggestion is made* says that
   only assignments with an open task can be suggested, and *Suggested next* names overdue or nearly-due
@@ -254,8 +254,8 @@ The screenshots show the app with the made-up sample data.
 
 ### Known limitations
 
-- An assignment marked as done leaves the deadlines, the suggestions and the Planner; it stays in My Work
-  under *Completed* and can be reopened.
+- An assignment marked as done leaves the deadlines, the suggestions and the Planner's list of tasks to
+  plan (its sessions already planned stay); it stays in My Work under *Completed* and can be reopened.
 - Available time is entered week by week; there is no repeating weekly template yet.
 - Planned sessions have a day and a length, not a clock time.
 - Restoring a backup replaces all data; two sets of data cannot be merged.
@@ -378,7 +378,8 @@ Policy (`script-src 'self'` with a nonce for each request in `src/app.html`, `ob
 
 The tests follow the layers of the app.
 
-- **Unit tests** (**210** tests in 21 files) cover the pure domain rules: validation, calendar dates,
+- **Unit tests** (**210** tests in 21 files) cover the pure domain rules (18 files) and three browser
+  helpers (navigation, notices, theme). The domain tests cover validation, calendar dates,
   effort, deadline status and order, weeks, availability, planning limits, overload, priorities, the
   explained suggestion, study invitations, saved opportunities, calendar files, interest matches and
   backup validation, including leap years, year ends and daylight-saving changes.
@@ -493,7 +494,7 @@ weekwise-agile/
 │   │       ├── components/           forms/, layout/ (header, dialog, theme button), status/
 │   │       ├── styles/tokens.css     Design tokens for the light and the dark theme
 │   │       ├── assets/               Logo
-│   │       └── *.ts                  Navigation, notices, dialogs, theme, form enhancement
+│   │       └── *.ts                  Navigation, notices, dialogs, theme, form enhancement (+ *.test.ts)
 │   ├── app.html · app.css            HTML template (CSP nonce, theme before first paint), global styles
 │   └── hooks.server.ts               Opens the database, runs migrations and the startup backup
 ├── tests/e2e/                        Playwright journeys, keyboard journey, axe scans, test server
@@ -610,7 +611,8 @@ erDiagram
 | `opportunities` | Saved workshops, internships, events, scholarships, competitions | `deadline` |
 | `interests` | The student's interests, compared with opportunity tags | Primary key `tag` |
 
-Courses, assignments, tasks and opportunities also have `created_at` and `updated_at`. Dates are stored
+Courses, assignments, tasks, planned sessions, invitations and opportunities also have `created_at` and
+`updated_at`; availability has `updated_at`. Dates are stored
 without a time or time zone, so a deadline never moves by a day, and effort is stored in whole minutes, so
 totals are exact. The app checks every rule first and explains problems next to the field; the `CHECK`
 constraints and foreign keys above are a second safety net. The database changes only through numbered
@@ -662,14 +664,14 @@ team learns. The [roadmap](docs/product/roadmap.md) shows the dates, and each
 
 ## How the team works
 
-Weekwise is built with Scrum, in three two-week Sprints. The live Product Backlog and the Sprint board
-are on the [GitHub Project](https://github.com/users/SebastianoDruda/projects/4); every story is an issue
-with acceptance criteria, an estimate in story points and a link to its epic. Each Sprint starts with a
-Planning that sets the Sprint Goal and the selected work, and ends with a Sprint Review, a Retrospective
-and a release. A story is Done only when it meets the
-[Definition of Done](docs/agile/definition-of-done.md): acceptance criteria checked in the running app,
-automated tests, green checks, a teammate's review, accessibility and small screens checked, data kept
-safe and documentation up to date.
+Weekwise is built with Scrum, in three Sprints: Sprint 1 lasted one week, Sprints 2 and 3 two weeks each. The
+live Product Backlog and the Sprint board are on the [GitHub
+Project](https://github.com/users/SebastianoDruda/projects/4); every story is an issue with acceptance
+criteria, an estimate in story points and a link to its epic. Each Sprint starts with a Planning that sets the
+Sprint Goal and the selected work, and ends with a Sprint Review, a Retrospective and a release. A story is
+Done only when it meets the [Definition of Done](docs/agile/definition-of-done.md): acceptance criteria
+checked in the running app, automated tests, green checks, a teammate's review, accessibility and small
+screens checked, data kept safe and documentation up to date.
 
 The records of each Sprint (Sprint Backlog, meeting log, demo script, closure and report) are in
 [`docs/sprints/`](docs/sprints/README.md); the Sprint Goals and Planning results in
@@ -705,7 +707,7 @@ Weekwise is built by team *5Guys*:
 | Sebastiano Druda | [@SebastianoDruda](https://github.com/SebastianoDruda) | Scrum Master, repository administrator, developer | Design, project management and communication |
 | Jacob Wieser | [@wieserjac](https://github.com/wieserjac) | Developer | Database and application logic |
 | Tom Springer | [@tom-spri](https://github.com/tom-spri) | Developer | Hardware programming and planning |
-| Prince Kennedy | — | Developer | Frontend and responsive interfaces |
+| Prince Kennedy | [@emekss](https://github.com/emekss) | Developer | Frontend and responsive interfaces |
 | Mikias Eyob Woldetsadik | — | Developer | Database and backend |
 
 The Product Owner is Usman Rafiq, the course professor. What each member contributed is recorded in each
@@ -751,8 +753,8 @@ For any commercial use, contact the authors for a separate license. Because comm
 excluded, this is a *source-available* license, not an open-source license in the sense of the Open
 Source Initiative; the team chose it instead of MIT, which would allow commercial use.
 
-Weekwise uses the [Inter Tight](https://github.com/rsms/inter) font (SIL Open Font License 1.1) and icons
-from [Lucide](https://lucide.dev) (ISC License). It was made for the course *Agile Practices and
-Processes* at the Free University of Bozen-Bolzano. An earlier, separate prototype repository
-(`SebastianoDruda/weekwise`) was retired and deleted on 16 November 2026; none of its code or issues are
-part of this project.
+Weekwise uses the [Inter Tight](https://fonts.google.com/specimen/Inter+Tight) font (SIL Open Font License
+1.1) and icons from [Lucide](https://lucide.dev) (ISC License). It was made for the course *Agile Practices
+and Processes* at the Free University of Bozen-Bolzano. An earlier, separate prototype repository
+(`SebastianoDruda/weekwise`) was retired and deleted on 16 November 2026; none of its code or issues are part
+of this project.

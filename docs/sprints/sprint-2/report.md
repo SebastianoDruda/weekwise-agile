@@ -84,10 +84,11 @@ transaction, so a bad file cannot overwrite the student's work.
   29 November, while GitHub Actions was down): **129 unit tests, 79 SQLite integration tests and 110
   end-to-end tests**, including mobile sizes and accessibility scans for WCAG 2.2 A/AA
   ([closure, section 1](closure.md#1-post-merge-check-and-team-testing-of-the-increment)).
-- **GitHub Actions** after the reset, on `main` at `7fdce0f5` on 1 December: CI, E2E and Repository checks
+- **GitHub Actions** after the reset, on `main` at `7fdce0f` on 1 December: CI, E2E and Repository checks
   all passed. The earlier failures to start were caused by the used-up minutes, not by the code.
 
-Screenshots: [Planner](../../images/planner-desktop.png) · [Overview](../../images/overview-desktop.png).
+Screenshots of `v0.2.2`: [docs/images/ at the
+tag](https://github.com/SebastianoDruda/weekwise-agile/tree/v0.2.2/docs/images).
 
 ## 4. Stakeholder feedback
 
@@ -130,7 +131,7 @@ instead of releasing early.
 
 | Area | Sprint 1 | Sprint 2 |
 |---|---|---|
-| Peer review | Some approvals after the merge | Approval before merging the feature pull requests |
+| Peer review | Approvals after the merge (#29 – #33) | Approval before merging the feature pull requests |
 | Planning | Late Planning, no capacity record | Clearer selection and contingency; availability still not recorded |
 | Participation | Implementation by one member | All members tested; coding still by one member |
 | Release and checks | Released before the Review | Held for the Review; GitHub checks working again |

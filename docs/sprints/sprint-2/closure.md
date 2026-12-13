@@ -19,7 +19,7 @@ course dates, 19 November – 2 December, in the documents on 1 December and on 
 | Story pull requests #58 – #64 merged into `main` | Done | Sebastiano Druda, after Tom Springer's approval | 23 November |
 | Pull requests #67 – #69 (UI clarity, repository structure, README) merged | Done, **without approval** ([exception](../../agile/definition-of-done.md#exceptions)) | Sebastiano Druda | 24 November, 00:06 – 00:17 |
 | Checks run locally while GitHub Actions was down | Done | Sebastiano Druda (macOS), Tom Springer (Windows) | 23 – 24 and 29 November |
-| Checks run again on GitHub after the reset (CI, E2E, Repository checks) | All green on `7fdce0f5` | GitHub Actions | 1 December |
+| Checks run again on GitHub after the reset (CI, E2E, Repository checks) | All green on `7fdce0f` | GitHub Actions | 1 December |
 | Team testing of the merged increment ([section 1](#1-post-merge-check-and-team-testing-of-the-increment)) | Done | All five members | 24 November – 1 December |
 | Student usability evaluation ([section 4](#4-student-usability-evaluation)) | Moved to Sprint 3, for the complete MVP | Team | Sprint 3 |
 | Sprint Review ([sections 2 – 3](#2-sprint-review-agenda-30-minutes)) | Held; 24 SP accepted; no external stakeholder | Team, led by the Scrum Master | By 1 December (confirmed that day) |
@@ -66,7 +66,8 @@ member's focus is in the [report, section 8](report.md#8-individual-contribution
   version 7 and rollbacks) and **110 end-to-end tests** (desktop and Pixel 7 sizes, 320 px layout, a version
   without JavaScript, and accessibility scans for WCAG 2.2 A/AA).
 - Links between Markdown files: 42 files checked, none broken.
-- Screenshots in [docs/images/](../../images/).
+- Screenshots of `v0.2.2`: [docs/images/ at the
+  tag](https://github.com/SebastianoDruda/weekwise-agile/tree/v0.2.2/docs/images).
 
 ## 2. Sprint Review agenda (30 minutes)
 
@@ -75,9 +76,10 @@ Start the app with a separate demo database first (`WEEKWISE_DB_PATH=data/demo.d
 
 1. **Sprint Goal (2 min).** Read it out and ask: was it met?
 2. **Demo (12 min).** Steps 1 – 12 of the [demo script](demo-script.md) in the live app.
-3. **Accepted work (3 min).** US-06 – US-12, 24 of 24 SP. Every story pull request was approved before the
-   merge (#56 – #65); #67 – #69 were merged without approval; checks were run locally while GitHub Actions
-   was down ([exceptions](../../agile/definition-of-done.md#exceptions)).
+3. **Accepted work (3 min).** US-06 – US-12, 24 of 24 SP. Every Sprint 2 pull request was approved before the
+   merge (#56 – #65, including the story pull requests #58 – #64); #67 – #69 were merged without approval;
+   checks were run locally while GitHub Actions was down
+   ([exceptions](../../agile/definition-of-done.md#exceptions)).
 4. **Feedback (8 min).** What the five members found in their testing, any student feedback (section 4) and
    comments from those present. For each, decide: accept, postpone or reject, and why.
 5. **Backlog and Sprint 3 (5 min).** Does the Sprint 3 forecast (`v1.0.0`, US-13 – US-17, 16 SP across Study
@@ -149,7 +151,7 @@ Following the [release process](../../agile/release-process.md), before the end 
       Springer on #58 – #64.
 - [x] All five members tested the merged increment after 24 November.
 - [x] The full local checks passed: Vitest (208 tests) and Playwright with WCAG 2.2 scans (110 tests).
-- [x] GitHub Actions ran again on `main` after the reset: CI, E2E and Repository checks green on `7fdce0f5`
+- [x] GitHub Actions ran again on `main` after the reset: CI, E2E and Repository checks green on `7fdce0f`
       on 1 December.
 - [x] Sprint Review recorded (held; confirmed by the Scrum Master on 1 December; no outside feedback).
 - [x] Retrospective recorded (actions in #70 and #71).

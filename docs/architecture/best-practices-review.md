@@ -60,11 +60,11 @@ to the product.
 
 ### C. Task breakdown and weekly planner
 
-All ten practices (21 – 30) are **⏳ planned** with the Sprint 2 stories: splitting assignments into
-tasks and showing progress (US-06, US-07), availability where unknown is not zero (US-08), planning
-without drag-and-drop with weeks from Monday to Sunday (US-09), clear workload and overload warnings that
-update at once (US-10), and a preview of changes (US-18). Two foundations are already there: effort is
-stored in whole minutes, so totals are exact (26, 27), and dates have no time, so weeks cannot move across
+All ten practices (21 – 30) are **⏳ planned** with the Sprint 2 stories: splitting assignments into tasks and
+showing progress (US-06, US-07), availability where unknown is not zero (US-08), planning without
+drag-and-drop with weeks from Monday to Sunday (US-09), clear workload and overload warnings that update at
+once (US-10); a preview of changes (US-18) is a Sprint 3 candidate. Two foundations are already there: effort
+is stored in whole minutes, so totals are exact (26, 27), and dates have no time, so weeks cannot move across
 time zones (28).
 
 ### D. Recommendations, networking and opportunities
@@ -76,7 +76,7 @@ time zones (28).
 | 33 | User-controlled decisions | ✅ | Nothing is changed automatically; overdue items are only shown. |
 | 34 | Non-destructive what-if planning | ⏳ | US-18. |
 | 35 – 37 | Invitation status, privacy, sharing fallback | ⏳ | US-13, US-14. |
-| 38 | Transparent opportunity sources | ◐ | Demo records are labeled “Sample” everywhere; opportunities themselves come with US-15. |
+| 38 | Transparent opportunity sources | ◐ | Demo records are labelled “Sample” everywhere; opportunities themselves come with US-15. |
 | 39 | Explainable opportunity matching | ⏳ | US-20 (optional). |
 | 40 | Clear external navigation | ⏳ | US-16; there are no external links in the app yet. |
 

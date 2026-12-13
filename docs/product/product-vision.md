@@ -48,7 +48,7 @@ keeping the messaging tools they already use.
 
 ## Product Goal
 
-Over three two-week Sprints, deliver a working, easy-to-use web app, on laptops and phones, that lets a
+Over three Sprints, deliver a working, easy-to-use web app, on laptops and phones, that lets a
 student add an assignment, split it into tasks, plan the week's work and understand the coming deadlines.
 Then, if this core works well, add a small set of practical features for connecting with others and for
 deciding what to do next.
@@ -80,7 +80,8 @@ deciding what to do next.
 - No student accounts, live messaging, automatic imports of university data, or public directory of people
   and opportunities.
 - Students share invitations themselves through other tools; opportunities are saved by hand.
-- The main constraint is six weeks of development. Extra features may be cut after a Sprint Review.
+- The main constraint is the short development time: five weeks, from 11 November to 16 December 2026. Extra
+  features may be cut after a Sprint Review.
 
 ## Hypotheses to validate
 
@@ -100,3 +101,4 @@ deciding what to do next.
 | 2026-12-07 | Reduced the US-17 target from five to eight external students to three to five. | Not enough time in Sprint 3 before the Review; applied to the experiment, the report and the moderator preparation. | Experiment preparation (PR #96) |
 | 2026-12-08 | US-17 status set to *In progress*: 2 of 3 – 5 sessions held (P1, P2). | The first two student sessions took place on 8 December; at least three were needed for a decision. | Lab 6 sessions (#88) |
 | 2026-12-08 | US-17 status set to *Supported, with targeted changes* (P1 – P3, three sessions). | The third session reached the minimum: every Test Card threshold was met, and all three students asked for the same change, candidate B ([experiment, section 6](../sprints/sprint-3/experiment.md#6-learning-card--known-limitations-n--3-tune)). | Lab 6 sessions (#88), recorded for the Sprint 3 Review |
+| 2026-12-13 | Product Goal and constraint: three Sprints over five weeks, instead of three two-week Sprints over six weeks. | Sprint 1 lasted one week (11 – 18 November) in the course schedule. | Documentation check |

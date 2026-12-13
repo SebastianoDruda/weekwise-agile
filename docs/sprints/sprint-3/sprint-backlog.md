@@ -78,7 +78,8 @@ before the merge ([Definition of Done](../../agile/definition-of-done.md)). In S
   (lifecycle deletions, reviewed and extended by Tom Springer before the merge on 7 December) and PR #93
   (`v1.0.1` hardening, checked and approved by Sebastiano Druda and merged at `dd6f331` on 7 December).
 - On 8 – 9 December, PRs #96 (US-17 records), #97 (US-17 refinements) and #98 – #104 were merged without
-  approval.
+  approval. Later merges without approval are listed in the
+  [Definition of Done exceptions](../../agile/definition-of-done.md#exceptions).
 
 Every merge without approval is recorded in the
 [Definition of Done exceptions](../../agile/definition-of-done.md#exceptions).

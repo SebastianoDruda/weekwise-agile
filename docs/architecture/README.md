@@ -34,7 +34,7 @@ src/routes  ──►  src/lib/ui  ──►  src/lib/domain
 |---|---|---|
 | `src/lib/domain/` | Pure business rules and domain types: validation of courses, assignments, tasks, study invitations, saved opportunities and interests, calendar dates and weeks, `.ics` export, effort, deadline status and ordering, task progress, availability, planning limits, workload (overload), priority ranking, explained suggestions and the backup format. No framework, browser or database code. | nothing outside `domain/` |
 | `src/lib/server/` | Persistence and server-side use cases: the SQLite connection, migrations, recovery error taxonomy, data access for courses, assignments, tasks, availability, planned sessions, invitations, opportunities, interests, sample data and backup/restore, request helpers. Never sent to the browser (enforced by SvelteKit). | `domain/` |
-| `src/lib/ui/` | Everything that renders or runs in the browser: components, design tokens and styles, assets, navigation model, confirmation messages, form enhancement. | `domain/` |
+| `src/lib/ui/` | Everything that renders or runs in the browser: components, design tokens and styles, assets, navigation model, confirmation messages, dialogs, theme, form enhancement. | `domain/` |
 | `src/routes/` | Pages and form actions that connect the layers: load data through `server/`, render it with `ui/`. | all of the above |
 
 Because every screen uses the same domain rules, the same data always gives the same result, and the
@@ -46,8 +46,8 @@ rules can be unit tested without a browser or a database.
 .
 ├── src/
 │   ├── routes/                     Pages and form actions, one folder per app section
-│   │   ├── +layout.svelte          App shell: skip link, sidebar, menu drawer, <main>
-│   │   ├── +page.*                 Overview (/) with next tasks and deadlines
+│   │   ├── +layout.svelte          App shell: skip link, sidebar, menu drawer, theme button, <main>
+│   │   ├── +page.*                 Overview (/): counts, suggested next task, next tasks, deadlines
 │   │   ├── work/                   My Work (/work), assignments, tasks, course/assignment removal, sample data
 │   │   ├── planner/                Week timeline, availability, planned sessions, week .ics export (/planner)
 │   │   ├── connect/                Study invitations, saved opportunities and interests (/connect)
@@ -68,11 +68,11 @@ rules can be unit tested without a browser or a database.
 │   │   └── ui/
 │   │       ├── components/
 │   │       │   ├── forms/          Form fields, error summary, assignment, invitation & opportunity forms
-│   │       │   ├── layout/         Page header, breadcrumbs, empty state, dialog, opening animation
+│   │       │   ├── layout/         Page header, breadcrumbs, empty state, dialog, opening animation, theme button
 │   │       │   └── status/         Notices, deadline status, sample badge
 │   │       ├── styles/             Design tokens (tokens.css)
 │   │       ├── assets/             Logo
-│   │       └── *.ts                Navigation model, notices, dialogs, form enhancement
+│   │       └── *.ts                Navigation model, notices, dialogs, theme, form enhancement (+ *.test.ts)
 │   ├── app.css · app.html          Global styles and HTML template
 │   └── hooks.server.ts             Prepares DB migrations and startup auto-backup before the first request
 ├── tests/e2e/                      Playwright journeys, keyboard journey, accessibility scans, configuration

@@ -26,6 +26,7 @@ gantt
     Course Sprint 2                      :done,    c2, 2026-11-19, 2026-12-02
     US-06 – US-12 (24 SP, Done)          :done,    s2, 2026-11-23, 2026-11-24
     Review, Retrospective, release v0.2.2 :done,   e2, 2026-11-24, 2026-12-02
+    Release v0.2.2 (1 Dec)               :milestone, done, r2, 2026-12-01, 0d
 
     section Sprint 3 · v1.0.0 Weekwise MVP
     US-13 – US-20, #39 – #42 (33 SP, Done) :done,  s3, 2026-12-03, 2026-12-03

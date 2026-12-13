@@ -36,8 +36,9 @@ down. No external stakeholder took part; the team reviewed the increment itself.
     chore #70 for Sprint 3.
 - **Backlog changes:** no change in scope. The Sprint 3 forecast stayed at US-13 – US-17 (16 SP), a
   student evaluation of the full MVP was planned for Sprint 3, and #70 and #71 were added.
-- **Evidence:** the screenshots in [docs/images/](../images/) and the green checks on `main` on
-  1 December.
+- **Evidence:** the screenshots of that time
+  ([`v0.2.2`](https://github.com/SebastianoDruda/weekwise-agile/tree/v0.2.2/docs/images)) and the green checks
+  on `main` on 1 December.
 
 ### Sprint 3 Review — 2026-12-08
 
@@ -100,7 +101,7 @@ Jacob Wieser, Prince Kennedy and Mikias Eyob Woldetsadik. Issue: #82. It covered
 Sprint 3, released as `v1.0.0` on 3 December. It took place before the Sprint Review.
 
 The record was written later that day. A few facts from after 13:00 were added while writing it and were
-not part of the discussion: the merges of #96 – #100, release `v1.0.1` and the current test counts.
+not part of the discussion: the merges of #96 – #100 and release `v1.0.1`.
 
 **The Sprint 2 actions:**
 
@@ -134,7 +135,7 @@ not part of the discussion: the merges of #96 – #100, release `v1.0.1` and the
   tracks (#74 – #79), and as a result Prince Kennedy's and Mikias Eyob Woldetsadik's Sprint 3 work does
   not appear in the repository records.
 - **Merges without approval.** PR #80 was reviewed by Jacob Wieser and approved by Tom Springer, but #73
-  and #81 were merged without approval, and later #96 – #100 too (see the
+  and #81 were merged without approval, and later #90 – #92 and #96 – #103 too (see the
   [exceptions](definition-of-done.md#exceptions)).
 - **Testing with students after the release.** The student sessions ran after `v1.0.0`, so their
   findings needed a patch release instead of being part of the MVP.

@@ -66,6 +66,7 @@ is written down: no meetings, attendees or decisions are added afterwards.
 ### 2026-12-01 — Sprint 2 closure
 
 - **Who:** Sebastiano Druda (Scrum Master). A record-keeping step, not a team meeting.
-- **Decisions:** Sprint 2 dates set to the course schedule (19 November – 2 December) on the board and in the
-  documents; Review and Retrospective records added; individual contributions confirmed by each member (as
-  reported to the Scrum Master); release `v0.2.2` finished and published after the Review; #66 closed.
+- **Decisions:** Sprint 2 dates set to the course schedule (19 November – 2 December) in the documents (the
+  board followed on 2 December); Review and Retrospective records added; individual contributions confirmed by
+  each member (as reported to the Scrum Master); release `v0.2.2` finished and published after the Review; #66
+  closed.

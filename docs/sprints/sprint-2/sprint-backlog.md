@@ -52,7 +52,8 @@ GitHub cannot enforce this on our plan, so the person merging checks the approva
 ([how the review is checked](../../agile/definition-of-done.md#how-the-review-is-checked)). A story is Done
 only after its pull request has been approved and merged.
 
-The story pull requests #56 – #65 were approved before the merge. The pull requests #67 – #69 were merged on
+The Sprint 2 pull requests #56 – #65 (the seven stories #58 – #64 and three documentation pull
+requests) were approved before the merge. The pull requests #67 – #69 were merged on
 24 November without approval ([exception](../../agile/definition-of-done.md#exceptions)).
 
 ## Refinement decisions
@@ -147,7 +148,7 @@ Tasks are the engineering steps of a story. They have no story points of their o
 - **GitHub Actions unavailable until 1 December.** The free monthly minutes were used up, so the checks did
   not start on GitHub. The same commands were run locally and attached to each pull request
   ([exception](../../agile/definition-of-done.md#exceptions)). After the reset, CI, E2E and Repository checks
-  passed on GitHub on `main` on 1 December (`7fdce0f5`).
+  passed on GitHub on `main` on 1 December (`7fdce0f`).
 - **One reviewer.** Every approval depended on Tom Springer. For an absence of more than two working days,
   the team would agree a substitute in the meeting log.
 
