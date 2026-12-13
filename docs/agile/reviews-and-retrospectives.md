@@ -48,8 +48,9 @@ Woldetsadik. No external stakeholder is recorded. Issue: #82.
 
 The team inspected `main` at `dd6f331`: `v1.0.0` (US-13 – US-20 and #39 – #42, 33 of 33 SP, merged in
 PR #80 and released on 3 December) plus PRs #87, #89, #90 and #93. The team confirmed the `Tune` decision
-of the `US-17` Learning Card (#88). Nothing else was recorded at the meeting; all 33 SP had already met
-the Definition of Done in PR #80.
+of the `US-17` Learning Card (#88), based on the three student sessions (P1 – P3) held earlier that day
+before the Review (exact start times were not recorded; confirmed on 13 December, #131). Nothing else
+was recorded at the meeting; all 33 SP had already met the Definition of Done in PR #80.
 
 This record was written in the evening. Everything merged or published that evening came after the
 meeting and was not inspected: the `P3` record and Learning Card (#96, 21:18), the `Tune` refinements
@@ -164,8 +165,9 @@ whether they can create and find an assignment in Weekwise without help.
 increment after 24 November ([Sprint 2 closure](../sprints/sprint-2/closure.md)). As developers they
 count as internal testers, not independent stakeholders.
 
-**Sprint 3.** On 8 December 2026 Tom Springer ran moderated sessions with three external university
-students, P1 – P3, on the local MVP with demo data (`main` at `dd6f331`). Each session had two parts: a
+**Sprint 3.** On 8 December 2026 (before the 14:00 Sprint 3 Review; exact start times were not recorded)
+Tom Springer ran moderated sessions with three external university students, P1 – P3, on the local MVP
+with demo data (`main` at `dd6f331`). Each session had two parts: a
 15-minute test of the explained suggestion (`US-17`, issue #88) and a short walkthrough of the app. The
 method and the full results are in the [Sprint 3 experiment](../sprints/sprint-3/experiment.md). Three
 sessions is the planned minimum (3 – 5). With all three done, the team chose **`Tune`** in the Learning
