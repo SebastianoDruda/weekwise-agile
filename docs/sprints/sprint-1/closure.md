@@ -16,7 +16,7 @@ and the [meeting log](meeting-log.md). The closure work was tracked in #37.
 | Sprint Review ([sections 2 – 3](#2-sprint-review-agenda-30-minutes)) | Held (confirmed 23 November) | Whole team, led by the Scrum Master | Before 23 November |
 | Sprint Retrospective ([sections 5 – 7](#5-retrospective-agenda-30-minutes)) | Held (confirmed 23 November) | Whole team, led by the Scrum Master | Before 23 November |
 | Product Owner agreed | Done (confirmed 23 November; name recorded on 9 December) | Whole team | — |
-| Individual contributions confirmed | Partly: confirmed by the Scrum Master on 23 November; Prince Kennedy confirmed his row on 10 December; the rows of Jacob Wieser, Tom Springer and Mikias Eyob Woldetsadik still wait for their additions | Each member, for their own row | — |
+| Individual contributions confirmed | Partly: confirmed by the Scrum Master on 23 November; Prince Kennedy confirmed his row on 10 December; Tom Springer confirmed his row on 13 December; the rows of Jacob Wieser and Mikias Eyob Woldetsadik still wait for their additions | Each member, for their own row | — |
 | **Sprint 1 closed** ([section 8](#8-final-release-and-closure-checklist)) | **Done** | Scrum Master | 23 November |
 
 ## 1. Pre-review check of the increment
@@ -121,8 +121,9 @@ activity was done.
 - [x] Sprint Review held (confirmed 23 November).
 - [x] Student usability check held (confirmed 23 November).
 - [x] Retrospective held; the review gate before merging applies in Sprint 2, with Tom Springer as approver.
-- [ ] Each member's contribution confirmed: confirmed by the Scrum Master on 23 November and by Prince
-      Kennedy on 10 December; Jacob Wieser, Tom Springer and Mikias Eyob Woldetsadik still to add or confirm.
+- [ ] Each member's contribution confirmed: confirmed by the Scrum Master on 23 November, by Prince Kennedy
+      on 10 December and by Tom Springer on 13 December; Jacob Wieser and Mikias Eyob Woldetsadik still to
+      add or confirm.
 - [x] Board and documents up to date: Sprint 1 items Done, #37 closed, nothing carried over.
 
 **Not written down at the time, and left to the participants:** the dates and attendees of the Review and

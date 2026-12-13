@@ -19,9 +19,9 @@ The twice-weekly check-ins agreed in #71 were not recorded; #71 was closed on 8 
 | 6 Dec | Lab 6 experiment plan and merge of PR #87 | 2 | #88 and the [experiment](experiment.md) added; PR #87 merged (closing #83 – #86); board restored; PR #89 opened |
 | 7 Dec | PRs #89, #90 and #93 merged; PR #96 opened | 2 | Delivery 05, lifecycle deletions and the `v1.0.1` hardening on `main` (`dd6f331`) |
 | 8 Dec, 10:00 – 13:00 | Sprint 3 Retrospective | 5 | Sprint 2 actions checked; two actions agreed ([record](../../agile/reviews-and-retrospectives.md#sprint-3-retrospective--2026-12-08)) |
+| 8 Dec (before the 14:00 Review; times not recorded) | Student sessions P1 and P2 | 1 (+ P1, P2) | Both understood the suggestion; both asked for a note about urgent assignments without tasks |
+| 8 Dec (before the 14:00 Review; time not recorded) | Student session P3 | 1 (+ P3) | Third such request; minimum of three sessions reached; Learning Card completed with `Tune` |
 | 8 Dec, 14:00 – 15:00 | Sprint 3 Review | 5 | Increment on `main` (`dd6f331`) inspected; Learning Card decision `Tune` confirmed ([record](../../agile/reviews-and-retrospectives.md#sprint-3-review--2026-12-08)) |
-| 8 Dec | Student sessions P1 and P2 | 1 (+ P1, P2) | Both understood the suggestion; both asked for a note about urgent assignments without tasks |
-| 8 Dec | Student session P3 | 1 (+ P3) | Third such request; minimum of three sessions reached; Learning Card completed with `Tune` |
 | 8 Dec | US-17 refinements and merges (Sebastiano Druda) | 1 | PRs #96 – #98 merged without approval (#98: dark mode); #88 closed; `v1.0.1` released |
 
 ## Log
@@ -95,8 +95,15 @@ The twice-weekly check-ins agreed in #71 were not recorded; #71 was closed on 8 
   - Tom Springer opened PR #96 (`docs/88-user-test-experiment`, all 8 checks green) with the
     [moderator preparation](simulated-feedback.md) and a target of three to five students.
 
+### 2026-12-08 — Sprint 3 Retrospective (10:00 – 13:00)
+
+- **Who:** all five members.
+- **Outcomes:** the Sprint 2 actions were checked and two actions agreed; full
+  [record](../../agile/reviews-and-retrospectives.md#sprint-3-retrospective--2026-12-08).
+
 ### 2026-12-08 — Student sessions P1 and P2
 
+- **When:** 8 December 2026, before the 14:00 Sprint 3 Review (exact start times were not recorded; confirmed by Tom Springer on 13 December, #131).
 - **Who:** Tom Springer (moderator) and two external university students, P1 and P2 (anonymous; consent
   given).
 - **Outcomes:**
@@ -114,6 +121,7 @@ The twice-weekly check-ins agreed in #71 were not recorded; #71 was closed on 8 
 
 ### 2026-12-08 — Student session P3
 
+- **When:** 8 December 2026, before the 14:00 Sprint 3 Review (exact start time was not recorded; confirmed by Tom Springer on 13 December, #131).
 - **Who:** Tom Springer (moderator) and an external university student, P3 (anonymous; consent given).
   Moderator and consent recorded on 9 December.
 - **Outcomes:**
@@ -127,12 +135,6 @@ The twice-weekly check-ins agreed in #71 were not recorded; #71 was closed on 8 
     Sprint 3 Review the same day (#82). Dark mode, visual options and recurring availability were logged as
     future backlog ideas; dark mode was then built the same evening (PR #98) and released in `v1.0.1`.
 
-### 2026-12-08 — Sprint 3 Retrospective (10:00 – 13:00)
-
-- **Who:** all five members.
-- **Outcomes:** the Sprint 2 actions were checked and two actions agreed; full
-  [record](../../agile/reviews-and-retrospectives.md#sprint-3-retrospective--2026-12-08).
-
 ### 2026-12-08 — Sprint 3 Review (14:00 – 15:00)
 
 - **Who:** all five members.
@@ -145,8 +147,9 @@ The twice-weekly check-ins agreed in #71 were not recorded; #71 was closed on 8 
 - **Outcomes:** PRs #96 (21:18), #97 (21:29) and #98 (22:04, dark mode) merged without approval; `v1.0.1`
   published at 22:18 (PR #99); the license merged at 22:20 (PR #100); #88 closed.
 
-The times of the student sessions P1 – P3 were not recorded (asked in #131), so their place among the
-8 December entries is not certain.
+The exact start times of the student sessions P1 – P3 were not recorded. Tom Springer confirmed on
+13 December (#131) that all three took place before the Sprint 3 Review (14:00 – 15:00); their exact
+timing relative to the Retrospective (10:00 – 13:00) was not recorded.
 
 ### Optional sessions P4 – P5 (by 16 December 2026)
 
