@@ -182,7 +182,7 @@ is listed. Each member confirms, completes or corrects their own row.
 | Member | Contribution |
 |---|---|
 | Sebastiano Druda | Scrum Master and repository administrator. Prepared the Sprint 1 records (Sprint Backlog, meeting log, report, demo script) and led the Planning on 15 November. Implemented US-01 – US-05 with tests, CI and the release preparation, with AI assistance (Claude Code; disclosed with a `Co-Authored-By` trailer on every commit at the time; the trailers were removed from the history on 11 December 2026, and this report and the README remain the disclosure). Kept the GitHub Project up to date. |
-| Jacob Wieser | Took part in the Planning on 15 November and in accepting ADR 0001. Reviewed and approved the story pull requests #29 – #33 on 16 November. *Further contributions to be added by Jacob.* |
+| Jacob Wieser | Took part in the Planning on 15 November and in accepting ADR 0001. Reviewed and approved the story pull requests #29 – #33 on 16 November. Confirmed by Jacob Wieser on 13 December 2026: this record is correct. |
 | Tom Springer | Took part in the Planning on 15 November and in accepting ADR 0001. Confirmed by Tom Springer on 13 December 2026: this record is correct. |
 | Prince Kennedy | Absent from the Planning on 15 November. No Sprint 1 contribution is recorded in the repository, on the board or in the meeting log as of 17 November. Confirmed by Prince Kennedy on 10 December 2026: this record is correct. |
 | Mikias Eyob Woldetsadik | Absent from the Planning on 15 November. No Sprint 1 contribution is recorded in the repository, on the board or in the meeting log as of 17 November. *To be completed or confirmed by Mikias.* |
