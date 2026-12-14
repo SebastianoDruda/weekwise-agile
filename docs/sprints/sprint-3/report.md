@@ -303,11 +303,11 @@ Wieser, Prince Kennedy, Mikias Eyob Woldetsadik), before the Sprint 3 Review. Fu
 - **What slowed us down:** releasing `v1.0.0` on Day 1, before the Review; one large pull request instead of
   tracks; merges without approval (#73, #81 and later ones); testing with students after the release; late
   coordination records.
-- **Communication challenge (follow-up note, 14 December, #128):** confirming Sprint 1 contributions revealed
-  that Mikias Eyob Woldetsadik had built an independent local proof of concept for US-01 – US-05 (React,
-  FastAPI and SQLite) that never reached the shared repository and fell by the wayside due to less-than-ideal
-  team communication. Strengthening regular, transparent communication across all five members so parallel
-  work is visible early and never gets lost remains a key area to improve.
+- **Communication (follow-up note, 14 December, #128):** when the Sprint 1 contributions were confirmed, the
+  team learned that Mikias Eyob Woldetsadik had built a local proof of concept for US-01 – US-05 (React,
+  FastAPI and SQLite). It was kept out of the shared repository for consistency, and the rest of the team did
+  not know about it. Work done in parallel should be visible to all five members early, so that it can be
+  discussed and used.
 
 **Actions agreed (for any continuation of the project):**
 
@@ -352,15 +352,12 @@ row on 10 December 2026 and Mikias Eyob Woldetsadik confirmed his row on 14 Dece
   checks worked. Was not at the student sessions on 8 December. The same day, opened #108 and fixed the
   task-row keyboard order in #109, so Tab goes from Change to Remove and then into the editor. Drafted with AI
   assistance (Cursor).
-- **Mikias Eyob Woldetsadik** — attended the Sprint 3 Retrospective and Review on 8 December. On 11 December
-  improved the theme control UX by implementing the sun/moon sidebar theme button in PR #110 (approved by
-  Sebastiano Druda), updated the related end-to-end tests (`tests/e2e/theme.e2e.ts`), and merged the README
-  and documentation updates in PRs #111 – #113. Confirmed by Mikias Eyob Woldetsadik on 14 December 2026
-  (#128). *Sprint 1 addendum (#128):* Mikias also clarified that during Sprint 1 he built an independent local
-  proof of concept for US-01 – US-05 (React, FastAPI and SQLite: initial navigation and UI, course and
-  assignment management, local data persistence, and deadlines) to explore the requirements; because of
-  less-than-ideal team communication at the time, this work was not integrated into the shared SvelteKit
-  repository and fell by the wayside ([Sprint 1 report](../sprint-1/report.md#8-individual-contributions)).
+- **Mikias Eyob Woldetsadik** — attended the Retrospective and the Review on 8 December. On 11 December wrote
+  PR #110 (the theme button in the sidebar with sun and moon icons, approved by Sebastiano Druda) and updated
+  its end-to-end tests (`tests/e2e/theme.e2e.ts`), and merged the README and documentation updates in
+  PRs #111 – #113. Confirmed by Mikias Eyob Woldetsadik on 14 December 2026 (#128). In Sprint 1, Mikias had
+  also built a local proof of concept for US-01 – US-05 (React, FastAPI and SQLite), which was kept out of the
+  shared repository ([Sprint 1 report](../sprint-1/report.md#8-individual-contributions)).
 
 ## 9. Next Sprint direction
 
@@ -379,9 +376,8 @@ If Weekwise went on into a **Sprint 4**, four priorities stand out after `v1.0.0
    `v1.0.1`), more visual options (P3), other languages, and formal manual tests with a screen reader and at
    200 % zoom on every page.
 4. **Team communication and visibility of work.** Improve regular check-ins and alignment on the shared
-   architecture and active tasks across all five members from Day 1 of a Sprint, so parallel work—such as
-   Mikias Eyob Woldetsadik's Sprint 1 proof of concept (#128)—is surfaced early, discussed with the team and
-   never falls by the wayside.
+   architecture and active tasks across all five members from Day 1 of a Sprint, so that work done in
+   parallel, such as Mikias Eyob Woldetsadik's Sprint 1 proof of concept (#128), is seen and discussed early.
 
 ## 10. Acknowledgement of AI use
 

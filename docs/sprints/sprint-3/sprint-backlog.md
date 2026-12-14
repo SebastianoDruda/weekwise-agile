@@ -6,9 +6,8 @@
 All twelve estimated items (**33 of 33 SP**) were built, reviewed by Jacob Wieser and Tom Springer and merged
 in PR #80 on 3 December 2026. `v1.0.0` was released the same day, before the Sprint Review, at the Scrum
 Master's decision. The Review and the Retrospective were held on 8 December, and patch release `v1.0.1`
-followed that evening. The pending member contribution confirmations in
-[report section 8](report.md#8-individual-contributions) were completed on 13 – 14 December (#128, #130,
-#131).
+followed that evening. The members confirmed their rows in
+[report section 8](report.md#8-individual-contributions) on 13 – 14 December (issues #128, #130 and #131).
 
 The board first showed placeholder dates (10 – 23 December); they were corrected on 2 December 2026.
 
