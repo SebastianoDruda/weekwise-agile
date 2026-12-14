@@ -64,12 +64,13 @@ still approved each one. Closed on 1 December, when all checks passed on GitHub 
 **Checks run locally again (from 13 December 2026).** GitHub stopped starting jobs because of the account's
 billing. For the documentation pull requests #129 and #132 the repository checks (Markdown lint, relative
 links, YAML) were run locally and their output attached to each pull request; for the documentation pull
-requests #133 and #134, `git diff`, LF line endings and whitespace were checked locally (no `node_modules`
-installed; relative links, heading anchors and cited commit hashes were also verified for #134).
+requests #133 – #136, `git diff`, LF line endings and whitespace were checked locally (no `node_modules`
+installed; relative links and heading anchors were also verified for #134 – #136, and cited commit hashes
+for #134).
 The application code did not change, and Jacob Wieser ran the full test suite on Windows on `9fcfc47` (#127).
 
 **Merged without a teammate approval.** All of these had their checks green on GitHub from #72 to #125 (for
-#129, #132, #133 and #134, see the local-checks exception above). Most are documentation only; the others are #67
+#129, #132 and #133 – #136, see the local-checks exception above). Most are documentation only; the others are #67
 (interface layout), #68 (code organisation), #90 – #92 (lifecycle fixes, and a pull request merged too early
 and then reverted), #97 (`US-17` refinements), #98 (optional dark mode), #99 (version number), #100 (license
 and `package.json`), #109 (keyboard order of the task rows) and #125 (workflow comments). A teammate other
@@ -83,9 +84,9 @@ than the author can still review any of them.
 - 8 December, after the Sprint 3 Review: #96 – #98, the `v1.0.1` release pull request #99, #100 (license)
   and #101 – #103. The team can still object to the license.
 - 9 – 14 December: #104, #107 and #109 (Prince Kennedy's), #111 – #113 (merged by Mikias Eyob
-  Woldetsadik), #115 – #125, #129, #132, #133 and #134 (merged by Tom Springer).
+  Woldetsadik), #115 – #125, #129, #132 and #133 – #136 (merged by Tom Springer).
 
-Tom Springer merged #90 – #92, #133 and #134, and Mikias Eyob Woldetsadik merged #111 – #113; the other merges from
+Tom Springer merged #90 – #92 and #133 – #136, and Mikias Eyob Woldetsadik merged #111 – #113; the other merges from
 1 December on were Sebastiano Druda's decision. The first action of the Sprint 3 Retrospective (no more
 exceptions on `main`) targets this pattern.
 
