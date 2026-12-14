@@ -6,8 +6,9 @@
 All twelve estimated items (**33 of 33 SP**) were built, reviewed by Jacob Wieser and Tom Springer and merged
 in PR #80 on 3 December 2026. `v1.0.0` was released the same day, before the Sprint Review, at the Scrum
 Master's decision. The Review and the Retrospective were held on 8 December, and patch release `v1.0.1`
-followed that evening. Only the members' confirmations of
-[report section 8](report.md#8-individual-contributions) remain open until the Sprint ends on 16 December.
+followed that evening. The pending member contribution confirmations in
+[report section 8](report.md#8-individual-contributions) were completed on 13 – 14 December (#128, #130,
+#131).
 
 The board first showed placeholder dates (10 – 23 December); they were corrected on 2 December 2026.
 
@@ -63,7 +64,7 @@ or used to compare people.
 | Tom Springer | Not recorded as hours — co-author of the shared implementation, Windows checks, approver of PR #80, 5 December audit |
 | Jacob Wieser | Not recorded as hours — co-author of the shared implementation, commit review in PR #80 |
 | Prince Kennedy | About 1 h — manual testing on macOS and the task-row keyboard-order fix (10 December) |
-| Mikias Eyob Woldetsadik | Not recorded as hours — *to be confirmed by the member* |
+| Mikias Eyob Woldetsadik | Not recorded as hours — theme button UX with sun/moon icons and E2E test updates (PR #110), documentation merges (PRs #111 – #113), Retrospective and Review (confirmed 14 December, #128) |
 
 ## Review and merge
 
