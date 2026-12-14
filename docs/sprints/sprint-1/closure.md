@@ -16,7 +16,7 @@ and the [meeting log](meeting-log.md). The closure work was tracked in #37.
 | Sprint Review ([sections 2 – 3](#2-sprint-review-agenda-30-minutes)) | Held (confirmed 23 November) | Whole team, led by the Scrum Master | Before 23 November |
 | Sprint Retrospective ([sections 5 – 7](#5-retrospective-agenda-30-minutes)) | Held (confirmed 23 November) | Whole team, led by the Scrum Master | Before 23 November |
 | Product Owner agreed | Done (confirmed 23 November; name recorded on 9 December) | Whole team | — |
-| Individual contributions confirmed | Partly: confirmed by the Scrum Master on 23 November; Prince Kennedy confirmed his row on 10 December; Jacob Wieser and Tom Springer confirmed their rows on 13 December; Mikias Eyob Woldetsadik's row still waits for his additions or confirmation (#128) | Each member, for their own row | — |
+| Individual contributions confirmed | Done: confirmed by the Scrum Master on 23 November, by Prince Kennedy on 10 December, by Jacob Wieser and Tom Springer on 13 December (#130, #131) and by Mikias Eyob Woldetsadik on 14 December (#128) | Each member, for their own row | 23 November – 14 December |
 | **Sprint 1 closed** ([section 8](#8-final-release-and-closure-checklist)) | **Done** | Scrum Master | 23 November |
 
 ## 1. Pre-review check of the increment
@@ -121,9 +121,9 @@ activity was done.
 - [x] Sprint Review held (confirmed 23 November).
 - [x] Student usability check held (confirmed 23 November).
 - [x] Retrospective held; the review gate before merging applies in Sprint 2, with Tom Springer as approver.
-- [ ] Each member's contribution confirmed: confirmed by the Scrum Master on 23 November, by Prince Kennedy
-      on 10 December and by Jacob Wieser and Tom Springer on 13 December; Mikias Eyob Woldetsadik still to
-      add or confirm (#128).
+- [x] Each member's contribution confirmed: confirmed by the Scrum Master on 23 November, by Prince Kennedy
+      on 10 December, by Jacob Wieser and Tom Springer on 13 December (#130, #131) and by Mikias Eyob
+      Woldetsadik on 14 December (#128).
 - [x] Board and documents up to date: Sprint 1 items Done, #37 closed, nothing carried over.
 
 **Not written down at the time, and left to the participants:** the dates and attendees of the Review and

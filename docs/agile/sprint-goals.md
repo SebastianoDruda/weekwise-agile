@@ -15,7 +15,7 @@ and 3 kept provisional dates (26 November – 9 December and 10 – 23 December)
 |---|---|---|---|---|
 | Sprint 1 | `v0.1.0` *Usable Foundation* | Students can open Weekwise, create courses and assignments, and reliably find their upcoming deadlines in a clear responsive interface. | US-01 – US-05, 16 SP | Closed on 23 November. 16 of 16 SP Done, released on 15 November, Review and Retrospective held. |
 | Sprint 2 | `v0.2.2` *Academic Planning* | Students can turn assignments into smaller tasks, place work in their week, and recognize when the plan is too full. | US-06 – US-12, 24 SP | Closed on 1 December. 24 of 24 SP Done, Review and Retrospective held, released after the Review. |
-| Sprint 3 | `v1.0.0` *Weekwise MVP* | Students can invite classmates to study, keep a simple list of opportunities, and receive explained suggestions for their next task. | US-13 – US-20 and #39 – #42, 33 SP | 33 of 33 SP Done. Released on 3 December, before the Review; Review and Retrospective held on 8 December; `v1.0.1` released the same evening. Member confirmations of the report are open until 16 December. |
+| Sprint 3 | `v1.0.0` *Weekwise MVP* | Students can invite classmates to study, keep a simple list of opportunities, and receive explained suggestions for their next task. | US-13 – US-20 and #39 – #42, 33 SP | 33 of 33 SP Done. Released on 3 December, before the Review; Review and Retrospective held on 8 December; `v1.0.1` released the same evening. Sprint 1 and Sprint 3 member contribution rows are confirmed (#128, #130, #131). |
 
 ## Sprint 1
 
@@ -91,5 +91,5 @@ availability and twice-weekly check-ins were not recorded.
   and `v1.0.1` was released. Issues #71, #82 and #88 were closed.
 - **9 December:** the `v1.0.0` milestone closed.
 
-Only the members' confirmations of section 8 of the [Sprint 3 report](../sprints/sprint-3/report.md)
-remain open, until 16 December.
+The pending member contribution confirmations for Sprint 1 and Sprint 3 were completed on 13 – 14 December
+(#128, #130, #131; see [Sprint 3 report](../sprints/sprint-3/report.md#8-individual-contributions)).

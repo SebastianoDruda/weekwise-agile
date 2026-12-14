@@ -9,7 +9,7 @@ This is the repository version of the Sprint 3 report (Delivery 05). It uses the
 Sprint 1 and Sprint 2 reports. The submitted PDF, verified on 11 December 2026, is in
 [docs/deliveries/](../../deliveries/05-delivery-sprint-3-report.pdf).
 
-**State on 11 December 2026.** All twelve estimated items (**33 of 33 SP**) were merged in PR #80 on
+**State on 14 December 2026.** All twelve estimated items (**33 of 33 SP**) were merged in PR #80 on
 3 December and released early as `v1.0.0`, before the Sprint Review, at the Scrum Master's decision. Then:
 
 - **PR #87** (6 December) closed the audit follow-ups #83 (R-1), #84 (R-4), #85 (R-6) and #86 (R-10) and added
@@ -34,8 +34,9 @@ Sprint 1 and Sprint 2 reports. The submitted PDF, verified on 11 December 2026, 
   teammate's approval ([exceptions](../../agile/definition-of-done.md#exceptions)).
 
 The Retrospective and the Review were held on 8 December with all five members, and #71, #82 and spike #88
-were closed that day. The `v1.0.0` milestone was closed on 9 December. Because the Sprint runs until
-16 December, the members' confirmations of section 8 are reported as still open.
+were closed that day. The `v1.0.0` milestone was closed on 9 December. Prince Kennedy (10 December) and Mikias
+Eyob Woldetsadik (14 December, #128) confirmed their rows in section 8; the remaining rows were written or
+reviewed by their authors.
 
 **Main records:** [Sprint Backlog](sprint-backlog.md) · [meeting log](meeting-log.md) ·
 [demo script](demo-script.md) · [closure](closure.md) · [experiment](experiment.md) ·
@@ -97,7 +98,8 @@ PR #89; the deletion gaps in PR #90; and the remaining best-practice items (R-2,
   15:00) were held on 8 December with all five members; the Review confirmed the US-17 decision `Tune`
   ([record](../../agile/reviews-and-retrospectives.md#sprint-3-review--2026-12-08)). The Product Owner's name
   (Usman Rafiq, course professor) was recorded on 9 December. #82 was closed on 8 December and the milestone on
-  9 December; the confirmations of section 8 remain open.
+  9 December; Prince Kennedy (10 December) and Mikias Eyob Woldetsadik (14 December, #128) confirmed their rows
+  in section 8.
 - **#88, the US-17 experiment:** three of three to five sessions held (P1 – P3, 8 December), Learning Card
   complete (`Tune`); closed on 8 December after PRs #96 and #97.
 
@@ -314,8 +316,8 @@ Wieser, Prince Kennedy, Mikias Eyob Woldetsadik), before the Sprint 3 Review. Fu
 
 The team discussed product priorities, scope and design choices together; Git history, pull request reviews
 and issue activity are the main traceable record. The contributions below are based on evidence up to **8
-December 2026**, with the later pull requests and checks added up to 13 December. Prince Kennedy confirmed his
-row on 10 December 2026. Mikias Eyob Woldetsadik's confirmation is still pending before the final submission.
+December 2026**, with the later pull requests and checks added up to 14 December. Prince Kennedy confirmed his
+row on 10 December 2026 and Mikias Eyob Woldetsadik confirmed his row on 14 December 2026 (#128).
 
 - **Sebastiano Druda** — Scrum Master and repository administrator: led the Sprint 3 implementation in a shared
   Claude Code session (US-13 – US-20 and #39 – #42 in PR #80), updated the Sprint dates (#73), prepared and
@@ -345,9 +347,10 @@ row on 10 December 2026. Mikias Eyob Woldetsadik's confirmation is still pending
   checks worked. Was not at the student sessions on 8 December. The same day, opened #108 and fixed the
   task-row keyboard order in #109, so Tab goes from Change to Remove and then into the editor. Drafted with AI
   assistance (Cursor).
-- **Mikias Eyob Woldetsadik** — attended the Retrospective and the Review on 8 December. On 11 December wrote
-  PR #110 (the theme button with sun and moon icons, approved by Sebastiano Druda) and merged PRs #111 – #113.
-  *Other Sprint 3 contributions to be confirmed and added by the member before 16 December (#128).*
+- **Mikias Eyob Woldetsadik** — attended the Sprint 3 Retrospective and Review on 8 December. On 11 December
+  improved the theme control UX by implementing the sun/moon sidebar theme button in PR #110 (approved by
+  Sebastiano Druda), updated the related end-to-end tests (`tests/e2e/theme.e2e.ts`), and merged the README
+  and documentation updates in PRs #111 – #113. Confirmed by Mikias Eyob Woldetsadik on 14 December 2026 (#128).
 
 ## 9. Next Sprint direction
 

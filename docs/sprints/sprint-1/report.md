@@ -185,7 +185,7 @@ is listed. Each member confirms, completes or corrects their own row.
 | Jacob Wieser | Took part in the Planning on 15 November and in accepting ADR 0001. Reviewed and approved the story pull requests #29 – #33 on 16 November. Confirmed by Jacob Wieser on 13 December 2026: this record is correct. |
 | Tom Springer | Took part in the Planning on 15 November and in accepting ADR 0001. Confirmed by Tom Springer on 13 December 2026: this record is correct. |
 | Prince Kennedy | Absent from the Planning on 15 November. No Sprint 1 contribution is recorded in the repository, on the board or in the meeting log as of 17 November. Confirmed by Prince Kennedy on 10 December 2026: this record is correct. |
-| Mikias Eyob Woldetsadik | Absent from the Planning on 15 November. No Sprint 1 contribution is recorded in the repository, on the board or in the meeting log as of 17 November. *To be completed or confirmed by Mikias.* |
+| Mikias Eyob Woldetsadik | Absent from the Planning on 15 November. No Sprint 1 contribution is recorded in the shared SvelteKit repository, on the board or in the meeting log as of 17 November. Separately from the shared repository, worked independently on a local proof of concept for US-01 – US-05 (intended as a proof of concept to explore the requirements) using React, FastAPI and SQLite (initial navigation and UI, course and assignment management, local data persistence, and implementing and testing assignment deadlines and their presentation); not committed or merged into the team repository for consistency. Confirmed by Mikias Eyob Woldetsadik on 14 December 2026 (#128). |
 
 ## 9. Next Sprint direction
 

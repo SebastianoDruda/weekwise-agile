@@ -6,7 +6,7 @@ MVP and the closure checklist. The Lab 6 experiment on US-17 is described in [ex
 The meeting records are in [reviews-and-retrospectives.md](../../agile/reviews-and-retrospectives.md) and the
 [meeting log](meeting-log.md).
 
-**State on 10 December 2026.** All twelve estimated items (33 of 33 SP) were merged in PR #80 and released as
+**State on 14 December 2026.** All twelve estimated items (33 of 33 SP) were merged in PR #80 and released as
 `v1.0.0` on 3 December, before the Review. The follow-ups (PR #87), the board cleanup, Delivery 05 (PR #89),
 the lifecycle fixes (PR #90) and the `v1.0.1` hardening (PR #93, merged at `dd6f331` on 7 December) are done.
 Three external students (P1 – P3) were tested on 8 December, which completed the US-17 Learning Card with the
@@ -32,7 +32,7 @@ decision `Tune`. The Retrospective (10:00 – 13:00) and the Review (14:00 – 1
 | Sprint 3 Review (#82) | Held: 8 December, 14:00 – 15:00, 5 of 5 members; `Tune` confirmed | Whole team | 8 December |
 | PRs #96 – #98 merged, release `v1.0.1` | Done in the evening, after the Review; `v1.0.1` published at 22:18 | Sebastiano Druda | 8 December |
 | Milestone `v1.0.0` closed | #82 closed on 8 December, milestone on 9 December; Product Owner's name recorded on 9 December | Sebastiano Druda | 8 – 9 December |
-| Members confirm their row in [report section 8](report.md#8-individual-contributions) | Prince Kennedy confirmed on 10 December; Mikias Eyob Woldetsadik pending | Each member | By 16 December |
+| Members confirm their row in [report section 8](report.md#8-individual-contributions) | Done: Prince Kennedy confirmed on 10 December; Mikias Eyob Woldetsadik confirmed on 14 December (#128); the other three rows were written or reviewed by their authors | Each member | 10 – 14 December |
 
 ## 1. Post-merge check and repository audit
 
@@ -159,8 +159,9 @@ Jacob Wieser). Record:
       the Review).
 - [x] Sprint 3 Retrospective held (8 December, 10:00 – 13:00, all five members) and recorded.
 - [x] Sprint 3 Review held (8 December, 14:00 – 15:00, all five members) and recorded.
-- [ ] Individual contributions in [report section 8](report.md#8-individual-contributions) confirmed by every
-      member: Prince Kennedy on 10 December; Mikias Eyob Woldetsadik pending.
+- [x] Individual contributions in [report section 8](report.md#8-individual-contributions) confirmed: Prince
+      Kennedy on 10 December and Mikias Eyob Woldetsadik on 14 December (#128); the remaining rows were
+      written or reviewed directly by Sebastiano Druda, Tom Springer and Jacob Wieser.
 - [x] Patch release `v1.0.1` tagged and published from `main` (8 December, the evening after the Review;
       PR #99; [release exception](../../agile/release-process.md#exceptions)).
 - [x] Milestone `v1.0.0` closed (9 December); #71 and #82 closed (8 December).
