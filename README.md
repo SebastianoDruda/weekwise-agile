@@ -7,7 +7,7 @@
 **A calm study planner that runs on your own computer and helps university students turn their
 courses and deadlines into work they can manage.**
 
-[![Release](https://img.shields.io/badge/release-v1.0.1-b12b38)](https://github.com/SebastianoDruda/weekwise-agile/releases/tag/v1.0.1)
+[![Release](https://img.shields.io/github/v/release/SebastianoDruda/weekwise-agile?color=blue)](https://github.com/SebastianoDruda/weekwise-agile/releases/latest)
 [![CI](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/ci.yml/badge.svg)](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/ci.yml)
 [![E2E](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/e2e.yml/badge.svg)](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/e2e.yml)
 [![Repository checks](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/repository-checks.yml/badge.svg)](https://github.com/SebastianoDruda/weekwise-agile/actions/workflows/repository-checks.yml)
