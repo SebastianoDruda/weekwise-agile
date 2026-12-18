@@ -11,7 +11,7 @@ The meeting records are in [reviews-and-retrospectives.md](../../agile/reviews-a
 the lifecycle fixes (PR #90) and the `v1.0.1` hardening (PR #93, merged at `dd6f331` on 7 December) are done.
 Three external students (P1 – P3) were tested on 8 December, which completed the US-17 Learning Card with the
 decision `Tune`. The Retrospective (10:00 – 13:00) and the Review (14:00 – 15:00) were both held on
-8 December with all five members. The Sprint ends on 16 December.
+8 December with all five members. The course professor moved the end of Sprint 3 from 16 to 23 December.
 
 ## Status
 
