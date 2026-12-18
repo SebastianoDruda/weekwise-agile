@@ -6,7 +6,7 @@
 **Release:** `v1.0.0 — Weekwise MVP`, patch `v1.0.1`
 
 This is the repository version of the Sprint 3 report (Delivery 05). It uses the same ten sections as the
-Sprint 1 and Sprint 2 reports. The submitted PDF, verified on 11 December 2026, is in
+Sprint 1 and Sprint 2 reports. The submitted PDF, verified on 18 December 2026, is in
 [docs/deliveries/](../../deliveries/05-delivery-sprint-3-report.pdf).
 
 **State on 14 December 2026.** All twelve estimated items (**33 of 33 SP**) were merged in PR #80 on
