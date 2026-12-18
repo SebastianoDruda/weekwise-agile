@@ -61,7 +61,7 @@ when the free monthly minutes ran out, so for the Sprint 2 pull requests #56 –
 run locally and their output attached to each pull request, as the Scrum Master decided. Tom Springer
 still approved each one. Closed on 1 December, when all checks passed on GitHub on `main` (`7fdce0f`).
 
-**Checks run locally again (from 13 December 2026).** GitHub stopped starting jobs because of the account's
+**Checks run locally again (13 – 18 December 2026).** GitHub stopped starting jobs because of the account's
 billing. For the documentation pull requests #129 and #132 the repository checks (Markdown lint, relative
 links, YAML) were run locally and their output attached to each pull request; for the documentation pull
 requests #133 – #136, `git diff`, LF line endings and whitespace were checked locally (no `node_modules`
@@ -69,14 +69,15 @@ installed; relative links and heading anchors were also verified for #134 – #1
 for #134). On 14 December the repository checks were run again locally on `main` at `39a0aa5` (after #136):
 Markdown lint found two lines that began with `#` and were read as headings, fixed in #137, whose checks then
 passed. The application code did not change, and Jacob Wieser ran the full test suite on Windows on
-`9fcfc47` (#127).
+`9fcfc47` (#127). Closed on 18 December, when all checks passed on GitHub on `main` (`59bb6c6`, and
+`18422e8` after #138) while the repository was public for a short time.
 
 **Merged without a teammate approval.** All of these had their checks green on GitHub from #72 to #125
-(for #129, #132 and #133 – #137, see the local-checks exception above). Most are documentation only; the
-others are #67 (interface layout), #68 (code organisation), #90 – #92 (lifecycle fixes, and a pull request
-merged too early and then reverted), #97 (`US-17` refinements), #98 (optional dark mode), #99 (version
-number), #100 (license and `package.json`), #109 (keyboard order of the task rows) and #125 (workflow
-comments). A teammate other than the author can still review any of them.
+and for #138 (for #129, #132 and #133 – #137, see the local-checks exception above). Most are
+documentation only; the others are #67 (interface layout), #68 (code organisation), #90 – #92 (lifecycle
+fixes, and a pull request merged too early and then reverted), #97 (`US-17` refinements), #98 (optional
+dark mode), #99 (version number), #100 (license and `package.json`), #109 (keyboard order of the task
+rows) and #125 (workflow comments). A teammate other than the author can still review any of them.
 
 - 24 November: #67 – #69, at the Scrum Master's decision, after the story pull requests were approved.
 - 1 December: #72, to publish `v0.2.2` before the Delivery 04 deadline.
@@ -87,10 +88,11 @@ comments). A teammate other than the author can still review any of them.
   and #101 – #103. The team can still object to the license.
 - 9 – 14 December: #104, #107 and #109 (Prince Kennedy's), #111 – #113 (merged by Mikias Eyob
   Woldetsadik), #115 – #125, #129, #132, #133 – #136 (merged by Tom Springer) and #137.
+- 18 December: #138 (colour of the release badge in the README), merged by Mikias Eyob Woldetsadik.
 
-Tom Springer merged #90 – #92 and #133 – #136, and Mikias Eyob Woldetsadik merged #111 – #113; the other
-merges from 1 December on were Sebastiano Druda's decision. The first action of the Sprint 3 Retrospective
-(no more exceptions on `main`) targets this pattern.
+Tom Springer merged #90 – #92 and #133 – #136, and Mikias Eyob Woldetsadik merged #111 – #113 and #138;
+the other merges from 1 December on were Sebastiano Druda's decision. The first action of the Sprint 3
+Retrospective (no more exceptions on `main`) targets this pattern.
 
 The review gate started in Sprint 2. In Sprint 1 only the story pull requests needed a review, so the other
 Sprint 1 pull requests merged without one (#28, #34 – #36, #43 – #53) are not listed as exceptions.
